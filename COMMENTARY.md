@@ -47,7 +47,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 
 ### The look-ahead is a fight promo
 
-“This week” sells the games. Its only purpose is to make people want to watch them. It is about rivalries, runs, revenge and what a win would mean. Copy the shape of `commentary/2026/16-ahead.py`.
+“This week” sells the games. Its only purpose is to make people want to watch them. It is about rivalries, runs, revenge and what a win would mean.
 
 **What to write about**
 
@@ -60,6 +60,8 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 **What never to write about**
 
 - The scores of old games, or how many points a team scored or averages. “166.22 to 122.86” is dull. “Phil won” is enough.
+- That goes for whole teams. A player may be the league’s top scorer, and a team may be carried by somebody, but “only Miguel has scored more than Aaron” is about points and stays out.
+- More than one player’s figure in a game.
 - Who was started, benched or left out, empty slots, what a better line-up would have scored, or what a keeper cost. That is for the look-back.
 - A list of facts with no story in it.
 
@@ -72,7 +74,7 @@ If a figure goes with a stretch of games, work it out for those games (`per_star
 
 **The playoffs: “Tale of the tape”**
 
-This is the standard design for every playoff week, the final included. The semi-finals are stacked one above the other, never behind buttons. The page draws the managers in boxing gloves and works out the tape by itself. You write:
+This is the standard design for every playoff week, the final included. The semi-finals are stacked one above the other, never behind buttons. The page draws the managers in boxing gloves and works out the tape by itself. Copy the shape of `commentary/2026/16-ahead.py`. You write:
 
 - `TITLE`, and a `LEAD` of one short sentence.
 - `STORY`: the biggest story, a title and two or three sentences.
@@ -80,15 +82,50 @@ This is the standard design for every playoff week, the final included. The semi
 - `CIRCLE` and `CIRCLE_TEXT`, only when three of the teams left have each beaten the next one more often than not. The page calls it “Rock, paper, scissors”.
 - `MORE`, if it is worth it: up to three short pieces of `(title, paragraphs)`.
 
-**The regular season**
+**The regular season: “Fight night”**
 
-The design is waiting for the user to approve it. Ask before writing the first one of the season.
+Start from the briefing. It has the table, what each game is worth, how teams with the same record have done before, and everything that has happened between each pair:
 
-What the user has already asked for:
+```bash
+python3 tools/fights.py <year> <week>
+```
 
-- The top of the page is the game, or two games, that could change the playoffs the most, or that have the best history. It is not first against second by default: if both are already through, that game goes lower down.
-- Every manager shows his place now, and the best and worst place he could finish in if he wins and if he loses, with every other game going his way or against him.
-- Say what each result does to the race, and tie it to the story between the two.
+1. **Read all of it before you choose anything.** For each game, write down in one line why somebody who is not playing in it would care. If there is no answer, it is not a main event.
+2. **Choose the main event, or two.** Take the game that could change the playoffs the most, or the one with the best history. Late in the season the briefing shows it: a game that moves nobody’s chances goes lower down, even if it is first against second. In the first two months every game is worth about the same, so choose by the story: a final being replayed, somebody who cannot beat somebody, a champion in trouble, two teams who have both lost everything. If two games are as good as each other, take the one that belongs to the season’s biggest story. When there is a good second story, give it the other main event.
+3. **Find the headline, `STORY`.** It is the one thing at stake this week, in plain words, and the main events are why. Two or three sentences. If the season has a bigger story, such as the first manager to win three titles, say where it stands.
+4. **Tell each game as a story with a question in it.** Who did what to whom, what has happened since, and what this game would settle. One turn in it is worth more than four facts. If two facts have nothing to do with each other, keep one.
+5. **Every main event says what a win and a loss would do**, in `stake`. Tie it to the story, not only to the table: who gets revenge, whose run ends, who is as good as out. The page already shows everyone’s place now and the best and worst place for a win and a loss, so never list those in a sentence.
+6. The other games get one to three sentences each and a different angle from each other.
+
+Things worth looking for: a playoff game or a final between the two; who has won the last few; a run about to end or start; a champion or last year’s bottom team doing the opposite; a player facing the manager who had him last year; what has become of other teams with that record; a manager who has never won a title or not been in the playoffs for years.
+
+Early in the season, be careful with small numbers. Three games are not form. Say what has happened and what it has led to before, not what it proves. Never say that somebody “needs” or “must” win unless the table says so.
+
+Write only from what was known before the first game of the week.
+
+```python
+TITLE=say('…')                       # names the main event, for the archive
+LEAD=[say('…')]                      # one short sentence above the headline. Use it for the best thing the headline leaves out
+MAIN=[('A','B')]                     # one or two games
+STORY=(say('…'),[[say('…','test'),say('…','test')]])   # the headline: 28 characters at most
+GAMES={                               # the first name in a pair is in the red corner: give it to the higher of the two
+ ('A','B'):bout(say('A name for the fight'),say('…','test'),say('…','test'),stake=say('If A wins, … If B wins, …','test')),   # up to four sentences
+ ('C','D'):bout(say('…'),say('…','test')),                                                                                     # up to three
+}
+MORE=[(say('…'),[[say('…','test')]])]  # optional
+```
+
+The other games appear in the order you write them, best first, and only main events have a `stake`. All the sentences of a game together may have 55 words. A number word in a name or a headline needs a test like any other.
+
+`bout` names are two to five plain words, such as “The ghost of 2019”. Helpers: `series`, `h2h`, `meetings`, `run`, `losing_run`, `rank_after`, `record_after`, `titles`, `lost_finals`, `semi_winner`, `per_start` and the rest of `tools/db/league.py`.
+
+Before you save it, read it as somebody in the league would, and rewrite any part that fails:
+
+- Would you know, from the top of the page alone, which game to watch and why?
+- Could any sentence be about another pair, or another week? Cut it.
+- Does it say something the reader has forgotten, or did not know?
+
+To try the writing on an old week, `python3 tools/fights.py <year> <week> --rewind <folder>` makes a copy of the database as it stood then. Put `LOEC_DATA=<folder>` in front of each command.
 
 ### The look-back is a newspaper
 

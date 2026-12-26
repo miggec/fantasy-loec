@@ -44,7 +44,7 @@ def weekend(y,w):
     D=sorted(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w); a,b=D[0],D[-1]; return f'{a.day}{"" if a.month==b.month else f" {a:%B}"} to {b.day} {b:%B %Y}'
 def story(head,text,size='minor',kicker=None,deck=None,pair=None,photo=None,alt=None,caption=None): return dict(head=head,text=text,size=size,kicker=kicker,deck=deck,pair=pair,photo=photo,alt=alt,caption=caption)
 def rnd(figure,corner,head,text): return dict(figure=figure,corner=corner,head=head,text=text)   # a round of a playoff game: a big figure, whose corner it belongs to, and the story
-def bout(name,*x): return dict(name=name,rounds=[r for r in x if isinstance(r,dict)],text=[r for r in x if not isinstance(r,dict)])   # a game in a look-ahead: a name for it, then rounds or a sentence or two
+def bout(name,*x,stake=None): return dict(name=name,stake=stake,rounds=[r for r in x if isinstance(r,dict)],text=[r for r in x if not isinstance(r,dict)])   # a game in a look-ahead: a name for it, then rounds or a sentence or two
 def tape(y,w,a,b,playoff):
     """The tale of the tape: what each side brings, worked out from the database. (label, a's, b's, who has the better of it)"""
     import league as l
@@ -78,19 +78,29 @@ def write(y,w,k,correct=None):
     if k=='ahead':
         for a in want.keys()-have.keys(): bad.append(f'{a} is missing')
     for a in have.keys()-want.keys(): bad.append(f'{a} is not a game in week {w}')
+    fight=k=='ahead' and stage=='regular'; top=[anchor(*p) for p in X.get('MAIN',[])]
+    if k=='ahead' and len(one(X['STORY'][0]))>28: bad.append('The headline in STORY is over 28 characters. Make it shorter')
+    if fight:
+        import fights
+        S=fights.stakes(y,w)
+        if not 1<=len(top)<=2 or not set(top)<=want.keys(): bad.append('MAIN must name one or two games of the week')
+        X['GAMES']=dict(sorted(X['GAMES'].items(),key=lambda x:top.index(anchor(*x[0])) if anchor(*x[0]) in top else 9))
     for pair,B in X['GAMES'].items():
         g=want.get(anchor(*pair))
         if not g: continue
         a,b=pair; playoff=g['stage'] in('semi','final'); at_=f'{a} v {b}'
         if playoff and not 3<=len(B['rounds'])<=5: bad.append(f'{at_} needs three to five rounds')
-        if not playoff and not 1<=len(B['text'])<=3: bad.append(f'{at_} needs one to three sentences')
-        r=[dict(figure=one(say_fig(x['figure'],x)),corner='ab'[x['corner']==b],title=one(x['head']),body=one(x['text'])) for x in B['rounds']]; t=' '.join(one(x) for x in B['text'])
+        main=fight and anchor(a,b) in top
+        if not playoff and not 1<=len(B['text'])<=(4 if main else 3): bad.append(f'{at_} needs one to {"four" if main else "three"} sentences')
+        if B['stake'] and not main: bad.append(f'{at_} is not a main event, so the page would not show its stake. Put it in the text')
+        if main and not B['stake']: bad.append(f'{at_} is a main event, so it needs stake=say(…): what happens if he wins and if he loses')
+        r=[dict(figure=one(say_fig(x['figure'],x)),corner='ab'[x['corner']==b],title=one(x['head']),body=one(x['text'])) for x in B['rounds']]; t=' '.join(one(x) for x in B['text']); z=one(B['stake']) if B['stake'] else None
         for x in r:
             if x['corner']=='a' and B['rounds'][r.index(x)]['corner']!=a: bad.append(f'{at_}: a round belongs to neither of them')
-        for x in [z['body'] for z in r]+[t]:
+        for x in [q['body'] for q in r]+[t]+([z] if z else []):
             if re.search(DULL,x): bad.append(f'{at_}: “{x[:60]}…” is about scores or who was started. Tell the story instead')
-            if len(x.split())>55: bad.append(f'{at_}: “{x[:60]}…” runs to {len(x.split())} words. Cut it to 55')
-        games.append(dict(a=a,b=b,stage=g['stage'],name=one(B['name']),rounds=r,text=t,tape=tape(y,w,a,b,playoff)))
+            if len(x.split())>55: bad.append(f'{at_}: “{x[:60]}…” runs to {len(x.split())} words. All the sentences of a game together may have 55')
+        games.append(dict(a=a,b=b,stage=g['stage'],name=one(B['name']),rounds=r,text=t,tape=tape(y,w,a,b,playoff),**(dict(main=main,stake=z,place=[S['now'].get(m) for m in(a,b)],ways=[S['ways'].get(m) for m in(a,b)]) if fight else {})))
     more=[dict(title=one(t),body=para(p)) for t,p in X.get('MORE',[])]
     if k=='ahead':
         import league
@@ -98,6 +108,7 @@ def write(y,w,k,correct=None):
         for a,b,p,q in circle:
             if p<=q: bad.append(f'{a} does not have the better of {b}')
         card=dict(headline=dict(title=one(X['STORY'][0]),body=para(X['STORY'][1])),circle=dict(sides=circle,text=one(X['CIRCLE_TEXT'])) if circle else None)
+        if fight: card['card']=dict(final=S['final'],swing=round(S['swing']),top=S['top'],weeks=w-1,cut=[list(r) for r in league.table_after(y,w-1)] if w>1 else [])
     if k=='back':
         # the newspaper. Each story belongs to one game, or to none; every score is listed on the page anyway
         told=set(); size=[t['size'] for t in X['STORIES']]

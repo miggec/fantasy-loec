@@ -1,6 +1,7 @@
 """Commentary: This week, Last week, the archive, and one page for every article ever published. The articles come from commentary/ and are never rewritten here."""
 from base import *
 import re,commentary as c
+import fights
 from datetime import date
 CSS='<style>.tie{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3cqw,34px);align-items:center;text-align:center;--s:clamp(92px,17cqw,180px);margin-bottom:26px}.tie p,.tie h3{margin:0 auto}.tie .gt{margin-bottom:.2em}.tale{max-width:42em;margin:0 auto}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:center}.tri .med{margin:0 auto 10px}.tri p{margin:0 auto}.res{max-width:34em;margin:0 auto}.res a{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;padding:9px 0;border-bottom:2px solid var(--ink);text-decoration:none}.res b:first-child{text-align:right}.res a:hover span{text-decoration:underline}.also{text-align:center;margin:26px auto 0}.also a{margin:0 8px}.when{text-align:center;font-style:italic;margin:.6em 0 0}section[id]{scroll-margin-top:14px}@container(max-width:600px){.tie .gt{font-size:23px}.tie h3{font-size:20px}.tri{gap:12px}.tri p{font-size:16px;line-height:1.35}.tri .med{--s:92px}}</style>'
 day=lambda s:(lambda d:f'{d.day} {d.strftime("%B %Y")}')(date.fromisoformat(s))
@@ -44,7 +45,32 @@ def tapes(a,keep):
 <section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
 {''.join(ring(g) for g in big)}
 <div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>'''
+def fightcard(a,keep):
+    """A regular-season look-ahead: a fight card. One or two main events, then the rest, then the table as a line of who is in and who is out."""
+    G=a['games']; K=a['card']; days=c.weekend(a['year'],a['week']); o=other(a); from_=fights.nth; top=K['top']; n=len(G)*2; old=not K['weeks']
+    badge=lambda g,i:f'<i>{from_(g["place"][i])}</i>' if g['place'][i] and not old else ''
+    def way(q,k): t=from_(q[0]) if q[0]==q[1] else f'{from_(q[0])} to {from_(q[1])}'; return f'<div class="way"><span>{k}</span><ol aria-label="{t}">{"".join(f"<li{" class=on" if q[0]<=i<=q[1] else ""}>{i}</li>" for i in range(1,n+1))}</ol></div>'
+    stake=lambda g:'' if old else '<div class="stakes">'+''.join(f'<div class="{k}"><h4>{nm(g[m])}, {from_(g["place"][i])} now</h4>{way(g["ways"][i][1],"Win")}{way(g["ways"][i][0],"Lose")}</div>' for i,(m,k) in enumerate((('a','cr'),('b','cb'))))+'</div>'
+    def main(g):
+        rows=''.join(f'<tr class="w{w}"><td>{x}</td><th scope="row">{l}</th><td>{y}</td></tr>' for l,x,y,w in g['tape'] if l!='Place')
+        return f'''<section class="big" id="{c.anchor(g["a"],g["b"])}"><div class="corner"><div class="cr">{glove(g["a"],"red")}{badge(g,0)}<h2>{nm(g["a"])}</h2></div><div class="cb">{glove(g["b"],"blue")}{badge(g,1)}<h2>{nm(g["b"])}</h2></div>
+<table><caption>{g["name"]}</caption><thead class="sr"><tr><th>{nm(g["a"])}</th><th></th><th>{nm(g["b"])}</th></tr></thead><tbody>{rows}</tbody></table></div><div class="say"><p>{g["text"]}</p><p><b>{g["stake"]}</b></p></div>{stake(g)}</section>'''
+    def small(g):
+        t={l:(x,y) for l,x,y,_ in g['tape']}; r=t.get('Record',('','')); h=t['Head to head']
+        return f'''<article id="{c.anchor(g["a"],g["b"])}"><div class="vs"><div class="cr">{glove(g["a"],"red")}{badge(g,0)}<b>{nm(g["a"])}</b></div><div class="cb">{glove(g["b"],"blue")}{badge(g,1)}<b>{nm(g["b"])}</b></div></div><p class="strip"><span>{r[0]}</span><span>{h[0]}<i>Head to head</i>{h[1]}</span><span>{r[1]}</span></p><h3>{g["name"]}</h3><p class="what">{g["text"]}</p>{stake(g)}</article>'''
+    fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
+    links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-back at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>','<a href="archive.html">Archive</a>']
+    when='finish the regular season in' if K['final'] else 'be in after this week'
+    how=f'Every way the {"games left" if K["final"] else "five games this week"} can go. Teams level on wins are split by points scored. That is left open when the gap is {K["swing"]} points or less, the biggest swing between two teams in {"that many weeks" if K["final"] else "a week"} this season.'
+    key='' if old else f'<p class="key"><b class="k on">{top-1}</b><b class="k on">{top}</b><b class="k">{top+1}</b> <span>Under each fight: the best and worst place he can {when}, if he wins and if he loses. The top {["","one","two","three","four","five","six"][top]} make the playoffs. {tip(how,"How this is worked out")}</span></p>'
+    cut='' if old else '<h2>The cut</h2><ol class="cut">'+''.join(f'<li{" class=in" if i<top else ""}><i>{i+1}</i><img src="img/{ID[m]}.webp" width="480" height="600" alt=""><b>{nm(m)}</b><div style="--w:{x/K["weeks"]*100:.1f}%;--n:{K["weeks"]}"></div><span>{x}–{y}</span></li>' for i,(m,x,y) in enumerate(K['cut']))+'</ol>'
+    more=f'<div class="more">{"".join(f"<section><h3>{m["title"]}</h3>{m["body"]}</section>" for m in a["more"])}</div>' if a['more'] else ''
+    return f'''<div class="fight"><header><h1>Fight night</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p></header>
+<section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
+{key}{"".join(main(g) for g in G if g["main"])}<h2 class="also2">Also on the card</h2><section class="bouts{" four" if sum(not g["main"] for g in G)==4 else ""}">{"".join(small(g) for g in G if not g["main"])}</section>
+<div class="rest">{more}{cut}<p class="also">{" ".join(links)}</p></div></div>'''
 def article(a,h1,keep=True):
+    if 'card' in a: return fightcard(a,keep)
     if news(a)=='tape': return tapes(a,keep)
     if 'paper' in a: return newspaper(a,keep)
     data=lambda g:f'data.html#/game/{a["year"]}/{a["week"]}/{html.escape(g["a"])}'
