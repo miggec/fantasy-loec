@@ -16,7 +16,7 @@ T={
   say("Aaron went {record(2016,'Aaron')}, one win ahead of Rosen.","wins(2016,'Aaron')-wins(2016,'Rosen')==1","rank(2016,'Rosen')==2"),
   say("It is the only time he has ever been top, and nobody beat {word(wins(2016,'Aaron'))} wins until {next(y for y in YEARS if any(t['wins']>11 for t in table(y)))}.","[y for y in YEARS if first(y)=='Aaron']==[2016]")],
  [say("Abs went {record(2016,'Abs')}."),say("He had the lowest score of the week {word(lowest_weeks(2016,'Abs'))} times.")]],
- [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and is thought to have won the title.","champion(2016)=='Rob' and unsure(2016)")]),
+ [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and is thought to have won the title, beating Rosen and then Phil, who had knocked out Aaron.","champion(2016)=='Rob' and unsure(2016)","beat(2016,'Rob','Rosen') and beat(2016,'Rob','Phil') and beat(2016,'Phil','Aaron')")]),
 2017:(say('First to last, the first time',"first(2016)==last(2017)","not any(first(y)==last(y+1) for y in YEARS if y<2016)"),[
  [say("Aaron went from {record(2016,'Aaron')} to {record(2017,'Aaron')} and from first to last.","first(2016)==last(2017)=='Aaron'"),
   say('He scored {p2(low(2017)[0])} in week {low(2017)[2]}, the lowest of the year, and {p2(high(2017)[0])} in week {high(2017)[2]}, the highest.',"low(2017)[1]==high(2017)[1]=='Aaron'")],
