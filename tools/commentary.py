@@ -161,7 +161,7 @@ def chat(y,w):
         if len(s['title'].split())<6: bad.append(f'“{s["title"]}” is too short to say what the story is. Name who it is about and what is at stake')
         if len(s['title'])>85: bad.append(f'“{s["title"]}” is over 85 characters')
         if not any(re.search(rf'\b{re.escape(m)}\b',s['title'].replace('’',"'")) for m in league.MANAGER): bad.append(f'“{s["title"]}” names nobody')
-        if len(s['text'].split())>45: bad.append(f'“{s["title"]}” has over 45 words under it')
+        if len(s['text'].split())>20: bad.append(f'“{s["title"]}” has over 20 words under it. One short sentence is enough')
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); open(told(y,w),'w',encoding='utf-8').write(json.dumps(L,ensure_ascii=False,indent=1)+'\n'); print('Saved',os.path.relpath(told(y,w),ROOT))
 def save(A):

@@ -216,13 +216,13 @@ python3 tools/whatsapp.py <year> <week> back "<headline>" "<headline>"    # writ
 - **A look-back** uses the headlines on the page and the lines under them. Never write new ones for the message.
 - **A look-ahead** has its own, in `commentary/<year>/<week>-chat.py`: `CHAT=[(say(headline), say(text)), …]`, the main story first, with tests as usual. The titles on the page (“The race for three”, “Round four”) only make sense beside the pictures and the text. In the chat nobody has those.
   - The headline says who it is about and what is at stake, so that somebody who reads nothing else knows the story.
-  - The text under it explains that headline. Never describe the round or the format (“Two semi-finals, two places in the final”).
+  - Under it goes one short sentence, 20 words at most, with just enough to explain the headline. Leave the rest for the page. Never describe the round or the format (“Two semi-finals, two places in the final”).
   - Test each one by covering the page: would a member of the league know why the game matters?
 
   | Says nothing | Tells the story |
   |---|---|
-  | The race for three. Two semi-finals, two places in the final. | Miguel and Phil race to be the first to win three titles. Nobody has ever won this league three times. They have two each… |
-  | Round four. Miguel v Ben | Ben gets another go at Miguel, who ended his winning run last week. This time the loser is out… |
+  | The race for three. Two semi-finals, two places in the final. | Miguel and Phil race to be the first to win three titles. Both are in the semi-finals, and they could meet in the final. |
+  | Round four. Miguel v Ben | Ben gets another go at Miguel, who ended his winning run. Miguel stopped him at six in a row last week, and this time the loser is out. |
 - No emoji. WhatsApp’s link turns them into a black diamond.
 - Build the site and draw the preview before you write the message. The `?v=` on the end of the address comes from them. It makes WhatsApp fetch the preview again if it has changed, because it keeps an old one.
 - Give the message in the chat as it will look, and its link as one the user can tap. Offer it only once the page is live, or WhatsApp keeps an empty preview.
