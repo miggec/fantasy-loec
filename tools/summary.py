@@ -11,7 +11,7 @@ T={
   say('He used his last pick on Tim Tebow, who was released before the season started.',"picks(2015,'George')[-1]=='Tim Tebow'","note('tebow-released')")],
  [say("George and Phil both went {record(2015,'George')} and George finished first.","record(2015,'George')==record(2015,'Phil')","first(2015)=='George'"),say("Aaron went {record(2015,'Aaron')}.")]],
  [say("Rosen finished {nth(rank(2015,'Rosen'))} and won the title.","champion(2015)=='Rosen'"),say('The whole draft is on the <a href="drafts.html#first">drafts page</a>.')]),
-2016:(say('Aaron finishes first and Rob probably wins it',"first(2016)=='Aaron'","champion(2016)=='Rob' and unsure(2016)"),[
+2016:(say('Aaron finishes first and Rob wins it',"first(2016)=='Aaron'","champion(2016)=='Rob' and not unsure(2016)"),[
  [say('Abs and the Taco team made it {word(SEASON[2016]["teams"])}.',"set(newcomers(2016))=={'Abs','Taco'}"),
   say("Aaron went {record(2016,'Aaron')}, one win ahead of Rosen.","wins(2016,'Aaron')-wins(2016,'Rosen')==1","rank(2016,'Rosen')==2"),
   say("It is the only time he has ever been top, and nobody beat {word(wins(2016,'Aaron'))} wins until {next(y for y in YEARS if any(t['wins']>11 for t in table(y)))}.","[y for y in YEARS if first(y)=='Aaron']==[2016]")],
@@ -21,7 +21,8 @@ T={
   say("Had he won it, he, Phil and the Taco team would all have finished {wins(2016,'Taco')}–{losses(2016,'Taco')}, with the last playoff place decided on points.","wins(2016,'Miguel')+1==wins(2016,'Phil')-1==wins(2016,'Taco')","losses(2016,'Miguel')-1==losses(2016,'Phil')+1==losses(2016,'Taco')","sum(wins(2016,m)>wins(2016,'Taco') for m in managers(2016) if m!='Phil')==SEASON[2016]['playoff_teams']-1"),
   say("He finished {nth(rank(2016,'Miguel'))}.")],
  [say("Abs went {record(2016,'Abs')}."),say("He had the lowest score of the week {word(lowest_weeks(2016,'Abs'))} times.")]],
- [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and is thought to have won the title, beating Rosen and then Phil, who had knocked out Aaron.","champion(2016)=='Rob' and unsure(2016)","beat(2016,'Rob','Rosen') and beat(2016,'Rob','Phil') and beat(2016,'Phil','Aaron')")]),
+ [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and won the title.","champion(2016)=='Rob' and not unsure(2016)"),
+  say("He beat Rosen in the semi-final and probably Phil in the final, after Phil had knocked out Aaron.","beat(2016,'Rob','Rosen') and beat(2016,'Rob','Phil') and beat(2016,'Phil','Aaron')","doubt(2016)")]),
 2017:(say('First to last, the first time',"first(2016)==last(2017)","not any(first(y)==last(y+1) for y in YEARS if y<2016)"),[
  [say("Aaron went from {record(2016,'Aaron')} to {record(2017,'Aaron')} and from first to last.","first(2016)==last(2017)=='Aaron'"),
   say('He scored {p2(low(2017)[0])} in week {low(2017)[2]}, the lowest of the year, and {p2(high(2017)[0])} in week {high(2017)[2]}, the highest.',"low(2017)[1]==high(2017)[1]=='Aaron'")],

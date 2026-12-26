@@ -26,9 +26,10 @@ def tally(Y=None):
     for y in Y&set(CHN):   # playoffs we know the results of but not the scores
         if any(g['stage']=='semi' for g in league.games(y)): continue
         B=league.playoff(y)
-        if not B: A[CHN[y]]['pw']+=2; A[CHN[y]]['fin']+=1   # only the champion is known
         for a,b,won,place in B:
-            A[won]['pw']+=1; A[b if won==a else a]['pl']+=1
+            if not won: continue   # nobody remembers who won
+            A[won]['pw']+=1; l=b if won==a else a
+            if l: A[l]['pl']+=1
             if not place: A[won]['fin']+=1
     for (y,w),L in wk.items():
         m=sum(L.values())/len(L)
@@ -51,7 +52,7 @@ def standing_rows(Y=None):
     rows.sort(key=lambda r:(-r[1][1][0],-r[1][6][0])); return rows
 def standings():
     rows=standing_rows(); N=len(league.YEARS)
-    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won.'+''.join(f' {nm(CHN[y])}’s from {y} is not confirmed.' for y in CHN if league.unsure(y))+UNF),('Finals','Finals reached. The losing finalist of 2015 is not known, and the finalists of 2016 are not confirmed.'),('Playoff wins','Semi-finals and finals won. The champion of 2015 gets two, because it takes two wins to win the title. Anyone else’s from that year are unknown, and those of 2016 are not confirmed.'),('Playoffs','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
+    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won.'+''.join(f' {nm(CHN[y])}’s from {y} is not confirmed.' for y in CHN if league.unsure(y))+UNF),('Finals','Finals reached. The losing finalist of 2015 was Phil or Miguel, and is counted for neither. Phil’s place in the 2016 final is not confirmed.'),('Playoff wins','Semi-finals and finals won. Phil or Miguel won a semi-final in 2015, which is counted for neither. Phil’s semi-final win in 2016 is not confirmed.'),('Playoffs','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
      ('Toilet bowls','The consolation bracket, for the first pick of the next draft. You won it by losing until 2020, and by winning since the Sleeper set-up changed in 2021. The spreadsheet won in 2020. None is known before 2018.'),
      ('Win %','Regular-season games won.'),('Points per game','Regular-season average. The scores from before 2017 are lost. Line-ups grew in 2022, so newer managers have an advantage here.'),('PPG against average','Points per game above or below the league’s average score that same week. This is the fairest way to compare people from different years.'),('Best of the week','How often he had the highest score in the league that week.'),('Worst of the week','How often he had the lowest score in the league that week.')]
     X=[[f([v[i][0] for o,v in rows if o in CUR and v[i][0] is not None]) for i in range(len(H))] for f in (max,min)]
@@ -94,14 +95,16 @@ def bracket(y):
         if not g: return None
         x=g[0]; p={x[2]:x[3],x[4]:x[5]}; assert p[a]!=p[b]
         return p,(a if p[a]>p[b] else b),(b if p[a]>p[b] else a)
-    if y<2018 and league.playoff(y):   # the results are known but not the scores
-        B=league.playoff(y); v=lambda o,w:one(o).replace('class=""',f'class="{"won" if o==w else "lost"}"').replace(f'{ID[o]}.webp',f'{ID[o]}.webp' if o==w or not os.path.exists(os.path.join(OUT,f'img/{ID[o]}_sad.webp')) else f'{ID[o]}_sad.webp')
-        return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip('ESPN deleted the playoffs of this season, so the scores are lost. '+('This is pieced together from old messages and the seeding, and it is not confirmed.' if league.unsure(y) else 'A member remembers who played in the final. The semi-finals follow from that, because first always plays fourth and second always plays third.'),'Where this comes from'),[[v(a,w),v(b,w)] for a,b,w,p in B if not p])+col('Final',[[v(a,w),v(b,w)] for a,b,w,p in B if p==1])+col('Champion',[[one(CHN[y],None,' ch')]],' end')+'</div>'
-    if y<2018:  # only the champion's path is known, until the rest is filled in
-        c=CHN[y]; assert c in S; q='<li class="tbd"><span class="face">?</span><span class="pl"><b>Unknown</b></span></li>'
-        me=lambda:one(c).replace('class=""','class="won"'); rest=[nm(o) for o in S if o!=c]
-        t=tip(f'The other three in the playoffs were {rest[0]}, {rest[1]} and {rest[2]}. ESPN deleted the playoffs of this season, so who played whom and the scores are not known yet.'+(f' {nm(c)} is thought to have won, but it is not confirmed.' if league.unsure(y) else ''),'What is missing')
-        return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals {t}',[[me(),q],[q,q]])+col('Final',[[me(),q]])+col('Champion',[[one(c,None,' ch')]],' end')+'</div>'
+    if y<2018:   # the results are known but not the scores
+        B=league.playoff(y); semis=[x for x in B if not x[3]]; open_=[x for x in semis if not x[2]]
+        def v(o,w):
+            if not o: x=open_[0]; return f'<li class="tbd"><span class="face">?</span><span class="pl"><b>{nm(x[0])} or {nm(x[1])}</b></span></li>'
+            k='' if not w else 'won' if o==w else 'lost'
+            return f'<li class="{k}">{face(o,"sad" if k=="lost" else "")}<span class="pl"><b>{nm(o)}</b></span></li>'
+        t='ESPN deleted the playoffs of this season, so the scores are lost. The semi-finals follow from the table, because first always plays fourth and second always plays third.'
+        for a,b,_,_ in open_: t+=f' {nm(CHN[y])} is confirmed as the champion, but it is not known whether {nm(a)} or {nm(b)} reached the final.'
+        if league.doubt(y): t+=f' {nm(CHN[y])} is confirmed as the champion. That Phil beat Aaron comes from old messages and is not confirmed.'
+        return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip(t,'Where this comes from'),[[v(a,w),v(b,w)] for a,b,w,p in semis])+col('Final',[[v(a,w),v(b,w)] for a,b,w,p in B if p==1])+col('Champion',[[one(CHN[y],None,' ch')]],' end')+'</div>'
     w=PWK(y)
     if not any(g['stage']=='semi' for g in league.games(y,done=False)): return ''   # the playoffs are not set yet
     g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)

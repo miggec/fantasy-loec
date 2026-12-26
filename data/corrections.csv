@@ -1,9 +1,15 @@
 date,file,key,column,old,new,reason,source,approved_by
+2026-12-26,champions.csv,2015,src,hall-of-fame,member,A member has confirmed the champion.,member,Miguel
 2026-12-26,champions.csv,2016,champion,Phil,Rob,"If the hall of fame swapped the two years, Rob won in 2016. A member thinks so, but it is not confirmed.",member-unsure,Miguel
+2026-12-26,champions.csv,2016,src,member-unsure,member,A member has confirmed the champion.,member,Miguel
 2026-12-26,champions.csv,2017,champion,Rob,Phil,A member remembers that Phil beat George in the final. The old hall of fame had it wrong.,member,Miguel
+2026-12-26,gaps.csv,2015 brackets (confirmed),reason,ESPN has deleted the league. Only the champion is known.,"ESPN has deleted the league. The semi-finals follow from the seeding, but it is not known whether Phil or Miguel reached the final.","The champions are confirmed, so more of the bracket is known.",member,Miguel
+2026-12-26,gaps.csv,2015 brackets (confirmed),weeks,,"the other semi-final, the beaten finalist and the consolation games","The champions are confirmed, so more of the bracket is known.",member,Miguel
 2026-12-26,gaps.csv,2016 brackets,reason,Only the champion is known.,"Only the champion is known, and he is not confirmed.",The 2016 champion is in doubt.,member-unsure,Miguel
 2026-12-26,gaps.csv,2016 brackets,weeks,,third place and consolation games,"Old messages suggest that Phil knocked out Aaron and Rob knocked out Rosen, which fits the seeding. Not confirmed.",member-unsure,Miguel
 2026-12-26,gaps.csv,2016 brackets (2),reason,"Only the champion is known, and he is not confirmed.","ESPN has deleted the league. The scores of the playoffs are lost too, and the results are not confirmed.",The likely semi-finals and final are now entered.,member-unsure,Miguel
+2026-12-26,gaps.csv,2016 brackets (confirmed),reason,"ESPN has deleted the league. The scores of the playoffs are lost too, and the results are not confirmed.","ESPN has deleted the league. The scores of the playoffs are lost too. Rob is confirmed as the champion, but Phil beating Aaron in the semi-final is not.","The champions are confirmed, so more of the bracket is known.",member,Miguel
 2026-12-26,gaps.csv,2016 games,weeks,,all but Miguel v Phil in week 12,The score of one game was found in the league’s old messages.,old-messages,Miguel
 2026-12-26,gaps.csv,2016 scores,weeks,,all but Miguel v Phil in week 12,The score of one game was found in the league’s old messages.,old-messages,Miguel
 2026-12-26,gaps.csv,2017 brackets,weeks,,third place and consolation games,The semi-finals and the final are now known.,member,Miguel
+2026-12-26,seasons/2016/brackets.csv,match 2,src,member-unsure,seeding,"Rob is confirmed as the champion. He finished third, so by the seeding he beat Rosen, who finished second, in the semi-final.",member,Miguel

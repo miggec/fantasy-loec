@@ -1,5 +1,5 @@
 season,table,column,weeks,reason
-2015,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2015,brackets,*,"the other semi-final, the beaten finalist and the consolation games","ESPN has deleted the league. The semi-finals follow from the seeding, but it is not known whether Phil or Miguel reached the final."
 2015,champions,toilet_bowl,,No toilet bowl is known before 2018.
 2015,draft,*,,ESPN has deleted the league.
 2015,draft_picks,pick,rounds 2 to 16,"The board shows who took whom in each round, but not the order after round one."
@@ -13,7 +13,7 @@ season,table,column,weeks,reason
 2015,teams,points_against,,The scores are lost.
 2015,teams,points_for,,The scores are lost.
 2015,transactions,*,,ESPN has deleted the league.
-2016,brackets,*,third place and consolation games,"ESPN has deleted the league. The scores of the playoffs are lost too, and the results are not confirmed."
+2016,brackets,*,third place and consolation games,"ESPN has deleted the league. The scores of the playoffs are lost too. Rob is confirmed as the champion, but Phil beating Aaron in the semi-final is not."
 2016,champions,toilet_bowl,,No toilet bowl is known before 2018.
 2016,draft,*,,ESPN has deleted the league.
 2016,draft_picks,*,,No draft board has been found.
