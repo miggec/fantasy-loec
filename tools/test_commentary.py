@@ -16,6 +16,7 @@ CASES={
  'a saved article that was rewritten':(sub(J,'Phil has the edge','Phil has no chance'),'without a correction'),
  'a saved article that was deleted':(rm(J),'has been deleted'),
  'a saved article moved to another week':(sub(J,'"week": 16','"week": 14'),'has changed'),
+ 'a photograph that has gone':(rm('img/news/2026-15-sanders.webp'),'has gone'),
  'a link to a page that is not there':(sub('commentary.html','archive.html','archives.html'),'goes nowhere'),
 }
 def run(n):
@@ -24,6 +25,7 @@ def run(n):
         D=os.path.join(t,'s'); os.mkdir(D)
         for f in os.listdir(ROOT):
             if f.endswith('.html'): shutil.copy(os.path.join(ROOT,f),D)
+        shutil.copytree(os.path.join(ROOT,'img/news'),os.path.join(D,'img/news'))
         for f in('archive','commentary'): shutil.copytree(os.path.join(ROOT,f),os.path.join(D,f))
         git=lambda *a:subprocess.run(['git','-c','user.name=t','-c','user.email=t@localhost','-c','commit.gpgsign=false',*a],cwd=D,capture_output=True,check=True)
         git('init','-q'); git('add','-A'); git('commit','-qm','before'); change(D)

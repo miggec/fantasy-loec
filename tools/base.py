@@ -37,7 +37,7 @@ def act(who,title,text,end='',date='',deal=None,id=''):
 def sec(t,body,sub='',id=''): _f[0]=0; return f'<section{f" id={id}" if id else ""}><h2>{t}</h2>{f"<p class=sub>{sub}</p>" if sub else ""}{body}</section>'
 def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</span>" if a else ""}<h3>{b}</h3>{P(*c.split("|"))}</div>' for a,b,c in L)+'</div>'
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
-def page(f,title,desc,body,js=''):
+def page(f,title,desc,body,js='',cls=''):
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
@@ -64,7 +64,7 @@ def page(f,title,desc,body,js=''):
 </head>
 <body>
 {nav}
-<main class="bill"><div class="in">
+<main class="bill{" "+cls if cls else ""}"><div class="in">
 {body}
 </div></main>
 <footer><p>Sleeper records since 2018, and a spreadsheet from ESPN before that. {tip(SRC,'Sources')}</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>

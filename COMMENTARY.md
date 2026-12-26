@@ -27,14 +27,14 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
    - `write <year> <week> back` or `ahead`: write it, as below. Do the look-back first if both are due.
    - `back, once the results are in`: the last game has not been counted yet. Refresh again after an hour, up to three times, then leave it for the next run.
    - `correct …`: the NFL has changed a score since a look-back was saved. Update what it affects and save it with `--correct "The NFL changed …"`.
-4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. Both have a `TITLE`, a `LEAD`, and if it is worth it `MORE`, a list of `(title, paragraphs)`. A look-back has `STORIES`: copy the shape of `commentary/2026/15-back.py`. A look-ahead has `GAMES`, a dictionary of `(manager, manager): (title, paragraphs)` with every game of the week in it.
+4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead has a `TITLE`, a `LEAD`, and if it is worth it `MORE`, a list of `(title, paragraphs)`. A look-ahead has `GAMES`, a dictionary of `(manager, manager): (title, paragraphs)` with every game of the week in it.
 5. Check it and save it:
    ```bash
    python3 tools/commentary.py write <year> <week> back
    ```
    It refuses anything that is untrue, untested or missing. Fix the sentence. Never loosen a test, and never edit the saved `.json`.
-6. Read the finished page once as a member of the league would.
-7. Run every check in `CLAUDE.md`. **Do not push yet.** Send the user the full text of the draft in the chat and ask whether to publish it.
+6. Build the site, take screenshots of the page at 1280 and 390 pixels wide, and look at them. Read it once as a member of the league would. Is it funny? Would they send it to somebody?
+7. Run every check in `CLAUDE.md`. **Do not push yet.** Send the user the draft in the chat (for a look-back, the screenshots) and ask whether to publish it.
 8. When they say yes, make any changes they asked for (delete the unpublished `.json` and write it again), commit, `git pull --rebase`, push to `main`, and make sure the site has published and the new page opens. Then send the links to the new archive pages.
 
 ## What to write
@@ -42,34 +42,56 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - **Look-ahead:** what each side needs, their last few results, their record against each other, who is in form, injuries only if the data shows them. Do not predict a winner as if it were a fact.
-- Two to four sentences a paragraph, one to three paragraphs a game or story. In the playoffs, cover the toilet bowl too, briefly.
-- Plain, factual British English. Say what happened and let it be funny by itself. No puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
+- In a look-ahead, two to four sentences a paragraph and one to three paragraphs a game. In the playoffs, cover the toilet bowl too, briefly.
+- Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines may play on words. Otherwise no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - First names only. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
 
-### The look-back tells stories
+### The look-back is a newspaper
 
-The look-back is not a match report. The scores are listed at the bottom of the page by themselves, and every line-up is one click away. The article is about what the week meant.
+“Last week” is the front page of *The Extraordinary Times*. Its only purpose is to entertain the league. The page makes its own masthead, date, issue number, results and table. You write the stories and take the photographs. Copy the shape of `commentary/2026/15-back.py` and `commentary/2026/15-photos.js`.
 
-Write `STORIES`, three to five of them, most interesting first: `(title, [(manager, 'win' or 'sad' or '')], (manager, manager) or None, paragraphs)`. The pair is the game the story belongs to. A game with no story still gets its score and its link.
+**What goes on the page**
 
-**Before writing, go looking.** Spend most of the time here. Compare the week with the whole season and with every season before it:
+| Part | How many | Length |
+|---|---|---|
+| `size='main'`: the splash, with a photograph, a `kicker` and a `deck` (the line under the headline) | 1, first in the list. `TITLE` is its headline | 90 to 200 words |
+| `size='second'`: with a `kicker`, a `deck` and usually a photograph | 2 or 3 | 60 to 130 words |
+| No size: the small stories, in narrow columns | 2 or 3, one with a photograph | 30 to 80 words |
+| `BRIEFS`: a sentence or two each | 2 to 4 | |
+| `ADS`: small ads, each a joke about something that happened that week | 2 or 3 | |
 
-- **Season-long threads that moved or ended:** a run of wins, a collapse, two managers changing places over a month, someone who has been unlucky or lucky all year, a team nobody has touched since the draft.
-- **Match-ups that mattered:** old scores between the two, a rematch to come, a result that changed who plays whom. Say what would have happened otherwise.
-- **People and players:** the player somebody dropped who beats him, the expensive bid that paid off or did not, the keeper who failed, the same mistake three weeks running.
-- **Oddities:** a first, a worst ever, a statistic nobody has noticed. Check it against every season with line-ups before saying “ever”.
-- **Threads from earlier articles.** Read the last few in the archive. Pick up what they left open, and do not tell the same story twice unless it has moved on.
+`pair` is the game a story belongs to. Each game can have one story. Every score is on the page anyway.
 
-Rules for it:
+**What is a story**
 
-- If a paragraph could be written from the score sheet alone, cut it. At most two scores in a story, and only where the number is the point. No lists of who scored what.
-- Titles are claims too. A test has to prove the whole of the title, not just part of it.
-- Each story needs a point you can say in one sentence. If you cannot, leave it out. Three good ones beat five.
-- Do not go round the games in order, and do not feel you must mention everyone.
+- **It happened this week, or in the last two or three.** A story may look back a few weeks to explain itself. It is never a recap of the season, a run of results, a team’s record or the order in which games were won and lost. The program refuses a story that gives a team’s record.
+- News is something somebody did: a man sold and faced three days later, a winner left on the bench, a player hired and fired in a fortnight, a silly bid, an empty place in a line-up, a backup who beat a star, a kicker who missed.
+- To find it, look at each game’s benches and what a swap would have done, every signing, sacking and failed bid since the last issue with its day, players who faced a team that had dropped them, starters who did not play, and the NFL’s own figures for odd things. `swap`, `idle`, `losing_bids`, `failed`, `held`, `dropped`, `got`, `on_day`, `weekday` and `stat` in `tools/db/league.py` are there for this.
+- Lead with the funniest thing that is also easy to explain, not the biggest game. If you cannot put it in one short headline, it is not the lead.
+- Read the last two issues. Do not run the same joke or the same victim on the front page twice in a row.
+
+**How to write it**
+
+- Like a news reporter. The first sentence says who did what, and when. The most important facts come next and the background last. Short sentences, short paragraphs, past tense, named days.
+- Headlines are in newspaper style: present tense, active, short, no full stop. “O’Keefe pays $20 for Phil’s reject”. At most 60 characters.
+- Keep a straight face. The joke is that it is reported seriously. A dry last line is welcome.
+- Everything in it is true and tested, as everywhere else on the site. Never invent a quotation, a source, a motive or an event. Captions may joke about the drawing.
+- Few numbers: one or two in a paragraph, and only where they are the point.
+
+**The photographs**
+
+They are drawn with the league’s cartoon cast and made to look as if a paparazzo took them: caught off guard, at night, through leaves or a window, with flash, grain, a date stamp, and a red ring or an arrow from the picture desk.
+
+1. Write `commentary/<year>/<week>-photos.js`. `tools/photos.js` explains the kit: places, people, players from behind or under a coat, props, things in the way of the lens, and marks. Add to the kit when a story needs a new place or prop. Do not use the same place for the lead two weeks running.
+2. `node tools/photos.js <year> <week>` writes them to `img/news/`. It needs Playwright and Pillow.
+3. Look at every one. Faces must be clear of rings, tags, leaves and window bars, and the joke must be plain without the caption.
+4. Managers are always the cartoons. NFL players are only seen from behind or covered up, never by their faces. No real photographs.
+5. Every photograph needs an `alt`, which says what is in the picture, and a `caption`.
 
 ## The archive
 
+- A published photograph in `img/news/` is never deleted.
 - The `.json` file is the published article, and pages are built from it alone. An old article keeps saying what it said that week.
 - A saved article is never deleted, moved or quietly rewritten. To correct a mistake, change the `.py` and run `write` with `--correct "why"`. The page keeps its address and its date, and shows a note.
 - The rules on addresses are in `CLAUDE.md`, under “Addresses never break”. `tools/commentary.py check` enforces them, `tools/test_commentary.py` tests that it does, and GitHub publishes nothing if either fails.

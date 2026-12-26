@@ -13,6 +13,7 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 | `tools/summary.py` | The words of the Summaries page, each sentence tested against the database |
 | `commentary/` | The weekly look-aheads and look-backs, and the list of addresses that must never break. See [`COMMENTARY.md`](COMMENTARY.md) |
 | `tools/timeline.py`, `tools/props.js` | The timeline on the History page, and its small pictures |
+| `tools/photos.js`, `img/news/` | Draws the photographs in the weekly newspaper |
 | `tools/commentary.py`, `archive/` | Checks and saves an article, and the pages made from them |
 | `tools/db/` | Reads Sleeper, checks and locks the database, and answers questions about it |
 | `explore.js`, `explore.css`, `lib/` | The Data page. `lib/` is [sql.js](https://github.com/sql-js/sql.js) 1.13.0 (MIT licence) |

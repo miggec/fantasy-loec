@@ -98,6 +98,13 @@ def perfect_wins(y,m): return sum(best_possible(y,w,m)>score(y,w,against(y,w,m))
 def bench_waste(y,m): return round(sum(best_possible(y,w,m)-score(y,w,m) for w in regular_weeks(y)))   # points left on the bench over the season
 def idle(y,w,m): return [name(r['player']) for r in did_not_play(y,w,m) if r['player']]   # starters who did not play
 def position_used(y,m,pos): return {r['player'] for (w,o),v in _l(y).items() if o==m and w<=finished(y) for r in v if r['player'] and PLAYER[r['player']]['position']==pos}   # everyone he has had in his team at a position
+def stat(y,w,n,k): i=pid(n); d=dict(x.rsplit(':',1) for x in next((r['stats'] for r in R('stats',y,w) if r['player']==i),'').split()); return int(float(d.get(k,0)))   # a figure from the NFL's own statistics, such as rec_yd or pass_td
+def held(y,m,n): i=pid(n); return [w for (w,o),v in sorted(_l(y).items()) if o==m and any(r['player']==i for r in v)]   # the weeks he had the player
+def on_day(t): d=datetime.strptime(t['created'][:10],'%Y-%m-%d'); return f'{d:%A} {d.day} {d:%B}'   # the day of a move, as in Thursday 17 December
+def weekday(y,w,n): d=next(g['date'] for g in R('nfl_games',y) if g['week']==w and PLAYER[pid(n)]['nfl_team'] in(g['home'],g['away'])); return f'{datetime.strptime(d,"%Y-%m-%d"):%A}'   # the day he played
+def failed(y,w,n): return [t for t in _tx(y) if t['status']!='complete' and t['type']=='waiver' and t['week']==w and any(p==n for p,_ in t['adds'])]   # the claims for a player that did not get him
+def losing_bids(y,w,n): return sorted((t['bid'] or 0 for t in failed(y,w,n)),reverse=True)
+def swap(y,w,m,off,on): return round(margin(y,w,m)+pts(y,w,on)-pts(y,w,off),2)   # the margin if he had started one and not the other
 def week_scores(y,w): return sorted(((score(y,w,m),m) for m in managers(y)),reverse=True)
 def longest_run(m,y=None,stages=PLAYED):
     n=best=0

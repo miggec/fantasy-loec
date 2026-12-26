@@ -1,13 +1,33 @@
 """Commentary: This week, Last week, the archive, and one page for every article ever published. The articles come from commentary/ and are never rewritten here."""
 from base import *
-import commentary as c
+import re,commentary as c
 from datetime import date
 CSS='<style>.tie{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3vw,34px);align-items:center;text-align:center;--s:clamp(92px,17vw,180px);margin-bottom:26px}.tie p,.tie h3{margin:0 auto}.tie .gt{margin-bottom:.2em}.tale{max-width:42em;margin:0 auto}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:center}.tri .med{margin:0 auto 10px}.tri p{margin:0 auto}.res{max-width:34em;margin:0 auto}.res a{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;padding:9px 0;border-bottom:2px solid var(--ink);text-decoration:none}.res b:first-child{text-align:right}.res a:hover span{text-decoration:underline}.also{text-align:center;margin:26px auto 0}.also a{margin:0 8px}.when{text-align:center;font-style:italic;margin:.6em 0 0}section[id]{scroll-margin-top:14px}@media(max-width:600px){.tie .gt{font-size:23px}.tie h3{font-size:20px}.tri{gap:12px}.tri p{font-size:16px;line-height:1.35}.tri .med{--s:92px}}</style>'
 day=lambda s:(lambda d:f'{d.day} {d.strftime("%B %Y")}')(date.fromisoformat(s))
 wk=lambda a:f"Week {a['week']}, {a['year']}"
 A=c.articles(); has={(a['year'],a['week'],a['kind']) for a in A}
 def other(a): k='back' if a['kind']=='ahead' else 'ahead'; return (a['year'],a['week'],k) if (a['year'],a['week'],k) in has else None
+ROMAN=lambda n:'X'*(n//10)+['','I','II','III','IV','V','VI','VII','VIII','IX'][n%10]
+news=lambda a:'news' if a and 'paper' in a else ''
+dropcap=lambda b:re.sub(r'^<p>(\w)',r'<p><span class="cap">\1</span>',b)
+def newspaper(a,keep):
+    """The look-back, laid out as the front page of a newspaper."""
+    D=date.fromisoformat(a['paper']); S=a['stories']; told={s['id'] for s in S}; data=lambda g:f'data.html#/game/{a["year"]}/{a["week"]}/{html.escape(g["a"])}'; one=lambda n:next(s for s in S if s['size']==n)
+    pic=lambda s:f'<figure><img src="{s["photo"]}" width="1200" height="800"{"" if s["size"]=="main" else " loading=lazy"} alt="{html.escape(s["alt"])}"><figcaption>{s["caption"]}</figcaption></figure>' if s['photo'] else ''
+    def st(s): return f'<article class="{s["size"]}"{" id="+chr(34)+s["id"]+chr(34) if s["id"] else ""}><header>{"<p class=kick>"+s["kicker"]+"</p>" if s["kicker"] else ""}<h2>{s["title"]}</h2>{"<p class=deck>"+s["deck"]+"</p>" if s["deck"] else ""}</header>{pic(s)}<div class="copy">{dropcap(s["body"]) if s["size"]=="main" else s["body"]}</div></article>'
+    T=[(p,g[m]) for g in a['games'] for p,m in zip(g['score'],'ab')]; hi,lo=max(T),min(T); ear=lambda t,x:f'<p class="ear"><b>{t}</b>{nm(x[1])}<br>{x[0]:.2f}</p>'
+    res='<div class="res">'+''.join(f'<a href="{data(g)}"{"" if c.anchor(g["a"],g["b"]) in told else " id="+chr(34)+c.anchor(g["a"],g["b"])+chr(34)}><span>{nm(g["a"])}</span><b>{g["score"][0]:.2f}</b><span>{nm(g["b"])}</span><b>{g["score"][1]:.2f}</b></a>' for g in a['games'])+'</div>'
+    box=lambda t,b,k='':f'<section class="{k}"><h3>{t}</h3>{b}</section>'; items=lambda L:''.join(f'<p><b>{x["title"]}.</b> {x["body"]}</p>' for x in L)
+    o=other(a); fix=tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
+    links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-ahead to week {o[1]}</a>'] if o else [])+['<a href="archive.html">Back issues</a>']
+    minor=[s for s in S if s['size']=='minor']; side=[s for s in S if s['size']=='second']
+    return f'''<header class="mast">{ear('Highest score',hi)}<h1>The Extraordinary Times</h1>{ear('Lowest score',lo)}</header>
+<p class="date"><span>Vol. {ROMAN(a["year"]-2014)}, No. {a["week"]}</span><span>{D.strftime("%A")} {day(a["paper"])}</span><span>Week {a["week"]} {fix}</span></p>
+<div class="front"><div class="lead_">{st(one('main'))}<div class="under n{len(minor)}">{''.join(st(s) for s in minor)}</div></div><div class="side">{''.join(st(s) for s in side)}</div></div>
+<div class="foot">{box('Results',res)}{''.join(box('The table' if m['title'].startswith('The table') else m['title'],m['body'],'tab') for m in a['more'])}{box('In brief',items(a['briefs']))}{box('Small ads',items(a['ads']),'ads')}</div>
+<p class="also">{" ".join(links)}</p>'''
 def article(a,h1,keep=True):
+    if 'paper' in a: return newspaper(a,keep)
     data=lambda g:f'data.html#/game/{a["year"]}/{a["week"]}/{html.escape(g["a"])}'
     told={s['id'] for s in a.get('stories',[])}; rid=lambda g:'' if c.anchor(g['a'],g['b']) in told else f' id="{c.anchor(g["a"],g["b"])}"'
     if 'stories' in a: games=''.join(f'<section{" id="+chr(34)+s["id"]+chr(34) if s["id"] else ""}><h2>{s["title"]}</h2>{s["body"]}</section>' for s in a['stories'])+'<section><h2>The scores</h2><div class="res">'+''.join(f'<a href="{data(g)}"{rid(g)}><b>{nm(g["a"])}</b><span>{g["score"][0]:.2f}–{g["score"][1]:.2f}</span><b>{nm(g["b"])}</b></a>' for g in a['games'])+'</div></section>'
@@ -17,9 +37,9 @@ def article(a,h1,keep=True):
     links=([f'<a href="{u}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">{c.KIND[o[2]]} to week {o[1]}</a>' if o[2]=='ahead' else f'<a href="{c.address(*o)}">{c.KIND[o[2]]} at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>']+([] if keep else ['<a href="archive.html">Archive</a>'])
     return f'{CSS}<h1>{h1}</h1><p class="when">{wk(a) if keep else a["year"]}. Written on {day(a["written"])}.{fix}</p><p class="lead">{a["lead"]}</p>{games}{more}<p class="also">{" ".join(links)}</p>'
 for f,k,t,none in(('this-week.html','ahead','This week','The first look-ahead of the season comes out on the Wednesday before week 1.'),('last-week.html','back','Last week','The first look-back of the season comes out on the Tuesday after week 1.')):
-    a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>')
+    a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a))
 for a in A:
-    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(a,t,False))
+    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(a,t,False),cls=news(a))
 C={p:x for p,_,x in PAGES}
 rows=''
 for y in sorted({a['year'] for a in A},reverse=True):

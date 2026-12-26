@@ -38,6 +38,8 @@ def due(now=None):
         if min(D[w])>=t and (min(D[w])-t).days<=6 and t.weekday()>=2 and not os.path.exists(file(y,w,'ahead')): out.append((y,w,'ahead'))
         if max(D[w])<t and (t-max(D[w])).days<=6 and not os.path.exists(file(y,w,'back')): out.append((y,w,'back') if played(y,w) else (y,w,'back, once the results are in. Refresh the data first'))
     return sorted(out,key=lambda x:x[1])
+def paperdate(y,w): return (max(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w)+dt.timedelta(1)).isoformat()   # the paper is dated the morning after the last game
+def story(head,text,size='minor',kicker=None,deck=None,pair=None,photo=None,alt=None,caption=None): return dict(head=head,text=text,size=size,kicker=kicker,deck=deck,pair=pair,photo=photo,alt=alt,caption=caption)
 def write(y,w,k,correct=None):
     import league
     league.COUNT_PLAYED={(y,w)} if k=='back' else set()
@@ -48,7 +50,7 @@ def write(y,w,k,correct=None):
     G=matches(y,w)
     if not G: sys.exit(f'There are no games in week {w} of {y}.')
     if k=='back' and not played(y,w): sys.exit(f'Week {w} is not over yet.')
-    X=dict(say=prose.say); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
+    X=dict(say=prose.say,story=story); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
     at=f'{y} week {w}, {k}'; one=lambda s:s.render(at); para=lambda L:''.join(f'<p>{" ".join(one(s) for s in p)}</p>' for p in L); bad=[]
     stage=G[0]['stage']; reg=lambda g:g['stage']=='regular'; before=w-1; games=[]; stories=[]
     if k=='back': X['GAMES']={}
@@ -65,19 +67,28 @@ def write(y,w,k,correct=None):
         games.append(dict(a=a,b=b,stage=g['stage'],body=f'<div class="tie">{med(a)}<div>{f"<p class=gt>{mid}</p>" if mid else ""}<h3>{one(title)}</h3></div>{med(b)}</div><div class="tale">{para(paras)}</div>'))
     more=[dict(title=one(t),body=f'<div class="tale">{para(p)}</div>') for t,p in X.get('MORE',[])]
     if k=='back':
-        # the stories first. Each belongs to one game, or to none; every score is listed at the end
-        told=set()
-        for title,who,pair,paras in X['STORIES']:
-            i=anchor(*pair) if pair else None
+        # the newspaper. Each story belongs to one game, or to none; every score is listed on the page anyway
+        told=set(); size=[t['size'] for t in X['STORIES']]
+        if size[:1]!=['main'] or size.count('main')!=1: bad.append('The first story must have size="main", and no other story')
+        if not 2<=size.count('second')<=3: bad.append('Two or three stories must have size="second"')
+        if X['STORIES'][0]['photo'] is None or sum(t['photo'] is not None for t in X['STORIES'])<2: bad.append('The main story needs a photograph, and so does at least one other')
+        for t in X['STORIES']:
+            i=anchor(*t['pair']) if t['pair'] else None; h=one(t['head']); body=para(t['text']); words=len(re.sub('<[^>]+>',' ',body).split())
             if i and i not in want: bad.append(f'{i} is not a game in week {w}')
-            if i in told: bad.append(f'{i} has two stories. Give the second one None')
+            if i in told: bad.append(f'{i} has two stories. Give the second one no pair')
             if i: told.add(i)
-            stories.append(dict(id=i,title=one(title),body=f'<div class="act{" r" if len(stories)%2 else ""}"><div class="who">{"".join(med(m,o) for m,o in who)}</div><div>{para(paras)}</div></div>'))
+            if len(h)>60: bad.append(f'The headline “{h}” is too long')
+            if words>(230 if t['size']=='main' else 150): bad.append(f'“{h}” runs to {words} words. Cut it')
+            if re.search(r'(?<!\d)\d{1,2}–\d{1,2}(?!\d)',h+body): bad.append(f'“{h}” gives a team’s record. Tell the news of the week instead')
+            f=f'img/news/{y}-{w}-{t["photo"]}.webp' if t['photo'] else None
+            if f and not os.path.exists(os.path.join(ROOT,f)): bad.append(f'{f} has not been drawn. Run node tools/photos.js {y} {w}')
+            if f and not(t['alt'] and t['caption']): bad.append(f'“{h}” needs alt and caption for its photograph')
+            stories.append(dict(id=i,size=t['size'],title=h,body=body,photo=f,**{x:one(t[x]) if t[x] else None for x in('kicker','deck','alt','caption')}))
         for g in sorted(G,key=lambda g:-max(g['a_points'],g['b_points'])):
             a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
-    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']),written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(stories=stories) if k=='back' else {}),games=games,more=more)
+    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else {}),games=games,more=more)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
 def save(A):
@@ -103,6 +114,9 @@ def problems():
         f,_,i=u.partition('#')
         if anchors(f) is None: E.append(f'{u} no longer opens')
         elif i and i not in anchors(f): E.append(f'{u} opens, but the part after the # has gone')
+    for a in articles():
+        for t in a.get('stories',[]):
+            if t.get('photo') and not os.path.exists(os.path.join(ROOT,t['photo'])): E.append(f'{t["photo"]}, a photograph in week {a["week"]} of {a["year"]}, has gone')
     # a saved article changes only as a correction
     base=os.environ.get('CHECK_BASE') or 'HEAD'
     for rel in subprocess.run(['git','ls-tree','-r','--name-only',base,'commentary/'],cwd=ROOT,capture_output=True,text=True).stdout.split('\n'):
