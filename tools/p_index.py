@@ -1,7 +1,7 @@
 from base import *
 import commentary as c
 C={p:x for p,_,x in PAGES}
-L=[('league.html','League','The rules, the managers and the trophy hall.'),('history.html','History','Overall standings, a summary of every season since 2015, and all the data.'),('lore.html','Lore','Trades, money, drafts, records, rivals and the ghost.'),('archive.html','Archive','Every look-ahead and look-back, week by week.')]
+L=[('league.html','League','The rules, the managers and the trophy hall.'),('history.html','History','Overall standings, a summary of every season since 2015, and all the data.'),('lore.html','Lore','Trades, money, drafts, records, rivals, the belt and the ghost.'),('archive.html','Archive','Every look-ahead and look-back, week by week.')]
 card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span></a>'
 # The picture changes by itself when a final has been decided: there is one drawing for every manager
 Y=max(CHN); W=CHN[Y]; g=next((g for g in league.games(Y,'final')),None); w=nm(W)

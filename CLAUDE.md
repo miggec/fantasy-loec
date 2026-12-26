@@ -74,6 +74,10 @@ If someone joins, draw a full set of trophies and a room for him (`node tools/ro
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.
 
+## The belt page (`tools/p_belt.py`)
+
+The journey of the championship belt is drawn from `trophies.belt()` every time the site is built, so it needs no upkeep. Nothing on it is typed in.
+
 ## The picture on the home page
 
 It shows the reigning champion on stage with the rest of the league in front, and it changes by itself when a final has been decided. There is one drawing for each manager, `img/s-champion-<manager>.webp`. If someone joins, leaves or gets a new look, add them to `TEN` in `tools/scenes.js` and draw the whole set again, so that nobody is missing from the picture. The link previews use `s-stage.webp`, which has everyone and no champion.
