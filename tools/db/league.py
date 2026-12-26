@@ -1,0 +1,155 @@
+"""Questions you can ask the database. Pages use these functions, and never carry a figure of their own.
+
+Seasons are years, weeks are numbers, managers are first names and players are full names, as in "champion(2019)" or "pts(2020, 16, 'Andy Dalton')".
+"""
+import os,sys
+from collections import defaultdict,Counter
+from datetime import datetime
+from functools import lru_cache
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import store
+R=lru_cache(None)(store.read)
+SEASON={r['season']:r for r in R('seasons')}; YEARS=sorted(SEASON); MANAGER={r['manager']:r for r in R('managers')}; CURRENT=[m for m,r in MANAGER.items() if r['current']]
+PLAYER={r['player']:r for r in R('players')}; CHAMPION={r['season']:r for r in R('champions')}
+PLAYED=('regular','semi','final','third')          # stages that count as proper games
+def champion(y): return (CHAMPION.get(y) or {}).get('champion')
+def toilet(y): return (CHAMPION.get(y) or {}).get('toilet_bowl')
+def is_live(y): return SEASON[y]['status']=='live'
+# ---- the table
+@lru_cache(None)
+def table(y): return sorted(R('teams',y),key=lambda r:r['rank'])
+def team(y,m): return next((r for r in table(y) if r['manager']==m),None)
+def played_in(y,m): return team(y,m) is not None
+def rank(y,m): return team(y,m)['rank']
+def wins(y,m): return team(y,m)['wins']
+def losses(y,m): return team(y,m)['losses']
+def record(y,m): t=team(y,m); return f"{t['wins']}–{t['losses']}"
+def points_for(y,m): return team(y,m)['points_for']
+def first(y): return table(y)[0]['manager']
+def last(y): return table(y)[-1]['manager']
+def with_record(y,r): return [t['manager'] for t in table(y) if record(y,t['manager'])==r]
+def scoring_rank(y,m): return 1+sum(t['points_for']>points_for(y,m) for t in table(y))
+# ---- games and scores
+@lru_cache(None)
+def games(y,stage=None,done=True): return [g for g in R('games',y) if (stage is None or g['stage']==stage) and (not done or g['status']=='final')]
+@lru_cache(None)
+def _s(y): return {(r['week'],r['manager']):r['points'] for r in R('scores',y)}
+def score(y,w,m): return _s(y)[w,m]
+def game(y,w,m): return next(g for g in R('games',y) if g['week']==w and m in(g['a'],g['b']))
+def against(y,w,m): g=game(y,w,m); return g['b'] if g['a']==m else g['a']
+def margin(y,w,m): return round(score(y,w,m)-score(y,w,against(y,w,m)),2)
+def won(y,w,m): return margin(y,w,m)>0
+def of_stage(y,stage): return games(y,stage)
+def final(y): return (games(y,'final') or [None])[0]
+def final_week(y): return final(y)['week']
+def semi_week(y): return SEASON[y]['playoff_start']
+def beaten_finalist(y): f=final(y); return f and next(o for o in(f['a'],f['b']) if o!=champion(y))
+def winning(g): return max(g['a_points'],g['b_points'])
+def losing(g): return min(g['a_points'],g['b_points'])
+def finals(): return [final(y) for y in YEARS if final(y)]
+def all_games(): return [(y,g) for y in YEARS for g in games(y)]
+def season_scores(y,regular=False):
+    """(points, manager, week) for every game that counts in a season."""
+    return [(p,o,g['week']) for g in games(y) if g['stage']=='regular' or not regular for o,p in((g['a'],g['a_points']),(g['b'],g['b_points']))]
+def high(y): return max(season_scores(y))
+def low(y): return min(season_scores(y))
+def table_after(y,w):
+    W=Counter(); P=defaultdict(float)
+    for g in games(y,'regular'):
+        if g['week']<=w:
+            for o,p,q in((g['a'],g['a_points'],g['b_points']),(g['b'],g['b_points'],g['a_points'])): W[o]+=p>q; P[o]+=p
+    return [(o,W[o],w-W[o]) for o in sorted(P,key=lambda o:(-W[o],-P[o]))]
+def record_after(y,w,m): r=next(x for x in table_after(y,w) if x[0]==m); return f'{r[1]}–{r[2]}'
+def rank_after(y,w,m): return [x[0] for x in table_after(y,w)].index(m)+1
+def path(m,stages=PLAYED):
+    """Every game a manager has played, in order: (season, week, won)."""
+    return [(y,g['week'],won(y,g['week'],m)) for y in YEARS for g in sorted(games(y),key=lambda g:g['week']) if g['stage'] in stages and m in(g['a'],g['b'])]
+def run(m,y,w,stages=PLAYED):
+    """How many games in a row he had won, up to and including this one."""
+    n=0
+    for a,b,k in path(m,stages):
+        if (a,b)>(y,w): break
+        n=n+1 if k else 0
+    return n
+def longest_run(m,y=None,stages=PLAYED):
+    n=best=0
+    for a,_,k in path(m,stages):
+        if y is None or a==y: n=n+1 if k else 0; best=max(best,n)
+    return best
+def lowest_weeks(y,m):
+    rk=R('weekly_ranks',y)
+    if rk: return sum(r['beaten']==0 for r in rk if r['manager']==m)
+    return sum(min((score(y,w,o),o) for o in managers(y))[1]==m for w in range(1,SEASON[y]['regular_weeks']+1))
+def managers(y): return [t['manager'] for t in table(y)]
+# ---- players and line-ups
+@lru_cache(None)
+def _names():
+    ids=defaultdict(set)
+    used={r['player'] for y in YEARS for t in('lineups','draft_picks','transaction_moves') for r in R(t,y) if r.get('player')}
+    for i in used: ids[PLAYER[i]['name']].add(i)
+    return ids
+def pid(name):
+    x=_names().get(name)
+    if not x: raise KeyError(f'no player called {name} has ever been on a team')
+    if len(x)>1: raise KeyError(f'there are {len(x)} players called {name}')
+    return next(iter(x))
+def name(i): return PLAYER[i]['name']
+@lru_cache(None)
+def _l(y): d=defaultdict(list); [d[r['week'],r['manager']].append(r) for r in R('lineups',y)]; return d
+def lineup(y,w,m): return _l(y)[w,m]
+def _row(y,w,n): i=pid(n); return next((r for k,v in _l(y).items() if k[0]==w for r in v if r['player']==i),None)
+def pts(y,w,n): return _row(y,w,n)['points']
+def on_team(y,w,n): r=_row(y,w,n); return r and r['manager']
+def started(y,w,n): r=_row(y,w,n); return bool(r and r['slot']!='BN')
+def starter_points(y,m,n): i=pid(n); return round(sum(r['points'] or 0 for (w,o),v in _l(y).items() if o==m and w<=finished(y) for r in v if r['player']==i and r['slot']!='BN'),2)
+def all_starts(): return [(r['points'] or 0,y,r['week'],r['manager'],name(r['player'])) for y in YEARS for r in R('lineups',y) if r['slot']!='BN' and r['player'] and r['week']<=SEASON[y]['last_week']]
+def did_not_play(y,w,m):
+    s={r['player'] for r in R('stats',y,w)}; return [r for r in lineup(y,w,m) if r['slot']!='BN' and r['player'] not in s]
+ELIGIBLE={'FLEX':{'RB','WR','TE','FB'},'SUPER_FLEX':{'QB','RB','WR','TE','FB'},'RB':{'RB','FB'}}
+def best_possible(y,w,m):
+    """The most he could have scored that week with the players he had."""
+    L=[r for r in lineup(y,w,m) if r['player']]; left=sorted(L,key=lambda r:-(r['points'] or 0)); tot=0
+    for s in sorted((r['slot'] for r in lineup(y,w,m) if r['slot']!='BN'),key=lambda s:{'FLEX':1,'SUPER_FLEX':2}.get(s,0)):
+        r=next((r for r in left if set((PLAYER[r['player']]['positions'] or PLAYER[r['player']]['position'] or '').split())&ELIGIBLE.get(s,{s})),None)
+        if r and (r['points'] or 0)>0: left.remove(r); tot+=r['points']
+    return round(tot,2)
+def finished(y): return SEASON[y]['last_week'] if not is_live(y) else max(g['week'] for g in games(y))
+# ---- drafts, trades and moves
+def pick(y,n): i=pid(n); return next((r for r in R('draft_picks',y) if r['player']==i),None)
+def drafted_by(y,n): r=pick(y,n); return r and r['manager']
+def draft_round(y,n): return pick(y,n)['round']
+def kept(y,n): r=pick(y,n); return bool(r and r['keeper'])
+def picks(y,m): return [r['player_name'] for r in sorted(R('draft_picks',y),key=lambda r:r['round']) if r['manager']==m]
+def draft_days(y): d=R('draft',y)[0]; f=lambda s:datetime.strptime(s,'%Y-%m-%dT%H:%M:%SZ'); return round((f(d['finished'])-f(d['started'])).total_seconds()/86400)
+@lru_cache(None)
+def _tx(y):
+    t={r['tx']:dict(r,adds=[],drops=[],picks=[]) for r in R('transactions',y)}
+    for r in R('transaction_moves',y): t[r['tx']][r['action']+'s'].append((name(r['player']),r['manager']))
+    for r in R('transaction_picks',y): t[r['tx']]['picks'].append(r)
+    return sorted(t.values(),key=lambda r:r['created'])
+def moves(y,m=None,kind=('waiver','free agent')): return [t for t in _tx(y) if t['status']=='complete' and t['type'] in kind and (m is None or any(o==m for _,o in t['adds']+t['drops']))]
+def trades(y): return [t for t in _tx(y) if t['status']=='complete' and t['type']=='trade']
+def player_trades(y): return [t for t in trades(y) if t['adds']]
+def got(y,m,n):
+    """When and how a manager got a player during a season: a list of transactions, oldest first."""
+    return [t for t in _tx(y) if t['status']=='complete' and (n,m) in t['adds']]
+def dropped(y,m,n): return [t for t in _tx(y) if t['status']=='complete' and (n,m) in t['drops']]
+def paid(y,m,n): return next((t['bid'] for t in got(y,m,n) if t['type']=='waiver'),None)
+def month(t): return datetime.strptime(t['created'][:10],'%Y-%m-%d').strftime('%B')
+def traded_for(y,m,n): return next((t for t in got(y,m,n) if t['type']=='trade'),None)
+def note(i): return next(r for r in R('notes') if r['note']==i) and True
+# ---- careers
+def titles(m): return [y for y in YEARS if champion(y)==m]
+def seasons_of(m): return [y for y in YEARS if played_in(y,m)]
+def newcomers(y): return [m for m in managers(y) if not any(played_in(z,m) for z in YEARS if z<y)]
+def leavers(y): return [m for m in managers(y) if y+1 in SEASON and not played_in(y+1,m)]
+# ---- the old extract, for the pages that have not been moved over yet
+def legacy():
+    f=lambda y:[[t['manager'],t['wins'],t['losses'],t['ties'],t['points_for'],t['points_against']] for t in table(y)]
+    G=[[y,g['week'],g['a'],g['a_points'],g['b'],g['b_points']] for y in YEARS for g in games(y) if not (y==2020 and g['week']==17)]
+    k=[[y,r['manager'],name(r['player']).replace(' Sr.',''),r['round'],round(sum(q['points'] or 0 for (w,o),v in _l(y).items() if o==r['manager'] and w<=min(finished(y),SEASON[y]['playoff_start']+1) for q in v if q['player']==r['player'] and q['slot']!='BN'),1)] for y in YEARS for r in R('draft_picks',y) if r['keeper']]
+    t=[[x['created'][:10],{m:[n.replace(' Sr.','').replace(' III','') for n,o in x['adds'] if o==m] for m in dict.fromkeys(o for _,o in x['adds']+x['drops'])},sorted({o for _,o in x['adds']+x['drops']})] for y in YEARS for x in player_trades(y)]
+    rk={str(y):[{r['manager']:r['beaten'] for r in R('weekly_ranks',y) if r['week']==w} for w in range(1,SEASON[y]['regular_weeks']+1)] for y in YEARS if R('weekly_ranks',y)}
+    gh=[[g['week'],score(2021,g['week'],'Ghost'),against(2021,g['week'],'Ghost'),score(2021,g['week'],against(2021,g['week'],'Ghost'))] for g in games(2021,'regular') if 'Ghost' in(g['a'],g['b'])]
+    d15=[[next(name(r['player']).split()[-1] if PLAYER[r['player']]['position']=='DEF' else name(r['player']).replace("'",'’') for r in R('draft_picks',2015) if r['round']==n and r['slot']==s) for s in range(1,7)] for n in range(1,17)]
+    return dict(stand={str(y):f(y) for y in YEARS},games=G,trades=t,keep=k,ghost=sorted(gh),moves={m:[len(moves(y,m)) for y in YEARS if y>=2018] for m in CURRENT},ranks=rk,draft15=d15)

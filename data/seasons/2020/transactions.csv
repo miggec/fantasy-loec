@@ -1,0 +1,525 @@
+tx,type,status,week,created,updated,started_by,bid,order,failure,src
+2020-001690a20b,waiver,failed,1,2020-09-16T15:09:00Z,2020-09-17T07:05:47Z,Miguel,1,21,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-0057af3997,waiver,complete,15,2020-12-19T11:42:48Z,2020-12-20T08:05:56Z,Ben,1,2,,sleeper
+2020-00a69be13a,waiver,complete,2,2020-09-23T11:16:39Z,2020-09-24T07:05:11Z,Miguel,0,14,,sleeper
+2020-019b2e3ec9,waiver,complete,1,2020-09-15T09:19:26Z,2020-09-17T07:05:47Z,Tommy,4,11,,sleeper
+2020-01ace6f704,waiver,complete,6,2020-10-15T08:38:01Z,2020-10-18T07:05:59Z,Ben,0,3,,sleeper
+2020-02dcbe0cba,free agent,complete,16,2020-12-30T20:35:07Z,2020-12-30T20:35:07Z,Fiely,,,,sleeper
+2020-03011b72ee,waiver,complete,6,2020-10-20T08:34:35Z,2020-10-22T07:05:43Z,Fiely,4,8,,sleeper
+2020-0320816d46,free agent,complete,10,2020-11-12T15:19:01Z,2020-11-12T15:19:01Z,O'Keefe,,,,sleeper
+2020-03932edbe4,free agent,complete,7,2020-10-23T14:31:06Z,2020-10-23T14:31:06Z,Spreadsheet,,,,sleeper
+2020-03d0135285,free agent,complete,16,2020-12-27T13:17:46Z,2020-12-27T13:17:46Z,Miguel,,,,sleeper
+2020-03d5243ee8,waiver,complete,5,2020-10-14T22:30:43Z,2020-10-15T07:05:29Z,Ben,60,0,,sleeper
+2020-0414c42970,free agent,complete,10,2020-11-12T08:44:06Z,2020-11-12T08:44:06Z,Rosen,,,,sleeper
+2020-04347b4c16,free agent,complete,14,2020-12-10T08:11:38Z,2020-12-10T08:11:38Z,Tommy,,,,sleeper
+2020-05594cb7b9,free agent,complete,6,2020-10-15T07:26:59Z,2020-10-15T07:26:59Z,Tommy,,,,sleeper
+2020-05c6c5164d,waiver,failed,9,2020-11-10T08:13:05Z,2020-11-12T08:05:08Z,Rosen,0,8,This player was claimed by another owner.,sleeper
+2020-061e11a966,waiver,complete,7,2020-10-27T14:28:05Z,2020-10-29T07:05:30Z,O'Keefe,5,4,,sleeper
+2020-0668d7e22c,waiver,complete,10,2020-11-17T17:39:01Z,2020-11-19T08:05:45Z,Miguel,0,12,,sleeper
+2020-06f9fddc09,free agent,complete,11,2020-11-22T08:35:50Z,2020-11-22T08:35:50Z,Rosen,,,,sleeper
+2020-07b6a33f41,free agent,complete,2,2020-09-17T07:28:09Z,2020-09-17T07:28:09Z,Aaron,,,,sleeper
+2020-09a8bbd75b,waiver,failed,8,2020-11-03T12:16:08Z,2020-11-05T08:05:29Z,Rosen,0,9,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-09c346ae67,waiver,failed,9,2020-11-08T16:40:24Z,2020-11-12T08:05:08Z,Tommy,2,4,This player was claimed by another owner.,sleeper
+2020-0a05e84134,free agent,complete,9,2020-11-08T10:53:06Z,2020-11-08T10:53:06Z,Phil,,,,sleeper
+2020-0a132215a1,waiver,complete,10,2020-11-16T11:19:04Z,2020-11-19T08:05:45Z,Rosen,0,10,,sleeper
+2020-0a436e1df6,waiver,complete,1,2020-09-09T17:01:39Z,2020-09-13T07:05:50Z,Tommy,0,1,,sleeper
+2020-0bbe6350c0,waiver,failed,6,2020-10-18T09:52:39Z,2020-10-22T07:05:43Z,Spreadsheet,10,2,This player was claimed by another owner.,sleeper
+2020-0c6d711a41,commissioner,complete,14,2020-12-13T11:29:54Z,2020-12-13T11:29:54Z,Miguel,,,,sleeper
+2020-0d5a8ef221,waiver,failed,9,2020-11-10T16:22:57Z,2020-11-12T08:05:08Z,Tommy,0,13,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-0daa6f337d,free agent,complete,8,2020-10-29T07:06:57Z,2020-10-29T07:06:57Z,Miguel,,,,sleeper
+2020-0dd010cdcf,free agent,complete,6,2020-10-20T07:12:07Z,2020-10-20T07:12:07Z,O'Keefe,,,,sleeper
+2020-0ea6d18421,waiver,failed,1,2020-09-16T06:35:39Z,2020-09-17T07:05:47Z,Miguel,6,9,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-0f038c0d73,waiver,failed,8,2020-11-03T12:15:42Z,2020-11-05T08:05:29Z,Rosen,0,20,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-0f6af4653d,free agent,complete,11,2020-11-22T08:47:55Z,2020-11-22T08:47:55Z,Phil,,,,sleeper
+2020-0fbf3aabf7,waiver,complete,13,2020-12-06T06:47:35Z,2020-12-06T08:06:02Z,Rosen,0,2,,sleeper
+2020-101694479f,waiver,complete,13,2020-12-07T17:05:35Z,2020-12-10T08:05:32Z,Fiely,0,3,,sleeper
+2020-10740d428f,waiver,complete,11,2020-11-25T23:11:48Z,2020-11-26T08:06:11Z,Tommy,0,10,,sleeper
+2020-10761fc1b7,waiver,complete,14,2020-12-16T10:56:54Z,2020-12-17T08:05:39Z,Rosen,0,8,,sleeper
+2020-10887f1109,waiver,failed,11,2020-11-25T14:06:55Z,2020-11-26T08:06:11Z,O'Keefe,0,9,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-10a2478584,free agent,complete,10,2020-11-16T15:03:19Z,2020-11-16T15:03:19Z,O'Keefe,,,,sleeper
+2020-10ed0b9c67,free agent,complete,10,2020-11-12T08:47:51Z,2020-11-12T08:47:51Z,Rosen,,,,sleeper
+2020-1147cd06e0,waiver,failed,15,2020-12-23T12:53:57Z,2020-12-24T08:06:05Z,George,0,10,This player was claimed by another owner.,sleeper
+2020-128897d53c,waiver,failed,7,2020-10-27T15:42:45Z,2020-10-29T07:05:30Z,Phil,1,6,This player was claimed by another owner.,sleeper
+2020-12f7d4562c,free agent,complete,12,2020-11-26T09:29:03Z,2020-11-26T09:29:03Z,Fiely,,,,sleeper
+2020-13998fae52,waiver,failed,7,2020-10-28T15:41:50Z,2020-10-29T07:05:30Z,Rosen,0,10,This player was claimed by another owner.,sleeper
+2020-13d74f0792,free agent,complete,9,2020-11-08T10:45:02Z,2020-11-08T10:45:02Z,Ben,,,,sleeper
+2020-147bdd42c4,free agent,complete,3,2020-09-24T09:44:07Z,2020-09-24T09:44:07Z,Rosen,,,,sleeper
+2020-153a4fb5c1,free agent,complete,1,2020-09-07T11:10:09Z,2020-09-07T11:10:09Z,Phil,,,,sleeper
+2020-154bc4adda,waiver,failed,12,2020-12-03T06:32:46Z,2020-12-03T08:05:44Z,Miguel,0,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-15a0316562,waiver,complete,2,2020-09-23T11:14:26Z,2020-09-24T07:05:11Z,Miguel,1,8,,sleeper
+2020-15d81092d1,waiver,complete,14,2020-12-12T21:19:20Z,2020-12-13T08:06:01Z,Rosen,0,0,,sleeper
+2020-15f5e11271,waiver,complete,8,2020-11-03T22:46:48Z,2020-11-05T08:05:29Z,Fiely,0,8,,sleeper
+2020-162b4ed13d,waiver,complete,6,2020-10-22T06:18:48Z,2020-10-22T07:05:43Z,Miguel,8,4,,sleeper
+2020-167c3cbcf5,waiver,failed,3,2020-09-29T08:31:51Z,2020-10-01T07:05:58Z,Ben,20,2,This player was claimed by another owner.,sleeper
+2020-16f51f6472,free agent,complete,9,2020-11-05T18:49:33Z,2020-11-05T18:49:33Z,Fiely,,,,sleeper
+2020-174065e3a1,waiver,complete,5,2020-10-14T06:16:12Z,2020-10-15T07:05:29Z,George,0,10,,sleeper
+2020-17912cb5b7,waiver,failed,6,2020-10-19T17:31:37Z,2020-10-22T07:05:43Z,Aaron,0,17,This player was claimed by another owner.,sleeper
+2020-1815a057c7,free agent,complete,12,2020-11-29T16:42:34Z,2020-11-29T16:42:34Z,Phil,,,,sleeper
+2020-188786f83c,free agent,complete,5,2020-10-08T13:47:27Z,2020-10-08T13:47:27Z,Phil,,,,sleeper
+2020-19666fceec,waiver,complete,6,2020-10-20T15:40:02Z,2020-10-22T07:05:43Z,Phil,35,1,,sleeper
+2020-19717ee2e0,waiver,failed,11,2020-11-25T23:06:41Z,2020-11-26T08:06:11Z,Tommy,0,17,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-197c4034a7,commissioner,complete,16,2020-12-24T18:45:55Z,2020-12-24T18:45:55Z,Phil,,,,sleeper
+2020-19ab2dd5cd,waiver,complete,1,2020-09-15T20:13:13Z,2020-09-17T07:05:47Z,Miguel,0,24,,sleeper
+2020-19ff2b8ad3,free agent,complete,9,2020-11-05T08:47:46Z,2020-11-05T08:47:46Z,Phil,,,,sleeper
+2020-1d202b0052,waiver,complete,8,2020-11-03T12:20:29Z,2020-11-05T08:05:29Z,Rosen,0,18,,sleeper
+2020-1dd1dfab7f,waiver,failed,5,2020-10-13T18:58:11Z,2020-10-15T07:05:29Z,Aaron,0,12,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-1e718c9ba5,waiver,failed,2,2020-09-20T21:21:03Z,2020-09-24T07:05:11Z,Tommy,4,6,This player was claimed by another owner.,sleeper
+2020-1ed96e8626,waiver,complete,1,2020-09-14T10:56:43Z,2020-09-17T07:05:47Z,George,10,6,,sleeper
+2020-1f00ad4be4,free agent,complete,1,2020-09-04T12:39:25Z,2020-09-04T12:39:25Z,Tommy,,,,sleeper
+2020-1f29e4871d,waiver,complete,11,2020-11-24T13:00:30Z,2020-11-26T08:06:11Z,Phil,0,7,,sleeper
+2020-20e49722dd,trade,complete,9,2020-11-11T21:24:21Z,2020-11-14T07:12:49Z,Miguel,,,,sleeper
+2020-2118e000d0,waiver,failed,4,2020-10-07T13:18:27Z,2020-10-08T07:05:30Z,Tommy,4,6,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-226076e3ff,waiver,complete,3,2020-09-30T16:01:32Z,2020-10-01T07:05:58Z,Miguel,2,7,,sleeper
+2020-2278a4d660,free agent,complete,8,2020-11-01T17:11:53Z,2020-11-01T17:11:53Z,Ben,,,,sleeper
+2020-2293e7cedd,waiver,complete,4,2020-10-02T18:36:57Z,2020-10-04T07:05:32Z,Tommy,2,4,,sleeper
+2020-22a66b98ae,waiver,failed,2,2020-09-23T10:52:55Z,2020-09-24T07:05:11Z,Rosen,0,10,This player was claimed by another owner.,sleeper
+2020-230c22c9ba,waiver,failed,16,2020-12-30T21:02:18Z,2020-12-31T08:04:39Z,Fiely,0,4,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-234516e74f,free agent,complete,6,2020-10-20T10:52:40Z,2020-10-20T10:52:40Z,Miguel,,,,sleeper
+2020-23b2e6c5ae,waiver,failed,11,2020-11-25T20:55:28Z,2020-11-26T08:06:11Z,Rosen,0,19,This player was claimed by another owner.,sleeper
+2020-24b3b1a980,waiver,complete,16,2020-12-24T22:44:20Z,2020-12-27T08:06:01Z,Phil,1,1,,sleeper
+2020-24cab8433b,waiver,complete,15,2020-12-23T22:21:32Z,2020-12-24T08:06:05Z,Ben,1,2,,sleeper
+2020-24cdc68595,free agent,complete,8,2020-11-01T07:36:14Z,2020-11-01T07:36:14Z,Aaron,,,,sleeper
+2020-25b2b5abed,waiver,complete,8,2020-11-03T12:09:44Z,2020-11-05T08:05:29Z,Rosen,0,14,,sleeper
+2020-25db3d25c5,waiver,complete,4,2020-10-02T20:46:34Z,2020-10-04T07:05:32Z,Fiely,8,1,,sleeper
+2020-25e5e237e7,waiver,failed,12,2020-11-30T14:58:38Z,2020-12-03T08:05:44Z,Tommy,0,10,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-260622826f,waiver,complete,2,2020-09-21T20:49:42Z,2020-09-24T07:05:11Z,Aaron,0,12,,sleeper
+2020-260e3ddf4d,waiver,complete,11,2020-11-22T23:46:51Z,2020-11-26T08:06:11Z,Rosen,0,6,,sleeper
+2020-269ed29f79,waiver,failed,11,2020-11-24T16:27:50Z,2020-11-26T08:06:11Z,Tommy,0,15,This player was claimed by another owner.,sleeper
+2020-28418f99a0,waiver,failed,8,2020-11-03T12:07:05Z,2020-11-05T08:05:29Z,Rosen,0,10,This player was claimed by another owner.,sleeper
+2020-28bafc2a02,waiver,complete,10,2020-11-17T07:54:39Z,2020-11-19T08:05:45Z,Phil,0,8,,sleeper
+2020-28f755fc08,waiver,complete,12,2020-12-01T22:02:12Z,2020-12-03T08:05:44Z,Miguel,4,2,,sleeper
+2020-28fb164b63,waiver,complete,7,2020-10-23T09:21:54Z,2020-10-25T07:05:56Z,Phil,0,1,,sleeper
+2020-294a972c6a,waiver,complete,15,2020-12-23T22:17:27Z,2020-12-24T08:06:05Z,Ben,1,1,,sleeper
+2020-2a43d69e59,free agent,complete,14,2020-12-12T08:46:58Z,2020-12-12T08:46:58Z,Phil,,,,sleeper
+2020-2ab20f19b9,free agent,complete,8,2020-11-01T10:05:39Z,2020-11-01T10:05:39Z,Phil,,,,sleeper
+2020-2b61980235,free agent,complete,3,2020-09-24T08:11:52Z,2020-09-24T08:11:52Z,O'Keefe,,,,sleeper
+2020-2c6ab51a0b,free agent,complete,13,2020-12-03T18:55:33Z,2020-12-03T18:55:33Z,Aaron,,,,sleeper
+2020-2d54b989fc,waiver,failed,12,2020-11-27T17:12:52Z,2020-11-29T08:05:50Z,Tommy,0,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-2db5ca737c,waiver,failed,11,2020-11-25T20:50:06Z,2020-11-26T08:06:11Z,Tommy,0,16,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-2e7c488476,waiver,complete,16,2020-12-29T23:55:13Z,2020-12-31T08:04:39Z,Rosen,0,7,,sleeper
+2020-2e8e403cab,waiver,complete,11,2020-11-25T23:05:05Z,2020-11-26T08:06:11Z,Tommy,2,4,,sleeper
+2020-2eb4a5ed52,waiver,failed,15,2020-12-24T00:08:44Z,2020-12-24T08:06:05Z,Tommy,0,6,This player was claimed by another owner.,sleeper
+2020-2ec7b5e341,waiver,failed,13,2020-12-06T06:48:00Z,2020-12-06T08:06:02Z,Rosen,0,3,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-2f2bed56d8,waiver,failed,12,2020-11-27T17:13:02Z,2020-11-29T08:05:50Z,Tommy,0,7,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-30922d93ed,free agent,complete,12,2020-11-29T10:58:30Z,2020-11-29T10:58:30Z,Aaron,,,,sleeper
+2020-30e410a6ed,free agent,complete,14,2020-12-13T11:30:06Z,2020-12-13T11:30:06Z,Miguel,,,,sleeper
+2020-31107edd9b,free agent,complete,11,2020-11-19T10:33:57Z,2020-11-19T10:33:57Z,Ben,,,,sleeper
+2020-3197b9ac44,waiver,complete,7,2020-10-27T15:29:37Z,2020-10-29T07:05:30Z,Phil,0,9,,sleeper
+2020-31e2fa9538,waiver,failed,14,2020-12-15T16:22:55Z,2020-12-17T08:05:39Z,Miguel,0,15,This player was claimed by another owner.,sleeper
+2020-3249fbb034,free agent,complete,12,2020-11-26T08:32:35Z,2020-11-26T08:32:35Z,Rosen,,,,sleeper
+2020-3269c12c5c,free agent,complete,2,2020-09-20T15:27:26Z,2020-09-20T15:27:26Z,Ben,,,,sleeper
+2020-32b382ef3c,waiver,failed,2,2020-09-22T15:10:02Z,2020-09-24T07:05:11Z,Phil,9,3,This player was claimed by another owner.,sleeper
+2020-336b9f6664,free agent,complete,17,2020-12-31T09:27:15Z,2020-12-31T09:27:15Z,Rosen,,,,sleeper
+2020-33a247d847,waiver,failed,13,2020-12-08T17:08:43Z,2020-12-10T08:05:32Z,Tommy,0,11,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-34acdbea14,waiver,complete,8,2020-11-03T12:13:11Z,2020-11-05T08:05:29Z,Rosen,0,19,,sleeper
+2020-3592ea9389,free agent,complete,5,2020-10-12T15:54:58Z,2020-10-12T15:54:58Z,Fiely,,,,sleeper
+2020-35c3555a20,waiver,complete,10,2020-11-18T20:07:50Z,2020-11-19T08:05:45Z,Spreadsheet,10,4,,sleeper
+2020-3633178e77,waiver,complete,12,2020-11-29T08:26:11Z,2020-12-03T08:05:44Z,Miguel,0,5,,sleeper
+2020-3652746628,waiver,complete,10,2020-11-18T20:07:17Z,2020-11-19T08:05:45Z,Spreadsheet,20,0,,sleeper
+2020-36883b8ea4,free agent,complete,15,2020-12-19T21:40:29Z,2020-12-19T21:40:29Z,Miguel,,,,sleeper
+2020-369a5784a0,waiver,complete,8,2020-11-03T12:05:21Z,2020-11-05T08:05:29Z,Rosen,30,0,,sleeper
+2020-36b45c5685,waiver,failed,6,2020-10-15T12:50:25Z,2020-10-18T07:05:59Z,Tommy,0,5,This player was claimed by another owner.,sleeper
+2020-391d5af101,commissioner,complete,1,2020-08-29T08:28:13Z,2020-08-29T08:28:13Z,Miguel,,,,sleeper
+2020-39ebe72458,waiver,failed,11,2020-11-23T08:24:09Z,2020-11-26T08:06:11Z,Tommy,0,12,This player was claimed by another owner.,sleeper
+2020-3a58f50d19,waiver,failed,5,2020-10-14T21:38:12Z,2020-10-15T07:05:29Z,Rosen,12,4,This player was claimed by another owner.,sleeper
+2020-3a71a04852,waiver,complete,7,2020-10-23T18:30:51Z,2020-10-25T07:05:56Z,Ben,5,0,,sleeper
+2020-3a9d1d26c1,waiver,complete,15,2020-12-22T09:33:23Z,2020-12-24T08:06:05Z,George,0,4,,sleeper
+2020-3ac1f2dbe2,free agent,complete,5,2020-10-08T22:49:11Z,2020-10-08T22:49:11Z,Fiely,,,,sleeper
+2020-3bb614352a,waiver,failed,10,2020-11-16T11:15:24Z,2020-11-19T08:05:45Z,Rosen,0,9,This player was claimed by another owner.,sleeper
+2020-3bbd11f159,waiver,complete,9,2020-11-06T09:13:51Z,2020-11-08T08:05:10Z,Rosen,0,2,,sleeper
+2020-3c90568383,waiver,failed,12,2020-11-28T16:22:42Z,2020-11-29T08:05:50Z,Tommy,0,6,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-3c91950754,waiver,complete,3,2020-09-29T11:05:56Z,2020-10-01T07:05:58Z,Tommy,0,12,,sleeper
+2020-3ca156b664,free agent,complete,7,2020-10-22T07:10:28Z,2020-10-22T07:10:28Z,Aaron,,,,sleeper
+2020-3d2eae7e06,free agent,complete,9,2020-11-05T08:20:18Z,2020-11-05T08:20:18Z,Aaron,,,,sleeper
+2020-3e486323b0,waiver,complete,10,2020-11-14T14:13:03Z,2020-11-15T08:06:00Z,Rosen,0,1,,sleeper
+2020-3e59dd0aef,waiver,complete,7,2020-10-27T14:26:54Z,2020-10-29T07:05:30Z,O'Keefe,5,2,,sleeper
+2020-3e840c1899,waiver,complete,12,2020-11-27T17:19:59Z,2020-11-29T08:05:50Z,Fiely,0,9,,sleeper
+2020-3ec54e2167,waiver,failed,9,2020-11-10T19:57:26Z,2020-11-12T08:05:08Z,Fiely,5,2,This player was claimed by another owner.,sleeper
+2020-3f9ee079af,waiver,complete,7,2020-10-27T15:31:24Z,2020-10-29T07:05:30Z,Phil,0,11,,sleeper
+2020-401cb1211c,waiver,complete,16,2020-12-25T16:26:38Z,2020-12-27T08:06:01Z,Tommy,0,2,,sleeper
+2020-429a30e0a4,waiver,complete,1,2020-09-16T16:42:30Z,2020-09-17T07:05:47Z,Fiely,2,16,,sleeper
+2020-42c2c6a2ae,waiver,complete,6,2020-10-18T19:04:17Z,2020-10-22T07:05:43Z,Fiely,4,6,,sleeper
+2020-42d2b88fe5,waiver,complete,3,2020-09-29T11:03:23Z,2020-10-01T07:05:58Z,Tommy,2,9,,sleeper
+2020-43f1285470,waiver,complete,11,2020-11-25T15:41:07Z,2020-11-26T08:06:11Z,Rosen,0,18,,sleeper
+2020-446227c927,free agent,complete,13,2020-12-03T18:33:22Z,2020-12-03T18:33:22Z,Phil,,,,sleeper
+2020-446ab8b6c7,waiver,complete,3,2020-09-30T12:12:27Z,2020-10-01T07:05:58Z,Fiely,2,10,,sleeper
+2020-44783fe382,waiver,failed,1,2020-09-04T13:40:53Z,2020-09-06T07:04:42Z,Aaron,0,2,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-45894b69db,waiver,complete,5,2020-10-13T07:32:55Z,2020-10-15T07:05:29Z,Tommy,0,11,,sleeper
+2020-46254cc6fe,waiver,complete,12,2020-11-28T16:34:11Z,2020-11-29T08:05:50Z,Aaron,8,0,,sleeper
+2020-4672df2515,waiver,failed,4,2020-10-07T08:37:43Z,2020-10-08T07:05:30Z,Ben,0,9,This player was claimed by another owner.,sleeper
+2020-46be165a36,waiver,complete,14,2020-12-15T15:50:43Z,2020-12-17T08:05:39Z,Tommy,0,9,,sleeper
+2020-4840f7c201,free agent,complete,10,2020-11-12T20:40:17Z,2020-11-12T20:40:17Z,George,,,,sleeper
+2020-48ce7507e8,waiver,failed,1,2020-09-16T08:44:10Z,2020-09-17T07:05:47Z,Phil,4,12,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-48dcc47e0b,waiver,complete,11,2020-11-19T08:08:47Z,2020-11-22T08:05:09Z,Tommy,3,0,,sleeper
+2020-49dcc2edae,waiver,failed,11,2020-11-24T16:27:20Z,2020-11-26T08:06:11Z,Tommy,2,2,This player was claimed by another owner.,sleeper
+2020-4a4db5c451,waiver,complete,13,2020-12-07T13:20:15Z,2020-12-10T08:05:32Z,George,2,1,,sleeper
+2020-4a82fcc86e,free agent,complete,1,2020-08-31T11:14:15Z,2020-08-31T11:14:15Z,Miguel,,,,sleeper
+2020-4ba63729f6,waiver,complete,9,2020-11-10T16:21:08Z,2020-11-12T08:05:08Z,Tommy,4,3,,sleeper
+2020-4beaf978ce,waiver,complete,16,2020-12-29T23:47:54Z,2020-12-31T08:04:39Z,Rosen,0,6,,sleeper
+2020-4c4ae20835,waiver,failed,15,2020-12-24T00:09:23Z,2020-12-24T08:06:05Z,Tommy,0,7,This player was claimed by another owner.,sleeper
+2020-4d59ff3ba8,waiver,complete,6,2020-10-20T09:40:52Z,2020-10-22T07:05:43Z,Tommy,7,5,,sleeper
+2020-4d645e27fa,waiver,complete,2,2020-09-23T10:53:50Z,2020-09-24T07:05:11Z,Rosen,0,11,,sleeper
+2020-4e2530d922,waiver,failed,6,2020-10-15T07:19:41Z,2020-10-18T07:05:59Z,Fiely,4,2,This player was claimed by another owner.,sleeper
+2020-4e908e4583,waiver,complete,17,2021-01-03T02:46:54Z,2021-01-03T16:49:10Z,Fiely,2,0,,sleeper
+2020-4f45ba13d3,free agent,complete,13,2020-12-03T08:55:02Z,2020-12-03T08:55:02Z,Miguel,,,,sleeper
+2020-4f62e3278c,waiver,complete,9,2020-11-10T14:02:10Z,2020-11-12T08:05:08Z,Miguel,0,6,,sleeper
+2020-4f68fc1ed3,free agent,complete,11,2020-11-22T16:33:41Z,2020-11-22T16:33:41Z,Aaron,,,,sleeper
+2020-4f99ba05d8,waiver,complete,1,2020-09-16T22:30:05Z,2020-09-17T07:05:47Z,Phil,2,17,,sleeper
+2020-4fabb84cee,free agent,complete,11,2020-11-22T19:47:45Z,2020-11-22T19:47:45Z,Aaron,,,,sleeper
+2020-503f4187dd,waiver,complete,15,2020-12-21T20:18:16Z,2020-12-24T08:06:05Z,Miguel,0,8,,sleeper
+2020-507b86ff42,waiver,complete,9,2020-11-10T08:26:34Z,2020-11-12T08:05:08Z,Aaron,10,0,,sleeper
+2020-5080b978bf,free agent,complete,14,2020-12-16T10:39:02Z,2020-12-16T10:39:02Z,George,,,,sleeper
+2020-514be3abaa,waiver,failed,1,2020-09-16T08:43:34Z,2020-09-17T07:05:47Z,Phil,1,22,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-5175488009,waiver,complete,1,2020-09-09T14:31:57Z,2020-09-09T16:05:07Z,Fiely,0,0,,sleeper
+2020-51dec5a0e4,waiver,complete,13,2020-12-04T22:51:03Z,2020-12-06T08:06:02Z,Aaron,7,1,,sleeper
+2020-51f7c39806,waiver,failed,13,2020-12-09T22:34:40Z,2020-12-10T08:05:32Z,Miguel,0,15,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-538ab6c27c,free agent,complete,4,2020-10-01T15:00:57Z,2020-10-01T15:00:57Z,Ben,,,,sleeper
+2020-53987aac2a,free agent,complete,3,2020-09-24T09:46:17Z,2020-09-24T09:46:17Z,Rosen,,,,sleeper
+2020-54709610fd,waiver,failed,11,2020-11-19T09:45:34Z,2020-11-19T10:25:45Z,Phil,0,2,This player was claimed by another owner.,sleeper
+2020-548f33a7f4,waiver,complete,16,2020-12-29T23:41:32Z,2020-12-31T08:04:39Z,Rosen,0,3,,sleeper
+2020-5507cc9096,waiver,complete,6,2020-10-20T11:25:41Z,2020-10-22T07:05:43Z,Tommy,0,13,,sleeper
+2020-551bb58e5d,free agent,complete,16,2020-12-27T09:04:09Z,2020-12-27T09:04:09Z,Miguel,,,,sleeper
+2020-55a17c9f26,free agent,complete,4,2020-10-02T15:01:51Z,2020-10-02T15:01:51Z,Spreadsheet,,,,sleeper
+2020-55b6428da2,waiver,complete,16,2020-12-29T21:06:15Z,2020-12-31T08:04:39Z,O'Keefe,10,0,,sleeper
+2020-55c87e1068,waiver,failed,11,2020-11-23T08:25:08Z,2020-11-26T08:06:11Z,Tommy,0,14,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-56692b7e16,waiver,failed,5,2020-10-13T08:35:15Z,2020-10-15T07:05:29Z,Tommy,12,5,This player was claimed by another owner.,sleeper
+2020-57150926f1,waiver,complete,2,2020-09-20T23:38:59Z,2020-09-24T07:05:11Z,O'Keefe,15,1,,sleeper
+2020-575cd531b1,free agent,complete,12,2020-11-29T16:32:09Z,2020-11-29T16:32:09Z,Miguel,,,,sleeper
+2020-57f0404af7,free agent,complete,5,2020-10-08T07:53:40Z,2020-10-08T07:53:40Z,Ben,,,,sleeper
+2020-584a1f8717,free agent,complete,2,2020-09-17T10:25:07Z,2020-09-17T10:25:07Z,Phil,,,,sleeper
+2020-5878f2f439,waiver,complete,9,2020-11-05T22:02:15Z,2020-11-08T08:05:10Z,Miguel,0,0,,sleeper
+2020-587dc7589e,waiver,failed,2,2020-09-23T13:44:48Z,2020-09-24T07:05:11Z,Aaron,0,15,This player was claimed by another owner.,sleeper
+2020-599ca33204,waiver,failed,3,2020-09-29T10:43:55Z,2020-10-01T07:05:58Z,Tommy,3,6,This player was claimed by another owner.,sleeper
+2020-59aefff7c5,free agent,complete,5,2020-10-11T14:39:19Z,2020-10-11T14:39:19Z,Spreadsheet,,,,sleeper
+2020-5a649d99c8,free agent,complete,7,2020-10-22T09:54:00Z,2020-10-22T09:54:00Z,Rosen,,,,sleeper
+2020-5ad2694735,waiver,failed,12,2020-11-30T15:01:41Z,2020-12-03T08:05:44Z,Tommy,0,13,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-5bab23bae8,waiver,complete,9,2020-11-10T18:35:28Z,2020-11-12T08:05:08Z,Tommy,0,14,,sleeper
+2020-5ca17aa6be,waiver,complete,11,2020-11-21T23:38:17Z,2020-11-22T08:05:09Z,Fiely,0,1,,sleeper
+2020-5ce5ac7f41,waiver,complete,1,2020-09-15T12:48:17Z,2020-09-17T07:05:47Z,Miguel,21,2,,sleeper
+2020-5d3863f73f,free agent,complete,6,2020-10-15T08:01:02Z,2020-10-15T08:01:02Z,George,,,,sleeper
+2020-5e0c46d18e,waiver,failed,13,2020-12-09T20:42:05Z,2020-12-10T08:05:32Z,Tommy,0,12,This player was claimed by another owner.,sleeper
+2020-5fee7dd9b3,waiver,failed,8,2020-11-03T12:20:03Z,2020-11-05T08:05:29Z,Rosen,0,21,This player was claimed by another owner.,sleeper
+2020-6083a87b35,waiver,complete,10,2020-11-13T19:40:01Z,2020-11-15T08:06:00Z,Fiely,10,0,,sleeper
+2020-60c3d0cbd0,free agent,complete,9,2020-11-05T08:30:03Z,2020-11-05T08:30:03Z,Aaron,,,,sleeper
+2020-61a94fdaa9,free agent,complete,4,2020-10-07T13:51:01Z,2020-10-07T13:51:01Z,Fiely,,,,sleeper
+2020-61baf50499,waiver,complete,5,2020-10-14T17:56:57Z,2020-10-15T07:05:29Z,O'Keefe,1,8,,sleeper
+2020-61d199f3c0,waiver,failed,1,2020-09-17T04:50:46Z,2020-09-17T07:05:47Z,Ben,1,20,This player was claimed by another owner.,sleeper
+2020-61d2dbc3c9,free agent,complete,13,2020-12-03T08:56:49Z,2020-12-03T08:56:49Z,Miguel,,,,sleeper
+2020-621e681445,waiver,complete,9,2020-11-09T11:24:39Z,2020-11-12T08:05:08Z,Rosen,0,9,,sleeper
+2020-62811c6e63,waiver,complete,6,2020-10-20T10:53:09Z,2020-10-22T07:05:43Z,Miguel,2,9,,sleeper
+2020-62d5dd6d7b,free agent,complete,9,2020-11-05T08:51:56Z,2020-11-05T08:51:56Z,Aaron,,,,sleeper
+2020-634c645542,free agent,complete,4,2020-10-04T10:09:29Z,2020-10-04T10:09:29Z,Rosen,,,,sleeper
+2020-6382b98a79,free agent,complete,1,2020-09-09T17:01:10Z,2020-09-09T17:01:10Z,Tommy,,,,sleeper
+2020-63f5f76f64,waiver,failed,14,2020-12-15T19:55:24Z,2020-12-17T08:05:39Z,O'Keefe,6,2,This player was claimed by another owner.,sleeper
+2020-64986d47c5,free agent,complete,14,2020-12-10T16:32:20Z,2020-12-10T16:32:20Z,Spreadsheet,,,,sleeper
+2020-64d2ab8ea5,waiver,failed,13,2020-12-09T23:35:51Z,2020-12-10T08:05:32Z,George,0,7,This player was claimed by another owner.,sleeper
+2020-650dfccdd6,free agent,complete,12,2020-11-29T12:20:56Z,2020-11-29T12:20:56Z,Rosen,,,,sleeper
+2020-655248e145,waiver,complete,3,2020-09-30T12:58:22Z,2020-10-01T07:05:58Z,Rosen,10,3,,sleeper
+2020-655618a9ef,waiver,complete,4,2020-10-01T10:56:41Z,2020-10-04T07:05:32Z,Phil,0,6,,sleeper
+2020-66181f1f5a,waiver,failed,5,2020-10-13T13:36:48Z,2020-10-15T07:05:29Z,Miguel,6,6,This player was claimed by another owner.,sleeper
+2020-6697a06a55,free agent,complete,4,2020-10-07T15:27:43Z,2020-10-07T15:27:43Z,Phil,,,,sleeper
+2020-66f7e77912,waiver,failed,9,2020-11-10T16:21:34Z,2020-11-12T08:05:08Z,Tommy,0,11,This player was claimed by another owner.,sleeper
+2020-677bf3f056,free agent,complete,7,2020-10-22T07:10:47Z,2020-10-22T07:10:47Z,Aaron,,,,sleeper
+2020-6783ca82e2,free agent,complete,13,2020-12-06T17:21:26Z,2020-12-06T17:21:26Z,Rosen,,,,sleeper
+2020-682ccd0c29,free agent,complete,12,2020-12-03T07:34:25Z,2020-12-03T07:34:25Z,Rosen,,,,sleeper
+2020-68a3c3932b,free agent,complete,5,2020-10-14T17:47:08Z,2020-10-14T17:47:08Z,Rosen,,,,sleeper
+2020-68ffaef87d,waiver,failed,9,2020-11-10T08:12:37Z,2020-11-12T08:05:08Z,Rosen,0,7,This player was claimed by another owner.,sleeper
+2020-699cadf253,waiver,complete,4,2020-10-06T08:41:03Z,2020-10-08T07:05:30Z,Tommy,6,2,,sleeper
+2020-6a55dbf52b,free agent,complete,4,2020-10-04T21:51:37Z,2020-10-04T21:51:37Z,Phil,,,,sleeper
+2020-6a59e3fdb0,waiver,failed,13,2020-12-09T22:34:30Z,2020-12-10T08:05:32Z,Miguel,0,14,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-6ad5463e20,free agent,complete,9,2020-11-05T08:08:25Z,2020-11-05T08:08:25Z,Tommy,,,,sleeper
+2020-6c30904e68,free agent,complete,3,2020-09-24T08:27:31Z,2020-09-24T08:27:31Z,Ben,,,,sleeper
+2020-6cb06789b5,waiver,failed,4,2020-10-07T11:57:04Z,2020-10-08T07:05:30Z,George,3,7,This player was claimed by another owner.,sleeper
+2020-6dc97069a8,free agent,complete,13,2020-12-08T08:53:22Z,2020-12-08T08:53:22Z,Rosen,,,,sleeper
+2020-6e17b4f66f,free agent,complete,13,2020-12-03T08:20:00Z,2020-12-03T08:20:00Z,Tommy,,,,sleeper
+2020-6e920a200a,waiver,failed,8,2020-11-03T12:08:46Z,2020-11-05T08:05:29Z,Rosen,0,13,This player was claimed by another owner.,sleeper
+2020-6ebfbf0bc2,trade,complete,6,2020-10-18T10:51:15Z,2020-10-18T11:10:15Z,Miguel,,,,sleeper
+2020-6eebbab6d0,waiver,complete,7,2020-10-28T22:25:51Z,2020-10-29T07:05:30Z,Tommy,0,8,,sleeper
+2020-6ef4253465,waiver,complete,14,2020-12-16T12:10:33Z,2020-12-17T08:05:39Z,Aaron,3,4,,sleeper
+2020-6f90d829e8,waiver,complete,16,2020-12-25T22:35:40Z,2020-12-27T08:06:01Z,Aaron,10,0,,sleeper
+2020-6faf164cb1,waiver,failed,11,2020-11-24T18:27:59Z,2020-11-26T08:06:11Z,Fiely,0,8,This player was claimed by another owner.,sleeper
+2020-700e31b95c,free agent,complete,13,2020-12-03T08:26:08Z,2020-12-03T08:26:08Z,Fiely,,,,sleeper
+2020-704c456422,free agent,complete,10,2020-11-12T09:06:16Z,2020-11-12T09:06:16Z,Fiely,,,,sleeper
+2020-705bef2011,free agent,complete,6,2020-10-18T10:57:47Z,2020-10-18T10:57:47Z,Spreadsheet,,,,sleeper
+2020-718cb17bdf,waiver,failed,12,2020-11-30T15:00:33Z,2020-12-03T08:05:44Z,Tommy,0,12,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-71c5b11555,waiver,failed,1,2020-09-15T18:07:30Z,2020-09-17T07:05:47Z,Miguel,3,15,This player was claimed by another owner.,sleeper
+2020-7260940cdf,waiver,complete,9,2020-11-11T19:30:48Z,2020-11-12T08:05:08Z,Ben,0,5,,sleeper
+2020-7290de4afe,waiver,complete,9,2020-11-06T22:37:59Z,2020-11-08T08:05:10Z,Phil,0,1,,sleeper
+2020-72b86d2e21,waiver,failed,4,2020-10-06T08:42:24Z,2020-10-08T07:05:30Z,Tommy,0,10,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-72ffa536af,free agent,complete,6,2020-10-15T08:12:01Z,2020-10-15T08:12:01Z,Aaron,,,,sleeper
+2020-73105ded11,waiver,complete,10,2020-11-14T07:43:32Z,2020-11-15T08:06:00Z,Fiely,0,2,,sleeper
+2020-739eec825d,free agent,complete,15,2020-12-20T15:41:34Z,2020-12-20T15:41:34Z,Miguel,,,,sleeper
+2020-74acb55a22,waiver,complete,8,2020-11-03T12:23:41Z,2020-11-05T08:05:29Z,Rosen,0,11,,sleeper
+2020-74bb7269e7,waiver,complete,5,2020-10-09T23:16:12Z,2020-10-11T07:05:10Z,Fiely,3,0,,sleeper
+2020-7688a19966,waiver,failed,10,2020-11-17T16:49:22Z,2020-11-19T10:25:45Z,Fiely,0,1,This player was claimed by another owner.,sleeper
+2020-78944202c9,waiver,complete,12,2020-12-03T02:58:44Z,2020-12-03T08:05:44Z,Fiely,8,0,,sleeper
+2020-78f9f678d0,waiver,failed,4,2020-10-06T08:59:37Z,2020-10-08T07:05:30Z,Rosen,10,1,This player was claimed by another owner.,sleeper
+2020-79095b6bb7,waiver,complete,1,2020-09-08T07:50:37Z,2020-09-09T16:05:07Z,Phil,0,1,,sleeper
+2020-795ba99658,waiver,complete,1,2020-09-15T09:21:05Z,2020-09-17T07:05:47Z,Tommy,2,18,,sleeper
+2020-79a61be500,waiver,complete,12,2020-11-28T16:43:25Z,2020-11-29T08:05:50Z,Ben,0,2,,sleeper
+2020-79e6ef71ba,free agent,complete,10,2020-11-16T11:21:47Z,2020-11-16T11:21:47Z,Aaron,,,,sleeper
+2020-7b35a62032,free agent,complete,15,2020-12-20T17:15:25Z,2020-12-20T17:15:25Z,Miguel,,,,sleeper
+2020-7b8a395905,waiver,complete,13,2020-12-08T08:56:44Z,2020-12-10T08:05:32Z,Rosen,0,6,,sleeper
+2020-7c3b939efa,free agent,complete,4,2020-10-02T20:46:15Z,2020-10-02T20:46:15Z,Fiely,,,,sleeper
+2020-7c77229fd2,free agent,complete,7,2020-10-22T09:38:17Z,2020-10-22T09:38:17Z,O'Keefe,,,,sleeper
+2020-7c81d22ea6,waiver,complete,13,2020-12-08T09:01:49Z,2020-12-10T08:05:32Z,Rosen,0,13,,sleeper
+2020-7cdcfdce46,waiver,failed,15,2020-12-19T12:37:58Z,2020-12-20T08:05:56Z,Miguel,0,3,This player was claimed by another owner.,sleeper
+2020-7f764deb12,waiver,complete,16,2020-12-26T22:17:40Z,2020-12-27T08:06:01Z,Tommy,0,5,,sleeper
+2020-7f95ddbe93,waiver,complete,7,2020-10-27T16:31:21Z,2020-10-29T07:05:30Z,Aaron,5,3,,sleeper
+2020-7f9ac86206,waiver,failed,7,2020-10-23T18:31:15Z,2020-10-25T07:05:56Z,Ben,0,2,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-7fd3d59d35,free agent,complete,2,2020-09-17T10:27:46Z,2020-09-17T10:27:46Z,Aaron,,,,sleeper
+2020-8027ac55ec,free agent,complete,17,2020-12-31T11:13:09Z,2020-12-31T11:13:09Z,O'Keefe,,,,sleeper
+2020-804c8cee00,waiver,complete,2,2020-09-23T15:28:22Z,2020-09-24T07:05:11Z,Tommy,0,13,,sleeper
+2020-805e7d6f9a,free agent,complete,14,2020-12-13T16:29:07Z,2020-12-13T16:29:07Z,Tommy,,,,sleeper
+2020-80866df37a,free agent,complete,17,2021-01-03T18:27:33Z,2021-01-03T18:27:33Z,Miguel,,,,sleeper
+2020-80bce0f886,free agent,complete,11,2020-11-25T20:55:07Z,2020-11-25T20:55:07Z,Rosen,,,,sleeper
+2020-8143883ede,waiver,failed,5,2020-10-14T06:13:56Z,2020-10-15T07:05:29Z,George,31,1,This player was claimed by another owner.,sleeper
+2020-8151772187,waiver,complete,15,2020-12-23T12:58:02Z,2020-12-24T08:06:05Z,George,0,9,,sleeper
+2020-8170eeec67,free agent,complete,5,2020-10-11T15:43:44Z,2020-10-11T15:43:44Z,Rosen,,,,sleeper
+2020-81e03189a3,free agent,complete,1,2020-09-03T17:11:39Z,2020-09-03T17:11:39Z,Ben,,,,sleeper
+2020-83a359152b,waiver,complete,2,2020-09-23T11:16:08Z,2020-09-24T07:05:11Z,George,17,0,,sleeper
+2020-83aece399c,waiver,failed,6,2020-10-19T09:46:57Z,2020-10-22T07:05:43Z,Fiely,0,14,This player was claimed by another owner.,sleeper
+2020-8487efc1a9,waiver,failed,14,2020-12-12T21:23:25Z,2020-12-13T08:06:01Z,Rosen,0,1,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-85240c24d8,waiver,complete,8,2020-10-30T15:49:42Z,2020-11-01T07:05:12Z,Fiely,0,2,,sleeper
+2020-8550bdf21e,waiver,complete,1,2020-09-15T20:49:59Z,2020-09-17T07:05:47Z,Aaron,0,23,,sleeper
+2020-85c69aee28,free agent,complete,9,2020-11-08T10:45:22Z,2020-11-08T10:45:22Z,Ben,,,,sleeper
+2020-863b0a1c12,waiver,complete,7,2020-10-25T09:08:47Z,2020-10-25T13:36:00Z,Aaron,0,0,,sleeper
+2020-8706c3852f,waiver,failed,9,2020-11-09T11:25:05Z,2020-11-12T08:05:08Z,Rosen,0,15,This player was claimed by another owner.,sleeper
+2020-870dc48428,free agent,complete,14,2020-12-13T16:47:33Z,2020-12-13T16:47:33Z,Phil,,,,sleeper
+2020-872f98189a,waiver,failed,8,2020-11-03T12:05:56Z,2020-11-05T08:05:29Z,Rosen,10,1,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-877e84e5d1,waiver,failed,15,2020-12-24T00:07:54Z,2020-12-24T08:06:05Z,Tommy,0,5,This player was claimed by another owner.,sleeper
+2020-8820b239e4,waiver,complete,10,2020-11-17T16:50:40Z,2020-11-19T08:05:45Z,Fiely,0,11,,sleeper
+2020-885e952c69,waiver,complete,5,2020-10-12T18:41:31Z,2020-10-15T07:05:29Z,Fiely,25,2,,sleeper
+2020-889b629b03,waiver,complete,14,2020-12-15T15:52:07Z,2020-12-17T08:05:39Z,Tommy,5,3,,sleeper
+2020-89e2c1972e,waiver,complete,12,2020-11-30T14:55:21Z,2020-12-03T08:05:44Z,Tommy,0,4,,sleeper
+2020-8b0c7d6d0e,waiver,failed,6,2020-10-17T18:22:07Z,2020-10-18T07:05:59Z,Fiely,0,4,This player was claimed by another owner.,sleeper
+2020-8bdc6341d5,free agent,complete,7,2020-10-22T20:26:15Z,2020-10-22T20:26:15Z,Tommy,,,,sleeper
+2020-8bf06dc6f3,waiver,failed,8,2020-11-03T09:38:38Z,2020-11-05T08:05:29Z,Tommy,0,15,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-8c99709e0c,free agent,complete,12,2020-11-26T19:05:59Z,2020-11-26T19:05:59Z,Phil,,,,sleeper
+2020-8d255d0fe4,free agent,complete,13,2020-12-06T16:28:15Z,2020-12-06T16:28:15Z,Miguel,,,,sleeper
+2020-8e1d95a381,free agent,complete,6,2020-10-18T11:14:02Z,2020-10-18T11:14:02Z,Miguel,,,,sleeper
+2020-8e90022c5b,waiver,failed,14,2020-12-15T16:16:52Z,2020-12-17T08:05:39Z,Miguel,0,13,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-8f5651ce4d,waiver,failed,16,2020-12-25T22:34:31Z,2020-12-27T08:06:01Z,Miguel,0,3,This player was claimed by another owner.,sleeper
+2020-8fc4054839,waiver,failed,13,2020-12-09T07:04:47Z,2020-12-10T08:05:32Z,Phil,0,2,This player was claimed by another owner.,sleeper
+2020-902cd3cc82,waiver,complete,15,2020-12-22T23:24:26Z,2020-12-24T08:06:05Z,Ben,1,0,,sleeper
+2020-9034ab2459,waiver,failed,11,2020-11-25T20:58:23Z,2020-11-26T08:06:11Z,Rosen,0,21,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-90685431fb,waiver,complete,15,2020-12-19T12:46:33Z,2020-12-20T08:05:56Z,Miguel,0,5,,sleeper
+2020-90bb6343b0,waiver,failed,14,2020-12-16T10:57:12Z,2020-12-17T08:05:39Z,Rosen,0,12,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-90ffee86dd,waiver,complete,13,2020-12-08T17:07:35Z,2020-12-10T08:05:32Z,Tommy,0,5,,sleeper
+2020-91bae2acca,waiver,failed,13,2020-12-09T17:14:23Z,2020-12-10T08:05:32Z,Miguel,0,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-91e1f75b39,free agent,complete,1,2020-09-09T14:31:11Z,2020-09-09T14:31:11Z,Fiely,,,,sleeper
+2020-91fe9e9b21,waiver,complete,11,2020-11-24T09:24:49Z,2020-11-26T08:06:11Z,Rosen,0,11,,sleeper
+2020-92080a9d50,waiver,complete,12,2020-11-30T14:59:20Z,2020-12-03T08:05:44Z,Tommy,0,11,,sleeper
+2020-920bfce2f7,free agent,complete,5,2020-10-08T13:43:21Z,2020-10-08T13:43:21Z,Phil,,,,sleeper
+2020-9284a3e3ce,waiver,failed,8,2020-11-03T09:34:57Z,2020-11-05T08:05:29Z,Tommy,0,6,This player was claimed by another owner.,sleeper
+2020-92c27075ac,waiver,failed,4,2020-10-07T13:51:11Z,2020-10-08T07:05:30Z,Fiely,2,8,This player was claimed by another owner.,sleeper
+2020-92ea4aaf5a,waiver,failed,4,2020-10-02T18:38:43Z,2020-10-04T07:05:32Z,Tommy,2,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-9354243aa3,waiver,failed,12,2020-11-30T14:57:19Z,2020-12-03T08:05:44Z,Tommy,0,9,This player was claimed by another owner.,sleeper
+2020-95b79cccd1,free agent,complete,5,2020-10-11T15:46:27Z,2020-10-11T15:46:27Z,Rosen,,,,sleeper
+2020-95fac0c87e,waiver,complete,12,2020-11-30T14:57:07Z,2020-12-03T08:05:44Z,Tommy,0,7,,sleeper
+2020-9659829a16,waiver,failed,12,2020-12-03T05:03:25Z,2020-12-03T08:05:44Z,O'Keefe,0,6,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-966d95ad12,waiver,complete,8,2020-11-03T12:22:45Z,2020-11-05T08:05:29Z,Rosen,0,22,,sleeper
+2020-9687fafc4d,free agent,complete,10,2020-11-12T08:59:28Z,2020-11-12T08:59:28Z,Miguel,,,,sleeper
+2020-97357efe07,waiver,failed,13,2020-12-06T07:46:32Z,2020-12-06T08:06:02Z,Rosen,0,4,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-97755e8f7d,free agent,complete,6,2020-10-16T21:59:57Z,2020-10-16T21:59:57Z,Spreadsheet,,,,sleeper
+2020-977c5f1d59,waiver,failed,10,2020-11-18T20:56:06Z,2020-11-19T08:05:45Z,Ben,1,7,This player was claimed by another owner.,sleeper
+2020-97af68ce0f,waiver,failed,6,2020-10-20T07:14:57Z,2020-10-22T07:05:43Z,O'Keefe,0,15,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-98774463be,waiver,complete,16,2020-12-29T23:42:46Z,2020-12-31T08:04:39Z,Rosen,0,5,,sleeper
+2020-987f238dd3,waiver,complete,10,2020-11-14T21:20:03Z,2020-11-15T08:06:00Z,Fiely,0,3,,sleeper
+2020-98eba847f1,waiver,complete,4,2020-10-06T08:42:39Z,2020-10-08T07:05:30Z,Tommy,5,5,,sleeper
+2020-990123cdd6,free agent,complete,2,2020-09-17T07:11:42Z,2020-09-17T07:11:42Z,George,,,,sleeper
+2020-995c283632,waiver,complete,11,2020-11-25T19:25:44Z,2020-11-26T08:06:11Z,O'Keefe,5,1,,sleeper
+2020-9a779c551b,free agent,complete,7,2020-10-25T09:07:54Z,2020-10-25T09:07:54Z,Aaron,,,,sleeper
+2020-9b83ba2df0,waiver,complete,14,2020-12-15T16:21:15Z,2020-12-17T08:05:39Z,George,0,5,,sleeper
+2020-9bf43edcbe,waiver,complete,2,2020-09-22T09:24:02Z,2020-09-24T07:05:11Z,Tommy,4,7,,sleeper
+2020-9c610c515b,waiver,failed,2,2020-09-22T09:12:41Z,2020-09-24T07:05:11Z,Fiely,5,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-9e17f06f40,waiver,complete,1,2020-09-14T17:01:57Z,2020-09-17T07:05:47Z,Miguel,11,5,,sleeper
+2020-9e9da4cdba,waiver,failed,14,2020-12-15T15:41:13Z,2020-12-17T08:05:39Z,Miguel,0,6,This player was claimed by another owner.,sleeper
+2020-9f1fbbf0ca,waiver,complete,14,2020-12-14T13:19:09Z,2020-12-17T08:05:39Z,Miguel,0,7,,sleeper
+2020-9fe03f13c1,waiver,failed,9,2020-11-09T11:20:02Z,2020-11-12T08:05:08Z,Rosen,0,16,This player was claimed by another owner.,sleeper
+2020-a0eeaeb474,waiver,complete,2,2020-09-18T18:16:55Z,2020-09-20T07:05:03Z,Fiely,0,0,,sleeper
+2020-a192f54d7f,waiver,failed,6,2020-10-20T09:40:16Z,2020-10-22T07:05:43Z,Tommy,4,7,This player was claimed by another owner.,sleeper
+2020-a211016f91,free agent,complete,7,2020-10-25T16:44:36Z,2020-10-25T16:44:36Z,Fiely,,,,sleeper
+2020-a22adc7973,waiver,complete,1,2020-09-04T12:41:22Z,2020-09-06T07:04:42Z,Tommy,0,0,,sleeper
+2020-a23007517f,waiver,complete,2,2020-09-23T21:19:44Z,2020-09-24T07:05:11Z,Fiely,8,4,,sleeper
+2020-a27134da01,waiver,complete,10,2020-11-16T22:27:50Z,2020-11-19T08:05:45Z,O'Keefe,15,1,,sleeper
+2020-a2c80ab754,free agent,complete,9,2020-11-07T18:54:55Z,2020-11-07T18:54:55Z,O'Keefe,,,,sleeper
+2020-a373478b02,waiver,failed,7,2020-10-27T15:27:13Z,2020-10-29T07:05:30Z,O'Keefe,5,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-a390a659ad,waiver,complete,1,2020-09-04T11:55:50Z,2020-09-06T07:04:42Z,Aaron,0,1,,sleeper
+2020-a411c5b7a2,waiver,failed,1,2020-09-14T10:52:09Z,2020-09-17T07:05:47Z,George,15,3,This player was claimed by another owner.,sleeper
+2020-a50b6bee87,waiver,complete,6,2020-10-19T17:31:20Z,2020-10-22T07:05:43Z,Rosen,60,0,,sleeper
+2020-a5d9c70003,free agent,complete,10,2020-11-12T08:40:34Z,2020-11-12T08:40:34Z,Rosen,,,,sleeper
+2020-a6041d9859,free agent,complete,6,2020-10-18T09:27:40Z,2020-10-18T09:27:40Z,Spreadsheet,,,,sleeper
+2020-a61825855a,waiver,complete,4,2020-10-07T11:55:41Z,2020-10-08T07:05:30Z,George,5,4,,sleeper
+2020-a6957d939c,waiver,complete,16,2020-12-29T19:43:48Z,2020-12-31T08:04:39Z,Fiely,5,1,,sleeper
+2020-a6cea99f32,waiver,complete,13,2020-12-09T17:14:02Z,2020-12-10T08:05:32Z,Miguel,0,4,,sleeper
+2020-a6ec681286,waiver,complete,4,2020-10-01T09:55:07Z,2020-10-04T07:05:32Z,O'Keefe,6,2,,sleeper
+2020-a7a883a8c9,free agent,complete,10,2020-11-14T18:29:21Z,2020-11-14T18:29:21Z,George,,,,sleeper
+2020-a8da837db6,free agent,complete,6,2020-10-18T09:27:48Z,2020-10-18T09:27:48Z,Spreadsheet,,,,sleeper
+2020-aa39df8bc9,waiver,failed,5,2020-10-14T07:11:55Z,2020-10-15T07:05:29Z,O'Keefe,16,3,This player was claimed by another owner.,sleeper
+2020-aabdc3729d,waiver,complete,8,2020-11-03T09:38:26Z,2020-11-05T08:05:29Z,Tommy,0,12,,sleeper
+2020-acea792bc9,free agent,complete,6,2020-10-18T16:50:12Z,2020-10-18T16:50:12Z,Phil,,,,sleeper
+2020-ad7affd27f,waiver,failed,6,2020-10-20T07:15:07Z,2020-10-22T07:05:43Z,O'Keefe,0,16,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-ae8c4aa850,waiver,complete,4,2020-10-07T16:26:41Z,2020-10-08T07:05:30Z,Miguel,11,0,,sleeper
+2020-ae8e4409e1,waiver,failed,1,2020-09-13T21:57:24Z,2020-09-17T07:05:47Z,Fiely,5,10,This player was claimed by another owner.,sleeper
+2020-b14614cbed,waiver,complete,4,2020-10-02T20:23:26Z,2020-10-04T07:05:32Z,Fiely,3,3,,sleeper
+2020-b2e88dd493,waiver,complete,4,2020-10-07T13:19:27Z,2020-10-08T07:05:30Z,Tommy,6,3,,sleeper
+2020-b406ad320f,free agent,complete,10,2020-11-12T08:07:40Z,2020-11-12T08:07:40Z,Aaron,,,,sleeper
+2020-b46c017083,waiver,complete,4,2020-10-03T15:23:14Z,2020-10-04T07:05:32Z,George,9,0,,sleeper
+2020-b4a8af42e8,free agent,complete,11,2020-11-24T09:19:40Z,2020-11-24T09:19:40Z,O'Keefe,,,,sleeper
+2020-b4ae38bea5,waiver,failed,10,2020-11-17T08:04:05Z,2020-11-19T08:05:45Z,O'Keefe,11,3,This player was claimed by another owner.,sleeper
+2020-b5de3182f1,free agent,complete,12,2020-11-29T16:48:02Z,2020-11-29T16:48:02Z,Fiely,,,,sleeper
+2020-b64d0c9205,waiver,failed,2,2020-09-20T23:38:42Z,2020-09-24T07:05:11Z,O'Keefe,10,2,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-b64d28ab25,waiver,complete,3,2020-09-26T09:54:56Z,2020-09-27T07:05:06Z,Tommy,0,1,,sleeper
+2020-b6c3148566,waiver,complete,10,2020-11-17T18:18:05Z,2020-11-19T10:25:45Z,Aaron,5,0,,sleeper
+2020-b961ced7f7,waiver,failed,3,2020-09-29T11:05:47Z,2020-10-01T07:05:58Z,Tommy,2,11,This player was claimed by another owner.,sleeper
+2020-b96fd2781e,free agent,complete,12,2020-11-29T10:05:27Z,2020-11-29T10:05:27Z,Rosen,,,,sleeper
+2020-ba3e16cd7c,free agent,complete,1,2020-09-04T05:59:44Z,2020-09-04T05:59:44Z,Phil,,,,sleeper
+2020-ba545814b0,waiver,complete,14,2020-12-15T15:47:52Z,2020-12-17T08:05:39Z,Tommy,8,0,,sleeper
+2020-ba69d34aa8,waiver,complete,12,2020-11-26T19:07:33Z,2020-11-29T08:05:50Z,Phil,0,4,,sleeper
+2020-bd67eb3ea4,waiver,failed,1,2020-09-14T16:59:35Z,2020-09-17T07:05:47Z,Miguel,13,4,This player was claimed by another owner.,sleeper
+2020-bee5a003eb,free agent,complete,13,2020-12-03T18:40:54Z,2020-12-03T18:40:54Z,Phil,,,,sleeper
+2020-bf1bdc15f6,free agent,complete,2,2020-09-18T18:16:40Z,2020-09-18T18:16:40Z,Fiely,,,,sleeper
+2020-bf4f09822a,free agent,complete,7,2020-10-25T14:00:42Z,2020-10-25T14:00:42Z,Spreadsheet,,,,sleeper
+2020-bf8a2c2930,free agent,complete,7,2020-10-22T07:40:51Z,2020-10-22T07:40:51Z,George,,,,sleeper
+2020-c014a3fadd,waiver,complete,12,2020-11-27T16:54:18Z,2020-11-29T08:05:50Z,Fiely,0,3,,sleeper
+2020-c05805faa7,free agent,complete,5,2020-10-12T20:08:17Z,2020-10-12T20:08:17Z,Fiely,,,,sleeper
+2020-c0c7c22cda,free agent,complete,11,2020-11-19T08:42:12Z,2020-11-19T08:42:12Z,Aaron,,,,sleeper
+2020-c10d44ab9f,waiver,complete,12,2020-12-03T04:57:41Z,2020-12-03T08:05:44Z,O'Keefe,1,3,,sleeper
+2020-c10fa30817,free agent,complete,9,2020-11-08T17:06:31Z,2020-11-08T17:06:31Z,Fiely,,,,sleeper
+2020-c2271bd895,waiver,complete,8,2020-10-29T21:29:20Z,2020-11-01T07:05:12Z,Fiely,6,0,,sleeper
+2020-c22c55c0c9,free agent,complete,15,2020-12-21T19:23:30Z,2020-12-21T19:23:30Z,George,,,,sleeper
+2020-c2a43dd1bb,waiver,failed,8,2020-11-03T08:34:15Z,2020-11-05T08:05:29Z,Aaron,5,3,This player was claimed by another owner.,sleeper
+2020-c2b1553db0,free agent,complete,9,2020-11-08T10:38:52Z,2020-11-08T10:38:52Z,Ben,,,,sleeper
+2020-c2b41305a1,free agent,complete,6,2020-10-15T08:58:30Z,2020-10-15T08:58:30Z,George,,,,sleeper
+2020-c2e0c54098,waiver,failed,9,2020-11-10T16:29:08Z,2020-11-12T08:05:08Z,Aaron,0,10,This player was claimed by another owner.,sleeper
+2020-c3c29c53c7,waiver,complete,6,2020-10-20T15:40:55Z,2020-10-22T07:05:43Z,Phil,0,12,,sleeper
+2020-c4332389c7,waiver,complete,6,2020-10-19T17:30:34Z,2020-10-22T07:05:43Z,Aaron,0,11,,sleeper
+2020-c4b1cecfdf,waiver,complete,6,2020-10-20T07:14:39Z,2020-10-22T07:05:43Z,O'Keefe,0,10,,sleeper
+2020-c4dcbfd776,free agent,complete,16,2020-12-27T09:16:50Z,2020-12-27T09:16:50Z,Rosen,,,,sleeper
+2020-c538d71642,free agent,complete,2,2020-09-22T09:12:00Z,2020-09-22T09:12:00Z,Fiely,,,,sleeper
+2020-c5991c9236,waiver,failed,6,2020-10-19T16:48:24Z,2020-10-22T07:05:43Z,Fiely,10,3,This player was claimed by another owner.,sleeper
+2020-c6dbe6b8e9,waiver,complete,15,2020-12-23T22:46:52Z,2020-12-24T08:06:05Z,Ben,1,3,,sleeper
+2020-c6fd39a0ac,free agent,complete,5,2020-10-08T08:15:07Z,2020-10-08T08:15:07Z,Fiely,,,,sleeper
+2020-c709a231a9,free agent,complete,1,2020-09-04T11:53:14Z,2020-09-04T11:53:14Z,Aaron,,,,sleeper
+2020-c758e096f2,waiver,failed,8,2020-11-03T12:11:45Z,2020-11-05T08:05:29Z,Rosen,0,17,This player was claimed by another owner.,sleeper
+2020-c763a5e0d0,waiver,complete,8,2020-11-04T12:10:40Z,2020-11-05T08:05:29Z,George,7,2,,sleeper
+2020-c7d1de555b,free agent,complete,11,2020-11-22T12:15:13Z,2020-11-22T12:15:13Z,O'Keefe,,,,sleeper
+2020-c8964f3ded,waiver,failed,15,2020-12-19T12:45:24Z,2020-12-20T08:05:56Z,Miguel,0,4,This player was claimed by another owner.,sleeper
+2020-c8c56575f2,waiver,failed,1,2020-09-17T06:30:36Z,2020-09-17T07:05:47Z,Phil,0,25,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-c8c6e6be34,free agent,complete,5,2020-10-11T14:40:02Z,2020-10-11T14:40:02Z,Spreadsheet,,,,sleeper
+2020-c8eb95ebda,waiver,failed,14,2020-12-15T15:07:17Z,2020-12-17T08:05:39Z,Miguel,0,10,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-c968ce9995,waiver,failed,11,2020-11-25T23:10:38Z,2020-11-26T08:06:11Z,Tommy,0,13,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-c9dedd4bcd,waiver,failed,8,2020-11-03T12:09:55Z,2020-11-05T08:05:29Z,Rosen,0,16,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-ca28ee7c4b,free agent,complete,8,2020-11-01T17:06:40Z,2020-11-01T17:06:40Z,Ben,,,,sleeper
+2020-cb8c76dd1d,free agent,complete,2,2020-09-17T07:28:55Z,2020-09-17T07:28:55Z,Aaron,,,,sleeper
+2020-cbd83a7196,free agent,complete,5,2020-10-08T18:19:37Z,2020-10-08T18:19:37Z,Miguel,,,,sleeper
+2020-cc4271aade,waiver,complete,1,2020-09-15T20:14:31Z,2020-09-17T07:05:47Z,Miguel,0,26,,sleeper
+2020-cc49452291,waiver,complete,4,2020-10-01T07:22:45Z,2020-10-04T07:05:32Z,Rosen,0,7,,sleeper
+2020-cc8e25df9e,waiver,failed,11,2020-11-25T20:57:25Z,2020-11-26T08:06:11Z,Rosen,0,20,This player was claimed by another owner.,sleeper
+2020-ccc25be853,free agent,complete,6,2020-10-15T08:08:16Z,2020-10-15T08:08:16Z,George,,,,sleeper
+2020-ccd934006e,waiver,failed,1,2020-09-13T06:13:41Z,2020-09-13T07:05:50Z,Phil,0,2,This player was claimed by another owner.,sleeper
+2020-cd63efc80b,waiver,failed,2,2020-09-22T17:26:01Z,2020-09-24T07:05:11Z,Tommy,1,9,This player was claimed by another owner.,sleeper
+2020-cdf94cf47a,waiver,complete,8,2020-10-29T09:07:11Z,2020-11-01T07:05:12Z,Rosen,0,1,,sleeper
+2020-ce2cf14385,waiver,complete,11,2020-11-24T09:20:11Z,2020-11-26T08:06:11Z,O'Keefe,16,0,,sleeper
+2020-ce68e613c8,free agent,complete,11,2020-11-19T08:24:40Z,2020-11-19T08:24:40Z,O'Keefe,,,,sleeper
+2020-cea66f7a77,free agent,complete,3,2020-09-24T07:15:57Z,2020-09-24T07:15:57Z,Aaron,,,,sleeper
+2020-cec4197b2b,free agent,complete,10,2020-11-15T13:53:35Z,2020-11-15T13:53:35Z,Tommy,,,,sleeper
+2020-cf3b16a1a7,waiver,complete,9,2020-11-10T18:33:41Z,2020-11-12T08:05:08Z,Tommy,7,1,,sleeper
+2020-cf8fcb136b,free agent,complete,10,2020-11-12T20:35:25Z,2020-11-12T20:35:25Z,O'Keefe,,,,sleeper
+2020-d0f01f4779,free agent,complete,5,2020-10-08T13:44:29Z,2020-10-08T13:44:29Z,Ben,,,,sleeper
+2020-d152957305,free agent,complete,9,2020-11-08T09:55:47Z,2020-11-08T09:55:47Z,Aaron,,,,sleeper
+2020-d25f6e0360,free agent,complete,12,2020-11-26T08:13:06Z,2020-11-26T08:13:06Z,Tommy,,,,sleeper
+2020-d2df8d3502,waiver,complete,10,2020-11-18T14:03:43Z,2020-11-19T08:05:45Z,Phil,0,13,,sleeper
+2020-d325e6a83a,waiver,complete,1,2020-09-16T13:37:24Z,2020-09-17T07:05:47Z,Miguel,36,0,,sleeper
+2020-d3980c7c62,waiver,complete,6,2020-10-15T07:11:52Z,2020-10-18T07:05:59Z,Tommy,8,0,,sleeper
+2020-d3e1e389a5,free agent,complete,7,2020-10-28T15:40:20Z,2020-10-28T15:40:20Z,Rosen,,,,sleeper
+2020-d423f82d2d,free agent,complete,11,2020-11-19T08:23:24Z,2020-11-19T08:23:24Z,O'Keefe,,,,sleeper
+2020-d46359ddc9,waiver,complete,1,2020-09-11T20:34:37Z,2020-09-13T07:05:50Z,Rosen,0,0,,sleeper
+2020-d4828a48ee,waiver,complete,8,2020-11-03T08:38:08Z,2020-11-05T08:05:29Z,Aaron,5,4,,sleeper
+2020-d4a5c80144,free agent,complete,10,2020-11-15T11:38:32Z,2020-11-15T11:38:32Z,Phil,,,,sleeper
+2020-d4eccc784b,waiver,failed,11,2020-11-25T13:07:35Z,2020-11-26T08:06:11Z,O'Keefe,1,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-d5bde52422,free agent,complete,10,2020-11-18T20:08:03Z,2020-11-18T20:08:03Z,Spreadsheet,,,,sleeper
+2020-d630f08449,waiver,complete,6,2020-10-17T17:17:26Z,2020-10-18T07:05:59Z,Ben,0,6,,sleeper
+2020-d63c65e521,waiver,complete,3,2020-09-30T12:10:24Z,2020-10-01T07:05:58Z,Fiely,3,4,,sleeper
+2020-d71ba1fec0,free agent,complete,9,2020-11-05T08:10:30Z,2020-11-05T08:10:30Z,O'Keefe,,,,sleeper
+2020-d7aaffd2fe,waiver,complete,12,2020-11-26T19:18:50Z,2020-11-29T08:05:50Z,Tommy,2,1,,sleeper
+2020-d8417f892d,waiver,complete,3,2020-09-24T08:31:57Z,2020-09-27T07:05:06Z,Ben,0,0,,sleeper
+2020-d8baaa07b8,waiver,complete,3,2020-09-29T10:43:40Z,2020-10-01T07:05:58Z,Tommy,3,5,,sleeper
+2020-da5e70c364,free agent,complete,13,2020-12-03T18:40:14Z,2020-12-03T18:40:14Z,Phil,,,,sleeper
+2020-daaf7e80fd,free agent,complete,9,2020-11-05T22:52:35Z,2020-11-05T22:52:35Z,Fiely,,,,sleeper
+2020-db0f8e0f15,waiver,failed,1,2020-09-16T08:44:32Z,2020-09-17T07:05:47Z,Phil,8,7,This player was claimed by another owner.,sleeper
+2020-db170ffa0e,free agent,complete,3,2020-09-24T23:42:43Z,2020-09-24T23:42:43Z,Fiely,,,,sleeper
+2020-dbb6df9ce5,free agent,complete,10,2020-11-12T14:19:50Z,2020-11-12T14:19:50Z,Ben,,,,sleeper
+2020-dc30489e48,waiver,complete,17,2021-01-01T14:33:36Z,2021-01-03T16:49:10Z,Fiely,0,1,,sleeper
+2020-dc9390ede9,waiver,complete,7,2020-10-27T14:26:06Z,2020-10-29T07:05:30Z,O'Keefe,5,0,,sleeper
+2020-dd801bf1a9,waiver,failed,7,2020-10-27T15:33:13Z,2020-10-29T07:05:30Z,Phil,0,12,This player was claimed by another owner.,sleeper
+2020-ddd6302c02,free agent,complete,2,2020-09-21T20:50:39Z,2020-09-21T20:50:39Z,Aaron,,,,sleeper
+2020-dde8ac7523,free agent,complete,6,2020-10-16T21:59:06Z,2020-10-16T21:59:06Z,Spreadsheet,,,,sleeper
+2020-ddeb7c8cf8,waiver,failed,12,2020-11-28T16:22:14Z,2020-11-29T08:05:50Z,Tommy,0,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-de4dd6936d,waiver,failed,1,2020-09-16T13:37:07Z,2020-09-17T07:05:47Z,Fiely,3,14,This player was claimed by another owner.,sleeper
+2020-de769aa552,waiver,failed,16,2020-12-29T23:32:29Z,2020-12-31T08:04:39Z,Rosen,0,2,This player was claimed by another owner.,sleeper
+2020-e002b897a3,waiver,complete,3,2020-09-29T20:36:21Z,2020-10-01T07:05:58Z,Fiely,2,8,,sleeper
+2020-e05781d21e,waiver,complete,10,2020-11-18T23:04:13Z,2020-11-19T08:05:45Z,Miguel,4,6,,sleeper
+2020-e0fc73da5d,free agent,complete,17,2021-01-03T18:25:29Z,2021-01-03T18:25:29Z,Miguel,,,,sleeper
+2020-e1257539ef,free agent,complete,9,2020-11-05T08:50:17Z,2020-11-05T08:50:17Z,Ben,,,,sleeper
+2020-e1c88e1895,waiver,failed,9,2020-11-10T16:21:50Z,2020-11-12T08:05:08Z,Tommy,0,12,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2020-e1f7130e7e,free agent,complete,7,2020-10-25T12:27:40Z,2020-10-25T12:27:40Z,Aaron,,,,sleeper
+2020-e30708a23e,waiver,complete,7,2020-10-27T09:08:00Z,2020-10-29T07:05:30Z,Rosen,0,7,,sleeper
+2020-e347a89080,free agent,complete,2,2020-09-17T10:20:41Z,2020-09-17T10:20:41Z,Phil,,,,sleeper
+2020-e44d499265,waiver,complete,13,2020-12-03T20:56:59Z,2020-12-06T08:06:02Z,George,11,0,,sleeper
+2020-e493b2ec69,waiver,complete,8,2020-11-03T09:35:24Z,2020-11-05T08:05:29Z,Tommy,0,7,,sleeper
+2020-e503923c37,free agent,complete,10,2020-11-17T07:42:43Z,2020-11-17T07:42:43Z,Aaron,,,,sleeper
+2020-e5a5701457,waiver,failed,5,2020-10-13T07:32:31Z,2020-10-15T07:05:29Z,Tommy,5,7,This player was claimed by another owner.,sleeper
+2020-e5b254c8cc,free agent,complete,10,2020-11-17T08:03:44Z,2020-11-17T08:03:44Z,O'Keefe,,,,sleeper
+2020-e6446ca98d,free agent,complete,15,2020-12-22T19:11:49Z,2020-12-22T19:11:49Z,O'Keefe,,,,sleeper
+2020-e79da6f576,free agent,complete,13,2020-12-03T08:48:29Z,2020-12-03T08:48:29Z,Miguel,,,,sleeper
+2020-e7b667c59e,waiver,complete,1,2020-09-15T09:22:16Z,2020-09-17T07:05:47Z,Phil,6,8,,sleeper
+2020-e853f61e7f,free agent,complete,17,2020-12-31T11:12:35Z,2020-12-31T11:12:35Z,O'Keefe,,,,sleeper
+2020-e986ea37f3,free agent,complete,2,2020-09-17T07:11:45Z,2020-09-17T07:11:45Z,Rosen,,,,sleeper
+2020-eac03538f1,free agent,complete,4,2020-10-07T08:37:15Z,2020-10-07T08:37:15Z,Ben,,,,sleeper
+2020-eaff3f70ed,free agent,complete,10,2020-11-12T08:09:01Z,2020-11-12T08:09:01Z,Aaron,,,,sleeper
+2020-eb4e295b1a,trade,complete,7,2020-10-28T15:11:09Z,2020-10-28T22:14:32Z,Fiely,,,,sleeper
+2020-ec23897f9d,free agent,complete,11,2020-11-19T10:28:09Z,2020-11-19T10:28:09Z,Fiely,,,,sleeper
+2020-ec50636601,waiver,complete,14,2020-12-15T15:42:56Z,2020-12-17T08:05:39Z,Miguel,0,11,,sleeper
+2020-ecf9519dc9,free agent,complete,12,2020-11-29T09:25:44Z,2020-11-29T09:25:44Z,Phil,,,,sleeper
+2020-ed0f49b585,free agent,complete,12,2020-11-26T09:13:41Z,2020-11-26T09:13:41Z,O'Keefe,,,,sleeper
+2020-ed960bf88c,free agent,complete,8,2020-10-29T16:46:25Z,2020-10-29T16:46:25Z,Spreadsheet,,,,sleeper
+2020-ee51e0bc54,waiver,complete,11,2020-11-25T20:49:22Z,2020-11-26T08:06:11Z,Tommy,2,3,,sleeper
+2020-ee5acfb3fb,waiver,complete,5,2020-10-13T18:55:29Z,2020-10-15T07:05:29Z,Aaron,0,9,,sleeper
+2020-eedfaea82c,waiver,complete,3,2020-09-29T19:09:39Z,2020-10-01T07:05:58Z,Aaron,25,1,,sleeper
+2020-ef2ac53b11,waiver,complete,15,2020-12-19T11:41:56Z,2020-12-20T08:05:56Z,Ben,21,0,,sleeper
+2020-ef90b96cf9,waiver,failed,13,2020-12-08T17:07:57Z,2020-12-10T08:05:32Z,Tommy,0,10,This player was claimed by another owner.,sleeper
+2020-efb8d487ba,free agent,complete,7,2020-10-22T09:38:03Z,2020-10-22T09:38:03Z,O'Keefe,,,,sleeper
+2020-f07e82adaf,free agent,complete,10,2020-11-17T11:20:17Z,2020-11-17T11:20:17Z,Ben,,,,sleeper
+2020-f1324bd88e,waiver,complete,7,2020-10-25T17:45:43Z,2020-10-29T07:05:30Z,Aaron,5,1,,sleeper
+2020-f132949150,free agent,complete,4,2020-10-07T11:16:06Z,2020-10-07T11:16:06Z,Fiely,,,,sleeper
+2020-f2d1a27e99,waiver,complete,7,2020-10-27T15:33:22Z,2020-10-29T07:05:30Z,Phil,0,13,,sleeper
+2020-f30e340dc4,waiver,failed,9,2020-11-09T11:17:12Z,2020-11-12T08:05:08Z,Rosen,0,17,This player was claimed by another owner.,sleeper
+2020-f395b2594b,waiver,complete,10,2020-11-15T21:21:14Z,2020-11-19T08:05:45Z,Fiely,5,5,,sleeper
+2020-f3d9ea96a8,free agent,complete,14,2020-12-15T15:41:01Z,2020-12-15T15:41:01Z,Miguel,,,,sleeper
+2020-f3daef99cd,waiver,failed,4,2020-10-03T22:45:20Z,2020-10-04T07:05:32Z,Rosen,0,8,This player was claimed by another owner.,sleeper
+2020-f3eacecef1,free agent,complete,4,2020-10-01T15:05:46Z,2020-10-01T15:05:46Z,Ben,,,,sleeper
+2020-f527b1f8be,waiver,complete,14,2020-12-16T12:07:23Z,2020-12-17T08:05:39Z,Aaron,7,1,,sleeper
+2020-f528b41c2b,free agent,complete,13,2020-12-03T10:54:27Z,2020-12-03T10:54:27Z,Ben,,,,sleeper
+2020-f57fad1c20,waiver,complete,8,2020-11-04T12:11:38Z,2020-11-05T08:05:29Z,George,5,5,,sleeper
+2020-f647f2d083,waiver,complete,10,2020-11-17T22:30:05Z,2020-11-19T08:05:45Z,George,11,2,,sleeper
+2020-f78a563947,free agent,complete,16,2020-12-24T21:23:27Z,2020-12-24T21:23:27Z,George,,,,sleeper
+2020-f7f914a2b3,free agent,complete,8,2020-11-01T16:07:26Z,2020-11-01T16:07:26Z,Tommy,,,,sleeper
+2020-f900384366,waiver,complete,15,2020-12-19T14:22:25Z,2020-12-20T08:05:56Z,Spreadsheet,5,1,,sleeper
+2020-f92ad4aaf1,waiver,failed,1,2020-09-16T09:42:42Z,2020-09-17T07:05:47Z,Tommy,2,19,This player was claimed by another owner.,sleeper
+2020-f9422d9143,waiver,complete,14,2020-12-15T16:23:34Z,2020-12-17T08:05:39Z,Miguel,0,14,,sleeper
+2020-f99e3c2818,waiver,complete,1,2020-09-15T09:22:47Z,2020-09-17T07:05:47Z,Tommy,4,13,,sleeper
+2020-fa42554506,waiver,complete,2,2020-09-18T18:25:23Z,2020-09-20T07:05:03Z,Fiely,0,1,,sleeper
+2020-fa4555dc07,waiver,complete,1,2020-09-15T12:51:07Z,2020-09-17T07:05:47Z,Spreadsheet,35,1,,sleeper
+2020-fa7aa2c4c1,free agent,complete,4,2020-10-01T14:59:57Z,2020-10-01T14:59:57Z,Ben,,,,sleeper
+2020-fa9388ace3,waiver,complete,3,2020-09-28T13:51:31Z,2020-10-01T07:05:58Z,Phil,35,0,,sleeper
+2020-fb7f9b8e66,free agent,complete,14,2020-12-13T11:27:13Z,2020-12-13T11:27:13Z,Miguel,,,,sleeper
+2020-fbb7c78f76,waiver,complete,16,2020-12-27T07:49:45Z,2020-12-27T08:06:01Z,George,0,4,,sleeper
+2020-fd241ed219,free agent,complete,13,2020-12-05T21:04:56Z,2020-12-05T21:04:56Z,Tommy,,,,sleeper
+2020-fdc0366098,free agent,complete,6,2020-10-15T07:10:07Z,2020-10-15T07:10:07Z,Ben,,,,sleeper
+2020-fdf5b37233,waiver,complete,13,2020-12-09T17:31:02Z,2020-12-10T08:05:32Z,George,11,0,,sleeper
+2020-fe3a8ed83f,waiver,complete,12,2020-12-02T06:55:13Z,2020-12-03T08:05:44Z,George,5,1,,sleeper
+2020-fe4955fe10,waiver,complete,13,2020-12-09T22:33:39Z,2020-12-10T08:05:32Z,Miguel,0,9,,sleeper
+2020-fe61e2f3a0,free agent,complete,3,2020-09-24T08:13:28Z,2020-09-24T08:13:28Z,Tommy,,,,sleeper
+2020-ff62e31742,waiver,complete,6,2020-10-15T09:04:22Z,2020-10-18T07:05:59Z,George,7,1,,sleeper

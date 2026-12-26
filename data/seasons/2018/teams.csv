@@ -1,0 +1,9 @@
+manager,rank,wins,losses,ties,points_for,points_against,sleeper_points_for,sleeper_points_against,max_points,waiver_position,budget_used,src
+Aaron,6,4,10,0,1877.56,2055.42,1879.56,2052.48,2169.1,2,20,sleeper
+Abs,7,4,10,0,1682.32,1940.92,1685.38,1941.32,1997.22,3,25,sleeper
+George,2,10,4,0,2138.12,1944.18,2141.52,1946.48,2436.46,6,97,sleeper
+Miguel,3,9,5,0,2026.72,1875.3,2031.72,1878.3,2283.76,8,100,sleeper
+O'Keefe,4,9,5,0,1869.56,1902.4,1875.76,1899.4,2151.72,5,37,sleeper
+Phil,8,3,11,0,1746.66,2041.16,1747.96,2042.16,2035.64,1,48,sleeper
+Rosen,1,10,4,0,2383.4,1905.86,2382.4,1916.82,2670.02,4,95,sleeper
+Taco,5,7,7,0,1831.98,1891.08,1832.94,1900.28,2095.62,7,90,sleeper

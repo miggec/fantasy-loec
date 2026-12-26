@@ -1,0 +1,13 @@
+season,platform,status,teams,regular_weeks,playoff_start,playoff_teams,last_week,toilet_rule,src
+2015,ESPN,final,6,13,,4,,,member
+2016,ESPN,final,8,14,,4,,,member
+2017,ESPN,final,8,14,,4,,,member
+2018,Sleeper,final,8,14,15,4,16,losers go through,sleeper
+2019,Sleeper,final,8,14,15,4,16,losers go through,sleeper
+2020,Sleeper,final,10,14,15,4,17,losers go through,sleeper
+2021,Sleeper,final,10,15,16,4,17,winners go through,sleeper
+2022,Sleeper,final,10,15,16,4,17,winners go through,sleeper
+2023,Sleeper,final,10,15,16,4,17,winners go through,sleeper
+2024,Sleeper,final,10,15,16,4,17,winners go through,sleeper
+2025,Sleeper,final,10,15,16,4,17,winners go through,sleeper
+2026,Sleeper,live,10,15,16,4,17,winners go through,sleeper

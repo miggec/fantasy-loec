@@ -1,0 +1,12 @@
+source,kind,description
+commissioner,recorded,A score the commissioner typed into Sleeper in place of the one it worked out.
+draft-board-2015,recorded,The spreadsheet used to run the 2015 draft.
+fixtures-2017,reconstructed,"Who played whom in 2017, worked out from the scores and the win marks in the spreadsheet, on the basis that the second half of the season mirrored the first. A member confirmed one of the fixtures, Miguel v Taco in week 2. Every fixture agrees with the win marks."
+hall-of-fame,recorded,The hall of fame on the league’s old website.
+member,told,Told to us by a member of the league.
+nfl-history,recorded,Well-known NFL history that Sleeper’s figures do not hold.
+sheet-2015,recorded,The 2015 page of the spreadsheet the league kept in its ESPN years.
+sheet-2016,recorded,The 2016 page of the same spreadsheet.
+sheet-2017,recorded,The 2017 page of the same spreadsheet.
+sleeper,recorded,"The league on Sleeper, read through its public API."
+sleeper-nfl,recorded,"NFL schedules, statistics, projections and players on Sleeper, read through its public API."

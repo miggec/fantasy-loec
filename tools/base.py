@@ -1,10 +1,13 @@
 """Shared pieces for the redraft bills. Run build.py to write ../*.html"""
-import json,os,html,hashlib
-HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=json.load(open(os.path.join(HERE,'data.json')))
-CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']
+import json,os,sys,html,hashlib
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
+import league
+HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=league.legacy()
+CHN={y:league.champion(y) for y in league.YEARS if league.champion(y)}; TOILET={y:league.toilet(y) for y in league.YEARS if league.toilet(y)}; NOW=league.YEARS[-1]; LIVE=league.is_live(NOW)
+CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']; assert set(CUR)==set(league.CURRENT),'the managers in base.py are not the current ones in the database'
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
-MAIN=[('index.html','Home','#f7a9b8'),('semis.html','This week','#f9d648'),('seasons.html','Historical record','#a8cfe8'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
+MAIN=[('index.html','Home','#f7a9b8'),('semis.html','This week','#f9d648'),('seasons.html','Historical summary','#a8cfe8'),('data.html','Historical data','#cfe0a4'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
 LORE=[('cast.html','The cast','#f7b56c'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
 PAGES=MAIN+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
@@ -16,7 +19,7 @@ def med(o,mood='',cap=None,s=None):
 def tip(t,about='More about this'):
     """A ? button that shows an explanation. How a figure is worked out goes in one of these, never in a paragraph."""
     e=html.escape(t); return f'<button type="button" class="tip" data-tip="{e}" aria-label="{html.escape(about)}. {e}">?</button>'
-SRC='Results run to week 15 of 2026, plus the Thursday game on Christmas Eve. ESPN deleted the first three seasons, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures are worked out from the results, and the first three champions come from the league’s old hall of fame. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.'
+SRC=f'Results run to week {league.finished(NOW)} of {NOW}. ESPN deleted the first three seasons, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures are worked out from the results, and the first three champions come from the league’s old hall of fame. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.'
 TIPJS='''<div id="tip" role="tooltip" hidden></div><script>(()=>{const T=document.getElementById('tip');let on=null,pin=false;
 const hide=()=>{T.hidden=true;on=null;pin=false},show=b=>{on=b;T.textContent=b.dataset.tip;T.hidden=false;const r=b.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight,W=document.documentElement.clientWidth;T.style.left=Math.max(8,Math.min(W-w-8,r.left+r.width/2-w/2))+'px';T.style.top=(r.bottom+h+12>innerHeight&&r.top>h+12?r.top-h-8:r.bottom+8)+'px'};
 document.querySelectorAll('.tip').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b)});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)hide()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',hide);b.addEventListener('click',e=>{e.stopPropagation();if(on===b&&pin)hide();else{show(b);pin=true}})});
@@ -36,7 +39,7 @@ def page(f,title,desc,body,js=''):
     lore=f in [p for p,_,_ in LORE]
     links=lambda L:''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " class=on" if lore and p=="lore.html" else ""}>{n}</a>' for p,n,c in L)
     nav=f'<nav aria-label="Pages">{links(MAIN)}</nav>'+(f'<nav class="sub" aria-label="League lore">{links(LORE)}</nav>' if lore or f=='lore.html' else '')
-    red={'semis.html':'#a50f1b','trades.html':'#8f0d18','seasons.html':'#8f0d18','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
+    red={'semis.html':'#a50f1b','trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
     h=f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>

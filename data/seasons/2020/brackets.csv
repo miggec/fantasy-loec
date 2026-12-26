@@ -1,0 +1,12 @@
+bracket,match,round,place,a,b,advances,other,a_from,b_from,src
+playoffs,1,1,,Ben,Miguel,Ben,Miguel,,,sleeper
+playoffs,2,1,,George,Aaron,George,Aaron,,,sleeper
+playoffs,3,2,1,Ben,George,Ben,George,through from 1,through from 2,sleeper
+playoffs,4,2,3,Miguel,Aaron,Miguel,Aaron,out of 1,out of 2,sleeper
+toilet bowl,1,1,,Fiely,Phil,Fiely,Phil,,,sleeper
+toilet bowl,2,1,,Tommy,Rosen,Rosen,Tommy,,,sleeper
+toilet bowl,3,2,,Spreadsheet,Fiely,Spreadsheet,Fiely,,through from 1,sleeper
+toilet bowl,4,2,,O'Keefe,Rosen,Rosen,O'Keefe,,through from 2,sleeper
+toilet bowl,5,2,5,Phil,Tommy,Phil,Tommy,out of 1,out of 2,sleeper
+toilet bowl,6,3,1,Spreadsheet,Rosen,,,through from 3,through from 4,sleeper
+toilet bowl,7,3,3,Fiely,O'Keefe,,,out of 3,out of 4,sleeper

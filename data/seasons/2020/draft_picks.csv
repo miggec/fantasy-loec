@@ -1,0 +1,171 @@
+round,slot,pick,manager,player,player_name,keeper,src
+1,1,1,O'Keefe,4034,Christian McCaffrey,no,sleeper
+1,2,2,Miguel,4035,Alvin Kamara,no,sleeper
+1,3,3,Rosen,4866,Saquon Barkley,yes,sleeper
+1,4,4,George,4029,Dalvin Cook,no,sleeper
+1,5,5,Aaron,4046,Patrick Mahomes,no,sleeper
+1,6,6,Phil,3164,Ezekiel Elliott,no,sleeper
+1,7,7,Ben,3199,Michael Thomas,no,sleeper
+1,8,8,Fiely,947,Julio Jones,no,sleeper
+1,9,9,Tommy,3198,Derrick Henry,no,sleeper
+1,10,10,Spreadsheet,1234,Russell Wilson,no,sleeper
+2,1,20,O'Keefe,956,Mark Ingram II,no,sleeper
+2,2,19,Miguel,6820,Clyde Edwards-Helaire,no,sleeper
+2,3,18,Rosen,3321,Tyreek Hill,no,sleeper
+2,4,17,George,2133,Davante Adams,no,sleeper
+2,5,16,Aaron,4199,Aaron Jones,no,sleeper
+2,6,15,Phil,4663,Austin Ekeler,no,sleeper
+2,7,14,Ben,4018,Joe Mixon,no,sleeper
+2,8,13,Fiely,4017,Deshaun Watson,no,sleeper
+2,9,12,Tommy,5849,Kyler Murray,no,sleeper
+2,10,11,Spreadsheet,3294,Dak Prescott,no,sleeper
+3,1,21,O'Keefe,289,Drew Brees,no,sleeper
+3,2,22,Miguel,4984,Josh Allen,no,sleeper
+3,3,23,Rosen,6151,Miles Sanders,no,sleeper
+3,4,24,George,1426,DeAndre Hopkins,no,sleeper
+3,5,25,Aaron,3242,Kenyan Drake,no,sleeper
+3,6,26,Phil,4037,Chris Godwin,no,sleeper
+3,7,27,Ben,1466,Travis Kelce,no,sleeper
+3,8,28,Fiely,4217,George Kittle,no,sleeper
+3,9,29,Tommy,2216,Mike Evans,no,sleeper
+3,10,30,Spreadsheet,3969,Leonard Fournette,no,sleeper
+4,1,40,O'Keefe,4039,Cooper Kupp,no,sleeper
+4,2,39,Miguel,421,Matthew Stafford,no,sleeper
+4,3,38,Rosen,24,Matt Ryan,no,sleeper
+4,4,37,George,4988,Nick Chubb,no,sleeper
+4,5,36,Aaron,3161,Carson Wentz,no,sleeper
+4,6,35,Phil,2078,Odell Beckham Jr.,no,sleeper
+4,7,34,Ben,4273,Chris Carson,no,sleeper
+4,8,33,Fiely,167,Tom Brady,no,sleeper
+4,9,32,Tommy,96,Aaron Rodgers,no,sleeper
+4,10,31,Spreadsheet,4131,Kenny Golladay,no,sleeper
+5,1,41,O'Keefe,1689,Adam Thielen,no,sleeper
+5,2,42,Miguel,5850,Josh Jacobs,yes,sleeper
+5,3,43,Rosen,2309,Amari Cooper,no,sleeper
+5,4,44,George,5870,Daniel Jones,no,sleeper
+5,5,45,Aaron,5846,DK Metcalf,no,sleeper
+5,6,46,Phil,4881,Lamar Jackson,no,sleeper
+5,7,47,Ben,2320,Melvin Gordon III,no,sleeper
+5,8,48,Fiely,6813,Jonathan Taylor,no,sleeper
+5,9,49,Tommy,4040,JuJu Smith-Schuster,no,sleeper
+5,10,50,Spreadsheet,1992,Allen Robinson II,no,sleeper
+6,1,60,O'Keefe,5012,Mark Andrews,no,sleeper
+6,2,59,Miguel,4983,D.J. Moore,no,sleeper
+6,3,58,Rosen,6770,Joe Burrow,no,sleeper
+6,4,57,George,1166,Kirk Cousins,no,sleeper
+6,5,56,Aaron,1339,Zach Ertz,no,sleeper
+6,6,55,Phil,4137,James Conner,no,sleeper
+6,7,54,Ben,4981,Calvin Ridley,no,sleeper
+6,8,53,Fiely,2315,Todd Gurley II,no,sleeper
+6,9,52,Tommy,2391,David Johnson,no,sleeper
+6,10,51,Spreadsheet,1408,Le'Veon Bell,no,sleeper
+7,1,61,O'Keefe,3163,Jared Goff,no,sleeper
+7,2,62,Miguel,2374,Tyler Lockett,no,sleeper
+7,3,63,Rosen,2505,Darren Waller,no,sleeper
+7,4,64,George,6130,Devin Singletary,no,sleeper
+7,5,65,Aaron,1352,Robert Woods,no,sleeper
+7,6,66,Phil,1110,T.Y. Hilton,no,sleeper
+7,7,67,Ben,4892,Baker Mayfield,no,sleeper
+7,8,68,Fiely,5859,A.J. Brown,no,sleeper
+7,9,69,Tommy,1479,Keenan Allen,no,sleeper
+7,10,70,Spreadsheet,4951,DJ Chark Jr.,no,sleeper
+8,1,80,O'Keefe,5892,David Montgomery,no,sleeper
+8,2,79,Miguel,2319,DeVante Parker,no,sleeper
+8,3,78,Rosen,4152,Marlon Mack,no,sleeper
+8,4,77,George,1837,Jimmy Garoppolo,no,sleeper
+8,5,76,Aaron,2749,Raheem Mostert,no,sleeper
+8,6,75,Phil,830,A.J. Green,no,sleeper
+8,7,74,Ben,2449,Stefon Diggs,no,sleeper
+8,8,73,Fiely,5927,Terry McLaurin,no,sleeper
+8,9,72,Tommy,4066,Evan Engram,no,sleeper
+8,10,71,Spreadsheet,5045,Courtland Sutton,no,sleeper
+9,1,81,O'Keefe,2197,Brandin Cooks,no,sleeper
+9,2,82,Miguel,138,Ben Roethlisberger,no,sleeper
+9,3,83,Rosen,3225,Tyler Boyd,no,sleeper
+9,4,84,George,5052,Ronald Jones II,no,sleeper
+9,5,85,Aaron,4973,Hayden Hurst,no,sleeper
+9,6,86,Phil,4098,Kareem Hunt,no,sleeper
+9,7,87,Ben,5068,Kerryon Johnson,no,sleeper
+9,8,88,Fiely,4227,Harrison Butker,no,sleeper
+9,9,89,Tommy,1825,Jarvis Landry,no,sleeper
+9,10,90,Spreadsheet,6806,J.K. Dobbins,no,sleeper
+10,1,100,O'Keefe,5170,Phillip Lindsay,no,sleeper
+10,2,99,Miguel,515,Rob Gronkowski,no,sleeper
+10,3,98,Rosen,6786,CeeDee Lamb,no,sleeper
+10,4,97,George,6801,Tee Higgins,no,sleeper
+10,5,96,Aaron,1848,James White,no,sleeper
+10,6,95,Phil,3157,Will Fuller V,no,sleeper
+10,7,94,Ben,331,Philip Rivers,no,sleeper
+10,8,93,Fiely,5848,Marquise Brown,no,sleeper
+10,9,92,Tommy,4455,Matt Breida,no,sleeper
+10,10,91,Spreadsheet,5038,Michael Gallup,no,sleeper
+11,1,101,O'Keefe,1264,Justin Tucker,no,sleeper
+11,2,102,Miguel,4993,Mike Gesicki,no,sleeper
+11,3,103,Rosen,954,Cam Newton,no,sleeper
+11,4,104,George,3214,Hunter Henry,no,sleeper
+11,5,105,Aaron,2410,Jamison Crowder,no,sleeper
+11,6,106,Phil,1049,Ryan Tannehill,no,sleeper
+11,7,107,Ben,5854,Drew Lock,no,sleeper
+11,8,108,Fiely,6011,Gardner Minshew II,no,sleeper
+11,9,109,Tommy,344,Julian Edelman,no,sleeper
+11,10,110,Spreadsheet,3202,Austin Hooper,no,sleeper
+12,1,120,O'Keefe,2238,John Brown,no,sleeper
+12,2,119,Miguel,1067,Marvin Jones Jr.,no,sleeper
+12,3,118,Rosen,6814,Laviska Shenault Jr.,no,sleeper
+12,4,117,George,4962,Sony Michel,no,sleeper
+12,5,116,Aaron,SF,San Francisco 49ers,no,sleeper
+12,6,115,Phil,2028,Derek Carr,no,sleeper
+12,7,114,Ben,6819,Michael Pittman Jr.,no,sleeper
+12,8,113,Fiely,PIT,Pittsburgh Steelers,no,sleeper
+12,9,112,Tommy,6938,Cam Akers,no,sleeper
+12,10,111,Spreadsheet,5872,Deebo Samuel,no,sleeper
+13,1,121,O'Keefe,BAL,Baltimore Ravens,no,sleeper
+13,2,122,Miguel,1476,Latavius Murray,no,sleeper
+13,3,123,Rosen,NE,New England Patriots,no,sleeper
+13,4,124,George,BUF,Buffalo Bills,no,sleeper
+13,5,125,Aaron,642,Golden Tate,no,sleeper
+13,6,126,Phil,4943,Sam Darnold,no,sleeper
+13,7,127,Ben,6870,Bryan Edwards,no,sleeper
+13,8,128,Fiely,2378,Tevin Coleman,no,sleeper
+13,9,129,Tommy,DAL,Dallas Cowboys,no,sleeper
+13,10,130,Spreadsheet,5844,T.J. Hockenson,no,sleeper
+14,1,140,O'Keefe,827,Tyrod Taylor,no,sleeper
+14,2,139,Miguel,4157,Tarik Cohen,no,sleeper
+14,3,138,Rosen,6790,D'Andre Swift,no,sleeper
+14,4,137,George,3678,Wil Lutz,no,sleeper
+14,5,136,Aaron,49,Robbie Gould,no,sleeper
+14,6,135,Phil,5857,Noah Fant,no,sleeper
+14,7,134,Ben,2152,Teddy Bridgewater,no,sleeper
+14,8,133,Fiely,6789,Henry Ruggs III,no,sleeper
+14,9,132,Tommy,1266,Greg Zuerlein,no,sleeper
+14,10,131,Spreadsheet,3306,Jordan Howard,no,sleeper
+15,1,141,O'Keefe,58,Greg Olsen,no,sleeper
+15,2,142,Miguel,3200,Sterling Shepard,no,sleeper
+15,3,143,Rosen,6768,Tua Tagovailoa,no,sleeper
+15,4,144,George,5987,Alexander Mattison,no,sleeper
+15,5,145,Aaron,CHI,Chicago Bears,no,sleeper
+15,6,146,Phil,PHI,Philadelphia Eagles,no,sleeper
+15,7,147,Ben,5917,Mecole Hardman,no,sleeper
+15,8,148,Fiely,6798,Jalen Reagor,no,sleeper
+15,9,149,Tommy,6797,Justin Herbert,no,sleeper
+15,10,150,Spreadsheet,6945,Antonio Gibson,no,sleeper
+16,1,160,O'Keefe,676,LeSean McCoy,no,sleeper
+16,2,159,Miguel,4985,Rashaad Penny,no,sleeper
+16,3,158,Rosen,17,Matt Prater,no,sleeper
+16,4,157,George,5878,N'Keal Harry,no,sleeper
+16,5,156,Aaron,184,Adrian Peterson,no,sleeper
+16,6,155,Phil,4233,Zane Gonzalez,no,sleeper
+16,7,154,Ben,4666,Younghoe Koo,no,sleeper
+16,8,153,Fiely,6845,Zack Moss,no,sleeper
+16,9,152,Tommy,538,Emmanuel Sanders,no,sleeper
+16,10,151,Spreadsheet,DEN,Denver Broncos,no,sleeper
+17,1,161,O'Keefe,1071,Mohamed Sanu Sr.,no,sleeper
+17,2,162,Miguel,KC,Kansas City Chiefs,no,sleeper
+17,3,163,Rosen,4144,Jonnu Smith,no,sleeper
+17,4,164,George,2306,Jameis Winston,no,sleeper
+17,5,165,Aaron,3271,Tyler Higbee,no,sleeper
+17,6,166,Phil,2161,Jerick McKinnon,no,sleeper
+17,7,167,Ben,LAR,Los Angeles Rams,no,sleeper
+17,8,168,Fiely,4950,Christian Kirk,no,sleeper
+17,9,169,Tommy,6783,Jerry Jeudy,no,sleeper
+17,10,170,Spreadsheet,59,Mason Crosby,no,sleeper

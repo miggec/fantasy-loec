@@ -1,6 +1,6 @@
 # The League of Extraordinary C——s
 
-The history of our redraft league, 2015 to 2026, as twelve music-hall playbills. The home page links to This week, Historical record and Rules, and everything else is under League lore (`MAIN` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
+The history of our redraft league, 2015 to 2026, as thirteen music-hall playbills. The home page links to This week, Historical summary, Historical data and Rules, and everything else is under League lore (`MAIN` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
 
 The `.html` files are generated, so change `tools/` instead and run `python3 tools/build.py`.
 
@@ -9,7 +9,12 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 | `tools/p_*.py` | The text of each page |
 | `tools/p_rules.py` | The Cuntstitution (league rules). Record every amendment in `LOG` |
 | `tools/base.py`, `bill.css` | Shared pieces and styles |
-| `tools/data.json` | Results, trades and keepers from Sleeper, up to week 15 of 2026, plus the ESPN years: tables for 2015 to 2017, weekly scoring ranks for 2015 and 2016, 2017 scores (with fixtures worked out from the results) and the 2015 draft |
+| `data/` | The database: every score, line-up, pick and move on record. See [`data/README.md`](data/README.md) |
+| `tools/summary.py` | The words of the Historical summary, each sentence tested against the database |
+| `tools/db/` | Reads Sleeper, checks and locks the database, and answers questions about it |
+| `explore.js`, `explore.css`, `lib/` | The Historical data page. `lib/` is [sql.js](https://github.com/sql-js/sql.js) 1.13.0 (MIT licence) |
+| `tools/refresh.sh` | The daily job. `.github/workflows/refresh.yml` runs it on GitHub |
+| `.github/workflows/publish.yml` | Checks everything, then publishes the site |
 | `tools/cast.js`, `tools/toon/` | The drawings. `node tools/render.js all <folder>` writes the portraits |
 | `tools/scenes.js` | The wide scenes: `node tools/scenes.js <folder>` |
 | `tools/share.js` | The chat previews |

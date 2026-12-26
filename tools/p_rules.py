@@ -14,7 +14,7 @@ def was(*L): return '<blockquote><b>Was</b>'+P(*L)+'</blockquote>'
 def tb(t,rows): return f'<div><h3>{t}</h3>'+table(['',''],rows,num=(1,)).replace('<thead><tr><th></th><th class=n></th></tr></thead>','')+'</div>'
 S=[('League composition',
  bl(['The League of Extraordinary Cunts (“LEC”) is a 10 team fantasy NFL league. 10 people (“managers”) each manage a team of players. 2 of these managers bear the responsibility of “commissioner”.','The regular season will take place from Week 1 through Week 15 of the National Football League’s regular season.','Schedules will be set at random.','Scoring is head-to-head.'])+
- ol(['The commissioners are two of the managers, elected as in clause '+ref('1d','1.d')+'.',
+ ol(['The commissioners are Miguel and Phil.',
  'A commissioner cannot behave as commissioner towards himself, that is, where the rules concern a “manager” and a “commissioner”, the commissioner must be another player.',
  'There can be no fewer than two commissioners and no more than two commissioners.',
  ('Commissioners can be instated or relieved of duty by election. The two commissioners with most votes in an election will assume office. If only one commissioner is elected, a second election is held for the second commissioner to be elected.',['Elections cannot occur during the season unless a by-election is triggered.']),
@@ -59,6 +59,7 @@ LOG=[('2026',['It is as we feared. Brace yourselves.','The 1-day trade review pe
 'Regular season and playoff weeks corrected to the ones used since 2021 ('+ref('4b','4.b')+').'+was('1.b. The regular season will take place from Week 1 through Week 14 of the National Football League’s regular season.','4.b. The playoffs will take place during weeks 15 through 16 of the National Football League’s regular season.'),
 'Number of starters corrected to 12 ('+ref('7a','7.a')+'). The list of positions was already right.'+was('7.a. 10 starters'),
 'Commissioners’ names removed ('+ref('1a','1.a')+').'+was('1.a. The commissioners are: [two names]'),
+'Commissioners’ first names added ('+ref('1a','1.a')+'), so the rule says who they are again.'+was('1.a. The commissioners are two of the managers, elected as in clause 1.d.'),
 'Link to the 2020 Sleeper league removed ('+ref('2','section 2').replace('#c2','#s2')+').'+was('2.a. The league is hosted on sleeper: [link]'),
 'Section 1 had two clauses for each letter from a to d. The first four are now bullets, with their wording unchanged apart from the regular season weeks above. Surnames are removed from the rule changes below.','Spelling corrected ('+ref('1f.iii','1.f.iii')+').'+was('1.f.iii. The rule must be reasonable possible to apply via the platform settings')]),
 ('2025',['Nelms champion rule: roster 2nd QB slot changed to Superflex.']),('2024',['None.']),

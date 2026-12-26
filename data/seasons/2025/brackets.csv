@@ -1,0 +1,9 @@
+bracket,match,round,place,a,b,advances,other,a_from,b_from,src
+playoffs,1,1,,George,Nelms,George,Nelms,,,sleeper
+playoffs,2,1,,Miguel,O'Keefe,O'Keefe,Miguel,,,sleeper
+playoffs,3,2,1,George,O'Keefe,George,O'Keefe,through from 1,through from 2,sleeper
+playoffs,4,2,3,Nelms,Miguel,Nelms,Miguel,out of 1,out of 2,sleeper
+toilet bowl,1,1,,Aaron,Fiely,Fiely,Aaron,,,sleeper
+toilet bowl,2,1,,Tommy,Phil,Phil,Tommy,,,sleeper
+toilet bowl,3,2,1,Fiely,Phil,Fiely,Phil,through from 1,through from 2,sleeper
+toilet bowl,4,2,3,Aaron,Tommy,Tommy,Aaron,out of 1,out of 2,sleeper

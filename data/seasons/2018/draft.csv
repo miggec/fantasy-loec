@@ -1,0 +1,2 @@
+type,status,rounds,started,finished,pick_seconds,src,key
+snake,complete,17,2018-08-28T07:30:00Z,2018-08-31T08:53:25Z,14400,sleeper,1

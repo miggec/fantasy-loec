@@ -1,0 +1,37 @@
+name: Refresh from Sleeper
+# Reads the live season from Sleeper, checks it, saves it and publishes it. If anything looks wrong it stops there,
+# the site stays as it was, and GitHub emails the owner.
+# Needs a repository secret called SLEEPER_LEAGUE_ID. To run it every day, take the # off the two lines under "on".
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '23 10 * * *'
+permissions: {contents: write, pages: write, id-token: write, actions: read}
+concurrency: {group: refresh}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs: {changed: "${{ steps.save.outputs.changed }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Read Sleeper, check and rebuild
+        env: {SLEEPER_LEAGUE_ID: "${{ secrets.SLEEPER_LEAGUE_ID }}"}
+        run: tools/refresh.sh
+      - name: Save
+        id: save
+        run: |
+          git add -A data *.html
+          if git diff --cached --quiet; then echo changed=no >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Refresh from Sleeper, $(date -u +%F)"
+          git push
+          echo changed=yes >> "$GITHUB_OUTPUT"
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'yes'
+    uses: ./.github/workflows/publish.yml

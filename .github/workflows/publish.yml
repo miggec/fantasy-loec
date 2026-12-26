@@ -1,0 +1,52 @@
+name: Check and publish
+# Nothing reaches the site unless the database is sound and every claim in the summary is true.
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions: {contents: read, pages: write, id-token: write, actions: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: {deploy: "${{ steps.pages.outputs.deploy }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, ref: "${{ github.event_name == 'pull_request' && github.sha || 'main' }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Find the last version that passed
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+          git cat-file -e "$sha^{commit}" 2>/dev/null || sha=$(git rev-parse HEAD~1)
+          echo "CHECK_BASE=$sha" >> "$GITHUB_ENV"
+      - name: Check the database
+        run: python3 tools/db/check.py
+      - name: Test the checks
+        run: python3 tools/db/test_check.py
+      - name: Build the site
+        run: |
+          python3 tools/build.py
+          mkdir _site
+          cp -r *.html *.css *.js *.jpg robots.txt CNAME data fonts img lib share _site/
+          rm _site/data/owners.csv
+      - name: Is GitHub Pages set to publish from here?
+        id: pages
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          kind=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo unknown)
+          if [ "$kind" = workflow ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then echo deploy=yes >> "$GITHUB_OUTPUT"; else echo deploy=no >> "$GITHUB_OUTPUT"; echo "::notice::Checked, not published from here (Pages source: $kind)."; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.deploy == 'yes'
+        with: {path: _site}
+  publish:
+    needs: check
+    if: needs.check.outputs.deploy == 'yes'
+    runs-on: ubuntu-latest
+    concurrency: {group: pages}
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: d

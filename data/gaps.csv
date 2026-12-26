@@ -1,0 +1,43 @@
+season,table,column,weeks,reason
+2015,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2015,champions,toilet_bowl,,No toilet bowl is known before 2018.
+2015,draft,*,,ESPN has deleted the league.
+2015,draft_picks,pick,rounds 2 to 16,"The board shows who took whom in each round, but not the order after round one."
+2015,games,*,,The spreadsheet kept the weekly rankings but not the scores or fixtures.
+2015,lineups,*,,ESPN has deleted the league.
+2015,scores,*,,The spreadsheet kept the weekly rankings but not the scores.
+2015,seasons,last_week,,ESPN has deleted the league.
+2015,seasons,playoff_start,,ESPN has deleted the league.
+2015,seasons,toilet_rule,,No toilet bowl is known before 2018.
+2015,settings,*,,ESPN has deleted the league.
+2015,teams,points_against,,The scores are lost.
+2015,teams,points_for,,The scores are lost.
+2015,transactions,*,,ESPN has deleted the league.
+2016,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2016,champions,toilet_bowl,,No toilet bowl is known before 2018.
+2016,draft,*,,ESPN has deleted the league.
+2016,draft_picks,*,,No draft board has been found.
+2016,games,*,,The spreadsheet kept the weekly rankings but not the scores or fixtures.
+2016,lineups,*,,ESPN has deleted the league.
+2016,scores,*,,The spreadsheet kept the weekly rankings but not the scores.
+2016,seasons,last_week,,ESPN has deleted the league.
+2016,seasons,playoff_start,,ESPN has deleted the league.
+2016,seasons,toilet_rule,,No toilet bowl is known before 2018.
+2016,settings,*,,ESPN has deleted the league.
+2016,teams,points_against,,The scores are lost.
+2016,teams,points_for,,The scores are lost.
+2016,transactions,*,,ESPN has deleted the league.
+2017,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2017,champions,toilet_bowl,,No toilet bowl is known before 2018.
+2017,draft,*,,ESPN has deleted the league.
+2017,draft_picks,*,,No draft board has been found.
+2017,games,*,playoffs,ESPN has deleted the league.
+2017,lineups,*,,ESPN has deleted the league.
+2017,scores,*,playoffs,ESPN has deleted the league.
+2017,seasons,last_week,,ESPN has deleted the league.
+2017,seasons,playoff_start,,ESPN has deleted the league.
+2017,seasons,toilet_rule,,No toilet bowl is known before 2018.
+2017,settings,*,,ESPN has deleted the league.
+2017,transactions,*,,ESPN has deleted the league.
+2018,settings,toilet_rule,,Sleeper did not record which way the toilet bowl went in 2018. The bracket shows that losers went through.
+2020,brackets,advances,17,Sleeper stopped scoring the season before the last two consolation games. The scores are in the scores table.

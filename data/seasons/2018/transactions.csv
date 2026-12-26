@@ -1,0 +1,268 @@
+tx,type,status,week,created,updated,started_by,bid,order,failure,src
+2018-0174007100,free agent,complete,11,2018-11-14T08:22:33Z,2018-11-14T08:22:33Z,Taco,,,,sleeper
+2018-02a258ff22,free agent,complete,14,2018-12-08T12:09:43Z,2018-12-08T12:09:43Z,Miguel,,,,sleeper
+2018-035c32bc3b,free agent,complete,7,2018-10-19T21:04:35Z,2018-10-19T21:04:35Z,Miguel,,,,sleeper
+2018-04838b301b,free agent,complete,7,2018-10-19T17:45:18Z,2018-10-19T17:45:18Z,O'Keefe,,,,sleeper
+2018-04c2edf7fb,free agent,complete,3,2018-09-20T16:07:36Z,2018-09-20T16:07:36Z,Phil,,,,sleeper
+2018-04de67ec26,waiver,complete,1,2018-09-04T21:03:04Z,2018-09-05T15:04:06Z,George,2,,,sleeper
+2018-089f5f46c7,waiver,complete,6,2018-10-15T19:00:27Z,2018-10-17T07:04:06Z,Rosen,0,3,,sleeper
+2018-09f7deb6cc,free agent,complete,4,2018-09-26T09:37:35Z,2018-09-26T09:37:35Z,George,,,,sleeper
+2018-0a318ce5ca,free agent,complete,7,2018-10-19T17:45:00Z,2018-10-19T17:45:00Z,O'Keefe,,,,sleeper
+2018-0a6b5c134d,waiver,complete,3,2018-09-23T20:39:50Z,2018-09-26T07:04:07Z,O'Keefe,4,,,sleeper
+2018-0ba23bf57a,free agent,complete,2,2018-09-16T16:32:01Z,2018-09-16T16:32:01Z,Aaron,,,,sleeper
+2018-0cf47b139f,free agent,complete,16,2018-12-23T08:09:03Z,2018-12-23T08:09:03Z,Aaron,,,,sleeper
+2018-0d36034f73,free agent,complete,5,2018-10-03T14:12:48Z,2018-10-03T14:12:48Z,George,,,,sleeper
+2018-0de368e261,free agent,complete,8,2018-10-27T10:54:47Z,2018-10-27T10:54:47Z,Taco,,,,sleeper
+2018-0fa7ee1c2a,free agent,complete,11,2018-11-15T23:17:59Z,2018-11-15T23:17:59Z,Phil,,,,sleeper
+2018-10e8050e97,free agent,complete,7,2018-10-19T21:05:33Z,2018-10-19T21:05:33Z,Miguel,,,,sleeper
+2018-1178ebb48c,free agent,complete,12,2018-11-21T21:44:15Z,2018-11-21T21:44:15Z,Rosen,,,,sleeper
+2018-11fe2a8068,free agent,complete,10,2018-11-07T08:33:17Z,2018-11-07T08:33:17Z,Aaron,,,,sleeper
+2018-126a5dd1da,waiver,complete,11,2018-11-20T21:24:10Z,2018-11-21T08:04:37Z,Rosen,5,2,,sleeper
+2018-13196cda21,waiver,failed,11,2018-11-20T10:36:31Z,2018-11-21T08:04:37Z,Rosen,5,4,This player was claimed by another owner.,sleeper
+2018-1366557bdb,waiver,complete,12,2018-11-27T14:07:01Z,2018-11-28T08:04:29Z,Taco,15,0,,sleeper
+2018-14bdb04828,free agent,complete,6,2018-10-10T07:09:38Z,2018-10-10T07:09:38Z,Aaron,,,,sleeper
+2018-1696b84dd9,waiver,complete,8,2018-10-30T19:28:25Z,2018-10-31T07:04:07Z,George,2,7,,sleeper
+2018-188dd470d7,waiver,complete,10,2018-11-13T16:12:01Z,2018-11-14T08:04:38Z,Miguel,0,2,,sleeper
+2018-1a5b62c449,free agent,complete,3,2018-09-20T16:05:35Z,2018-09-20T16:05:35Z,Phil,,,,sleeper
+2018-1d9ae42d5d,free agent,complete,11,2018-11-14T08:19:56Z,2018-11-14T08:19:56Z,Taco,,,,sleeper
+2018-1dfad02e4a,waiver,complete,8,2018-10-30T10:32:23Z,2018-10-31T07:04:07Z,Phil,0,10,,sleeper
+2018-1e1fd632e2,waiver,complete,3,2018-09-25T08:23:36Z,2018-09-26T07:04:07Z,Aaron,1,,,sleeper
+2018-1f893c52c7,free agent,complete,8,2018-10-27T10:54:15Z,2018-10-27T10:54:15Z,Taco,,,,sleeper
+2018-1f96663408,waiver,complete,4,2018-10-02T18:11:52Z,2018-10-03T07:04:07Z,Phil,0,,,sleeper
+2018-1fee44dbbc,free agent,complete,1,2018-09-06T09:47:53Z,2018-09-06T09:47:53Z,Aaron,,,,sleeper
+2018-201ac3c6ac,free agent,complete,12,2018-11-25T11:23:04Z,2018-11-25T11:23:04Z,Taco,,,,sleeper
+2018-2296987b96,free agent,complete,15,2018-12-13T08:58:19Z,2018-12-13T08:58:19Z,Miguel,,,,sleeper
+2018-230e8d31cc,waiver,complete,11,2018-11-20T21:22:45Z,2018-11-21T08:04:37Z,Rosen,0,5,,sleeper
+2018-23db1f7131,waiver,complete,2,2018-09-17T14:29:05Z,2018-09-19T07:09:19Z,O'Keefe,1,,,sleeper
+2018-259a5a419d,free agent,complete,8,2018-10-27T10:56:17Z,2018-10-27T10:56:17Z,Taco,,,,sleeper
+2018-25de6bf12f,free agent,complete,4,2018-09-28T11:18:29Z,2018-09-28T11:18:29Z,Abs,,,,sleeper
+2018-2611187426,waiver,complete,5,2018-10-05T10:54:28Z,2018-10-10T07:04:06Z,O'Keefe,0,,,sleeper
+2018-265b5c2254,free agent,complete,6,2018-10-13T09:26:54Z,2018-10-13T09:26:54Z,Abs,,,,sleeper
+2018-285fa836ff,waiver,complete,4,2018-10-02T08:01:31Z,2018-10-03T07:04:07Z,Aaron,5,,,sleeper
+2018-29f719537e,free agent,complete,12,2018-11-23T11:59:22Z,2018-11-23T11:59:22Z,Rosen,,,,sleeper
+2018-2a1aca889e,free agent,complete,13,2018-11-29T23:33:30Z,2018-11-29T23:33:30Z,Phil,,,,sleeper
+2018-2a5d189c87,waiver,complete,9,2018-11-06T13:23:48Z,2018-11-07T08:04:49Z,O'Keefe,0,4,,sleeper
+2018-2bbe9d93fe,free agent,complete,10,2018-11-11T17:31:31Z,2018-11-11T17:31:31Z,George,,,,sleeper
+2018-2ccc4ebaf4,waiver,failed,1,2018-09-11T12:39:17Z,2018-09-12T07:04:21Z,Miguel,0,,This player was claimed by another owner.,sleeper
+2018-2d876b8f6b,free agent,complete,3,2018-09-19T07:38:39Z,2018-09-19T07:38:39Z,Miguel,,,,sleeper
+2018-2daeaf24ec,waiver,complete,9,2018-10-31T12:39:36Z,2018-11-02T07:34:02Z,Taco,25,0,,sleeper
+2018-2fc9d50698,free agent,complete,15,2018-12-12T16:58:12Z,2018-12-12T16:58:12Z,O'Keefe,,,,sleeper
+2018-2fda09a0f7,waiver,complete,12,2018-11-27T14:05:07Z,2018-11-28T08:04:29Z,Miguel,10,2,,sleeper
+2018-311bbb1806,free agent,complete,9,2018-11-02T13:57:56Z,2018-11-02T13:57:56Z,George,,,,sleeper
+2018-323a609f0a,free agent,complete,8,2018-10-29T19:50:29Z,2018-10-29T19:50:29Z,Miguel,,,,sleeper
+2018-3241fe33e2,free agent,complete,3,2018-09-19T09:13:12Z,2018-09-19T09:13:12Z,George,,,,sleeper
+2018-3457a24e6b,waiver,failed,10,2018-11-07T09:51:07Z,2018-11-09T07:04:51Z,Aaron,10,0,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2018-354e86f524,free agent,complete,11,2018-11-14T08:22:03Z,2018-11-14T08:22:03Z,Taco,,,,sleeper
+2018-35cceadff4,trade,complete,1,2018-08-27T08:27:51Z,2018-08-28T07:10:14Z,Miguel,,,,sleeper
+2018-3856c1b868,free agent,complete,1,2018-09-06T09:46:56Z,2018-09-06T09:46:56Z,Miguel,,,,sleeper
+2018-396085963a,free agent,complete,5,2018-10-05T11:59:01Z,2018-10-05T11:59:01Z,Phil,,,,sleeper
+2018-3b268e788d,waiver,complete,4,2018-10-02T15:11:34Z,2018-10-03T07:04:07Z,George,5,,,sleeper
+2018-3b419c567e,free agent,complete,9,2018-11-02T09:11:24Z,2018-11-02T09:11:24Z,George,,,,sleeper
+2018-3c5fc3e6bb,waiver,complete,13,2018-12-04T16:38:40Z,2018-12-05T08:05:04Z,O'Keefe,5,2,,sleeper
+2018-3f2125c4c5,free agent,complete,14,2018-12-11T23:05:35Z,2018-12-11T23:05:35Z,Rosen,,,,sleeper
+2018-41bcfcb989,waiver,complete,10,2018-11-08T08:40:22Z,2018-11-09T07:04:51Z,Taco,5,3,,sleeper
+2018-42514ac917,free agent,complete,1,2018-09-03T15:56:21Z,2018-09-03T15:56:21Z,Miguel,,,,sleeper
+2018-46b578e65f,waiver,complete,1,2018-09-06T11:55:12Z,2018-09-08T08:14:06Z,George,2,,,sleeper
+2018-46f64fbe86,free agent,complete,9,2018-10-31T12:40:25Z,2018-10-31T12:40:25Z,Taco,,,,sleeper
+2018-48136ec98d,waiver,complete,5,2018-10-09T11:20:15Z,2018-10-10T07:04:06Z,Phil,5,,,sleeper
+2018-4834684e4d,waiver,complete,15,2018-12-18T09:51:34Z,2018-12-19T08:05:02Z,Taco,4,2,,sleeper
+2018-483573fdbc,waiver,complete,12,2018-11-27T14:09:38Z,2018-11-28T08:04:29Z,Taco,8,4,,sleeper
+2018-4964aa2d7a,free agent,complete,9,2018-10-31T08:26:05Z,2018-10-31T08:26:05Z,George,,,,sleeper
+2018-4a1dc56647,waiver,complete,14,2018-12-11T13:00:05Z,2018-12-12T08:04:46Z,O'Keefe,20,1,,sleeper
+2018-4c01c99a14,waiver,complete,8,2018-10-29T19:51:41Z,2018-10-31T07:04:07Z,Miguel,11,2,,sleeper
+2018-4db085b6d1,free agent,complete,5,2018-10-03T07:21:00Z,2018-10-03T07:21:00Z,Miguel,,,,sleeper
+2018-4f5f14b827,free agent,complete,4,2018-09-26T07:18:49Z,2018-09-26T07:18:49Z,Miguel,,,,sleeper
+2018-512c6d927e,free agent,complete,8,2018-10-30T23:35:16Z,2018-10-30T23:35:16Z,Abs,,,,sleeper
+2018-5146c00d60,waiver,complete,1,2018-09-10T18:06:30Z,2018-09-12T07:04:21Z,Rosen,2,,,sleeper
+2018-51573545cc,waiver,complete,8,2018-10-29T20:42:03Z,2018-10-31T07:04:07Z,Phil,25,0,,sleeper
+2018-55526f5198,waiver,complete,7,2018-10-23T17:12:17Z,2018-10-24T07:04:06Z,George,4,0,,sleeper
+2018-55c5fe0a24,free agent,complete,10,2018-11-07T08:08:38Z,2018-11-07T08:08:38Z,Miguel,,,,sleeper
+2018-5675cc255d,waiver,complete,13,2018-12-05T01:12:07Z,2018-12-05T08:05:04Z,George,25,0,,sleeper
+2018-56b9865e5f,waiver,failed,12,2018-11-27T07:53:21Z,2018-11-28T08:04:29Z,Aaron,0,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2018-57077350f6,free agent,complete,4,2018-09-26T11:40:12Z,2018-09-26T11:40:12Z,George,,,,sleeper
+2018-57efd30059,free agent,complete,8,2018-10-26T20:33:04Z,2018-10-26T20:33:04Z,Rosen,,,,sleeper
+2018-5844b5a7c2,free agent,complete,3,2018-09-21T19:46:08Z,2018-09-21T19:46:08Z,Phil,,,,sleeper
+2018-5a1ee9c6ba,free agent,complete,13,2018-12-03T11:56:04Z,2018-12-03T11:56:04Z,George,,,,sleeper
+2018-5aca04626b,free agent,complete,9,2018-10-31T12:40:00Z,2018-10-31T12:40:00Z,Taco,,,,sleeper
+2018-5cd2f1e6aa,free agent,complete,12,2018-11-27T13:59:41Z,2018-11-27T13:59:41Z,Miguel,,,,sleeper
+2018-5d0c7d4dd9,waiver,complete,3,2018-09-25T22:46:10Z,2018-09-26T07:04:07Z,Phil,5,,,sleeper
+2018-5de74aae2f,free agent,complete,3,2018-09-19T07:20:56Z,2018-09-19T07:20:56Z,Miguel,,,,sleeper
+2018-5f6afc5cca,free agent,complete,14,2018-12-09T14:34:11Z,2018-12-09T14:34:11Z,Miguel,,,,sleeper
+2018-60596b0b67,free agent,complete,7,2018-10-21T12:51:29Z,2018-10-21T12:51:29Z,Phil,,,,sleeper
+2018-607bbfb4cf,free agent,complete,12,2018-11-22T22:13:32Z,2018-11-22T22:13:32Z,Abs,,,,sleeper
+2018-60b6c0e82d,free agent,complete,7,2018-10-22T09:39:14Z,2018-10-22T09:39:14Z,Miguel,,,,sleeper
+2018-61a6ef690a,free agent,complete,10,2018-11-07T08:21:53Z,2018-11-07T08:21:53Z,Abs,,,,sleeper
+2018-631e6c3078,free agent,complete,8,2018-10-25T22:21:21Z,2018-10-25T22:21:21Z,Abs,,,,sleeper
+2018-6545cb1f97,free agent,complete,13,2018-12-01T08:19:39Z,2018-12-01T08:19:39Z,Taco,,,,sleeper
+2018-658e2842b6,waiver,complete,15,2018-12-18T23:22:51Z,2018-12-19T08:05:02Z,Miguel,14,0,,sleeper
+2018-67202c9443,waiver,complete,4,2018-10-02T18:12:52Z,2018-10-03T07:04:07Z,Phil,0,,,sleeper
+2018-69086167ab,free agent,complete,13,2018-11-28T08:13:48Z,2018-11-28T08:13:48Z,Abs,,,,sleeper
+2018-69d75e0d10,waiver,complete,10,2018-11-13T20:26:36Z,2018-11-14T08:04:38Z,Miguel,0,3,,sleeper
+2018-6b16bddfaa,waiver,failed,15,2018-12-18T19:02:04Z,2018-12-19T08:05:02Z,Miguel,13,1,You are over the budget for this transaction.,sleeper
+2018-6cfe441e84,free agent,complete,15,2018-12-12T10:26:07Z,2018-12-12T10:26:07Z,Taco,,,,sleeper
+2018-6d8041b745,free agent,complete,10,2018-11-08T08:38:43Z,2018-11-08T08:38:43Z,Taco,,,,sleeper
+2018-6e4e5c3bb0,free agent,complete,9,2018-10-31T18:50:05Z,2018-10-31T18:50:05Z,Miguel,,,,sleeper
+2018-6fefd88a9c,free agent,complete,5,2018-10-05T11:31:40Z,2018-10-05T11:31:40Z,George,,,,sleeper
+2018-70e6a6f7ff,waiver,complete,8,2018-10-30T17:01:25Z,2018-10-31T07:04:07Z,Miguel,21,1,,sleeper
+2018-72463a7b79,free agent,complete,16,2018-12-19T08:23:08Z,2018-12-19T08:23:08Z,Miguel,,,,sleeper
+2018-7359ee0341,free agent,complete,9,2018-10-31T12:40:59Z,2018-10-31T12:40:59Z,Taco,,,,sleeper
+2018-73b62432ab,free agent,complete,1,2018-09-01T20:32:46Z,2018-09-01T20:32:46Z,Phil,,,,sleeper
+2018-76f1632c7d,waiver,complete,11,2018-11-20T07:18:07Z,2018-11-21T08:04:37Z,George,25,0,,sleeper
+2018-779b413cdf,free agent,complete,12,2018-11-24T22:03:13Z,2018-11-24T22:03:13Z,O'Keefe,,,,sleeper
+2018-77f723f7d6,waiver,complete,8,2018-10-30T17:02:45Z,2018-10-31T07:04:07Z,George,1,9,,sleeper
+2018-78d16b45eb,free agent,complete,3,2018-09-19T09:06:50Z,2018-09-19T09:06:50Z,George,,,,sleeper
+2018-78f7408929,waiver,complete,10,2018-11-10T12:48:55Z,2018-11-11T06:14:42Z,Phil,5,0,,sleeper
+2018-794104308d,free agent,complete,14,2018-12-09T20:28:09Z,2018-12-09T20:28:09Z,Miguel,,,,sleeper
+2018-7a95fced61,waiver,complete,9,2018-11-06T22:34:08Z,2018-11-07T08:04:49Z,Rosen,21,0,,sleeper
+2018-7b60627679,free agent,complete,8,2018-10-27T10:53:45Z,2018-10-27T10:53:45Z,Taco,,,,sleeper
+2018-7ccec06d2d,free agent,complete,8,2018-10-27T10:55:44Z,2018-10-27T10:55:44Z,Taco,,,,sleeper
+2018-7d39d79dfd,waiver,complete,3,2018-09-25T22:45:50Z,2018-09-26T07:04:07Z,Phil,0,,,sleeper
+2018-7d83aaac05,free agent,complete,9,2018-10-31T07:36:09Z,2018-10-31T07:36:09Z,Miguel,,,,sleeper
+2018-7ee5ad03df,free agent,complete,4,2018-09-26T11:36:23Z,2018-09-26T11:36:23Z,Phil,,,,sleeper
+2018-7f3b8d95d0,waiver,complete,12,2018-11-27T14:02:33Z,2018-11-28T08:04:29Z,Miguel,0,7,,sleeper
+2018-804754dec6,free agent,complete,12,2018-11-21T11:53:23Z,2018-11-21T11:53:23Z,Rosen,,,,sleeper
+2018-8061457198,free agent,complete,9,2018-10-31T12:45:52Z,2018-10-31T12:45:52Z,Taco,,,,sleeper
+2018-8129769373,free agent,complete,3,2018-09-19T13:50:44Z,2018-09-19T13:50:44Z,Phil,,,,sleeper
+2018-81f7839ee1,waiver,failed,10,2018-11-08T08:39:41Z,2018-11-09T07:04:51Z,Taco,5,2,This player was claimed by another owner.,sleeper
+2018-834618b34d,free agent,complete,3,2018-09-19T07:28:11Z,2018-09-19T07:28:11Z,Aaron,,,,sleeper
+2018-84262d7a50,free agent,complete,13,2018-11-29T23:32:56Z,2018-11-29T23:32:56Z,Phil,,,,sleeper
+2018-8597de301d,free agent,complete,13,2018-11-29T23:34:48Z,2018-11-29T23:34:48Z,Phil,,,,sleeper
+2018-85ec465df2,free agent,complete,10,2018-11-10T12:57:53Z,2018-11-10T12:57:53Z,George,,,,sleeper
+2018-868d2db3f2,waiver,failed,7,2018-10-23T21:44:57Z,2018-10-24T07:04:06Z,Miguel,1,2,This player was claimed by another owner.,sleeper
+2018-88e1e05ea7,trade,complete,9,2018-11-06T13:04:21Z,2018-11-08T07:10:54Z,Miguel,,,,sleeper
+2018-8937b18358,waiver,complete,10,2018-11-13T23:24:11Z,2018-11-14T08:04:38Z,Rosen,15,0,,sleeper
+2018-8a73a007ee,free agent,complete,12,2018-11-25T11:24:09Z,2018-11-25T11:24:09Z,Taco,,,,sleeper
+2018-8b1401b416,waiver,complete,13,2018-11-29T16:46:10Z,2018-11-30T07:04:55Z,Miguel,0,0,,sleeper
+2018-8b26ab135f,waiver,complete,2,2018-09-18T06:40:36Z,2018-09-19T07:09:19Z,Rosen,0,,,sleeper
+2018-8cacc21677,waiver,complete,2,2018-09-18T18:30:49Z,2018-09-19T07:09:19Z,Miguel,26,,,sleeper
+2018-8d464f13f0,free agent,complete,6,2018-10-13T09:27:23Z,2018-10-13T09:27:23Z,Abs,,,,sleeper
+2018-8e2cdeadea,waiver,complete,10,2018-11-08T08:41:17Z,2018-11-09T07:04:51Z,Taco,2,4,,sleeper
+2018-8e4b4f46db,waiver,failed,9,2018-10-31T11:49:44Z,2018-11-02T07:34:02Z,Rosen,16,1,This player was claimed by another owner.,sleeper
+2018-8eb4901fae,trade,complete,9,2018-10-31T13:12:01Z,2018-11-02T06:10:08Z,Miguel,,,,sleeper
+2018-917df0b3b2,free agent,complete,7,2018-10-19T19:40:18Z,2018-10-19T19:40:18Z,George,,,,sleeper
+2018-91f70dc008,waiver,complete,9,2018-10-31T20:58:40Z,2018-11-02T06:14:03Z,Miguel,5,0,,sleeper
+2018-92c7dd0667,free agent,complete,10,2018-11-09T07:12:37Z,2018-11-09T07:12:37Z,Aaron,,,,sleeper
+2018-93221b7d30,free agent,complete,10,2018-11-07T09:49:39Z,2018-11-07T09:49:39Z,Phil,,,,sleeper
+2018-93707d8e71,waiver,complete,12,2018-11-27T14:07:27Z,2018-11-28T08:04:29Z,Taco,12,1,,sleeper
+2018-9476b30b5d,waiver,failed,5,2018-10-04T21:13:57Z,2018-10-05T06:14:02Z,Phil,0,,This player was claimed by another owner.,sleeper
+2018-94910d6d43,waiver,failed,8,2018-10-30T10:34:04Z,2018-10-31T07:04:07Z,Phil,2,8,This player was claimed by another owner.,sleeper
+2018-99fb82d9b2,waiver,complete,5,2018-10-03T16:45:14Z,2018-10-05T06:14:02Z,Miguel,6,,,sleeper
+2018-9a230e9766,free agent,complete,11,2018-11-14T08:23:18Z,2018-11-14T08:23:18Z,Taco,,,,sleeper
+2018-9b2d7a46a7,free agent,complete,10,2018-11-08T07:53:41Z,2018-11-08T07:53:41Z,Miguel,,,,sleeper
+2018-9e9410af84,free agent,complete,6,2018-10-11T05:55:36Z,2018-10-11T05:55:36Z,Phil,,,,sleeper
+2018-9e9874889e,free agent,complete,7,2018-10-19T19:34:51Z,2018-10-19T19:34:51Z,George,,,,sleeper
+2018-9f1ed25ccd,waiver,complete,6,2018-10-17T06:11:43Z,2018-10-17T07:04:06Z,Miguel,0,4,,sleeper
+2018-9f6be1e4c7,free agent,complete,2,2018-09-12T07:16:01Z,2018-09-12T07:16:01Z,Miguel,,,,sleeper
+2018-9faffe598b,waiver,complete,6,2018-10-16T06:46:59Z,2018-10-17T07:04:06Z,Miguel,3,0,,sleeper
+2018-a0bd62de95,waiver,complete,2,2018-09-18T06:40:56Z,2018-09-19T07:09:19Z,Rosen,3,,,sleeper
+2018-a2675482a1,free agent,complete,2,2018-09-13T23:28:35Z,2018-09-13T23:28:35Z,Phil,,,,sleeper
+2018-a324c8fde8,waiver,complete,1,2018-09-11T21:46:26Z,2018-09-12T07:04:21Z,Phil,0,,,sleeper
+2018-a3c30bbf0f,free agent,complete,2,2018-09-16T06:49:40Z,2018-09-16T06:49:40Z,Aaron,,,,sleeper
+2018-a3d0ca2a19,waiver,complete,4,2018-10-02T15:28:59Z,2018-10-03T07:04:07Z,George,2,,,sleeper
+2018-a3ec514c9c,free agent,complete,5,2018-10-04T19:05:31Z,2018-10-04T19:05:31Z,Phil,,,,sleeper
+2018-a48fde433e,free agent,complete,16,2018-12-19T14:54:17Z,2018-12-19T14:54:17Z,O'Keefe,,,,sleeper
+2018-a62d210deb,waiver,failed,2,2018-09-19T06:39:20Z,2018-09-19T07:09:19Z,Miguel,3,,This player was claimed by another owner.,sleeper
+2018-a6886bb598,free agent,complete,11,2018-11-14T08:25:40Z,2018-11-14T08:25:40Z,Taco,,,,sleeper
+2018-a6acb8cf67,waiver,complete,13,2018-12-04T16:30:03Z,2018-12-05T08:05:04Z,Abs,21,1,,sleeper
+2018-a754a7c82c,free agent,complete,1,2018-08-31T11:09:11Z,2018-08-31T11:09:11Z,Miguel,,,,sleeper
+2018-a792aa0b90,waiver,complete,7,2018-10-22T13:41:45Z,2018-10-24T07:04:06Z,Rosen,0,3,,sleeper
+2018-a925e90c23,free agent,complete,8,2018-10-24T07:46:55Z,2018-10-24T07:46:55Z,Miguel,,,,sleeper
+2018-a948fdb86c,free agent,complete,15,2018-12-12T16:59:19Z,2018-12-12T16:59:19Z,Aaron,,,,sleeper
+2018-a9543ce29f,free agent,complete,2,2018-09-16T00:05:25Z,2018-09-16T00:05:25Z,Miguel,,,,sleeper
+2018-ad4c6952db,free agent,complete,6,2018-10-10T07:09:25Z,2018-10-10T07:09:25Z,Aaron,,,,sleeper
+2018-ad97337e17,free agent,complete,11,2018-11-15T23:20:59Z,2018-11-15T23:20:59Z,Phil,,,,sleeper
+2018-af5363bbe6,waiver,failed,13,2018-12-04T22:44:03Z,2018-12-05T08:05:04Z,O'Keefe,3,3,This player was claimed by another owner.,sleeper
+2018-afde50df48,waiver,complete,2,2018-09-17T07:52:09Z,2018-09-19T07:09:19Z,Miguel,2,,,sleeper
+2018-b09853b181,waiver,complete,6,2018-10-16T19:07:18Z,2018-10-17T07:04:06Z,Miguel,2,2,,sleeper
+2018-b35c5e28fe,free agent,complete,3,2018-09-20T16:09:16Z,2018-09-20T16:09:16Z,Phil,,,,sleeper
+2018-b3a4e0578e,waiver,complete,2,2018-09-19T06:07:54Z,2018-09-19T07:09:19Z,Phil,0,,,sleeper
+2018-b448d9dd0b,waiver,complete,8,2018-10-30T23:44:37Z,2018-10-31T07:04:07Z,Abs,4,5,,sleeper
+2018-b541f0948e,free agent,complete,11,2018-11-14T08:24:21Z,2018-11-14T08:24:21Z,Aaron,,,,sleeper
+2018-b5800e5d80,free agent,complete,1,2018-09-01T22:38:56Z,2018-09-01T22:38:56Z,Phil,,,,sleeper
+2018-b698b74b41,free agent,complete,14,2018-12-05T14:55:10Z,2018-12-05T14:55:10Z,Taco,,,,sleeper
+2018-b699888782,free agent,complete,10,2018-11-08T07:58:53Z,2018-11-08T07:58:53Z,Miguel,,,,sleeper
+2018-b902b4188f,waiver,failed,8,2018-10-29T20:32:21Z,2018-10-31T07:04:07Z,Miguel,5,3,This player was claimed by another owner.,sleeper
+2018-b90db70d08,free agent,complete,7,2018-10-21T16:26:02Z,2018-10-21T16:26:02Z,Abs,,,,sleeper
+2018-b98fe8bcd0,waiver,complete,4,2018-10-01T07:24:00Z,2018-10-03T07:04:07Z,Rosen,0,,,sleeper
+2018-ba873b11cb,free agent,complete,14,2018-12-05T14:55:33Z,2018-12-05T14:55:33Z,Taco,,,,sleeper
+2018-bcb1f7bc06,free agent,complete,6,2018-10-14T15:51:01Z,2018-10-14T15:51:01Z,Miguel,,,,sleeper
+2018-bd4c021ed8,free agent,complete,5,2018-10-04T19:06:59Z,2018-10-04T19:06:59Z,Phil,,,,sleeper
+2018-bd89691745,free agent,complete,10,2018-11-09T07:12:03Z,2018-11-09T07:12:03Z,Aaron,,,,sleeper
+2018-be724ad730,free agent,complete,15,2018-12-14T07:47:01Z,2018-12-14T07:47:01Z,Taco,,,,sleeper
+2018-c09e602b28,waiver,complete,11,2018-11-20T07:19:15Z,2018-11-21T08:04:37Z,George,10,1,,sleeper
+2018-c124ddce05,waiver,complete,12,2018-11-27T14:06:17Z,2018-11-28T08:04:29Z,Taco,5,5,,sleeper
+2018-c166638704,waiver,failed,3,2018-09-21T18:24:13Z,2018-09-26T07:04:07Z,Aaron,1,,This player was claimed by another owner.,sleeper
+2018-c2175d40e7,waiver,complete,12,2018-11-27T14:07:45Z,2018-11-28T08:04:29Z,Taco,10,3,,sleeper
+2018-c255eb2115,waiver,complete,15,2018-12-18T19:04:10Z,2018-12-19T08:05:02Z,Miguel,0,4,,sleeper
+2018-c263c492f8,free agent,complete,15,2018-12-12T10:26:40Z,2018-12-12T10:26:40Z,Taco,,,,sleeper
+2018-c294f11cac,free agent,complete,13,2018-12-01T08:19:09Z,2018-12-01T08:19:09Z,Taco,,,,sleeper
+2018-c2ad23490f,free agent,complete,11,2018-11-14T08:19:07Z,2018-11-14T08:19:07Z,Taco,,,,sleeper
+2018-c43cbe7df3,free agent,complete,10,2018-11-09T07:11:21Z,2018-11-09T07:11:21Z,Aaron,,,,sleeper
+2018-c4926354cd,free agent,complete,13,2018-12-03T20:39:08Z,2018-12-03T20:39:08Z,O'Keefe,,,,sleeper
+2018-c86bf4eb5e,waiver,failed,14,2018-12-11T13:02:49Z,2018-12-12T08:04:46Z,O'Keefe,20,2,This player was claimed by another owner.,sleeper
+2018-c9a03dd8d9,free agent,complete,4,2018-09-26T11:44:49Z,2018-09-26T11:44:49Z,Aaron,,,,sleeper
+2018-c9a5e5f4f2,free agent,complete,7,2018-10-17T10:10:43Z,2018-10-17T10:10:43Z,Phil,,,,sleeper
+2018-c9b149923d,waiver,complete,1,2018-09-11T21:07:08Z,2018-09-12T07:04:21Z,Rosen,4,,,sleeper
+2018-cbc1d6184d,waiver,failed,2,2018-09-19T06:38:27Z,2018-09-19T07:09:19Z,Miguel,1,,This player was claimed by another owner.,sleeper
+2018-cd411d7126,waiver,failed,5,2018-10-03T14:19:42Z,2018-10-05T06:14:02Z,George,0,,This player was claimed by another owner.,sleeper
+2018-ce88ef5ace,free agent,complete,13,2018-12-03T18:05:24Z,2018-12-03T18:05:24Z,Miguel,,,,sleeper
+2018-ceea3cf63f,waiver,failed,9,2018-10-31T20:15:24Z,2018-11-02T07:34:02Z,George,5,2,This player was claimed by another owner.,sleeper
+2018-cf2da71abe,free agent,complete,2,2018-09-16T09:44:52Z,2018-09-16T09:44:52Z,George,,,,sleeper
+2018-cf6e1eab76,free agent,complete,4,2018-09-26T11:44:22Z,2018-09-26T11:44:22Z,Aaron,,,,sleeper
+2018-cfbce7d517,waiver,complete,4,2018-10-01T07:26:41Z,2018-10-03T07:04:07Z,Rosen,5,,,sleeper
+2018-d19203d8f4,waiver,complete,15,2018-12-18T09:53:51Z,2018-12-19T08:05:02Z,Taco,4,3,,sleeper
+2018-d42045fa12,waiver,complete,9,2018-11-06T08:28:14Z,2018-11-07T08:04:49Z,Aaron,10,1,,sleeper
+2018-d4f75991cc,free agent,complete,11,2018-11-14T08:25:16Z,2018-11-14T08:25:16Z,Taco,,,,sleeper
+2018-d4f7cedc22,free agent,complete,12,2018-11-21T12:41:05Z,2018-11-21T12:41:05Z,George,,,,sleeper
+2018-d5800bf2fd,waiver,complete,5,2018-10-09T11:04:38Z,2018-10-10T07:04:06Z,George,4,,,sleeper
+2018-d661498578,free agent,complete,9,2018-10-31T11:27:22Z,2018-10-31T11:27:22Z,Abs,,,,sleeper
+2018-d86a499588,free agent,complete,10,2018-11-07T08:26:56Z,2018-11-07T08:26:56Z,Abs,,,,sleeper
+2018-d8839afa31,free agent,complete,12,2018-11-25T11:21:46Z,2018-11-25T11:21:46Z,Taco,,,,sleeper
+2018-d8dae450c5,waiver,complete,14,2018-12-11T23:04:06Z,2018-12-12T08:04:46Z,George,0,3,,sleeper
+2018-d8fdbded17,free agent,complete,9,2018-10-31T07:36:33Z,2018-10-31T07:36:33Z,George,,,,sleeper
+2018-d930b990ef,free agent,complete,12,2018-11-21T08:11:40Z,2018-11-21T08:11:40Z,Rosen,,,,sleeper
+2018-d939961836,free agent,complete,8,2018-10-24T07:32:59Z,2018-10-24T07:32:59Z,Miguel,,,,sleeper
+2018-dbb6748646,free agent,complete,5,2018-10-03T07:21:28Z,2018-10-03T07:21:28Z,Miguel,,,,sleeper
+2018-dbfbb00187,waiver,complete,3,2018-09-25T08:32:29Z,2018-09-26T07:04:07Z,Aaron,1,,,sleeper
+2018-dcaba3e9e2,waiver,failed,8,2018-10-29T19:51:57Z,2018-10-31T07:04:07Z,Miguel,4,6,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2018-dcf08a1e43,free agent,complete,4,2018-09-28T18:28:37Z,2018-09-28T18:28:37Z,Phil,,,,sleeper
+2018-df1236cde0,free agent,complete,13,2018-11-30T19:58:56Z,2018-11-30T19:58:56Z,Miguel,,,,sleeper
+2018-e01d61aa65,free agent,complete,10,2018-11-07T09:50:42Z,2018-11-07T09:50:42Z,Phil,,,,sleeper
+2018-e08eded26f,waiver,complete,14,2018-12-11T23:06:19Z,2018-12-12T08:04:46Z,Rosen,25,0,,sleeper
+2018-e13f507e50,free agent,complete,5,2018-10-08T20:58:20Z,2018-10-08T20:58:20Z,George,,,,sleeper
+2018-e1b42fa51f,free agent,complete,8,2018-10-27T10:56:52Z,2018-10-27T10:56:52Z,Taco,,,,sleeper
+2018-e282b90940,free agent,complete,12,2018-11-21T08:11:55Z,2018-11-21T08:11:55Z,Rosen,,,,sleeper
+2018-e480b9f6d0,free agent,complete,1,2018-09-03T17:33:13Z,2018-09-03T17:33:13Z,Aaron,,,,sleeper
+2018-e643f1dcbb,waiver,complete,12,2018-11-21T21:44:36Z,2018-11-23T11:44:05Z,Rosen,10,0,,sleeper
+2018-e654c1c431,waiver,failed,2,2018-09-19T06:02:02Z,2018-09-19T07:09:19Z,Phil,15,,This player was claimed by another owner.,sleeper
+2018-e68e91e3b2,waiver,complete,6,2018-10-16T21:22:51Z,2018-10-17T07:04:06Z,Aaron,2,1,,sleeper
+2018-e6a5d47911,free agent,complete,16,2018-12-22T21:45:14Z,2018-12-22T21:45:14Z,Phil,,,,sleeper
+2018-e73213f3f2,free agent,complete,15,2018-12-13T08:59:59Z,2018-12-13T08:59:59Z,Miguel,,,,sleeper
+2018-e752fde8a5,waiver,complete,10,2018-11-13T16:37:12Z,2018-11-14T08:04:38Z,George,5,1,,sleeper
+2018-e8ea1f6b8c,waiver,complete,12,2018-11-27T07:52:48Z,2018-11-28T08:04:29Z,Aaron,0,6,,sleeper
+2018-e8fdd80df7,waiver,failed,8,2018-10-30T23:45:18Z,2018-10-31T07:04:07Z,Abs,0,11,This player was claimed by another owner.,sleeper
+2018-e9ff59d6b5,free agent,complete,10,2018-11-07T17:39:49Z,2018-11-07T17:39:49Z,George,,,,sleeper
+2018-ea10badc42,free agent,complete,4,2018-09-26T07:21:46Z,2018-09-26T07:21:46Z,O'Keefe,,,,sleeper
+2018-eb0d071e9d,waiver,complete,4,2018-10-02T15:06:43Z,2018-10-03T07:04:07Z,George,3,,,sleeper
+2018-ef5e781541,waiver,complete,5,2018-10-08T21:56:38Z,2018-10-10T07:04:06Z,O'Keefe,2,,,sleeper
+2018-efe3d64f4a,waiver,complete,11,2018-11-20T10:26:38Z,2018-11-21T08:04:37Z,Rosen,5,3,,sleeper
+2018-f084910311,free agent,complete,15,2018-12-14T07:47:23Z,2018-12-14T07:47:23Z,Taco,,,,sleeper
+2018-f0d386a198,waiver,complete,1,2018-09-11T17:17:44Z,2018-09-12T07:04:21Z,Aaron,1,,,sleeper
+2018-f16d557fc6,free agent,complete,10,2018-11-08T08:38:13Z,2018-11-08T08:38:13Z,Taco,,,,sleeper
+2018-f20073643c,free agent,complete,8,2018-10-24T08:42:22Z,2018-10-24T08:42:22Z,George,,,,sleeper
+2018-f213c09f6d,waiver,complete,10,2018-11-07T09:50:06Z,2018-11-09T07:04:51Z,Phil,8,1,,sleeper
+2018-f4ee60b2c7,free agent,complete,1,2018-09-06T09:10:55Z,2018-09-06T09:10:55Z,Phil,,,,sleeper
+2018-f52ef3fd65,free agent,complete,12,2018-11-25T11:25:01Z,2018-11-25T11:25:01Z,Taco,,,,sleeper
+2018-f63b945d76,free agent,complete,13,2018-11-28T08:32:41Z,2018-11-28T08:32:41Z,Aaron,,,,sleeper
+2018-f653bdce86,free agent,complete,6,2018-10-10T07:12:39Z,2018-10-10T07:12:39Z,Miguel,,,,sleeper
+2018-f7378b421d,waiver,complete,9,2018-11-05T14:26:26Z,2018-11-07T08:04:49Z,George,5,3,,sleeper
+2018-f794e14394,waiver,complete,9,2018-11-06T13:22:30Z,2018-11-07T08:04:49Z,O'Keefe,5,2,,sleeper
+2018-f7e8006ff3,waiver,complete,15,2018-12-12T21:49:45Z,2018-12-14T07:14:15Z,George,0,0,,sleeper
+2018-f9c000de6f,waiver,complete,7,2018-10-22T18:57:51Z,2018-10-24T07:04:06Z,George,2,1,,sleeper
+2018-f9cc44cf8e,free agent,complete,11,2018-11-14T08:26:26Z,2018-11-14T08:26:26Z,Taco,,,,sleeper
+2018-fa5fba8913,waiver,failed,8,2018-10-30T23:39:58Z,2018-10-31T07:04:07Z,Abs,4,4,This player was claimed by another owner.,sleeper
+2018-fa769c6068,free agent,complete,4,2018-09-26T07:40:44Z,2018-09-26T07:40:44Z,Rosen,,,,sleeper
+2018-faf47ff5b4,free agent,complete,7,2018-10-19T00:58:46Z,2018-10-19T00:58:46Z,Phil,,,,sleeper
+2018-fcc4ef6573,free agent,complete,4,2018-09-28T07:09:15Z,2018-09-28T07:09:15Z,Rosen,,,,sleeper
+2018-fd40eb100b,free agent,complete,13,2018-11-29T23:32:19Z,2018-11-29T23:32:19Z,Phil,,,,sleeper
+2018-fdc6ce7b85,waiver,complete,2,2018-09-18T19:00:28Z,2018-09-19T07:09:19Z,George,0,,,sleeper

@@ -1,5 +1,31 @@
 # Working on this site
 
+## The database comes first
+
+`data/` is the record of the league and the only source of facts for this site. Read `data/README.md` before touching it. These rules have no exceptions:
+
+1. **Never type a figure into a page.** If the site needs a fact, get it from `data/` through `tools/db/league.py`. If it is not in the database, it does not go on the site.
+2. **Never guess.** If something is unknown, leave it blank and say why in `data/gaps.csv`. Never estimate, average or infer a value to fill a hole. A value worked out from others needs its own source marked `reconstructed`.
+3. **Never edit a file in `data/` by hand to make a page or a check come out right.** Sleeper's tables are written only by `tools/db/scrape.py`.
+4. **Finished seasons are locked.** Change one only when the user has approved that exact change, and follow "Correcting a finished season" in `data/README.md`.
+5. **Hand-entered records change only when the user says so**, each with a source, and with a line in `data/corrections.csv` if a row that is already there changes.
+6. **Never weaken, skip or delete a check to get something published.** If a check is wrong, tell the user and agree the change first. Add a case to `tools/db/test_check.py` for every new check.
+7. **This repository is public.** No surnames, Sleeper league or account IDs or email addresses anywhere, and no team names, player nicknames or league messages in the database. The league ID lives only in the `SLEEPER_LEAGUE_ID` secret.
+
+Before every commit, all three must pass. GitHub runs them again and publishes nothing if one fails:
+
+```bash
+python3 tools/db/check.py && python3 tools/db/test_check.py && python3 tools/build.py
+```
+
+## Writing on the Historical summary (`tools/summary.py`)
+
+Every sentence is `say('text with {calculations}', 'test', 'test')`, as explained at the top of `tools/db/prose.py`. A figure goes in curly brackets. Every other claim (who, what, first, only, most, never) needs a test that would fail if it were untrue. A test must check the claim itself, not something near it. A joke or an opinion can stand alone if it claims nothing.
+
+If a sentence stops being true, rewrite the sentence. Never change the data or loosen the test. A fact that Sleeper cannot know, such as an NFL award, goes in `data/notes.csv` with a source and is tested with `note('…')`.
+
+When a new season starts, add it to `tools/summary.py`. The build stops until it has at least a title.
+
 The `.html` files are generated. Edit `tools/p_*.py` and run `python3 tools/build.py`. See `README.md` for what each file does.
 
 ## Changing the Cuntstitution (`tools/p_rules.py`)
@@ -21,11 +47,12 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, This week, Historical record and Rules. Everything else goes under League lore. The two lists are `MAIN` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+The main pages are Home, This week, Historical summary, Historical data and Rules. Everything else goes under League lore. The two lists are `MAIN` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
 
 ## Figures
 
-- Check every number against `tools/data.json` before publishing it.
+- On the Historical summary, every figure and claim is worked out or tested against the database. See below.
+- This week and the League lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
 - Write “points per game”, not “points a game”.
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.
