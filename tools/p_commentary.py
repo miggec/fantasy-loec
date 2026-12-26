@@ -21,7 +21,7 @@ def newspaper(a,keep):
     o=other(a); fix=tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
     links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-ahead to week {o[1]}</a>'] if o else [])+['<a href="archive.html">Back issues</a>']
     minor=[s for s in S if s['size']=='minor']; side=[s for s in S if s['size']=='second']
-    return f'''<header class="mast">{ear('Highest score',hi)}<h1>The Extraordinary Times</h1>{ear('Lowest score',lo)}</header>
+    return f'''<header class="mast">{ear('Highest score',hi)}<h1>The Cuntish Gazette</h1>{ear('Lowest score',lo)}</header>
 <p class="date"><span>Vol. {ROMAN(a["year"]-2014)}, No. {a["week"]}</span><span>{D.strftime("%A")} {day(a["paper"])}</span><span>Week {a["week"]} {fix}</span></p>
 <div class="front"><div class="lead_">{st(one('main'))}<div class="under n{len(minor)}">{''.join(st(s) for s in minor)}</div></div><div class="side">{''.join(st(s) for s in side)}</div></div>
 <div class="foot">{box('Results',res)}{''.join(box('The table' if m['title'].startswith('The table') else m['title'],m['body'],'tab') for m in a['more'])}{box('In brief',items(a['briefs']))}{box('Small ads',items(a['ads']),'ads')}</div>

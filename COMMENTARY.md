@@ -49,7 +49,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 
 ### The look-back is a newspaper
 
-“Last week” is the front page of *The Extraordinary Times*. Its only purpose is to entertain the league. The page makes its own masthead, date, issue number, results and table. You write the stories and take the photographs. Copy the shape of `commentary/2026/15-back.py` and `commentary/2026/15-photos.js`.
+“Last week” is the front page of *The Cuntish Gazette*. Its only purpose is to entertain the league. The page makes its own masthead, date, issue number, results and table. You write the stories and take the photographs. Copy the shape of `commentary/2026/15-back.py` and `commentary/2026/15-photos.js`.
 
 **What goes on the page**
 
