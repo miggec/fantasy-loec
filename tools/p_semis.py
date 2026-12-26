@@ -1,7 +1,7 @@
 from base import *
 def tie(a,b,ra,rb,n): return f'<div class="tie">{med(a,"",None)}<div><p class="gt">{ra} against {rb}</p><p>{n}</p></div>{med(b,"",None)}</div>'
 body=f'''<style>.tie{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3vw,34px);align-items:center;text-align:center;--s:clamp(92px,17vw,180px);margin-bottom:26px}}.tie p{{margin:0 auto}}.tri{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:center}}.tri .med{{margin:0 auto 10px}}.tri p{{margin:0 auto}}@media(max-width:600px){{.tie .gt{{font-size:23px}}.tri{{gap:12px}}.tri p{{font-size:16px;line-height:1.35}}.tri .med{{--s:92px}}}}</style>
-<h1>This weekend</h1><p class="lead">Written on Christmas Day, with only Thursday’s game played. Miguel leads Ben by 4.2 points to nothing, all of it from his kicker.</p>
+<h1>This week</h1><p class="lead">Written on Christmas Day, with only Thursday’s game played. Miguel leads Ben by 4.2 points to nothing, all of it from his kicker.</p>
 {sec('Nelms v Phil',tie('Nelms','Phil','12–3','9–6','First plays fourth.')+two([
 ('5–4','Phil has the edge','He has won five of their nine. The last was in week 9 this season, 166.22 to 122.86, and he did it with nobody in his defence slot. The Chiefs were on his bench with 22.5.'),
 ('6','What Nelms has done since','Won six in a row, scoring more than 165 in five of them. Jahmyr Gibbs averages 27.2 a start for him. Keeping Gibbs cost him his first-round pick.'),
@@ -18,4 +18,4 @@ body=f'''<style>.tie{{display:grid;grid-template-columns:auto minmax(0,1fr) auto
 ('','All four have won it','Miguel in 2018 and 2021, Phil in 2016 and 2019, Ben in 2020, Nelms in 2024. Since 2018 there has never been a last four made up entirely of former champions.'),
 ('','The top seed’s problem','The team that finishes first has won the title twice in the last eight years: Ben in 2020 and George in 2025. Rosen finished first in 2018 and 2023 and lost both semi-finals.'),
 ('','Two leagues, one weekend','Nelms, Ben and Phil are in the dynasty semi-finals this weekend as well. Nobody has ever won both leagues in the same year.')]))}'''
-page('semis.html','This weekend','Nelms v Phil and Miguel v Ben: the 2026 semi-finals of the redraft league.',body)
+page('semis.html','This week','Nelms v Phil and Miguel v Ben: the 2026 semi-finals of the redraft league.',body)

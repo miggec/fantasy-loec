@@ -19,6 +19,10 @@ The only text to leave out of a quote is private detail (surnames, Sleeper links
 
 Never put a paragraph on a page to explain how something is counted, what a column means, where data comes from or what is missing. Put it in a tooltip next to the thing it explains, with `tip('…')` from `tools/base.py`. The visible page is for results and stories. A colour key or a label of a few words is fine.
 
+## Pages
+
+The main pages are Home, This week, Historical record and Rules. Everything else goes under League lore. The two lists are `MAIN` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+
 ## Figures
 
 - Check every number against `tools/data.json` before publishing it.

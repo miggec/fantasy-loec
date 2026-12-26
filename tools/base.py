@@ -4,7 +4,9 @@ HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
-PAGES=[('index.html','The bill','#f7a9b8'),('rules.html','The Cuntstitution','#fff3d6'),('semis.html','This weekend','#f9d648'),('cast.html','The cast','#f7b56c'),('seasons.html','Historical record','#a8cfe8'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
+MAIN=[('index.html','Home','#f7a9b8'),('semis.html','This week','#f9d648'),('seasons.html','Historical record','#a8cfe8'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
+LORE=[('cast.html','The cast','#f7b56c'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
+PAGES=MAIN+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
 PAPER={p:c for p,_,c in PAGES}
 def nm(o): return 'Taco team' if o=='Taco' else html.escape(o.replace("'",'’'),quote=False)
@@ -31,7 +33,9 @@ def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</sp
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
 def page(f,title,desc,body,js=''):
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
-    nav=''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else ""}>{n}</a>' for p,n,c in PAGES)
+    lore=f in [p for p,_,_ in LORE]
+    links=lambda L:''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " class=on" if lore and p=="lore.html" else ""}>{n}</a>' for p,n,c in L)
+    nav=f'<nav aria-label="Pages">{links(MAIN)}</nav>'+(f'<nav class="sub" aria-label="League lore">{links(LORE)}</nav>' if lore or f=='lore.html' else '')
     red={'semis.html':'#a50f1b','trades.html':'#8f0d18','seasons.html':'#8f0d18','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
     h=f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -52,7 +56,7 @@ def page(f,title,desc,body,js=''):
 <style>:root{{--paper:{PAPER[f]};--red:{red}}}</style>
 </head>
 <body>
-<nav aria-label="Pages">{nav}</nav>
+{nav}
 <main class="bill"><div class="in">
 {body}
 </div></main>

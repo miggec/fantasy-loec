@@ -81,9 +81,11 @@ def bracket(y):
         if not g: return None
         x=g[0]; p={x[2]:x[3],x[4]:x[5]}; assert p[a]!=p[b]
         return p,(a if p[a]>p[b] else b),(b if p[a]>p[b] else a)
-    if y<2018:
-        assert CHN[y] in S
-        return f'<div class="br old" role="group" aria-label="Playoffs, {y}">'+col('The top four',[[one(o) for o in S]],' four')+col('Champion '+tip('ESPN deleted the playoffs of this season, so who played whom and the scores are lost.','What is missing'),[[one(CHN[y],None,' ch')]],' end')+'</div>'
+    if y<2018:  # only the champion's path is known, until the rest is filled in
+        c=CHN[y]; assert c in S; q='<li class="tbd"><span class="face">?</span><span class="pl"><b>Unknown</b></span></li>'
+        me=lambda:one(c).replace('class=""','class="won"'); rest=[nm(o) for o in S if o!=c]
+        t=tip(f'The other three in the playoffs were {rest[0]}, {rest[1]} and {rest[2]}. ESPN deleted the playoffs of this season, so who played whom and the scores are not known yet.','What is missing')
+        return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals {t}',[[me(),q],[q,q]])+col('Final',[[me(),q]])+col('Champion',[[one(c,None,' ch')]],' end')+'</div>'
     w=PWK(y); g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)
     f1,f2=(g[1] if g else None for g in (g1,g2)); t1,t2=(g[2] if g else None for g in (g1,g2)); F=game(f1,f2,w+1); H=game(t1,t2,w+1)
     assert (F and F[1])==CHN.get(y),(y,F)
