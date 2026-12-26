@@ -1,5 +1,5 @@
 // Wide drawn scenes for the redraft bills. node scenes.js outdir [name,name]
-const { draw, p, c, g, clip, topper, INK } = require('./cast.js'), { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { draw, p, c, g, clip, INK } = require('./cast.js'), { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const W = 1200, H = 560, n = { s: 0 }, at = (i, m, x, y, k = 1) => g(draw(i, m), `translate(${x} ${y}) scale(${k})`), r = (x, y, w, h, f, o) => p(`M${x} ${y} h${w} v${h} h${-w} z`, f, o);
 const tx = (s, x, y, z, f = INK, o = '') => `<text x="${x}" y="${y}" font-family="Gravitas" font-size="${z}" text-anchor="middle" fill="${f}" ${o}>${s}</text>`;
 const sign = (x, y, w, h, t, z, a = 0, f = '#fff', k = INK) => g(r(-w / 2, -h / 2, w, h, f, { s: 5 }) + tx(t, 0, z * .36, z, k), `translate(${x} ${y}) rotate(${a})`);
