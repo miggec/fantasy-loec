@@ -1,4 +1,4 @@
-/* The Historical data page. Reads the CSV files in data/ and never holds a figure of its own. */
+/* The Data page. Reads the CSV files in data/ and never holds a figure of its own. */
 (()=>{
 const app=document.getElementById('app'),$=(s,e=app)=>e.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const YEARS=[...new Set(Object.keys(DB.files).filter(f=>f.startsWith('seasons/')).map(f=>+f.split('/')[1]))].sort();
@@ -144,7 +144,7 @@ const go=()=>{const me=++turn;return line=line.then(()=>me===turn&&open(me))};
 async function open(me){const [r,...a]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent),t=document.getElementById('tip');if(t)t.hidden=true;document.querySelectorAll('.tabs a').forEach(x=>x.getAttribute('href')===TAB[r]?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  wait=setTimeout(()=>{if(me===turn)app.innerHTML='<p class="msg">Loading…</p>'},150);
  try{await(ROUTE[r]||nope)(...a)}catch(e){console.error(e);if(me===turn)app.innerHTML='<p class="msg">The data did not load. Reload the page to try again.</p>'}clearTimeout(wait);
- if(me!==turn)return;const h=$('h2');document.title=(h&&r?h.textContent+' | ':'')+'Historical data | The redraft league';if(shown)scrollTo(0,document.querySelector('.tabs').getBoundingClientRect().top+scrollY-12);shown=true}
+ if(me!==turn)return;const h=$('h2');document.title=(h&&r?h.textContent+' | ':'')+'Data | The redraft league';if(shown)scrollTo(0,document.querySelector('.tabs').getBoundingClientRect().top+scrollY-12);shown=true}
 let shown=false;
 (async()=>{try{const[a,b,c,m,s,g]=await Promise.all(['players','seasons','champions','managers','sources','gaps'].map(t=>get(t)));a.forEach(r=>P[r.player]=r);b.forEach(r=>S[r.season]=r);c.forEach(r=>C[r.season]=r);m.forEach(r=>M[r.manager]=r);s.forEach(r=>SRC[r.source]=r);GAPS=g;addEventListener('hashchange',go);await go()}catch(e){console.error(e);app.innerHTML='<p class="msg">The data did not load. Reload the page to try again.</p>'}})()
 })();

@@ -133,3 +133,5 @@ section>.yr:first-of-type{border-top:0;padding-top:0}
  .br3{gap:14px}.br3 ul{gap:10px}.br3 li{width:84px}
 }
 @media(max-width:360px){.br{--g:16px}.pl{font-size:14px}.pl b,.tbd .pl b{font-size:18px}.br .face{width:52px}.br .col>p{font-size:18px}.br3 p{font-size:20px}.ch .pl{padding:4px 7px}.ch .pl b{font-size:20px}}
+
+.key{margin:0 auto 12px;text-align:center}.key b{display:inline-block;margin:0 3px;padding:3px 7px;border:2px solid transparent;font-size:16px;font-weight:800}.key .hi{background:var(--ink);color:#fff}.key .lo{background:#fff;border-color:var(--ink)}

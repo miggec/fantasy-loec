@@ -18,7 +18,7 @@ Before every commit, all three must pass. GitHub runs them again and publishes n
 python3 tools/db/check.py && python3 tools/db/test_check.py && python3 tools/build.py
 ```
 
-## Writing on the Historical summary (`tools/summary.py`)
+## Writing on the Summaries page (`tools/summary.py`)
 
 Every sentence is `say('text with {calculations}', 'test', 'test')`, as explained at the top of `tools/db/prose.py`. A figure goes in curly brackets. Every other claim (who, what, first, only, most, never) needs a test that would fail if it were untrue. A test must check the claim itself, not something near it. A joke or an opinion can stand alone if it claims nothing.
 
@@ -47,11 +47,11 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, This week, Historical summary, Historical data and Rules. Everything else goes under League lore. The two lists are `MAIN` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+The main pages are Home, This week, History, Rules and League lore. History has the overall standings, and Summaries (`seasons.html`) and Data (`data.html`) are under it. Everything else goes under League lore. The lists are `MAIN`, `HIST` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
 
 ## Figures
 
-- On the Historical summary, every figure and claim is worked out or tested against the database. See below.
+- On History and Summaries, every figure and claim is worked out or tested against the database. See below.
 - This week and the League lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
 - Write “points per game”, not “points a game”.
