@@ -1,8 +1,8 @@
 # Week 15 of 2026, looking back.
-TITLE=say("O’Keefe pays ${int(paid(2026,\"O'Keefe\",'Raheim Sanders'))} for Phil’s reject","dropped(2026,'Phil','Raheim Sanders')[-1]['created']<got(2026,\"O'Keefe\",'Raheim Sanders')[0]['created']")
+TITLE=say('Colonel Blunder',"on_team(2026,15,'Raheim Sanders')==\"O'Keefe\" and not won(2026,15,\"O'Keefe\")")
 STORIES=[
 story(TITLE,size='main',kicker=say('Exclusive'),pair=('Phil',"O'Keefe"),photo='sanders',
- deck=say('Raheim Sanders was out of work for a day. Then he was sent out to beat the man who dropped him',"on_day(dropped(2026,'Phil','Raheim Sanders')[-1])=='Thursday 17 December' and on_day(got(2026,\"O'Keefe\",'Raheim Sanders')[0])=='Friday 18 December'","against(2026,15,\"O'Keefe\")=='Phil' and started(2026,15,'Raheim Sanders')"),
+ deck=say("O’Keefe pays ${int(paid(2026,\"O'Keefe\",'Raheim Sanders'))} for Sanders a day after Phil dumps him. Then Phil beats O’Keefe","on_day(dropped(2026,'Phil','Raheim Sanders')[-1])=='Thursday 17 December' and on_day(got(2026,\"O'Keefe\",'Raheim Sanders')[0])=='Friday 18 December'","won(2026,15,'Phil') and against(2026,15,'Phil')==\"O'Keefe\""),
  alt=say('O’Keefe hurries through a dark street beside a player hiding under a coat with a price tag on it, while Phil laughs from a lit window.',"on_team(2026,15,'Raheim Sanders')==\"O'Keefe\" and on_team(2026,14,'Raheim Sanders')=='Phil'"),
  caption=say('Caught: O’Keefe takes his new signing home. Above, the previous owner.',"on_team(2026,15,'Raheim Sanders')==\"O'Keefe\" and on_team(2026,14,'Raheim Sanders')=='Phil'"),
  text=[
@@ -15,8 +15,8 @@ story(TITLE,size='main',kicker=say('Exclusive'),pair=('Phil',"O'Keefe"),photo='s
   say("Tucker scored twice, and Phil won by {margin(2026,15,'Phil')}.","stat(2026,15,'Sean Tucker','rush_td')==2 and started(2026,15,'Sean Tucker') and won(2026,15,'Phil')")],
  [say('Phil goes into the playoffs. O’Keefe does not.',"rank_after(2026,15,'Phil')==4 and rank_after(2026,15,\"O'Keefe\")==5 and SEASON[2026]['playoff_teams']==4"),
   say('He was not asked for comment.')]]),
-story(say('Tommy sits on a winner',"on_team(2026,15,'Jordan Addison')=='Tommy' and not started(2026,15,'Jordan Addison') and swap(2026,15,'Tommy','DK Metcalf','Jordan Addison')>0"),size='second',kicker=say('Bench scandal'),pair=('Nelms','Tommy'),photo='addison',
- deck=say("Nelms escapes by {margin(2026,15,'Nelms')}, with a secret of his own","not started(2026,15,'Dak Prescott') and on_team(2026,15,'Dak Prescott')=='Nelms'"),
+story(say('Bench pressed',"on_team(2026,15,'Jordan Addison')=='Tommy' and not started(2026,15,'Jordan Addison') and swap(2026,15,'Tommy','DK Metcalf','Jordan Addison')>0"),size='second',kicker=say('Bench scandal'),pair=('Nelms','Tommy'),photo='addison',
+ deck=say("Tommy loses by {margin(2026,15,'Nelms')} with the winner sitting next to him","swap(2026,15,'Tommy','DK Metcalf','Jordan Addison')>0 and against(2026,15,'Tommy')=='Nelms' and won(2026,15,'Nelms')"),
  alt=say('A long-lens picture of Tommy on a bench beside a player in a number {PLAYER[pid("Jordan Addison")]["number"]} shirt, taken through leaves.',"on_team(2026,15,'Jordan Addison')=='Tommy'"),
  caption=say('Tommy and Addison on Sunday. Neither had anything to do.',"on_team(2026,15,'Jordan Addison')=='Tommy' and not started(2026,15,'Jordan Addison') and weekday(2026,15,'Jordan Addison')=='Sunday'"),
  text=[
@@ -24,8 +24,8 @@ story(say('Tommy sits on a winner',"on_team(2026,15,'Jordan Addison')=='Tommy' a
  [say("DK Metcalf had the place in the team and made {pts(2026,15,'DK Metcalf')}. A straight swap would have won it by {swap(2026,15,'Tommy','DK Metcalf','Jordan Addison')}.","_row(2026,15,'DK Metcalf')['slot']=='FLEX' and on_team(2026,15,'DK Metcalf')=='Tommy'")],
  [say('Addison had not reached {word(10)} points in any of the {word(4)} weeks before.',"all(pts(2026,w,'Jordan Addison')<10 for w in(11,12,13,14))")],
  [say("Nelms is in no position to gloat. He started Kirk Cousins and left out Dak Prescott, who ran for {word(stat(2026,15,'Dak Prescott','rush_td'))} touchdowns.","started(2026,15,'Kirk Cousins') and on_team(2026,15,'Kirk Cousins')=='Nelms' and not started(2026,15,'Dak Prescott') and pts(2026,15,'Dak Prescott')>pts(2026,15,'Kirk Cousins')")]]),
-story(say('Hired, fired and hired again',"len([t for t in got(2026,'Fiely','Keenan Allen') if '2026-12-08'<=t['created']<'2026-12-23'])==2"),size='second',kicker=say('Employment news'),pair=('Fiely','Rosen'),photo='allen',
- deck=say('Keenan Allen gets his job back with Fiely. A defence loses its own',"on_day(got(2026,'Fiely','Keenan Allen')[-1])==on_day(dropped(2026,'Fiely','Green Bay Packers')[-1])"),
+story(say('In, out, shake it all about',"len([t for t in got(2026,'Fiely','Keenan Allen') if '2026-12-08'<=t['created']<'2026-12-23'])==2"),size='second',kicker=say('Employment news'),pair=('Fiely','Rosen'),photo='allen',
+ deck=say('Fiely hires, fires and rehires Keenan Allen. A defence is shown the door',"on_day(got(2026,'Fiely','Keenan Allen')[-1])==on_day(dropped(2026,'Fiely','Green Bay Packers')[-1])"),
  alt=say('Fiely stands by a door marked Way out, next to a player carrying a cardboard box with Allen written on it.',"dropped(2026,'Fiely','Keenan Allen')"),
  caption=say('Allen collects his things on Thursday. He was back by Tuesday.',"[on_day(dropped(2026,'Fiely','Keenan Allen')[-1]),on_day(got(2026,'Fiely','Keenan Allen')[-1])]==['Thursday 17 December','Tuesday 22 December']"),
  text=[
@@ -34,27 +34,30 @@ story(say('Hired, fired and hired again',"len([t for t in got(2026,'Fiely','Keen
  [say("The Green Bay defence was less lucky. It scored {pts(2026,15,'Green Bay Packers')} for Fiely on Sunday and was sacked on Tuesday, for the second time this month.","weekday(2026,15,'Aaron Jones Sr.')=='Sunday' and started(2026,15,'Green Bay Packers') and on_team(2026,15,'Green Bay Packers')=='Fiely'","[on_day(t) for t in dropped(2026,'Fiely','Green Bay Packers')]==['Thursday 10 December','Tuesday 22 December']")],
  [say("Fiely lost to Rosen by {-margin(2026,15,'Fiely')}. Drake London was thrown one pass all day and did not catch it.","against(2026,15,'Fiely')=='Rosen' and stat(2026,15,'Drake London','rec_tgt')==1 and stat(2026,15,'Drake London','rec')==0 and started(2026,15,'Drake London') and on_team(2026,15,'Drake London')=='Fiely'"),
   say("Konata Mumpfield, unused, had {pts(2026,15,'Konata Mumpfield')}, which would have covered it.","swap(2026,15,'Fiely','Drake London','Konata Mumpfield')>0 and not started(2026,15,'Konata Mumpfield') and on_team(2026,15,'Konata Mumpfield')=='Fiely'")]]),
-story(say('Paradise found',"started(2026,15,'Joe Milton') and on_team(2026,15,'Joe Milton')=='George' and won(2026,15,'George')"),pair=('Aaron','George'),photo='milton',
+story(say('Milton gains',"started(2026,15,'Joe Milton') and on_team(2026,15,'Joe Milton')=='George' and won(2026,15,'George')"),pair=('Aaron','George'),photo='milton',
+ deck=say('George’s free quarterback beats Mahomes',"not paid(2026,'George','Joe Milton') and pts(2026,15,'Joe Milton')>pts(2026,15,'Patrick Mahomes')"),
  alt=say('George celebrates at a restaurant table with a player in a number {PLAYER[pid("Joe Milton")]["number"]} shirt, seen through the window.',"on_team(2026,15,'Joe Milton')=='George'"),
  caption=say('George and Milton, photographed through the window.',"on_team(2026,15,'Joe Milton')=='George'"),
  text=[
  [say("Joe Milton, whom George picked up for nothing in {month(got(2026,'George','Joe Milton')[0])}, outscored Patrick Mahomes by {round(pts(2026,15,'Joe Milton')-pts(2026,15,'Patrick Mahomes'),2)} points.","not paid(2026,'George','Joe Milton') and got(2026,'George','Joe Milton')[0]['type']=='free agent'")],
  [say("Milton threw for one touchdown and ran for another. Mahomes, who was Aaron’s, did neither and made {pts(2026,15,'Patrick Mahomes')}.","stat(2026,15,'Joe Milton','pass_td')==stat(2026,15,'Joe Milton','rush_td')==1 and stat(2026,15,'Patrick Mahomes','pass_td')==stat(2026,15,'Patrick Mahomes','rush_td')==0 and on_team(2026,15,'Patrick Mahomes')=='Aaron' and started(2026,15,'Patrick Mahomes')")],
  [say("A week earlier Milton had scored {pts(2026,14,'Joe Milton')}.")]]),
-story(say('Miguel buys back a man he threw away',"dropped(2026,'Miguel','Pat Bryant')[0]['created']<got(2026,'Miguel','Pat Bryant')[-1]['created'] and got(2026,'Miguel','Pat Bryant')[-1]['bid']==20"),pair=('Ben','Miguel'),
+story(say('Pat on the back',"dropped(2026,'Miguel','Pat Bryant')[0]['created']<got(2026,'Miguel','Pat Bryant')[-1]['created'] and got(2026,'Miguel','Pat Bryant')[-1]['bid']==20"),pair=('Ben','Miguel'),
+ deck=say("Miguel pays ${int(got(2026,'Miguel','Pat Bryant')[-1]['bid'])} for a man he threw away"),
  text=[
  [say("Miguel let Pat Bryant go in {month(dropped(2026,'Miguel','Pat Bryant')[0])}. This month he paid ${int(got(2026,'Miguel','Pat Bryant')[-1]['bid'])} to have him back.","got(2026,'Miguel','Pat Bryant')[-1]['created'][:7]=='2026-12'")],
  [say("On Sunday Bryant caught {word(stat(2026,15,'Pat Bryant','rec'))} passes and a touchdown, and scored more than any of Ben’s receivers.","weekday(2026,15,'Pat Bryant')=='Sunday' and stat(2026,15,'Pat Bryant','rec_td')==1 and started(2026,15,'Pat Bryant') and pts(2026,15,'Pat Bryant')>max(r['points'] for r in lineup(2026,15,'Ben') if r['slot']!='BN' and PLAYER[r['player']]['position']=='WR')")],
  [say("Ben’s first-round pick, Jonathan Taylor, carried the ball {stat(2026,15,'Jonathan Taylor','rush_att')} times and travelled {stat(2026,15,'Jonathan Taylor','rush_yd')} yards. Miguel won by {margin(2026,15,'Miguel')}.","draft_round(2026,'Jonathan Taylor')==1 and drafted_by(2026,'Jonathan Taylor')=='Ben' and started(2026,15,'Jonathan Taylor') and against(2026,15,'Ben')=='Miguel'")]]),
-story(say('Rosen’s tight end fails to appear again',"all('Colston Loveland' in idle(2026,w,'Rosen') for w in(13,14,15)) and PLAYER[pid('Colston Loveland')]['position']=='TE'"),
+story(say('No love lost',"all('Colston Loveland' in idle(2026,w,'Rosen') for w in(13,14,15)) and PLAYER[pid('Colston Loveland')]['position']=='TE'"),
+ deck=say('Rosen’s tight end fails to turn up again',"'Colston Loveland' in idle(2026,15,'Rosen') and 'Colston Loveland' in idle(2026,14,'Rosen')"),
  text=[
  [say('For the third week running Rosen put Colston Loveland in his team, and for the third week running Loveland did not play.',"all('Colston Loveland' in idle(2026,w,'Rosen') for w in(13,14,15)) and 'Colston Loveland' not in idle(2026,12,'Rosen')")],
  [say("Khalil Shakir, who had turned up, scored {pts(2026,15,'Khalil Shakir')} on the bench.","on_team(2026,15,'Khalil Shakir')=='Rosen' and not started(2026,15,'Khalil Shakir')"),say('Rosen won without either of them.',"won(2026,15,'Rosen')")]]),
 ]
 BRIEFS=[
- (say('Quarterback catches pass'),say("Spencer Rattler, playing quarterback for Tommy, caught one pass and lost {word(-stat(2026,15,'Spencer Rattler','rec_yd'))} yards.","stat(2026,15,'Spencer Rattler','rec')==1 and stat(2026,15,'Spencer Rattler','rec_yd')<0 and on_team(2026,15,'Spencer Rattler')=='Tommy' and started(2026,15,'Spencer Rattler')")),
- (say('Kickers miss'),say('Aaron’s kicker and George’s kicker each tried one field goal. Both missed.',"all(stat(2026,15,n,'fga')==1 and stat(2026,15,n,'fgm')==0 and started(2026,15,n) and on_team(2026,15,n)==m for n,m in(('Cairo Santos','Aaron'),('Drew Stevens','George')))")),
- (say('Ben comes down',"score(2026,15,'Ben')<score(2026,14,'Ben')"),say("Ben scored {score(2026,15,'Ben')}, {word(3)} weeks after scoring {score(2026,12,'Ben')}, the best of the season.","max(p for p,_,_ in season_scores(2026,True))==score(2026,12,'Ben')")),
+ (say('Rattled'),say("Spencer Rattler, playing quarterback for Tommy, caught one pass and lost {word(-stat(2026,15,'Spencer Rattler','rec_yd'))} yards.","stat(2026,15,'Spencer Rattler','rec')==1 and stat(2026,15,'Spencer Rattler','rec_yd')<0 and on_team(2026,15,'Spencer Rattler')=='Tommy' and started(2026,15,'Spencer Rattler')")),
+ (say('Foot fault'),say('Aaron’s kicker and George’s kicker each tried one field goal. Both missed.',"all(stat(2026,15,n,'fga')==1 and stat(2026,15,n,'fgm')==0 and started(2026,15,n) and on_team(2026,15,n)==m for n,m in(('Cairo Santos','Aaron'),('Drew Stevens','George')))")),
+ (say('Ben there, done that',"score(2026,15,'Ben')<score(2026,14,'Ben')"),say("Ben scored {score(2026,15,'Ben')}, {word(3)} weeks after scoring {score(2026,12,'Ben')}, the best of the season.","max(p for p,_,_ in season_scores(2026,True))==score(2026,12,'Ben')")),
 ]
 ADS=[
  (say('Lost',"started(2026,15,'CeeDee Lamb')"),say("Two receivers, Lamb and St. Brown. Last seen on Sunday with {word(stat(2026,15,'CeeDee Lamb','rec')+stat(2026,15,'Amon-Ra St. Brown','rec'))} catches between them. Please return to Aaron.","all(on_team(2026,15,n)=='Aaron' and started(2026,15,n) and weekday(2026,15,n)=='Sunday' for n in('CeeDee Lamb','Amon-Ra St. Brown'))")),

@@ -77,7 +77,8 @@ def write(y,w,k,correct=None):
             if i and i not in want: bad.append(f'{i} is not a game in week {w}')
             if i in told: bad.append(f'{i} has two stories. Give the second one no pair')
             if i: told.add(i)
-            if len(h)>60: bad.append(f'The headline “{h}” is too long')
+            if len(h)>(24 if t['size']=='main' else 32): bad.append(f'The headline “{h}” is too long. Make it short, and put the facts in the deck')
+            if not t['deck']: bad.append(f'“{h}” needs a deck that says plainly what happened')
             if words>(230 if t['size']=='main' else 150): bad.append(f'“{h}” runs to {words} words. Cut it')
             if re.search(r'(?<!\d)\d{1,2}–\d{1,2}(?!\d)',h+body): bad.append(f'“{h}” gives a team’s record. Tell the news of the week instead')
             f=f'img/news/{y}-{w}-{t["photo"]}.webp' if t['photo'] else None

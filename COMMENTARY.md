@@ -43,7 +43,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - **Look-ahead:** what each side needs, their last few results, their record against each other, who is in form, injuries only if the data shows them. Do not predict a winner as if it were a fact.
 - In a look-ahead, two to four sentences a paragraph and one to three paragraphs a game. In the playoffs, cover the toilet bowl too, briefly.
-- Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines may play on words. Otherwise no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
+- Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines are puns and wordplay. Everywhere else, no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - First names only. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
 
@@ -57,7 +57,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 |---|---|---|
 | `size='main'`: the splash, with a photograph, a `kicker` and a `deck` (the line under the headline) | 1, first in the list. `TITLE` is its headline | 90 to 200 words |
 | `size='second'`: with a `kicker`, a `deck` and usually a photograph | 2 or 3 | 60 to 130 words |
-| No size: the small stories, in narrow columns | 2 or 3, one with a photograph | 30 to 80 words |
+| No size: the small stories, in narrow columns, each with a `deck` | 2 or 3, one with a photograph | 30 to 80 words |
 | `BRIEFS`: a sentence or two each | 2 to 4 | |
 | `ADS`: small ads, each a joke about something that happened that week | 2 or 3 | |
 
@@ -68,13 +68,18 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - **It happened this week, or in the last two or three.** A story may look back a few weeks to explain itself. It is never a recap of the season, a run of results, a team’s record or the order in which games were won and lost. The program refuses a story that gives a team’s record.
 - News is something somebody did: a man sold and faced three days later, a winner left on the bench, a player hired and fired in a fortnight, a silly bid, an empty place in a line-up, a backup who beat a star, a kicker who missed.
 - To find it, look at each game’s benches and what a swap would have done, every signing, sacking and failed bid since the last issue with its day, players who faced a team that had dropped them, starters who did not play, and the NFL’s own figures for odd things. `swap`, `idle`, `losing_bids`, `failed`, `held`, `dropped`, `got`, `on_day`, `weekday` and `stat` in `tools/db/league.py` are there for this.
-- Lead with the funniest thing that is also easy to explain, not the biggest game. If you cannot put it in one short headline, it is not the lead.
+- Lead with the funniest thing that is also easy to explain, not the biggest game. If you cannot explain it in one short deck, it is not the lead.
 - Read the last two issues. Do not run the same joke or the same victim on the front page twice in a row.
 
 **How to write it**
 
 - Like a news reporter. The first sentence says who did what, and when. The most important facts come next and the background last. Short sentences, short paragraphs, past tense, named days.
-- Headlines are in newspaper style: present tense, active, short, no full stop. “O’Keefe pays $20 for Phil’s reject”. At most 60 characters.
+- **Headlines are tabloid headlines: short, clever and gripping. Never a summary of the story.** Two to four words is best. The splash may have 24 characters and the others 32, and the program refuses more. Work a pun, a double meaning, a twisted saying, a song or a film title out of the player’s name, the manager’s name or what happened. “Colonel Blunder” for a bad buy called Sanders, “Bench pressed” for a man left on the bench, “No love lost” when Loveland did not turn up and nobody missed him.
+  - Write at least ten for each story and keep the best. If it would fit any other week, or needs explaining, it is not good enough. If it makes somebody groan, it is.
+  - Do not use the same pun, or the same kind of pun, twice in an issue. Look at the last four issues and do not repeat one of theirs.
+  - British references are best, since the readers are British. Tease the line-up, never the person. Nothing about race, religion, looks, injuries or anyone’s private life.
+  - The `deck` underneath does the opposite job. In one plain line it says who did what. Every story has one.
+  - Briefs and small ads get the same kind of headline.
 - Keep a straight face. The joke is that it is reported seriously. A dry last line is welcome.
 - Everything in it is true and tested, as everywhere else on the site. Never invent a quotation, a source, a motive or an event. Captions may joke about the drawing.
 - Few numbers: one or two in a paragraph, and only where they are the point.
