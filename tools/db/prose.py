@@ -53,7 +53,8 @@ class Say:
             except Exception as e: ok=False; t+=f'  [{type(e).__name__}: {e}]'
             if not ok: PROBLEMS.append(f'{at} is not true: {t}')
         def calc(m):
-            try: v=eval(m.group(1),NS)
+            e_,_,fmt=m.group(1).partition(':.'); fmt='.'+fmt if fmt in('1f','2f') else None
+            try: v=format(eval(e_,NS),fmt) if fmt else eval(m.group(1),NS)
             except Exception as e: PROBLEMS.append(f'{at} cannot work out {m.group(1)}: {type(e).__name__}: {e}'); return '???'
             return p2(v) if isinstance(v,float) else str(v)
         return re.sub(r'\{(.+?)\}',calc,s.text)

@@ -50,6 +50,7 @@ def beaten_finalist(y): f=final(y); return f and next(o for o in(f['a'],f['b']) 
 def winning(g): return max(g['a_points'],g['b_points'])
 def losing(g): return min(g['a_points'],g['b_points'])
 def finals(): return [final(y) for y in YEARS if final(y)]
+def whole(y): return len(games(y,'regular'))*2>=SEASON[y]['teams'] and all(any(g['week']==w for g in R('games',y)) for w in range(1,SEASON[y]['regular_weeks']+1))   # False if only a few games are known
 def all_games(): return [(y,g) for y in YEARS for g in games(y)]
 def season_scores(y,regular=False):
     """(points, manager, week) for every game that counts in a season."""
@@ -149,7 +150,7 @@ def leavers(y): return [m for m in managers(y) if y+1 in SEASON and not played_i
 # ---- the old extract, for the pages that have not been moved over yet
 def legacy():
     f=lambda y:[[t['manager'],t['wins'],t['losses'],t['ties'],t['points_for'],t['points_against']] for t in table(y)]
-    G=[[y,g['week'],g['a'],g['a_points'],g['b'],g['b_points']] for y in YEARS for g in games(y) if not (y==2020 and g['week']==17)]
+    G=[[y,g['week'],g['a'],g['a_points'],g['b'],g['b_points']] for y in YEARS if whole(y) for g in games(y) if not (y==2020 and g['week']==17)]
     k=[[y,r['manager'],name(r['player']).replace(' Sr.',''),r['round'],round(sum(q['points'] or 0 for (w,o),v in _l(y).items() if o==r['manager'] and w<=min(finished(y),SEASON[y]['playoff_start']+1) for q in v if q['player']==r['player'] and q['slot']!='BN'),1)] for y in YEARS for r in R('draft_picks',y) if r['keeper']]
     t=[[x['created'][:10],{m:[n.replace(' Sr.','').replace(' III','') for n,o in x['adds'] if o==m] for m in dict.fromkeys(o for _,o in x['adds']+x['drops'])},sorted({o for _,o in x['adds']+x['drops']})] for y in YEARS for x in player_trades(y)]
     rk={str(y):[{r['manager']:r['beaten'] for r in R('weekly_ranks',y) if r['week']==w} for w in range(1,SEASON[y]['regular_weeks']+1)] for y in YEARS if R('weekly_ranks',y)}

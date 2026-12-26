@@ -73,6 +73,9 @@ def main():
         for t,c in(('teams','points_for'),('teams','points_against'),('draft_picks','pick'),('champions','toilet_bowl'),('seasons','playoff_start'),('seasons','last_week')):
             rows=one(t,y) if T[t][0]=='season' else [r for r in one(t) if r['season']==y]
             if any(r[c] is None for r in rows) and c not in gaps[y,t]: bad(name,t,c,'has blanks and gaps.csv does not say why')
+        if s['status']=='final':
+            for t,full in(('scores',s['teams']*s['regular_weeks']),('games',s['teams']*s['regular_weeks']//2)):
+                if sum(r['week']<=s['regular_weeks'] for r in one(t,y))<full and '*' not in gaps[y,t]: bad(name,t,'is incomplete and gaps.csv does not say why')
         if len(TM)!=s['teams']: bad(name,len(TM),'teams, expected',s['teams'])
         if sorted(r['rank'] for r in TM)!=list(range(1,len(TM)+1)): bad(name,'the ranks are not 1 to',len(TM))
         # scores and games agree with each other and with the table
@@ -95,7 +98,8 @@ def main():
                     x,z=g['a_points'],g['b_points']; PF[a]+=x;PF[b]+=z;PA[a]+=z;PA[b]+=x
                     if x==z: D[a]+=1;D[b]+=1
                     else: W[a if x>z else b]+=1; L[b if x>z else a]+=1
-        if one('games',y):
+        some=any(g['season']==y and g['table']=='games' and (g['weeks'] or '').startswith('all but') for g in one('gaps'))   # only a few games are known
+        if one('games',y) and not some:
             for w in range(1,s['regular_weeks']+1):
                 if perweek[w]!=s['teams']: bad(name,'week',w,'has',perweek[w],'teams playing')
             for o,r in team.items():
@@ -112,6 +116,8 @@ def main():
         for r in one('weekly_ranks',y): rk[r['week']].append(r['beaten'])
         for w,v in rk.items():
             if len(v)!=s['teams'] or max(v)>=s['teams']: bad(name,'week',w,'rankings are wrong')
+            k=sorted((r['beaten'],sc[w,r['manager']]['points']) for r in one('weekly_ranks',y) if r['week']==w and (w,r['manager']) in sc)
+            if any(a[1]>b[1] or a[0]<b[0] and a[1]==b[1] for a,b in zip(k,k[1:])): bad(name,'week',w,'the scores do not fit the weekly rankings')
         # line-ups add up to the score, and fill the slots the league has
         slots=[r for r in one('settings',y) if r['section']=='slots' and r['key'] not in('BN','IR','TAXI')]; need=Counter({r['key']:int(float(r['value'])) for r in slots}); L_=defaultdict(list)
         for r in one('lineups',y): L_[r['week'],r['manager']].append(r)
