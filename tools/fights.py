@@ -48,11 +48,15 @@ def stakes(y,w):
 def brief(y,w):
     import league as l
     import commentary as c
-    S=stakes(y,w); G=[g for g in l.R('games',y) if g['week']==w]; before=w-1; rec=lambda m:l.record_after(y,before,m) if before else 'not played'
+    G=[g for g in l.R('games',y) if g['week']==w]; last=l.SEASON[y]['regular_weeks']; po=w>last; before=min(w-1,last)
+    if not G: sys.exit(f'The games of week {w} are not known yet')
+    S=dict(now={m:l.rank_after(y,last,m) for m in l.managers(y)},ways={},worth={},top=l.SEASON[y]['playoff_teams'],final=True) if po else stakes(y,w)
+    ran=lambda m:[k for k in range(1,w) if any(g['week']==k and m in(g['a'],g['b']) for g in l.games(y))]; rec=lambda m:l.record_after(y,before,m) if before else 'not played'
     done=[z for z in l.YEARS if z<y and l.whole(z) and z>=2018]; semi=lambda z:{m for g in l.games(z,'semi') for m in(g['a'],g['b'])}
-    print(f'WEEK {w} OF {y}, {c.weekend(y,w)}. {l.SEASON[y]["regular_weeks"]-before} regular weeks left, this one included. The top {S["top"]} make the playoffs.')
-    print('Playoff chances treat every game left as the toss of a coin, so they show what a game is worth and not who is better.')
-    print('Places below are',"final places" if S['final'] else 'places in the table after this week','\n')
+    if po: print(f'WEEK {w} OF {y}, {c.weekend(y,w)}. The playoffs. '+', '.join(f'{g["a"]} v {g["b"]}: {g["stage"]}' for g in G)+'\nRecords are from the regular season')
+    else: print(f'WEEK {w} OF {y}, {c.weekend(y,w)}. {l.SEASON[y]["regular_weeks"]-before} regular weeks left, this one included. The top {S["top"]} make the playoffs.')
+    if not po: print('Playoff chances treat every game left as the toss of a coin, so they show what a game is worth and not who is better.')
+    if not po: print('Places below are',"final places" if S['final'] else 'places in the table after this week','\n')
     if before:
         print('TABLE'); [print(f'{i+1:3} {m:8} {a}–{b}  {l.points_after(y,before,m):8.2f} points') for i,(m,a,b) in enumerate(l.table_after(y,before))]
         print('\nHOW TEAMS WITH EACH RECORD HAVE DONE SINCE 2018')
@@ -62,7 +66,7 @@ def brief(y,w):
         print('\nCHAMPIONS THE SEASON AFTER, AT THIS POINT: '+', '.join(f'{l.champion(z-1)} {l.record_after(z,before,l.champion(z-1))} in {z}, finished {nth(l.rank(z,l.champion(z-1)))}' for z in done if l.played_in(z,l.champion(z-1))))
         nx=[(x,before+1-x) for x in(before+1,0)]
         for x,q in nx:
-            L=[(z,m) for z in done for m in l.managers(z) if l.record_after(z,w,m)==f'{x}–{q}'] if w<=l.SEASON[y]['regular_weeks'] else []
+            L=[(z,m) for z in done for m in l.managers(z) if l.record_after(z,w,m)==f'{x}–{q}'] if not po else []
             if L and any(rec(m) in(f'{before}–0',f'0–{before}') for m in S['now']): print(f'  after this week, {x}–{q}: {len(L)} teams before, {sum(m in semi(z) for z,m in L)} made the playoffs')
         tot=Counter(); who={}
         for k in range(1,w):
@@ -75,12 +79,12 @@ def brief(y,w):
     P={m:max((z for z in done if m in semi(z)),default=None) for m in l.managers(y)}; print('LAST IN THE PLAYOFFS: '+', '.join(f'{m} {z or "never since 2018"}' for m,z in sorted(P.items(),key=lambda x:x[1] or 0)))
     ids=lambda z,m,k:{r['player'] for r in l.lineup(z,k,m) if r['player']}
     for g in sorted(G,key=lambda g:-S['worth'].get((g['a'],g['b']),0)):
-        a,b=g['a'],g['b']; print(f'\n{"="*6} {a} v {b}'+(f'   worth {S["worth"][a,b]*100:.0f} points of playoff chance' if before else ''))
+        a,b=g['a'],g['b']; print(f'\n{"="*6} {a} v {b}'+(f', {g["stage"]}' if po else f'   worth {S["worth"][a,b]*100:.0f} points of playoff chance' if before else ''))
         for m,o in((a,b),(b,a)):
-            print(f'  {m}: {nth(S["now"][m]) if m in S["now"] else "new"}, {rec(m)}'+(f'. Win: {nth(S["ways"][m][1][0])} to {nth(S["ways"][m][1][1])}, playoffs {S["chance"][m][1]:.0%}. Lose: {nth(S["ways"][m][0][0])} to {nth(S["ways"][m][0][1])}, playoffs {S["chance"][m][0]:.0%}' if before else ''))
-            print(f'    this season: '+', '.join(('beat ' if l.won(y,k,m) else 'lost to ')+f'{l.against(y,k,m)} (now {rec(l.against(y,k,m))})' for k in range(1,w))+(f'. Last {rec(m)} at this point: {max((z for z in done if l.played_in(z,m) and l.record_after(z,before,m)==rec(m)),default="never since 2018")}') if before else '    first game of the season')
-            z=[z for z in l.seasons_of(m) if z<y]; po=[k for k in z if k>=2018 and m in semi(k)]
-            print(f'    titles {l.titles(m)}, lost finals {l.lost_finals(m)}, playoffs since 2018 {po}, finished '+', '.join(f'{nth(l.rank(k,m))} in {k}' for k in z[-3:]))
+            print(f'  {m}: {nth(S["now"][m]) if m in S["now"] else "new"}, {rec(m)}'+(f'. Win: {nth(S["ways"][m][1][0])} to {nth(S["ways"][m][1][1])}, playoffs {S["chance"][m][1]:.0%}. Lose: {nth(S["ways"][m][0][0])} to {nth(S["ways"][m][0][1])}, playoffs {S["chance"][m][0]:.0%}' if before and not po else ''))
+            print(f'    this season: '+', '.join(('beat ' if l.won(y,k,m) else 'lost to ')+f'{l.against(y,k,m)} (now {rec(l.against(y,k,m))})' for k in ran(m))+(f'. Last {rec(m)} at this point: {max((z for z in done if l.played_in(z,m) and l.record_after(z,before,m)==rec(m)),default="never since 2018")}') if before else '    first game of the season')
+            z=[z for z in l.seasons_of(m) if z<y]; into=[k for k in z if k>=2018 and m in semi(k)]
+            print(f'    titles {l.titles(m)}, lost finals {l.lost_finals(m)}, playoffs since 2018 {into}, finished '+', '.join(f'{nth(l.rank(k,m))} in {k}' for k in z[-3:]))
             if before:
                 use=Counter(); tot=Counter()
                 for k in range(1,w):
