@@ -1,14 +1,15 @@
 # The League of Extraordinary C——s
 
-The history of our redraft league, 2018 to 2026, as ten music-hall playbills. Live at https://loec.miguelcortes.co.uk
+The history of our redraft league, 2015 to 2026, as eleven music-hall playbills. Live at https://loec.miguelcortes.co.uk
 
 The `.html` files are generated, so change `tools/` instead and run `python3 tools/build.py`.
 
 | Path | What it is |
 |---|---|
 | `tools/p_*.py` | The text of each page |
+| `tools/p_rules.py` | The Cuntstitution (league rules). Record every amendment in `LOG` |
 | `tools/base.py`, `bill.css` | Shared pieces and styles |
-| `tools/data.json` | Results, trades and keepers from Sleeper, up to week 15 of 2026 |
+| `tools/data.json` | Results, trades and keepers from Sleeper, up to week 15 of 2026, plus the ESPN years: tables for 2015 to 2017, weekly scoring ranks for 2015 and 2016, 2017 scores (with fixtures worked out from the results) and the 2015 draft |
 | `tools/cast.js`, `tools/toon/` | The drawings. `node tools/render.js all <folder>` writes the portraits |
 | `tools/scenes.js` | The wide scenes: `node tools/scenes.js <folder>` |
 | `tools/share.js` | The chat previews |

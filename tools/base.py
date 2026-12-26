@@ -2,13 +2,13 @@
 import json,os,html
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=json.load(open(os.path.join(HERE,'data.json')))
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']
-ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','tpower84':'tpower','abdulla':'abdulla','Spreadsheet':'sheet','Ghost':'ghost'}
-COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',sheet='#f3d9a4',ghost='#8d7bb8')
-PAGES=[('index.html','The bill','#f7a9b8'),('semis.html','This weekend','#f9d648'),('cast.html','The cast','#f7b56c'),('seasons.html','Nine seasons','#a8cfe8'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
+ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
+COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
+PAGES=[('index.html','The bill','#f7a9b8'),('rules.html','The Cuntstitution','#fff3d6'),('semis.html','This weekend','#f9d648'),('cast.html','The cast','#f7b56c'),('seasons.html','Twelve seasons','#a8cfe8'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
 PAPER={p:c for p,_,c in PAGES}
-def nm(o): return html.escape(o.replace("'",'’'),quote=False)
+def nm(o): return 'Taco team' if o=='Taco' else html.escape(o.replace("'",'’'),quote=False)
 def med(o,mood='',cap=None,s=None):
-    i=ID[o]; m='' if i in('ghost','sheet','tpower','abdulla') else mood
+    i=ID[o]; m='' if i in('ghost','sheet','tpower','abdulla','rob') else mood
     return f'<figure class="med"{f" style=--s:{s}px" if s else ""}><span style="--c:{COL[i]}"><img src="img/{i}{"_"+m if m else ""}.webp" width="480" height="600" loading="lazy" alt=""></span><figcaption>{cap or nm(o)}</figcaption></figure>'
 def P(*a): return ''.join(f'<p>{x}</p>' for x in a)
 def scene(n,alt,cap=''): return f'<figure class="scene"><img src="img/s-{n}.webp" width="1800" height="840" alt="{html.escape(alt)}"{"" if n=="stage" else " loading=lazy"}>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
@@ -47,7 +47,7 @@ def page(f,title,desc,body,js=''):
 <main class="bill"><div class="in">
 {body}
 </div></main>
-<footer><p>From the league’s Sleeper records, August 2018 to Christmas Day 2026. Regular-season figures run to week 15 of 2026. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
+<footer><p>From the league’s Sleeper records, August 2018 to Christmas Day 2026, and a spreadsheet from the ESPN years, 2015 to 2017. ESPN has deleted its own copy, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures have been worked out from the results, and the first three champions are from memory. Regular-season figures run to week 15 of 2026. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
 {js}
 </body>
 </html>
