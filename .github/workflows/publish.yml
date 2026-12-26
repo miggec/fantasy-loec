@@ -12,9 +12,9 @@ jobs:
     timeout-minutes: 10
     outputs: {deploy: "${{ steps.pages.outputs.deploy }}"}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: {fetch-depth: 0, ref: "${{ github.event_name == 'pull_request' && github.sha || 'main' }}"}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - name: Find the last version that passed
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -38,7 +38,7 @@ jobs:
         run: |
           kind=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo unknown)
           if [ "$kind" = workflow ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then echo deploy=yes >> "$GITHUB_OUTPUT"; else echo deploy=no >> "$GITHUB_OUTPUT"; echo "::notice::Checked, not published from here (Pages source: $kind)."; fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         if: steps.pages.outputs.deploy == 'yes'
         with: {path: _site}
   publish:

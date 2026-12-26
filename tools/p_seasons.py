@@ -83,17 +83,17 @@ def bracket(y):
         me=lambda:one(c).replace('class=""','class="won"'); rest=[nm(o) for o in S if o!=c]
         t=tip(f'The other three in the playoffs were {rest[0]}, {rest[1]} and {rest[2]}. ESPN deleted the playoffs of this season, so who played whom and the scores are not known yet.','What is missing')
         return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals {t}',[[me(),q],[q,q]])+col('Final',[[me(),q]])+col('Champion',[[one(c,None,' ch')]],' end')+'</div>'
-    w=PWK(y); g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)
+    w=PWK(y)
+    if not any(g['stage']=='semi' for g in league.games(y,done=False)): return ''   # the playoffs are not set yet
+    g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)
     f1,f2=(g[1] if g else None for g in (g1,g2)); t1,t2=(g[2] if g else None for g in (g1,g2)); F=game(f1,f2,w+1); H=game(t1,t2,w+1)
     assert (F and F[1])==CHN.get(y),(y,F)
     third=f'<div class="br3"><p>Third place</p><ul>{one(t1,H)}{one(t2,H)}</ul></div>' if H else ''
     return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals<small>Week {w}</small>',[[one(S[0],g1),one(S[3],g1)],[one(S[1],g2),one(S[2],g2)]])+col(f'Final<small>Week {w+1}</small>',[[one(f1,F),one(f2,F)]])+col('Champion',[[one(CHN.get(y),None,' ch')]],' end')+'</div>'+third
 def yr(y):
-    t,P_,e=summary.T[y]; w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
-    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{bracket(y)}<div class="txt">{dash(P(*map(para,P_)))}<p class="end">{dash(para(e))}</p></div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
+    t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
+    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{bracket(y)}<div class="txt">{dash(P(*map(para,P_)))}{f'<p class="end">{dash(para(e))}</p>' if e else ''}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
 SWAP=scene('swap','Phil on one plinth marked 8th to 1st, celebrating. Miguel on another marked 1st to 8th, not celebrating.','December 2018 to December 2019.')
-missing=[y for y in league.YEARS if y not in summary.T]
-if missing: raise SystemExit(f'tools/summary.py has nothing for {missing}. A new season needs at least a title.')
 body=f'''<style>.yr .more{{margin:.4em 0 0}}</style><h1 style="font-size:clamp(28px,9.2vw,106px)">Historical summary</h1>
 {sec('Overall standings',standings(),id='standings')}
 {sec('Season by season',by_season(),id='by-season')}

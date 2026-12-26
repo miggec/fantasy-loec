@@ -173,6 +173,8 @@ def main():
     lid=os.environ.get('SLEEPER_LEAGUE_ID'); lid or sys.exit('Set SLEEPER_LEAGUE_ID first.')
     L=chain(lid); key=L[0]['league_id'].encode(); owners={r['owner_key']:r['manager'] for r in store.read('owners')}
     have={r['season']:r for r in store.read('seasons')}; champs={r['season']:r for r in store.read('champions')}; locked={f['file'].split('/')[1] for f in store.read('locks') if f['file'].startswith('seasons/')}
+    for l in L[-1:]:   # a new season waits until its first week has been scored
+        if int(l['season']) not in have and not l['settings'].get('last_scored_leg'): print(l['season'],'has not started yet'); L=L[:-1]
     todo=[l for l in L if a.all or str(l['season']) not in locked]
     players=get('players/nfl'); state=get('state/nfl'); ids=set(); diff=[]; logged=[]
     for l in todo:

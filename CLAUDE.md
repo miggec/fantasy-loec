@@ -24,7 +24,7 @@ Every sentence is `say('text with {calculations}', 'test', 'test')`, as explaine
 
 If a sentence stops being true, rewrite the sentence. Never change the data or loosen the test. A fact that Sleeper cannot know, such as an NFL award, goes in `data/notes.csv` with a source and is tested with `note('…')`.
 
-When a new season starts, add it to `tools/summary.py`. The build stops until it has at least a title.
+A season that is not in `tools/summary.py` yet still gets its title, bracket and table. Offer to write it up when there is something to say.
 
 The `.html` files are generated. Edit `tools/p_*.py` and run `python3 tools/build.py`. See `README.md` for what each file does.
 

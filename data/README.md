@@ -71,8 +71,9 @@ If the commissioner typed a score in, `points` is the official score and `sleepe
 SLEEPER_LEAGUE_ID=... tools/refresh.sh
 ```
 
-This reads the live season from Sleeper, locks any season that has finished, checks everything and rebuilds the site. It needs Python 3.10 or newer and nothing else, so it runs the same on GitHub (`.github/workflows/refresh.yml`) or at home. Run at home, commit and push afterwards only if it succeeded.
+This reads the live season from Sleeper, locks any season that has finished, checks everything and rebuilds the site. It needs Python 3.12 or newer and nothing else, so it runs the same on GitHub (`.github/workflows/refresh.yml`) or at home. Run at home, commit and push afterwards only if it succeeded.
 
+- On GitHub it runs every 15 minutes while NFL games are on, every 3 hours from Tuesday to Thursday, every 6 hours on other days in the season, and once a day out of season. `tools/due.py` works out when games are on.
 - The league ID of any season will do. It is a secret: never write it to a file here.
 - A week is `provisional` until Sleeper has finished scoring it. Provisional games count for nothing in the tables or the summary.
 - If Sleeper changes a score after its week has finished, the new score is taken and the old one is logged in `corrections.csv`.
