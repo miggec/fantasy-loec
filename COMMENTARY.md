@@ -72,7 +72,7 @@ If a figure goes with a stretch of games, work it out for those games (`per_star
 
 **The playoffs: “Tale of the tape”**
 
-This is the standard design for every playoff week, the final included. The page draws the managers in boxing gloves and works out the tape by itself. You write:
+This is the standard design for every playoff week, the final included. The semi-finals are stacked one above the other, never behind buttons. The page draws the managers in boxing gloves and works out the tape by itself. You write:
 
 - `TITLE`, and a `LEAD` of one short sentence.
 - `STORY`: the biggest story, a title and two or three sentences.
@@ -83,6 +83,12 @@ This is the standard design for every playoff week, the final included. The page
 **The regular season**
 
 The design is waiting for the user to approve it. Ask before writing the first one of the season.
+
+What the user has already asked for:
+
+- The top of the page is the game, or two games, that could change the playoffs the most, or that have the best history. It is not first against second by default: if both are already through, that game goes lower down.
+- Every manager shows his place now, and the best and worst place he could finish in if he wins and if he loses, with every other game going his way or against him.
+- Say what each result does to the race, and tie it to the story between the two.
 
 ### The look-back is a newspaper
 

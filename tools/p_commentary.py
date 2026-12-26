@@ -40,11 +40,10 @@ def tapes(a,keep):
     links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-back at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>','<a href="archive.html">Archive</a>']
     face=lambda m:f'<img src="img/{ID[m]}_win.webp" width="480" height="600" loading="lazy" alt="">'
     ro=a['circle']; rps=f'<section><h2>Rock, paper, scissors</h2><div class="rps">{"".join(f"<div>{face(p)}<p><b>{nm(p)}</b> beats <b>{nm(q)}</b></p><strong>{x}–{y}</strong></div>" for p,q,x,y in ro["sides"])}</div><p>{ro["text"]}</p></section>' if ro else ''
-    return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p><div class="pick" role="group" aria-label="Pick a game" hidden>{''.join(f'<button type="button" data-g="{c.anchor(g["a"],g["b"])}">{nm(g["a"])} v {nm(g["b"])}</button>' for g in big) if len(big)>1 else ''}</div></header>
+    return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p></header>
 <section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
 {''.join(ring(g) for g in big)}
-<div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>
-<script>(()=>{{const P=document.querySelector('.pick'),B=[...P.children],R=[...document.querySelectorAll('.ring')],go=i=>{{B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.forEach((r,j)=>r.hidden=i!==j)}},at=()=>{{const i=B.findIndex(b=>'#'+b.dataset.g===location.hash);if(i>=0){{go(i);R[i].scrollIntoView()}}}};if(B.length<2)return;P.hidden=false;go(0);at();addEventListener('hashchange',at);B.forEach((b,i)=>b.onclick=()=>go(i))}})()</script>'''
+<div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>'''
 def article(a,h1,keep=True):
     if news(a)=='tape': return tapes(a,keep)
     if 'paper' in a: return newspaper(a,keep)
