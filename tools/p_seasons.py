@@ -58,7 +58,7 @@ def yr(y):
     t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
     return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{bracket(y)}<div class="txt">{dash(P(*map(para,P_)))}{f'<p class="end">{dash(para(e))}</p>' if e else ''}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
 SWAP=scene('swap','Phil on one plinth marked 8th to 1st, celebrating. Miguel on another marked 1st to 8th, not celebrating.','December 2018 to December 2019.')
-body=f'''<style>.yr .more{{margin:.4em 0 0}}</style><h1 style="font-size:clamp(28px,9.2vw,106px)">Summaries</h1>
+body=f'''<style>.yr .more{{margin:.4em 0 0}}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Summaries</h1>
 {sec('Season by season',by_season(),id='by-season')}
 <section>{''.join(yr(y)+(SWAP if y==2018 else '') for y in league.YEARS)}</section>'''
 prose.finish()

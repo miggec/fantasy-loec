@@ -27,4 +27,4 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 
 Search engines are kept out by `robots.txt` and a tag in each page.
 
-Sister sites: [all leagues](https://fantasy.miguelcortes.co.uk) and [the dynasty league](https://dynasty.miguelcortes.co.uk). An affectionate parody, not affiliated with the NFL, its teams or Sleeper. The fonts are under the SIL Open Font Licence, included beside them.
+Sister sites: [all leagues](https://fantasy.miguelcortes.co.uk) and [the dynasty league](https://dynasty.miguelcortes.co.uk). An affectionate parody, not affiliated with the NFL, its teams or Sleeper. The fonts are under the SIL Open Font Licence, and Special Elite under the Apache Licence, all included beside them.

@@ -11,7 +11,7 @@ notes={}   # the commentary on each week, so that the game pages can link to it
 for a in commentary.articles(): notes.setdefault(f"{a['year']}/{a['week']}",{})[a['kind']]=dict(u=commentary.address(a['year'],a['week'],a['kind']),g={m:commentary.anchor(g['a'],g['b']) for g in a['games'] for m in(g['a'],g['b'])})
 X=dict(tables={t:dict(scope=s[0],about=s[1+1],cols=[[c[0],c[1]] for c in cols(t)]) for t,s in T.items() if t!='owners'},files=F,notes=notes,faces={m:[ID[m],COL[ID[m]]] for m in league.MANAGER})
 js=open(os.path.join(OUT,'explore.js'),'rb').read()
-body=f'''<h1 style="font-size:clamp(32px,7vw,68px)">Data</h1>
+body=f'''<h1 style="font-size:clamp(32px,7cqw,68px)">Data</h1>
 <nav class="tabs" aria-label="Data"><a href="#/">Seasons</a><a href="#/managers">Managers</a><a href="#/players">Players</a><a href="#/tables">Tables</a><a href="#/ask">Ask</a><a href="#/sources">Sources</a></nav>
 <div id="app" aria-live="polite"><p class="msg">Loading…</p></div><noscript><p class="msg">This page needs JavaScript. The files are in the data folder of the site’s repository.</p></noscript>
 <link rel="stylesheet" href="explore.css?v={hashlib.sha1(open(os.path.join(OUT,'explore.css'),'rb').read()).hexdigest()[:8]}">'''

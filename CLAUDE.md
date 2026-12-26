@@ -48,7 +48,7 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, Commentary, History, Rules and League lore. Commentary leads to This week, Last week and Archive. History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+The main pages are Home, Commentary, History, Rules and League lore. Commentary leads to This week, Last week and Archive. History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. On a narrow screen one button opens the same list. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page only links to pages and has no content of its own.
 
 ## Commentary and the archive
 

@@ -41,8 +41,10 @@ def page(f,title,desc,body,js='',cls=''):
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
-    links=lambda L:''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " class=on" if p in(up,home) else ""}>{n}</a>' for p,n,c in L)
-    nav=f'<nav aria-label="Pages">{links(MAIN)}</nav>'+(f'<nav class="sub" aria-label="{dict((p,n) for p,n,_ in MAIN)[up]}">{links(SUB[up])}</nav>' if up else '')
+    link=lambda p,n,c,i:f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " aria-current=true" if p==home else ""}><i aria-hidden="true">{i}</i><span>{n}</span></a>'
+    here=next(n for p,n,_ in PAGES if p==home)
+    nav=f'''<nav class="index" aria-label="Pages"><button type="button" class="open" aria-expanded="false" aria-controls="index"><span>{here}</span><b>All pages</b></button><ul id="index">{''.join(f'<li>{link(p,n,c,i)}'+('<ul>'+''.join(f'<li>{link(q,m,d,f"{i}{chr(97+j)}")}</li>' for j,(q,m,d) in enumerate(SUB[p]))+'</ul>' if p in SUB else '')+'</li>' for i,(p,n,c) in enumerate(MAIN,1))}</ul><span class="stamp" aria-hidden="true">Case open<br>since 2015</span></nav>
+<script>document.documentElement.classList.add('js');document.querySelector('.open').onclick=e=>{{const b=e.currentTarget,o=b.parentNode.classList.toggle('on');b.setAttribute('aria-expanded',o)}}</script>'''
     red={'trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
     h=f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -60,14 +62,17 @@ def page(f,title,desc,body,js='',cls=''):
 <link rel="icon" href="img/ghost.webp">
 <link rel="preload" href="fonts/gravitas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bill.css?v={CSSV}">
-<style>:root{{--paper:{PAPER[home]};--red:{red}}}</style>
+<style>:root{{--paper:{"#f1ebdc" if cls=="news" else PAPER[home]};--red:{red}}}</style>
 </head>
 <body>
+<div class="folder"><a class="label" href="./">The League of Extraordinary C——s</a>
 {nav}
+<div class="sheet"><svg class="clip" viewBox="0 0 30 78" aria-hidden="true"><path d="M8 20V60a7 7 0 0 0 14 0V14a9 9 0 0 0-18 0v44" fill="none" stroke="#4c5560" stroke-width="4.6" stroke-linecap="round"/><path d="M8 20V60a7 7 0 0 0 14 0V14a9 9 0 0 0-18 0v44" fill="none" stroke="#c9d2da" stroke-width="2.4" stroke-linecap="round"/></svg>
 <main class="bill{" "+cls if cls else ""}"><div class="in">
 {body}
 </div></main>
 <footer><p>Sleeper records since 2018, and a spreadsheet from ESPN before that. {tip(SRC,'Sources')}</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
+</div></div>
 {js}
 {TIPJS}
 </body>
