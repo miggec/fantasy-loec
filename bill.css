@@ -166,26 +166,26 @@ section>.yr:first-of-type{border-top:0;padding-top:0}
 @container(max-width:560px){.news .main .copy{columns:1}.foot{grid-template-columns:minmax(0,1fr)}.news .foot section{padding:0;border-left:0}.news h1{font-size:9.6cqw}.news .date{grid-template-columns:auto auto;font-size:15px;gap:0 12px}.date span:nth-child(2){order:-1;grid-column:1/3}.date span:last-child{text-align:right}}
 /* the folder. The index is written on its left side, and the page is the sheet pulled out of it, with its own tab still attached */
 @font-face{font-family:Elite;src:url(fonts/elite.woff2);font-display:swap}
-.folder{--m:#dfc08a;--w:252px;position:relative;max-width:1400px;margin:58px auto 40px;padding:20px 26px 6px 18px;display:grid;grid-template-columns:var(--w) minmax(0,1fr);background:linear-gradient(90deg,#c9a56a,#0000 14px),linear-gradient(90deg,#0000 calc(var(--w) + 2px),#b8925866 calc(var(--w) + 12px),#0000 calc(var(--w) + 30px)),var(--m);border-radius:0 14px 10px 10px;box-shadow:inset 0 0 0 1px #8d6a35,0 14px 34px #0009}
+.folder{--m:#dfc08a;--w:118px;position:relative;max-width:1240px;margin:44px auto 32px;padding:10px 14px 4px 6px;display:grid;grid-template-columns:var(--w) minmax(0,1fr);background:linear-gradient(90deg,#c9a56a,#0000 14px),linear-gradient(90deg,#0000 calc(var(--w) - 8px),#b8925866 calc(var(--w) + 4px),#0000 calc(var(--w) + 14px)),var(--m);border-radius:0 14px 10px 10px;box-shadow:inset 0 0 0 1px #8d6a35,0 14px 34px #0009}
 .folder::before{content:"";position:absolute;left:0;top:-34px;width:min(356px,94%);height:35px;background:linear-gradient(90deg,#c9a56a,#0000 14px),var(--m);clip-path:polygon(0 100%,0 26%,3% 0,90% 0,100% 100%);border-radius:10px 0 0}
 .label{position:absolute;left:22px;top:-24px;z-index:2;background:#fffaf0;border-top:5px solid var(--red2,#b3121d);font:400 15px/1 Elite,"Courier New",monospace;padding:7px 10px 4px;white-space:nowrap;box-shadow:0 1px 2px #0006;text-decoration:none;color:#1a1418}
 .index{position:sticky;top:12px;align-self:start;z-index:3;font-family:Elite,"Courier New",monospace;padding-top:14px}
 .index ul{list-style:none;margin:0;padding:0}.index li{margin:0}
-.index a{display:flex;align-items:baseline;gap:9px;min-height:33px;padding:8px 10px 4px 12px;margin:0 0 3px 14px;background:var(--t);color:#1a1418;font-size:17px;line-height:1.15;text-decoration:none;border-radius:9px 0 0 9px;box-shadow:0 0 0 1px #0003,-1px 2px 3px #0003}
-.index ul ul a{margin-left:46px;font-size:15.5px;min-height:30px;padding-top:7px}
-.index a:hover{margin-left:6px}.index ul ul a:hover{margin-left:38px}.index a:hover span{text-decoration:underline;text-underline-offset:3px}
-.index>ul>li{margin-bottom:8px}
-.index a[aria-current]{background:var(--paper);margin:0 -7px 3px 0;padding-left:16px;font-weight:700;box-shadow:-1px 0 0 #0004,0 -1px 0 #0004,0 1px 0 #0004,-3px 3px 4px #0003;clip-path:inset(-4px 0 -6px -8px)}
-.index ul ul a[aria-current]{margin-left:28px}
+.index a{display:flex;align-items:baseline;min-height:27px;padding:7px 4px 2px 8px;margin:0 0 2px 5px;background:var(--t);color:#1a1418;font-size:14.5px;line-height:1.15;text-decoration:none;border-radius:6px 0 0 6px;box-shadow:0 0 0 1px #0003,-1px 2px 3px #0003}
+.index ul ul a{margin-left:15px;font-size:13.5px;min-height:25px;padding-top:6px}
+.index a:hover span{text-decoration:underline;text-underline-offset:3px}
+.index>ul>li{margin-bottom:6px}
+.index a[aria-current]{background:var(--paper);margin:0 -7px 2px 0;padding-left:13px;font-weight:700;box-shadow:-1px 0 0 #0004,0 -1px 0 #0004,0 1px 0 #0004,-3px 3px 4px #0003;clip-path:inset(-4px 0 -6px -8px)}
+.index ul ul a[aria-current]{margin-left:8px;padding-left:15px}
 .open{display:none}
 .sheet{container-type:inline-size;position:relative;min-width:0}
-@media(max-height:719px) and (min-width:1060px){.index{position:relative;top:0}}
-@media(max-width:1059px){
+@media(max-height:559px) and (min-width:900px){.index{position:relative;top:0}}
+@media(max-width:899px){
  .folder{grid-template-columns:minmax(0,1fr);margin:50px 6px 24px;padding:12px 8px 4px;background:linear-gradient(90deg,#c9a56a,#0000 10px),var(--m)}
  .index{position:relative;top:0;padding:4px 0 12px}
  .open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;font:400 17px/1.2 Elite,"Courier New",monospace;color:#1a1418;background:#fffaf0;border:1px solid #8d6a35;border-radius:3px;padding:9px 14px 6px;cursor:pointer;text-align:left}.open b{font-weight:400;color:#8f0d18}
  .js .index:not(.on)>ul{display:none}.index>ul{columns:2;column-gap:12px;padding-top:12px}.index>ul>li{break-inside:avoid;margin-bottom:10px}
- .index a,.index a[aria-current]{margin:0 0 4px;padding:12px 10px 7px;min-height:42px;border-radius:4px;clip-path:none;box-shadow:0 0 0 1px #0004}.index ul ul a,.index ul ul a[aria-current]{margin-left:16px;padding-top:12px}.index a:hover{margin-left:0}.index ul ul a:hover{margin-left:16px}
+ .index a,.index a[aria-current]{margin:0 0 4px;padding:12px 10px 7px;font-size:17px;min-height:42px;border-radius:4px;clip-path:none;box-shadow:0 0 0 1px #0004}.index ul ul a,.index ul ul a[aria-current]{margin-left:16px;padding:12px 10px 7px;font-size:15.5px}
  .index a[aria-current]{background:#1a1418;color:#fff}
 }
 @media(max-width:760px){body{font-size:17px}}

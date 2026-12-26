@@ -41,7 +41,7 @@ def page(f,title,desc,body,js='',cls=''):
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
-    link=lambda p,n,c:f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " aria-current=true" if p==home else ""}><span>{n}</span></a>'
+    link=lambda p,n,c:f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " aria-current=true" if p==home else ""}><span>{'Drafts' if p=='drafts.html' else n}</span></a>'
     here=next(n for p,n,_ in PAGES if p==home)
     nav=f'''<nav class="index" aria-label="Pages"><button type="button" class="open" aria-expanded="false" aria-controls="index"><span>{here}</span><b>All pages</b></button><ul id="index">{''.join(f'<li>{link(p,n,c)}'+('<ul>'+''.join(f'<li>{link(q,m,d)}</li>' for q,m,d in SUB[p])+'</ul>' if p in SUB else '')+'</li>' for p,n,c in MAIN)}</ul></nav>
 <script>document.documentElement.classList.add('js');document.querySelector('.open').onclick=e=>{{const b=e.currentTarget,o=b.parentNode.classList.toggle('on');b.setAttribute('aria-expanded',o)}}</script>'''
