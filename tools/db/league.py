@@ -50,6 +50,7 @@ def beaten_finalist(y): f=final(y); return f and next(o for o in(f['a'],f['b']) 
 def winning(g): return max(g['a_points'],g['b_points'])
 def losing(g): return min(g['a_points'],g['b_points'])
 def finals(): return [final(y) for y in YEARS if final(y)]
+def after(y,w): return {r['manager']:r for r in R('standings',y) if r['week']==w}   # the table after week w, from a screenshot
 def whole(y): return len(games(y,'regular'))*2>=SEASON[y]['teams'] and all(any(g['week']==w for g in R('games',y)) for w in range(1,SEASON[y]['regular_weeks']+1))   # False if only a few games are known
 def all_games(): return [(y,g) for y in YEARS for g in games(y)]
 def season_scores(y,regular=False):

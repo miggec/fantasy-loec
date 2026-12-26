@@ -112,6 +112,13 @@ def main():
         for r in one('results',y):
             g=next((g for g in one('games',y) if g['week']==r['week'] and r['manager'] in(g['a'],g['b'])),None)
             if g and ((g['a_points']>g['b_points'])==(g['a']==r['manager']))!=r['won']: bad(name,'week',r['week'],r['manager'],'win mark does not match the game')
+        st=defaultdict(list)
+        for r in one('standings',y): st[r['week']].append(r)
+        for w,v in st.items():
+            if len(v)!=s['teams'] or any(r['wins']+r['losses']+r['ties']!=w for r in v) or sum(r['wins']-r['losses'] for r in v): bad(name,'the table after week',w,'has the wrong number of games')
+            if abs(sum(r['points_for']-r['points_against'] for r in v))>.051*2*len(v): bad(name,'the table after week',w,'has different totals for and against')
+            for r in v:
+                if r['wins']>team[r['manager']]['wins'] or r['losses']>team[r['manager']]['losses']: bad(name,'the table after week',w,'has more wins or losses for',r['manager'],'than the final table')
         rk=defaultdict(list)
         for r in one('weekly_ranks',y): rk[r['week']].append(r['beaten'])
         for w,v in rk.items():

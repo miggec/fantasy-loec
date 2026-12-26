@@ -1,0 +1,9 @@
+week,manager,division,place,wins,losses,ties,points_for,points_against,streak,src
+3,Aaron,East,1,3,0,0,414.5,342,W3,espn-2016-09-27
+3,Abs,East,4,0,3,0,317.5,367.1,L3,espn-2016-09-27
+3,George,East,2,2,1,0,380.4,342.6,W2,espn-2016-09-27
+3,Miguel,East,3,1,2,0,393.8,454.6,L2,espn-2016-09-27
+3,Phil,West,3,1,2,0,363.9,390.7,W1,espn-2016-09-27
+3,Rob,West,1,2,1,0,379.5,347.7,W1,espn-2016-09-27
+3,Rosen,West,1,2,1,0,387.7,355.8,L1,espn-2016-09-27
+3,Taco,West,4,1,2,0,315.2,352,,espn-2016-09-27-part

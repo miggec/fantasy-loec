@@ -38,6 +38,7 @@ If the commissioner typed a score in, `points` is the official score and `sleepe
 | `games` | Every match-up, with the official score. |
 | `scores` | What each team scored each week. If the commissioner typed a score in, points has his and sleeper_points has the original. |
 | `results` | Wins as marked in the spreadsheet, for years when the fixtures were not written down. |
+| `standings` | The table part-way through a season, for years when the scores are lost. Place is within the division. |
 | `weekly_ranks` | How many teams each team outscored that week, for years when the scores themselves are lost. |
 | `lineups` | Every starter and bench player, every week. BN is the bench. A starting slot with no player was left empty. |
 | `draft` | When and how the draft was held. |

@@ -24,6 +24,7 @@ T={
  'games':('season','week:int* a:manager* b:manager* a_points:num? b_points:num? stage:str status:str src:src','Every match-up, with the official score.'),
  'scores':('season','week:int* manager:manager* points:num sleeper_points:num? overridden:bool src:src','What each team scored each week. If the commissioner typed a score in, points has his and sleeper_points has the original.'),
  'results':('season','week:int* manager:manager* won:bool src:src','Wins as marked in the spreadsheet, for years when the fixtures were not written down.'),
+ 'standings':('season','week:int* manager:manager* division:str place:int wins:int losses:int ties:int points_for:num points_against:num streak:str? src:src','The table part-way through a season, for years when the scores are lost. Place is within the division.'),
  'weekly_ranks':('season','week:int* manager:manager* beaten:int src:src','How many teams each team outscored that week, for years when the scores themselves are lost.'),
  'lineups':('season','week:int* manager:manager* place:int* slot:str player:player? points:num? src:src','Every starter and bench player, every week. BN is the bench. A starting slot with no player was left empty.'),
  'draft':('season','type:str? status:str? rounds:int? started:time? finished:time? pick_seconds:int? src:src key:int*','When and how the draft was held.'),

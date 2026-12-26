@@ -30,6 +30,7 @@ CASES={
  'the wrong champion':(edit('champions.csv','^2024,Nelms','2024,George'),'champion did not win the final'),
  'a champion the bracket does not agree with':(edit('champions.csv','^2017,Phil','2017,Rob'),'not the one the bracket says'),
  'an old score that does not fit the weekly rankings':(lambda D:[edit('seasons/2016/scores.csv','^12,Phil,138.8','12,Phil,130')(D),edit('seasons/2016/games.csv','138.8,','130,')(D)],'do not fit the weekly rankings'),
+ 'an old table that does not add up':(lambda D:edit('seasons/2016/standings.csv','414.5','424.5')(D),'has different totals for and against'),
  'the wrong toilet bowl winner':(edit('champions.csv','^2024,Nelms,Fiely','2024,Nelms,Rosen'),'toilet bowl'),
  'a gap nobody explained':(edit('gaps.csv',r'^2016,scores.*\n',''),'is incomplete and gaps.csv does not say why'),
  'a league ID':(add('notes.csv','x,,member,1234567890123456789,,member'),'account or league ID'),
