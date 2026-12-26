@@ -9,6 +9,8 @@ Two articles a week during the season. Nothing is written out of season.
 
 Every article also gets a page of its own in the archive, and that address never changes.
 
+The home page shows the top two stories of the newest look-ahead and the newest look-back: the two main events, and the splash with the first `second` story. It changes by itself, so look at it too before you send the draft.
+
 ## The job, step by step
 
 Run this on Tuesdays and Wednesdays from September to January. It is safe to run at any time: it only writes what is due.
@@ -55,7 +57,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - **The history between the two.** Who leads, who won the one that mattered, who has not beaten whom since when.
 - **Runs and revenge.** What each has done since they last met, and who ended whose run.
 - **The one player who is carrying a team**, named, with one figure at most, such as his average for each start since a turning point.
-- **The biggest story of the season**, at the top of the page. In 2026 it was the first manager to win three titles, for as long as Miguel or Phil could still do it. Find it before you write anything else, and say where it stands every week until it is settled.
+- **The biggest story of the moment**, at the top of the page. It changes with the time of year. In the first two months it is about this week: a rivalry, revenge, a good or bad start. From about four weeks before the playoffs it is who gets in and who misses out. In the playoffs it is the title, and what winning it would mean to whoever is left. Do not write about who might win the title before the playoffs are in sight.
 
 **What never to write about**
 
@@ -91,8 +93,8 @@ python3 tools/fights.py <year> <week>
 ```
 
 1. **Read all of it before you choose anything.** For each game, write down in one line why somebody who is not playing in it would care. If there is no answer, it is not a main event.
-2. **Choose the main event, or two.** Take the game that could change the playoffs the most, or the one with the best history. Late in the season the briefing shows it: a game that moves nobody’s chances goes lower down, even if it is first against second. In the first two months every game is worth about the same, so choose by the story: a final being replayed, somebody who cannot beat somebody, a champion in trouble, two teams who have both lost everything. If two games are as good as each other, take the one that belongs to the season’s biggest story. When there is a good second story, give it the other main event.
-3. **Find the headline, `STORY`.** It is the one thing at stake this week, in plain words, and the main events are why. Two or three sentences. If the season has a bigger story, such as the first manager to win three titles, say where it stands.
+2. **Choose the main event, or two.** Take the game that could change the playoffs the most, or the one with the best history. Late in the season the briefing shows it: a game that moves nobody’s chances goes lower down, even if it is first against second. In the first two months every game is worth about the same, so choose by the story: a final being replayed, somebody who cannot beat somebody, a champion in trouble, two teams who have both lost everything. If two games are as good as each other, take the one with more between the two managers. When there is a good second story, give it the other main event.
+3. **Find the headline, `STORY`.** It is the one thing at stake this week, in plain words, and the main events are why. Two or three sentences. It comes from the games: never pick a theme first and then look for games to fit it.
 4. **Tell each game as a story with a question in it.** Who did what to whom, what has happened since, and what this game would settle. One turn in it is worth more than four facts. If two facts have nothing to do with each other, keep one.
 5. **Every main event says what a win and a loss would do**, in `stake`. Tie it to the story, not only to the table: who gets revenge, whose run ends, who is as good as out. The page already shows everyone’s place now and the best and worst place for a win and a loss, so never list those in a sentence.
 6. The other games get one to three sentences each and a different angle from each other.
@@ -108,14 +110,14 @@ TITLE=say('…')                       # names the main event, for the archive
 LEAD=[say('…')]                      # one short sentence above the headline. Use it for the best thing the headline leaves out
 MAIN=[('A','B')]                     # one or two games
 STORY=(say('…'),[[say('…','test'),say('…','test')]])   # the headline: 28 characters at most
-GAMES={                               # the first name in a pair is in the red corner: give it to the higher of the two
+GAMES={                               # the first name in a pair is in the red corner: give it to the one who is higher in the table
  ('A','B'):bout(say('A name for the fight'),say('…','test'),say('…','test'),stake=say('If A wins, … If B wins, …','test')),   # up to four sentences
  ('C','D'):bout(say('…'),say('…','test')),                                                                                     # up to three
 }
 MORE=[(say('…'),[[say('…','test')]])]  # optional
 ```
 
-The other games appear in the order you write them, best first, and only main events have a `stake`. All the sentences of a game together may have 55 words. A number word in a name or a headline needs a test like any other.
+The other games appear in the order you write them, best first, and only main events have a `stake`. All the sentences of a game together may have 55 words, and a `stake` another 55, though half that is better. A number word in a name or a headline needs a test like any other. Type a figure as `{2018}` or `{'0–4'}`, with a test beside it that would fail if it were wrong. Claims that go back in time start at 2018, or 2017 for games between two managers. If the two main events are different stories, the headline is about the first.
 
 `bout` names are two to five plain words, such as “The ghost of 2019”. Helpers: `series`, `h2h`, `meetings`, `run`, `losing_run`, `rank_after`, `record_after`, `titles`, `lost_finals`, `semi_winner`, `per_start` and the rest of `tools/db/league.py`.
 

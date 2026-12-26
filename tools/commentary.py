@@ -133,6 +133,7 @@ def write(y,w,k,correct=None):
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
     A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)
+    if k=='ahead' and dt.date.today()>min(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w): A['late']=(old or {}).get('late',not old)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
 def save(A):

@@ -1,6 +1,6 @@
 # The League of Extraordinary C——s
 
-The history of our redraft league, 2015 to 2026, as music-hall playbills. The home page links to Commentary, History, Rules and League lore. History leads to Summaries and Data (`MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
+The history of our redraft league, 2015 to 2026, as music-hall playbills. The home page links to News, History, Rules and League lore. History leads to Summaries and Data (`MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
 
 The `.html` files are generated, so change `tools/` instead and run `python3 tools/build.py`.
 

@@ -1,4 +1,4 @@
-"""Commentary: This week, Last week, the archive, and one page for every article ever published. The articles come from commentary/ and are never rewritten here."""
+"""News: This week, Last week, the archive, and one page for every article ever published. The articles come from commentary/ and are never rewritten here."""
 from base import *
 import re,commentary as c
 import fights
@@ -37,11 +37,12 @@ def tapes(a,keep):
 <table><caption>{g["name"]}</caption><thead class="sr"><tr><th>{A}</th><th></th><th>{B}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <ol class="rounds">{''.join(f'<li class="{"cr" if r["corner"]=="a" else "cb"}"><span class="n">Round {i}</span><b>{r["figure"]}</b><div><h3>{r["title"]}</h3><p>{r["body"]}</p></div></li>' for i,r in enumerate(g["rounds"],1))}</ol></section>'''
     strip=lambda g:f'<article id="{c.anchor(g["a"],g["b"])}"><div class="vs"><div class="cr">{glove(g["a"],"red")}<b>{nm(g["a"])}</b></div><div class="cb">{glove(g["b"],"blue")}<b>{nm(g["b"])}</b></div></div><h3>{g["name"]}</h3><p>{g["text"]}</p></article>'
+    late=' '+tip(f'Written on {day(a["written"])}, after the games, using only what was known before them.','When this was written') if a.get('late') else ''
     fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
     links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-back at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>','<a href="archive.html">Archive</a>']
     face=lambda m:f'<img src="img/{ID[m]}_win.webp" width="480" height="600" loading="lazy" alt="">'
     ro=a['circle']; rps=f'<section><h2>Rock, paper, scissors</h2><div class="rps">{"".join(f"<div>{face(p)}<p><b>{nm(p)}</b> beats <b>{nm(q)}</b></p><strong>{x}–{y}</strong></div>" for p,q,x,y in ro["sides"])}</div><p>{ro["text"]}</p></section>' if ro else ''
-    return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p></header>
+    return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{late}{fix}</p></header>
 <section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
 {''.join(ring(g) for g in big)}
 <div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>'''
@@ -58,6 +59,7 @@ def fightcard(a,keep):
     def small(g):
         t={l:(x,y) for l,x,y,_ in g['tape']}; r=t.get('Record',('','')); h=t['Head to head']
         return f'''<article id="{c.anchor(g["a"],g["b"])}"><div class="vs"><div class="cr">{glove(g["a"],"red")}{badge(g,0)}<b>{nm(g["a"])}</b></div><div class="cb">{glove(g["b"],"blue")}{badge(g,1)}<b>{nm(g["b"])}</b></div></div><p class="strip"><span>{r[0]}</span><span>{h[0]}<i>Head to head</i>{h[1]}</span><span>{r[1]}</span></p><h3>{g["name"]}</h3><p class="what">{g["text"]}</p>{stake(g)}</article>'''
+    late=' '+tip(f'Written on {day(a["written"])}, after the games, using only what was known before them.','When this was written') if a.get('late') else ''
     fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
     links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-back at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>','<a href="archive.html">Archive</a>']
     when='finish the regular season in' if K['final'] else 'be in after this week'
@@ -65,7 +67,7 @@ def fightcard(a,keep):
     key='' if old else f'<p class="key"><b class="k on">{top-1}</b><b class="k on">{top}</b><b class="k">{top+1}</b> <span>Under each fight: the best and worst place he can {when}, if he wins and if he loses. The top {["","one","two","three","four","five","six"][top]} make the playoffs. {tip(how,"How this is worked out")}</span></p>'
     cut='' if old else '<h2>The cut</h2><ol class="cut">'+''.join(f'<li{" class=in" if i<top else ""}><i>{i+1}</i><img src="img/{ID[m]}.webp" width="480" height="600" alt=""><b>{nm(m)}</b><div style="--w:{x/K["weeks"]*100:.1f}%;--n:{K["weeks"]}"></div><span>{x}–{y}</span></li>' for i,(m,x,y) in enumerate(K['cut']))+'</ol>'
     more=f'<div class="more">{"".join(f"<section><h3>{m["title"]}</h3>{m["body"]}</section>" for m in a["more"])}</div>' if a['more'] else ''
-    return f'''<div class="fight"><header><h1>Fight night</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p></header>
+    return f'''<div class="fight"><header><h1>Fight night</h1><p>Week {a["week"]}, {days}. {a["lead"]}{late}{fix}</p></header>
 <section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
 {key}{"".join(main(g) for g in G if g["main"])}<h2 class="also2">Also on the card</h2><section class="bouts{" four" if sum(not g["main"] for g in G)==4 else ""}">{"".join(small(g) for g in G if not g["main"])}</section>
 <div class="rest">{more}{cut}<p class="also">{" ".join(links)}</p></div></div>'''
@@ -94,5 +96,5 @@ for y in sorted({a['year'] for a in A},reverse=True):
 page('archive.html','Archive','Every look-ahead and look-back, week by week.','<style>.arc td{vertical-align:top}.arc td:first-child{width:3.5em}.arc a{display:inline-block;padding:4px 0}</style><h1>Archive</h1>'+rows)
 b,n=c.newest('back'),c.newest('ahead'); card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span></a>'
 say_=lambda a,x:f'Week {a["week"]}. {a["title"]}' if a else x
-page('commentary.html','Commentary','A look-ahead to each week of the redraft league, a look-back at the last one, and an archive.',f'''<style>h1{{font-size:clamp(22px,8.4cqw,100px)}}</style><h1>Commentary</h1><section><div class="on2">{card('this-week.html','This week',say_(n,'The look-ahead.'))}{card('last-week.html','Last week',say_(b,'The look-back.'))}{card('archive.html','Archive','Every look-ahead and look-back, week by week.').replace('<a ','<a class="wide" ')}</div></section>''')
+page('commentary.html','News','A look-ahead to each week of the redraft league, a look-back at the last one, and an archive.',f'''<style>h1{{font-size:clamp(22px,8.4cqw,100px)}}</style><h1>News</h1><section><div class="on2">{card('this-week.html','This week',say_(n,'The look-ahead.'))}{card('last-week.html','Last week',say_(b,'The look-back.'))}{card('archive.html','Archive','Every look-ahead and look-back, week by week.').replace('<a ','<a class="wide" ')}</div></section>''')
 moved('semis.html',c.address(2026,16,'ahead'))
