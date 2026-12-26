@@ -17,6 +17,7 @@ KIND={'ahead':'Look-ahead','back':'Look-back'}
 def key(m): return re.sub('[^a-z]','',m.lower())
 def anchor(a,b): return '-v-'.join(sorted((key(a),key(b))))          # the same whichever way round the game is given
 def address(y,w,k): return f'archive/{y}-week-{w}-look-{k}.html'
+def preview(a): return f"share/{a['year']}-{a['week']}-{a['kind']}.jpg"          # the picture a chat shows with the link, from tools/preview.js
 def file(y,w,k,ext='json'): return os.path.join(DIR,str(y),f'{w}-{k}.{ext}')
 def articles():
     """Every saved article, oldest first."""
@@ -33,9 +34,11 @@ def due(now=None):
     D={}
     for g in store.read('nfl_games',y):
         if g['date']: D.setdefault(g['week'],[]).append(dt.date.fromisoformat(g['date']))
+    # look-aheads come out on Thursday evening, London time. If the NFL has started by then (a Wednesday game, Thanksgiving, Christmas), on Tuesday
+    def day(w): a=min(D[w]); return 1 if a.weekday()==2 or a.weekday()==3 and D[w].count(a)>1 else 3
     for w in sorted({g['week'] for g in store.read('games',y)}):
         if w not in D: continue
-        if min(D[w])>=t and (min(D[w])-t).days<=6 and t.weekday()>=2 and not os.path.exists(file(y,w,'ahead')): out.append((y,w,'ahead'))
+        if min(D[w])>=t and (min(D[w])-t).days<=6 and t.weekday()>=day(w) and not os.path.exists(file(y,w,'ahead')): out.append((y,w,'ahead'))
         if max(D[w])<t and (t-max(D[w])).days<=6 and not os.path.exists(file(y,w,'back')): out.append((y,w,'back') if played(y,w) else (y,w,'back, once the results are in. Refresh the data first'))
     return sorted(out,key=lambda x:x[1])
 def paperdate(y,w): return (max(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w)+dt.timedelta(1)).isoformat()   # the paper is dated the morning after the last game
@@ -168,6 +171,7 @@ def problems():
         if anchors(f) is None: E.append(f'{u} no longer opens')
         elif i and i not in anchors(f): E.append(f'{u} opens, but the part after the # has gone')
     for a in articles():
+        if not os.path.exists(os.path.join(ROOT,preview(a))): E.append(f'{preview(a)}, the picture for the chat preview, is missing. Run node tools/preview.js {a["year"]} {a["week"]} {a["kind"]}')
         for t in a.get('stories',[]):
             if t.get('photo') and not os.path.exists(os.path.join(ROOT,t['photo'])): E.append(f'{t["photo"]}, a photograph in week {a["week"]} of {a["year"]}, has gone')
     # a saved article changes only as a correction

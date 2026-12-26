@@ -17,6 +17,7 @@ CASES={
  'a saved article that was deleted':(rm(J),'has been deleted'),
  'a saved article moved to another week':(sub(J,'"week": 16','"week": 14'),'has changed'),
  'a photograph that has gone':(rm('img/news/2026-15-sanders.webp'),'has gone'),
+ 'a chat preview that has gone':(rm('share/2026-15-back.jpg'),'picture for the chat preview'),
  'a link to a page that is not there':(sub('index.html','archive.html','archives.html'),'goes nowhere'),
 }
 def run(n):
@@ -26,7 +27,7 @@ def run(n):
         for f in os.listdir(ROOT):
             if f.endswith('.html'): shutil.copy(os.path.join(ROOT,f),D)
         shutil.copytree(os.path.join(ROOT,'img/news'),os.path.join(D,'img/news'))
-        for f in('archive','commentary'): shutil.copytree(os.path.join(ROOT,f),os.path.join(D,f))
+        for f in('archive','commentary','share'): shutil.copytree(os.path.join(ROOT,f),os.path.join(D,f))
         git=lambda *a:subprocess.run(['git','-c','user.name=t','-c','user.email=t@localhost','-c','commit.gpgsign=false',*a],cwd=D,capture_output=True,check=True)
         git('init','-q'); git('add','-A'); git('commit','-qm','before'); change(D)
         o=subprocess.run([sys.executable,os.path.join(HERE,'commentary.py'),'check'],env=dict({k:v for k,v in os.environ.items() if k!='CHECK_BASE'},LOEC_ROOT=D),capture_output=True,text=True)
@@ -37,7 +38,28 @@ def belt():
         os.makedirs(os.path.join(t,'commentary/2026')); shutil.copy(os.path.join(ROOT,'commentary/2026/15-back.py'),os.path.join(t,'commentary/2026')); shutil.copytree(os.path.join(ROOT,'img/news'),os.path.join(t,'img/news'))
         o=subprocess.run([sys.executable,os.path.join(HERE,'commentary.py'),'write','2026','15','back'],env=dict(os.environ,LOEC_ROOT=t),capture_output=True,text=True)
     return 'a newspaper that leaves out the belt',o.returncode!=0 and 'Championship belt went to Miguel' in o.stderr,(o.stdout+o.stderr)[:400]
+def days():
+    """Look-aheads are due on Thursday evening, or on Tuesday when the NFL has started by then: a Wednesday opener in 2026, Thanksgiving in 2026 (Wednesday) and 2025 (three games on the Thursday)."""
+    sys.path[:0]=[HERE,os.path.join(HERE,'db')]
+    import datetime as dt,commentary as c,store
+    real=c.file; read=store.read; c.file=lambda *a:'/nowhere'; out=[]
+    try:
+        for y,s,w in((2026,'2026-09-08',1),(2026,'2026-09-15',None),(2026,'2026-09-16',None),(2026,'2026-09-17',2),(2026,'2026-11-24',12),(2025,'2025-11-25',13),(2025,'2025-12-02',None),(2025,'2025-12-04',14)):
+            store.read=lambda t,*a:[r for r in read(t,*a) if t!='seasons' or r['season']<=y]
+            got=[x[1] for x in c.due(dt.datetime.fromisoformat(s+'T12:00+00:00')) if x[2]=='ahead']
+            if got!=([w] if w else []): out.append(f'{s}: {got}, not {w}')
+    finally: c.file=real; store.read=read
+    return 'the day a look-ahead is due',not out,'; '.join(out)
+def chat():
+    """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
+    sys.path[:0]=[HERE]
+    import whatsapp as w
+    a=json.load(open(os.path.join(ROOT,'commentary/2026/15-back.json'),encoding='utf-8')); t=w.message(a,['Bench pressed'])
+    try: w.message(a,['No such story']); bad=True
+    except SystemExit: bad=False
+    return 'the WhatsApp message',t.isascii() and t.startswith('*Main headline: Colonel Blunder*') and t.endswith('/archive/2026-week-15-look-back.html') and not bad,t
 with ThreadPoolExecutor(os.cpu_count() or 2) as p: q=p.submit(belt); R=list(p.map(run,CASES))+[q.result()]
+R+=[days(),chat()]
 for n,ok,o in R:
     if not ok: print('WRONG:',n,'\n   ',o)
 print(sum(r[1] for r in R),'of',len(R),'archive tests passed'); sys.exit(any(not r[1] for r in R))

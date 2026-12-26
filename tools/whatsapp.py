@@ -1,0 +1,36 @@
+"""The WhatsApp message for a news page, and a link that opens WhatsApp with it written.
+
+    python3 tools/whatsapp.py 2026 15 back                                    what there is to choose from
+    python3 tools/whatsapp.py 2026 15 back "Bench pressed" "Milton gains"     the message with the main headline and these stories
+
+Every word comes from the saved article, so all of it has been checked. Nothing is sent: a person picks the chat and presses send.
+Only plain characters are used, because WhatsApp's link shows a black diamond in place of emoji.
+"""
+import html,json,os,re,sys,unicodedata
+from urllib.parse import quote
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import commentary as c
+SITE='https://loec.miguelcortes.co.uk/'
+PLAIN=str.maketrans({'‘':"'",'’':"'",'“':'"','”':'"','–':'-','—':'-','\u00a0':' ','…':'...'})
+def plain(s): return unicodedata.normalize('NFKD',html.unescape(re.sub('<[^>]+>','',s)).translate(PLAIN)).encode('ascii','ignore').decode().strip()
+def stop(s): return s if s[-1:] in '.!?' else s+'.'
+def parts(a):
+    """The main headline with the line under it, then every other story: (headline, line)."""
+    if a['kind']=='back': L=[(s['title'],s['deck']) for s in a['stories']]
+    else: L=[(a['headline']['title'],a['lead'])]+[(g['name'],f"{g['a']} v {g['b']}") for g in a['games']]
+    return [(plain(h),plain(d)) for h,d in L]
+def message(a,pick):
+    (h,d),*rest=parts(a); rest=dict(rest); pick=[plain(p) for p in pick]
+    for p in pick:
+        if p not in rest: raise SystemExit(f'There is no story called “{p}”. Choose from: {"; ".join(rest)}')
+    if not 1<=len(set(pick))<=2 or len(set(pick))!=len(pick): raise SystemExit('Choose one or two stories to go with the main headline')
+    end=stop if a['kind']=='back' else str
+    return '\n\n'.join([f'*Main headline: {h}*\n{stop(d)}']+[f'*{p}*\n{end(rest[p])}' for p in pick]+[SITE+c.address(a['year'],a['week'],a['kind'])])
+def link(t): return 'https://wa.me/?text='+quote(t,safe='')
+if __name__=='__main__':
+    if len(sys.argv)<4: sys.exit(__doc__)
+    y,w,k,*pick=sys.argv[1:]; p=c.file(int(y),int(w),k)
+    if not os.path.exists(p): sys.exit('That article has not been saved yet.')
+    a=json.load(open(p,encoding='utf-8'))
+    if pick: t=message(a,pick); print(t+'\n\n'+link(t))
+    else: print('\n'.join(f'{"Main headline: " if i==0 else ""}{h}  |  {d}' for i,(h,d) in enumerate(parts(a))))

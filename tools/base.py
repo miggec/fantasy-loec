@@ -38,7 +38,7 @@ def act(who,title,text,end='',date='',deal=None,id=''):
 def sec(t,body,sub='',id=''): _f[0]=0; return f'<section{f" id={id}" if id else ""}><h2>{t}</h2>{f"<p class=sub>{sub}</p>" if sub else ""}{body}</section>'
 def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</span>" if a else ""}<h3>{b}</h3>{P(*c.split("|"))}</div>' for a,b,c in L)+'</div>'
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
-def page(f,title,desc,body,js='',cls=''):
+def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat shows for the link, if not the usual (title, line, picture)
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
@@ -56,9 +56,9 @@ def page(f,title,desc,body,js='',cls=''):
 <meta name="description" content="{html.escape(desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4b2736">
-<meta property="og:title" content="{html.escape(t)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://loec.miguelcortes.co.uk/{"share.jpg" if f=="index.html" else "share/"+("commentary" if up=="index.html" else f[:-5])+".jpg"}">
+<meta property="og:title" content="{html.escape(share[0] if share else t)}">
+<meta property="og:description" content="{html.escape(share[1] if share else desc)}">
+<meta property="og:image" content="https://loec.miguelcortes.co.uk/{share[2] if share else "share.jpg" if f=="index.html" else "share/"+("commentary" if up=="index.html" else f[:-5])+".jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ghost.webp">
 <link rel="preload" href="fonts/gravitas.woff2" as="font" type="font/woff2" crossorigin>

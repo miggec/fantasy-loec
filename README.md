@@ -23,7 +23,8 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 | `.github/workflows/publish.yml` | Checks everything, then publishes the site |
 | `tools/cast.js`, `tools/toon/` | The drawings. `node tools/render.js all <folder>` writes the portraits |
 | `tools/scenes.js` | The wide scenes: `node tools/scenes.js <folder>` |
-| `tools/share.js` | The chat previews |
+| `tools/share.js`, `tools/preview.js` | The chat previews: one for each page, and one for each news article |
+| `tools/whatsapp.py` | The WhatsApp message for a news article |
 
 `CLAUDE.md` has the rules for editing, including how to log a change to the Cuntstitution.
 

@@ -83,10 +83,14 @@ def article(a,h1,keep=True):
     o=other(a); u=c.address(a['year'],a['week'],a['kind']); fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
     links=([f'<a href="{u}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">{c.KIND[o[2]]} to week {o[1]}</a>' if o[2]=='ahead' else f'<a href="{c.address(*o)}">{c.KIND[o[2]]} at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>']+([] if keep else ['<a href="archive.html">Archive</a>'])
     return f'{CSS}<h1>{h1}</h1><p class="when">{wk(a) if keep else a["year"]}. Written on {day(a["written"])}.{fix}</p><p class="lead">{a["lead"]}</p>{games}{more}<p class="also">{" ".join(links)}</p>'
-for f,k,t,none in(('this-week.html','ahead','This week','The first look-ahead of the season comes out on the Wednesday before week 1.'),('last-week.html','back','Last week','The first look-back of the season comes out on the Tuesday after week 1.')):
-    a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a))
+def chat(a):
+    """What WhatsApp shows under a link to an article."""
+    h,d=(a['stories'][0]['title'],a['stories'][0]['deck']) if a['kind']=='back' else (a['headline']['title'],a['lead'])
+    return f"Week {a['week']} look-{a['kind']}, {a['year']} | League of Extraordinary Cunts",html.unescape(re.sub('<[^>]+>','',f'{h}. {d}')),c.preview(a)
+for f,k,t,none in(('this-week.html','ahead','This week','The first look-ahead of the season comes out on the Thursday of week 1.'),('last-week.html','back','Last week','The first look-back of the season comes out on the Tuesday after week 1.')):
+    a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a),share=chat(a) if a else None)
 for a in A:
-    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(a,t,False),cls=news(a))
+    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(a,t,False),cls=news(a),share=chat(a))
 C={p:x for p,_,x in PAGES}
 rows=''
 for y in sorted({a['year'] for a in A},reverse=True):

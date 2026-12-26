@@ -4,8 +4,8 @@ Two articles a week during the season. Nothing is written out of season.
 
 | Article | When | Page |
 |---|---|---|
-| Look-back | Tuesday, after the Monday night game | Last week |
-| Look-ahead | Wednesday, before the next games | This week |
+| Look-back | Tuesday, 8am London time, after the Monday night game | Last week |
+| Look-ahead | Thursday, 6pm London time, before the night’s game | This week |
 
 Every article also gets a page of its own in the archive, and that address never changes.
 
@@ -13,7 +13,9 @@ The home page shows the top two stories of the newest look-ahead and the newest 
 
 ## The job, step by step
 
-Run this on Tuesdays and Wednesdays from September to January. It is safe to run at any time: it only writes what is due.
+If the NFL has started by Thursday at 6pm (a Wednesday game, Thanksgiving or Christmas), the look-ahead is due on the Tuesday instead. `due` works that out.
+
+Run this on Tuesdays and Thursdays from September to January. It is safe to run at any time: it only writes what is due.
 
 1. Start from the latest `main` (`git pull --ff-only`). Read `CLAUDE.md`. Its rules apply here too.
 2. Refresh the data, so that you are not writing from old scores. The league ID is a secret, so only GitHub can do it:
@@ -40,9 +42,13 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
    python3 tools/commentary.py write <year> <week> back
    ```
    It refuses anything that is untrue, untested or missing. Fix the sentence. Never loosen a test, and never edit the saved `.json`.
+   Then draw the picture that WhatsApp shows with the link, and look at it. The build fails without it:
+   ```bash
+   node tools/preview.js <year> <week> back
+   ```
 6. Build the site, take screenshots of the page at 1280 and 390 pixels wide, and look at them. Read it once as a member of the league would. Is it funny? Would they send it to somebody?
-7. Run every check in `CLAUDE.md`. **Do not push yet.** Send the user the draft in the chat (for a look-back, the screenshots) and ask whether to publish it.
-8. When they say yes, make any changes they asked for (delete the unpublished `.json` and write it again), commit, `git pull --rebase`, push to `main`, and make sure the site has published and the new page opens. Then send the links to the new archive pages.
+7. Run every check in `CLAUDE.md`. **Do not push yet.** Send the user the draft in the chat (for a look-back, the screenshots) and ask whether to publish it. Send the WhatsApp message with it (see “The WhatsApp message”), so that both are approved together.
+8. When they say yes, make any changes they asked for (delete the unpublished `.json` and write it again), commit, `git pull --rebase`, push to `main`, and make sure the site has published and the new page opens. Then send the link to the new archive page, and the link that opens WhatsApp with the message written.
 
 ## What to write
 
@@ -194,6 +200,22 @@ They are drawn with the league’s cartoon cast and made to look as if a paparaz
 3. Look at every one. Faces must be clear of rings, tags, leaves and window bars, and the joke must be plain without the caption.
 4. Managers are always the cartoons. NFL players are only seen from behind or covered up, never by their faces. No real photographs.
 5. Every photograph needs an `alt`, which says what is in the picture, and a `caption`.
+
+## The WhatsApp message
+
+Every new page is shared in the league’s WhatsApp group. A person sends it. Never try to send it yourself.
+
+```bash
+python3 tools/whatsapp.py <year> <week> back                              # lists the stories
+python3 tools/whatsapp.py <year> <week> back "<headline>" "<headline>"    # writes the message and its link
+```
+
+- It starts “Main headline: …”, and has two or three stories in all. A third goes in only if it is a great story, one that people who are not in it would open the page for.
+- Every headline is the one on the page, and so is the line under it. Never write new ones for the message.
+- No emoji. WhatsApp’s link turns them into a black diamond.
+- Give the message in the chat as it will look, and its link as one the user can tap. Offer it only once the page is live, or WhatsApp keeps an empty preview.
+
+The preview under the link says “Week 15 look-back, 2026 | League of Extraordinary Cunts”, then the main headline, with the picture from `tools/preview.js`: the splash photograph, or the main events in their gloves.
 
 ## The archive
 
