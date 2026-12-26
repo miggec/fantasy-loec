@@ -57,12 +57,17 @@ def streak(to=END):
 def holder(to=END):
     B=belt(to); m,y,w,x=B[-1]; return [m],'Holder',lambda _:(f'{show(m)} took it from {show(x)} in {when(y,w) if w else f"the {y} playoffs"}.' if x else f'{show(m)} got it as the champion.')+f' It has changed hands {len(B)-1} times.'
 # ---- (key, name, what it is for, {year: winner} after a week, what the ? says)
+def biggest(y):
+    """The biggest win of a season, playoffs and toilet bowl included: (margin, game)."""
+    return max(((abs(g['a_points']-g['b_points']),g) for g in league.games(y) if g['a_points'] and g['b_points']),key=lambda x:x[0])
+def rough(to=END): return {y:(lambda g:g['a'] if g['a_points']>g['b_points'] else g['b'])(biggest(y)[1]) for y in Y if y>2016 and _final(y,to)}
 def _final(y,to): return league.champion(y) and (y,ended(y))<=to
 AWARDS=[
  ('cup','The championship','Winning the final',lambda to=END:{y:league.champion(y) for y in Y if _final(y,to)},'ESPN deleted the first three seasons. The champions of 2015, 2016 and 2017 are confirmed by a member.'),
  ('shield','The league shield','Finishing top of the regular season',lambda to=END:{y:league.first(y) for y in Y if over(y,to)},'Awarded as soon as the regular season is over, on wins and then on points.'),
  ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'Until 2020 the losers went through, so it went to whoever kept losing. Since 2021 the winners have gone through. No toilet bowl is known before 2018.'),
  ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'Only a medal. The scores of 2015 and 2016 are lost.'),
+ ('rough','Unnecessary Roughness','The biggest win of a season',rough,'Only a medal. It is awarded once the final has been played, and any game counts, the toilet bowl included. The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
 ]
 RECORDS=[
  ('belt','Championship belt','Beating whoever has it',holder,'It works as in boxing: beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
@@ -71,7 +76,7 @@ RECORDS=[
  ('score','Highest score','The highest score of all time',high,'The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Regular season and playoffs, and it carries on into the next season. Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]
-ORDER=['cup','titles','shield','belt','playoffs','score','streak','points','toilet']   # on a manager's shelves
+ORDER=['cup','titles','shield','belt','playoffs','score','streak','toilet','points','rough']   # on a manager's shelves
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
     """What a season's award was for, in a line."""
@@ -80,6 +85,7 @@ def story(k,y,m):
         return f'{show(m)} beat {show(b)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],b):.2f} in the final.' if g else 'The score of the final is lost.'
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
     if k=='points': return f'{league.points_for(y,m):,.2f} points in the regular season.'
+    if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f}.'
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
 _W={k:f() for k,_,_,f,_ in AWARDS}; _H={k:f() for k,_,_,f,_ in RECORDS}

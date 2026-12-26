@@ -90,3 +90,4 @@ trophies.html#playoffs
 trophies.html#score
 trophies.html#streak
 trophies.html#points
+trophies.html#rough
