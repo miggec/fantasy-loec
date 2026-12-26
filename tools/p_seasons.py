@@ -64,7 +64,29 @@ def st(y):
     S=D['stand'][str(y)]
     if y==2021: S=[r for r in S]
     return f'<details><summary>Final table, {y}</summary>'+table(['','','Won','Lost','For','Against'],[[i+1,disp(r[0]),r[1],r[2],*(f'{v:,.1f}' if v else '–' for v in r[4:6])] for i,r in enumerate(S)],num=(2,3,4,5),win=lambda r,y=y:CHN.get(y) and r[1]==disp(CHN[y]))+(f'<p style="margin-top:10px">The champion is in bold. {tip(NOTE[y],"About this table")}</p>' if y in NOTE else '<p style="margin-top:10px">The champion is in bold.</p>' if y in CHN else '<p style="margin-top:10px">After week 15.</p>')+'</details>'
-def yr(y,who,title,text,end): return act(who,title,text,end,date=str(y),id=f'y{y}').replace('</div></article>',st(y)+'</div></article>')
+def bracket(y):
+    """The top four play first v fourth and second v third, then the final and a game for third."""
+    S=[r[0] for r in D['stand'][str(y)][:4]]; seed={o:i+1 for i,o in enumerate(S)}
+    def box(c,h,rows): return f'<div class="{c}"><p>{h}</p><ul>'+''.join(f'<li{k}>'+(f'<i>{seed[o]}</i><span>{nm(o)}</span>' if o else '<span class="tbd">To be decided</span>')+(f'<b>{p}</b>' if p else '')+'</li>' for o,p,k in rows)+'</ul></div>'
+    if y<2018:
+        assert CHN[y] in S
+        inner=box('b1','Top four',[(o,'','') for o in S])+box('f','Champion '+tip('ESPN deleted the playoffs of this season, so who played whom and the scores are lost.','What is missing'),[(CHN[y],'',' class="ch"')])
+        return f'<div class="br lost" role="group" aria-label="Playoffs, {y}">{inner}</div>'
+    def game(a,b,w):
+        if not a or not b: return None
+        g=[x for x in D['games'] if x[0]==y and x[1]==w and {x[2],x[4]}=={a,b}]
+        if not g: return None
+        x=g[0]; p={x[2]:x[3],x[4]:x[5]}; assert p[a]!=p[b]
+        return p,(a if p[a]>p[b] else b),(b if p[a]>p[b] else a)
+    def show(c,h,a,b,g,win): return box(c,h,[(o,f'{g[0][o]:.2f}' if g else '',f' class="{win}"' if g and g[1]==o else '') for o in (a,b)])
+    w=PWK(y); g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)
+    f1,f2=(g[1] if g else None for g in (g1,g2)); t1,t2=(g[2] if g else None for g in (g1,g2)); F=game(f1,f2,w+1); H=game(t1,t2,w+1)
+    assert (F and F[1])==CHN.get(y),(y,F)
+    print('bracket',y,g1,g2,F,H)
+    return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+show('b1',f'Semi-final, week {w}',S[0],S[3],g1,'w')+show('b2',f'Semi-final, week {w}',S[1],S[2],g2,'w')+show('f',f'Final, week {w+1}',f1,f2,F,'ch')+show('t',f'Third place, week {w+1}',t1,t2,H,'w')+'</div>'
+def yr(y,who,title,text,end):
+    a=act(who,title,text,end,date=str(y),id=f'y{y}').replace('</div></article>',st(y)+'</div></article>'); assert a.count('</h3>')==1
+    return a.replace('</h3>','</h3>'+bracket(y))
 body=f'''<h1 style="font-size:clamp(28px,10.2vw,118px)">Historical record</h1>
 {sec('Overall standings',standings(),id='standings')}
 {sec('Season by season',by_season(),id='by-season')}

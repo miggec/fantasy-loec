@@ -78,3 +78,25 @@ footer{max-width:1080px;margin:0 auto;padding:0 20px 60px;color:#f6e6ea;font-siz
 .tip::after{content:"";position:absolute;inset:-9px}
 .tip:hover,.tip:focus-visible{background:var(--ink);color:#fff}
 #tip{position:fixed;z-index:20;max-width:min(330px,calc(100vw - 16px));background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:11px 14px;border:2px solid #fff;pointer-events:none}
+/* playoff brackets */
+.br{--g:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px var(--g);max-width:600px;margin:.9em 0 1.5em}
+.br>div{min-width:0}
+.br p{font:400 19px/1.15 var(--thin);margin:0 0 5px!important}
+.br ul{list-style:none;margin:0;padding:0;border:3px solid var(--ink);background:#fff}
+.br li{display:flex;align-items:baseline;gap:8px;margin:0;padding:5px 10px;font-size:17px;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
+.br li+li{border-top:1px solid var(--ink)}
+.br li i{font-style:normal;font-size:14px;width:.7em;flex:none}
+.br li span{flex:1;min-width:0}
+.br li b{font-weight:500}
+.br .w,.br .w b,.br .ch,.br .ch b{font-weight:800}
+.br .ch{background:var(--ink);color:#fff}
+.br .tbd{font-style:italic}
+.br .b1{grid-area:1/1}.br .b2{grid-area:2/1}.br .f{grid-area:1/2/3/3;align-self:center;position:relative}.br .t{grid-area:3/2}
+.br .b1,.br .b2{position:relative}
+/* lines: out of each semi-final, then into the final */
+.br .b1::after,.br .b2::after{content:"";position:absolute;left:100%;width:calc(var(--g)/2);border:solid var(--ink);border-width:3px 3px 0 0;top:calc(50% + 12px);bottom:-7px}
+.br .b2::after{border-width:0 3px 3px 0;top:-7px;bottom:calc(50% - 15px)}
+.br .f::before{content:"";position:absolute;right:100%;width:calc(var(--g)/2);border-top:3px solid var(--ink);top:calc(50% + 12px)}
+.br.lost{align-items:center}.br.lost .f{grid-row:1}.br.lost .b1::after{bottom:auto;border-width:3px 0 0}
+@media(max-width:480px){.br{--g:20px}.br p{font-size:17px}.br li{padding:4px 6px;gap:5px;font-size:15px}.br li i{font-size:12px}}
+@media(max-width:360px){.br{grid-template-columns:minmax(0,1fr)}.br>div{grid-area:auto!important}.br>div::before,.br>div::after{display:none}}
