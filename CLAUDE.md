@@ -52,7 +52,7 @@ The main pages are News, League, History and Lore. News is the home page (`index
 
 ## The gold pips
 
-A manager’s name that stands alone (a table cell, a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. Data and Rivals write names in the browser, and a small script does the same there.
+A manager’s name that stands alone (a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence or a table never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. Data and Rivals write names in the browser, and a small script does the same there.
 
 ## The Managers page (`tools/p_managers.py`)
 

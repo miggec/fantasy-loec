@@ -1,11 +1,11 @@
 """The gold pips after a manager's name, one for each championship. page() in base.py puts every page through add(), so nothing has to be written by hand.
-Only a name that stands alone gets them: a table cell, a heading, a name plate, a caption. Never a name in a sentence, and never anything in the newspaper.
+Only a name that stands alone gets them: a heading, a name plate, a caption. Never a name in a sentence or a table, and never anything in the newspaper.
 Pages that write names in the browser (Data and Rivals) also get SCRIPT, which does the same there."""
 import html,json,re
 import league
 N={m:len(league.titles(m)) for m in league.MANAGER if league.titles(m)}
 _tag=re.compile(r'''(<!--.*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>)''',re.S)
-SKIP={'script','style','title','select','option','textarea','svg','noscript'}
+SKIP={'table','script','style','title','select','option','textarea','svg','noscript'}
 INLINE={'a','b','i','em','strong','span','small','u'}   # a sentence can run on through these
 def pip(n): return f'<x-pip style="--n:{n}"></x-pip>'
 def add(h):
@@ -31,9 +31,9 @@ def add(h):
     return ''.join(L)
 if N.get('Miguel'):
     a=pip(N['Miguel']); same=lambda s:add(s)==s
-    assert add('<td><a title="Miguel">Miguel</a></td><option>Miguel</option>')==f'<td><a title="Miguel">Miguel{a}</a></td><option>Miguel</option>'
-    assert same('<p>Miguel won.</p>') and same('<p><b>Miguel</b> won.</p>') and same('<p>Ask <b>Miguel</b>.</p>') and same('<p>Beat <a>Miguel</a></p>')
-SCRIPT='<script>(()=>{const N='+json.dumps(N)+''',I=/^(A|B|I|EM|STRONG|SPAN|SMALL|U)$/,skip='script,style,select,option,textarea,svg';
+    assert add('<h3><a title="Miguel">Miguel</a></h3><option>Miguel</option>')==f'<h3><a title="Miguel">Miguel{a}</a></h3><option>Miguel</option>'
+    assert same('<table><tr><td>Miguel</td></tr></table>') and same('<p>Miguel won.</p>') and same('<p><b>Miguel</b> won.</p>') and same('<p>Ask <b>Miguel</b>.</p>') and same('<p>Beat <a>Miguel</a></p>')
+SCRIPT='<script>(()=>{const N='+json.dumps(N)+''',I=/^(A|B|I|EM|STRONG|SPAN|SMALL|U)$/,skip='table,script,style,select,option,textarea,svg';
 const beside=(t,d)=>{for(let n=t;;){while(!n[d]){n=n.parentNode;if(!n||!I.test(n.nodeName))return''}n=n[d];if(n.nodeType===1&&!I.test(n.nodeName))return'';if(n.textContent)return n.textContent}};
 const go=r=>{const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())L.push(w.currentNode);for(const t of L){const n=N[t.data.trim().replace('’',"'")];if(!n||t.nextSibling?.nodeName==='X-PIP'||t.parentElement?.closest(skip)||/[\\w,;:(] $/.test(beside(t,'previousSibling'))||/^\\s*[,.;:’)]|^\\s+\\w/.test(beside(t,'nextSibling')))continue;const p=document.createElement('x-pip');p.style.setProperty('--n',n);t.after(p)}};
 document.querySelectorAll('#app,#hist').forEach(e=>{go(e);new MutationObserver(()=>go(e)).observe(e,{childList:true,subtree:true})})})()</script>'''
