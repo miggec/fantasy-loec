@@ -6,7 +6,7 @@
 Every word comes from the saved article, so all of it has been checked. Nothing is sent: a person picks the chat and presses send.
 Only plain characters are used, because WhatsApp's link shows a black diamond in place of emoji.
 """
-import html,json,os,re,sys,unicodedata
+import hashlib,html,json,os,re,sys,unicodedata
 from urllib.parse import quote
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import commentary as c
@@ -19,13 +19,19 @@ def parts(a):
     if a['kind']=='back': L=[(s['title'],s['deck']) for s in a['stories']]
     else: L=[(a['headline']['title'],a['lead'])]+[(g['name'],f"{g['a']} v {g['b']}") for g in a['games']]
     return [(plain(h),plain(d)) for h,d in L]
+def page(a):
+    """The page's address with a short mark on the end. WhatsApp keeps the first preview it sees of an address, so the mark changes whenever the preview does."""
+    u=c.address(a['year'],a['week'],a['kind']); h=hashlib.sha1()
+    for l in open(os.path.join(c.ROOT,u),encoding='utf-8'):
+        if 'property="og:' in l: h.update(l.encode())
+    h.update(open(os.path.join(c.ROOT,c.preview(a)),'rb').read()); return f'{SITE}{u}?v={h.hexdigest()[:4]}'
 def message(a,pick):
     (h,d),*rest=parts(a); rest=dict(rest); pick=[plain(p) for p in pick]
     for p in pick:
         if p not in rest: raise SystemExit(f'There is no story called “{p}”. Choose from: {"; ".join(rest)}')
     if not 1<=len(set(pick))<=2 or len(set(pick))!=len(pick): raise SystemExit('Choose one or two stories to go with the main headline')
     end=stop if a['kind']=='back' else str
-    return '\n\n'.join([f'*Main headline: {h}*\n{stop(d)}']+[f'*{p}*\n{end(rest[p])}' for p in pick]+[SITE+c.address(a['year'],a['week'],a['kind'])])
+    return '\n\n'.join([f'*Main headline: {h}*\n{stop(d)}']+[f'*{p}*\n{end(rest[p])}' for p in pick]+[page(a)])
 def link(t): return 'https://wa.me/?text='+quote(t,safe='')
 if __name__=='__main__':
     if len(sys.argv)<4: sys.exit(__doc__)

@@ -213,6 +213,7 @@ python3 tools/whatsapp.py <year> <week> back "<headline>" "<headline>"    # writ
 - It starts “Main headline: …”, and has two or three stories in all. A third goes in only if it is a great story, one that people who are not in it would open the page for.
 - Every headline is the one on the page, and so is the line under it. Never write new ones for the message.
 - No emoji. WhatsApp’s link turns them into a black diamond.
+- Build the site and draw the preview before you write the message. The `?v=` on the end of the address comes from them. It makes WhatsApp fetch the preview again if it has changed, because it keeps an old one.
 - Give the message in the chat as it will look, and its link as one the user can tap. Offer it only once the page is live, or WhatsApp keeps an empty preview.
 
 The preview under the link says “Week 15 look-back, 2026 | League of Extraordinary Cunts”, then the main headline, with the picture from `tools/preview.js`: the splash photograph, or the main events in their gloves.

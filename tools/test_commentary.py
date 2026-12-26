@@ -57,7 +57,7 @@ def chat():
     a=json.load(open(os.path.join(ROOT,'commentary/2026/15-back.json'),encoding='utf-8')); t=w.message(a,['Bench pressed'])
     try: w.message(a,['No such story']); bad=True
     except SystemExit: bad=False
-    return 'the WhatsApp message',t.isascii() and t.startswith('*Main headline: Colonel Blunder*') and t.endswith('/archive/2026-week-15-look-back.html') and not bad,t
+    return 'the WhatsApp message',t.isascii() and t.startswith('*Main headline: Colonel Blunder*') and re.search(r'/archive/2026-week-15-look-back\.html\?v=[0-9a-f]{4}$',t) is not None and not bad,t
 with ThreadPoolExecutor(os.cpu_count() or 2) as p: q=p.submit(belt); R=list(p.map(run,CASES))+[q.result()]
 R+=[days(),chat()]
 for n,ok,o in R:
