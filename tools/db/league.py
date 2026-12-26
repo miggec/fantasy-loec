@@ -14,6 +14,9 @@ PLAYER={r['player']:r for r in R('players')}; CHAMPION={r['season']:r for r in R
 PLAYED=('regular','semi','final','third')          # stages that count as proper games
 def champion(y): return (CHAMPION.get(y) or {}).get('champion')
 def toilet(y): return (CHAMPION.get(y) or {}).get('toilet_bowl')
+def unsure(y): return CHAMPION[y]['src']=='member-unsure'   # we have been told who won, but it is not confirmed
+def playoff(y): return [(b['a'],b['b'],b['advances'],b['place']) for b in R('brackets',y) if b['bracket']=='playoffs']
+def beat(y,a,b): return any(win==a and {a,b}=={x,z} for x,z,win,_ in playoff(y))
 def is_live(y): return SEASON[y]['status']=='live'
 # ---- the table
 @lru_cache(None)

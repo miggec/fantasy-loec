@@ -28,6 +28,7 @@ CASES={
  'a repeated row':(lambda D:(lambda p:open(p,'a').write(open(p).read().splitlines()[1]+'\n'))(os.path.join(D,f'seasons/{L}/teams.csv')),'repeats'),
  'a line-up that does not add up':(edit(f'seasons/{L}/lineups.csv',r'^(\d+,\w+,1,QB,\w+,)[\d.-]+',r'\g<1>500'),'starters add up to'),
  'the wrong champion':(edit('champions.csv','^2024,Nelms','2024,George'),'champion did not win the final'),
+ 'a champion the bracket does not agree with':(edit('champions.csv','^2017,Phil','2017,Rob'),'not the one the bracket says'),
  'the wrong toilet bowl winner':(edit('champions.csv','^2024,Nelms,Fiely','2024,Nelms,Rosen'),'toilet bowl'),
  'a gap nobody explained':(edit('gaps.csv',r'^2016,scores.*\n',''),'gaps.csv does not say why'),
  'a league ID':(add('notes.csv','x,,member,1234567890123456789,,member'),'account or league ID'),

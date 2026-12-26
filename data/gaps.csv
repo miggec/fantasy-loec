@@ -13,7 +13,7 @@ season,table,column,weeks,reason
 2015,teams,points_against,,The scores are lost.
 2015,teams,points_for,,The scores are lost.
 2015,transactions,*,,ESPN has deleted the league.
-2016,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2016,brackets,*,,"ESPN has deleted the league. Only the champion is known, and he is not confirmed."
 2016,champions,toilet_bowl,,No toilet bowl is known before 2018.
 2016,draft,*,,ESPN has deleted the league.
 2016,draft_picks,*,,No draft board has been found.
@@ -27,7 +27,7 @@ season,table,column,weeks,reason
 2016,teams,points_against,,The scores are lost.
 2016,teams,points_for,,The scores are lost.
 2016,transactions,*,,ESPN has deleted the league.
-2017,brackets,*,,ESPN has deleted the league. Only the champion is known.
+2017,brackets,*,third place and consolation games,ESPN has deleted the league. The scores of the playoffs are lost too.
 2017,champions,toilet_bowl,,No toilet bowl is known before 2018.
 2017,draft,*,,ESPN has deleted the league.
 2017,draft_picks,*,,No draft board has been found.

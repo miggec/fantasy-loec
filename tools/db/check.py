@@ -147,6 +147,11 @@ def main():
             if f:
                 hi,lo=(f['a'],f['b']) if f['a_points']>f['b_points'] else (f['b'],f['a'])
                 if ch['toilet_bowl']!=(lo if s['toilet_rule'].startswith('losers') else hi): bad(name,'the toilet bowl winner does not fit the last game')
+        br=[b for b in one('brackets',y) if b['bracket']=='playoffs']; f=next((b for b in br if b['place']==1),None)
+        if ch and f and f['advances'] and f['advances']!=ch['champion']: bad(name,'the champion is not the one the bracket says')
+        if f and f['a'] and f['b'] and {f['a'],f['b']}!={b['advances'] for b in br if not b['place']}: bad(name,'the finalists did not win their semi-finals')
+        for b in br:
+            if not b['place'] and b['a'] and b['b'] and team[b['a']]['rank']+team[b['b']]['rank']!=s['playoff_teams']+1: bad(name,'the semi-finals do not follow the seeding')
         semis={o for g in one('games',y) if g['stage']=='semi' for o in(g['a'],g['b'])}
         if semis and semis!={r['manager'] for r in TM if r['rank']<=s['playoff_teams']}: bad(name,'the semi-finalists are not the top',s['playoff_teams'])
     # finished seasons are locked

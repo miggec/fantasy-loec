@@ -14,8 +14,8 @@ body=f'''<style>.tie{{display:grid;grid-template-columns:auto minmax(0,1fr) auto
 ('82','Games without a stinker','Miguel has scored at least 100 in every regular-season game since week 9 of 2021. It is the kind of record that ends in a semi-final.')]))}
 {sec('Rock, paper, scissors','<div class="tri">'+''.join(f'<div>{med(a,"win")}<p><b>beats {b}</b><br>{r}</p></div>' for a,b,r in [('Miguel','Ben','10–5'),('Ben','Phil','8–3'),('Phil','Miguel','10–7, and the last six in a row')])+'</div><p style="margin:28px auto 0;text-align:center">Three of the four have a favourite victim among the other three, and it goes round in a circle. Nelms is outside it. He is 5–4 against Ben, 4–5 against Phil and 4–6 against Miguel.</p>')}
 {sec('What is at stake',two([
-('','Nobody has three','Miguel has two titles, from 2018 and 2021. Phil has two as well, from 2016 and 2019. They can only meet in the final.'),
-('','All four have won it','Miguel in 2018 and 2021, Phil in 2016 and 2019, Ben in 2020, Nelms in 2024. Since 2018 there has never been a last four made up entirely of former champions.'),
+('','Nobody has three','Miguel has two titles, from 2018 and 2021. Phil has two as well, from 2017 and 2019. They can only meet in the final.'),
+('','All four have won it','Miguel in 2018 and 2021, Phil in 2017 and 2019, Ben in 2020, Nelms in 2024. Since 2018 there has never been a last four made up entirely of former champions.'),
 ('','The top seed’s problem','The team that finishes first has won the title twice in the last eight years: Ben in 2020 and George in 2025. Rosen finished first in 2018 and 2023 and lost both semi-finals.'),
 ('','Two leagues, one weekend','Nelms, Ben and Phil are in the dynasty semi-finals this weekend as well. Nobody has ever won both leagues in the same year.')]))}'''
 page('semis.html','This week','Nelms v Phil and Miguel v Ben: the 2026 semi-finals of the redraft league.',body)

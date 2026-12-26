@@ -57,5 +57,6 @@ The main pages are Home, This week, Historical summary, Historical data and Rule
 - Write “points per game”, not “points a game”.
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.
 - The playoffs have been the top four of the table every year since 2015, including the six-team season.
-- The champions of 2015, 2016 and 2017 count as having made the playoffs, reached the final and won two playoff games that year. Other playoff results from those years are unknown.
+- The champions of 2015 and 2016 count as having reached the final and won two playoff games that year. Their opponents are unknown. In 2017 Phil beat George in the final, and the semi-finals follow from the seeding.
+- Rob as the 2016 champion is not confirmed (`member-unsure`). When the user confirms or corrects it, change `src` and the row in `champions.csv`, log it, and rewrite the sentences the build then rejects.
 - Toilet bowl: until 2020 the losers went through on Sleeper, and since 2021 the winners have. Whoever comes out of it gets the first pick of the next draft. There is no known toilet bowl before 2018.

@@ -2,9 +2,11 @@ source,kind,description
 commissioner,recorded,A score the commissioner typed into Sleeper in place of the one it worked out.
 draft-board-2015,recorded,The spreadsheet used to run the 2015 draft.
 fixtures-2017,reconstructed,"Who played whom in 2017, worked out from the scores and the win marks in the spreadsheet, on the basis that the second half of the season mirrored the first. A member confirmed one of the fixtures, Miguel v Taco in week 2. Every fixture agrees with the win marks."
-hall-of-fame,recorded,The hall of fame on the league’s old website.
+hall-of-fame,recorded,"The hall of fame on the league’s old website. It gave Phil as the champion of 2016 and Rob as the champion of 2017. A member has since said that Phil won in 2017, so it probably had the two the wrong way round."
 member,told,Told to us by a member of the league.
+member-unsure,told,"What a member of the league thinks is right, but has not been able to confirm yet."
 nfl-history,recorded,Well-known NFL history that Sleeper’s figures do not hold.
+seeding-2017,reconstructed,"The 2017 semi-finals, worked out from who played in the final. First always plays fourth and second always plays third."
 sheet-2015,recorded,The 2015 page of the spreadsheet the league kept in its ESPN years.
 sheet-2016,recorded,The 2016 page of the same spreadsheet.
 sheet-2017,recorded,The 2017 page of the same spreadsheet.

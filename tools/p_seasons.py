@@ -19,6 +19,13 @@ def tally():
             won,lost=(a,b) if s>t else (b,a)
             if w==PWK(y): A[won]['pw']+=1; A[lost]['pl']+=1; A[won]['fin']+=1
             elif CHN[y] in (a,b): A[won]['pw']+=1; A[lost]['pl']+=1; assert won==CHN[y]
+    for y in CHN:   # playoffs we know the results of but not the scores
+        if any(g['stage']=='semi' for g in league.games(y)): continue
+        B=league.playoff(y)
+        if not B: A[CHN[y]]['pw']+=2; A[CHN[y]]['fin']+=1   # only the champion is known
+        for a,b,won,place in B:
+            A[won]['pw']+=1; A[b if won==a else a]['pl']+=1
+            if not place: A[won]['fin']+=1
     for (y,w),L in wk.items():
         m=sum(L.values())/len(L)
         for o,p in L.items():
@@ -34,8 +41,8 @@ def standings():
         a=A[o]; full=[y for y in a['se'] if y in CHN]; sl=[y for y in full if y in TOILET]; ti=sum(CHN[y]==o for y in full)
         I=lambda v:(v,str(v)) if sl else (None,'–')
         pc=lambda k,n:(a[k]/a[n],f'{100*a[k]/a[n]:.1f}%'); d=a['rel']/a['n']
-        rows.append((o,[(len(a['se']),str(len(a['se']))),(ti,str(ti)),(lambda v:(v,str(v)))(a['fin']+sum(CHN[y]==o for y in full if y<2018)),(lambda v:(v,str(v)))(a['pw']+2*sum(CHN[y]==o for y in full if y<2018)),(a['top'],str(a['top'])),I(sum(TOILET[y]==o for y in sl)),pc('w','g'),(a['pf']/a['n'],f"{a['pf']/a['n']:.1f}"),(d,f'{d:+.1f}'.replace('-','−')),pc('hi','wk'),pc('lo','wk')]))
-    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won since 2015.'+UNF),('Finals','Finals reached. Nobody recorded who lost the finals of 2015, 2016 and 2017, so those three count only for the winners.'),('Playoff wins','Semi-finals and finals won. The champions of 2015, 2016 and 2017 get two each, because it takes two wins to win the title. Anyone else’s playoff wins from those years are unknown.'),('Playoffs','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
+        rows.append((o,[(len(a['se']),str(len(a['se']))),(ti,str(ti)),(lambda v:(v,str(v)))(a['fin']),(lambda v:(v,str(v)))(a['pw']),(a['top'],str(a['top'])),I(sum(TOILET[y]==o for y in sl)),pc('w','g'),(a['pf']/a['n'],f"{a['pf']/a['n']:.1f}"),(d,f'{d:+.1f}'.replace('-','−')),pc('hi','wk'),pc('lo','wk')]))
+    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won since 2015.'+''.join(f' {nm(CHN[y])}’s from {y} is not confirmed.' for y in CHN if league.unsure(y))+UNF),('Finals','Finals reached. The losing finalists of 2015 and 2016 are not known, so those two count only for the winners.'),('Playoff wins','Semi-finals and finals won. The champions of 2015 and 2016 get two each, because it takes two wins to win the title. Anyone else’s playoff wins from those years are unknown.'),('Playoffs','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
      ('Toilet bowls','The consolation bracket, for the first pick of the next draft. You won it by losing until 2020, and by winning since the Sleeper set-up changed in 2021. The spreadsheet won in 2020. None is known before 2018.'),
      ('Win %','Regular-season games won since 2015.'),('Points per game','Regular-season average since 2017. Older scores are lost. Line-ups grew in 2022, so newer managers have an advantage here.'),('PPG against average','Points per game above or below the league’s average score that same week. This is the fairest way to compare people from different years.'),('Best of the week','How often he had the highest score in the league that week, since 2015.'),('Worst of the week','How often he had the lowest score in the league that week, since 2015.')]
     rows.sort(key=lambda r:(-r[1][1][0],-r[1][6][0]))
@@ -58,7 +65,7 @@ def by_season():
     H=[('Champion',UNF.strip()),('Toilet bowl','The winner of the consolation bracket, who gets the first pick of the next draft. None is known before 2018.'),('Best record','Regular season.'),('Worst record','Regular season.'),('High score','Highest score by one team in one week. The scores from 2015 and 2016 are lost.'),('Low score','Lowest score by one team in one week. The scores from 2015 and 2016 are lost.'),('Average PPG','Average points per game across the whole league, regular season only.')]
     return ('<style>.ys{min-width:860px}.ys th,.ys td{padding:9px 14px 9px 0;vertical-align:top;text-align:left}.ys thead th{vertical-align:bottom;white-space:nowrap}.ys tr>:first-child{position:sticky;left:0;z-index:1;background:var(--paper)}.ys tbody th{font:700 19px/1.3 Vollkorn,Georgia,serif;font-variant-numeric:lining-nums;border-bottom:1px solid var(--ink)}.ys .es{--e:#8f0d18}.ys .sl{--e:#143a6b}.ys tbody tr>th{box-shadow:inset 8px 0 var(--e);padding-left:18px}.ys thead tr>:first-child{padding-left:18px}.ys tbody .era th{background:var(--e);color:#fff;font:400 21px/1 var(--thin);padding:8px 18px;border-bottom:0}.era span{position:sticky;left:18px}.ys tbody th a{display:inline-block;padding:3px 0}.ys td>span,.ys td>b,.ys td>i{display:inline-block;padding:3px 0;border:2px solid transparent;border-width:2px 0;font-style:normal;font-weight:700}.ys small{display:block;font-size:15px;line-height:1.3}.ys .hi>span,.ys .lo>span{padding:3px 7px;margin-left:-7px;border-width:2px}.ys .hi>span{background:var(--ink);color:#fff}.ys .lo>span{background:#fff;border-color:var(--ink)}</style>'
      '<p class="key"><b class="hi">Highest</b> <b class="lo">Lowest</b></p><div class="scroll" tabindex="0" role="region" aria-label="Season by season"><table class="ys"><thead><tr><th>Season</th>'+''.join(f'<th>{h}{tip(t,h) if t else ""}</th>' for h,t in H)+'</tr></thead>'
-     +''.join(f'<tbody class="{c}"><tr class="era"><th colspan="8" scope="rowgroup"><span>{h}</span></th></tr>'+''.join(f'<tr><th scope="row"><a href="#y{r[0]}">{r[0]}</a></th>'+''.join(f'<td><i>{who(o) if o else "–"}</i></td>' for o in r[1:3])+f'<td>{r[3]}</td><td>{r[4]}</td>'+''.join(num(c,x) for c,x in zip(r[5:],X))+'</tr>' for r in R if (r[0]<2018)==(c=='es'))+'</tbody>' for c,h in (('es','ESPN'),('sl','Sleeper')))+'</table></div>')
+     +''.join(f'<tbody class="{c}"><tr class="era"><th colspan="8" scope="rowgroup"><span>{h}</span></th></tr>'+''.join(f'<tr><th scope="row"><a href="#y{r[0]}">{r[0]}</a></th>'+''.join(f'<td><i>{who(o) if o else "–"}</i>{tip("Not confirmed yet.","Champion") if k==0 and o and league.unsure(r[0]) else ""}</td>' for k,o in enumerate(r[1:3]))+f'<td>{r[3]}</td><td>{r[4]}</td>'+''.join(num(c,x) for c,x in zip(r[5:],X))+'</tr>' for r in R if (r[0]<2018)==(c=='es'))+'</tbody>' for c,h in (('es','ESPN'),('sl','Sleeper')))+'</table></div>')
 def st(y):
     S=D['stand'][str(y)]
     return f'<details><summary>Final table, {y}</summary>'+table(['','','Won','Lost','For','Against'],[[i+1,disp(r[0]),r[1],r[2],*(f'{v:,.1f}' if v else '–' for v in r[4:6])] for i,r in enumerate(S)],num=(2,3,4,5),win=lambda r,y=y:CHN.get(y) and r[1]==disp(CHN[y]))+(f'<p style="margin-top:10px">The champion is in bold. {tip(NOTE[y],"About this table")}</p>' if y in NOTE else '<p style="margin-top:10px">The champion is in bold.</p>' if y in CHN else f'<p style="margin-top:10px">After week {league.finished(y)}.</p>')+'</details>'
@@ -78,10 +85,13 @@ def bracket(y):
         if not g: return None
         x=g[0]; p={x[2]:x[3],x[4]:x[5]}; assert p[a]!=p[b]
         return p,(a if p[a]>p[b] else b),(b if p[a]>p[b] else a)
+    if y<2018 and league.playoff(y):   # the results are known but not the scores
+        B=league.playoff(y); v=lambda o,w:one(o).replace('class=""',f'class="{"won" if o==w else "lost"}"').replace(f'{ID[o]}.webp',f'{ID[o]}.webp' if o==w or not os.path.exists(os.path.join(OUT,f'img/{ID[o]}_sad.webp')) else f'{ID[o]}_sad.webp')
+        return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip('ESPN deleted the playoffs of this season, so the scores are lost. A member remembers who played in the final. The semi-finals follow from that, because first always plays fourth and second always plays third.','Where this comes from'),[[v(a,w),v(b,w)] for a,b,w,p in B if not p])+col('Final',[[v(a,w),v(b,w)] for a,b,w,p in B if p==1])+col('Champion',[[one(CHN[y],None,' ch')]],' end')+'</div>'
     if y<2018:  # only the champion's path is known, until the rest is filled in
         c=CHN[y]; assert c in S; q='<li class="tbd"><span class="face">?</span><span class="pl"><b>Unknown</b></span></li>'
         me=lambda:one(c).replace('class=""','class="won"'); rest=[nm(o) for o in S if o!=c]
-        t=tip(f'The other three in the playoffs were {rest[0]}, {rest[1]} and {rest[2]}. ESPN deleted the playoffs of this season, so who played whom and the scores are not known yet.','What is missing')
+        t=tip(f'The other three in the playoffs were {rest[0]}, {rest[1]} and {rest[2]}. ESPN deleted the playoffs of this season, so who played whom and the scores are not known yet.'+(f' {nm(c)} is thought to have won, but it is not confirmed.' if league.unsure(y) else ''),'What is missing')
         return f'<div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals {t}',[[me(),q],[q,q]])+col('Final',[[me(),q]])+col('Champion',[[one(c,None,' ch')]],' end')+'</div>'
     w=PWK(y)
     if not any(g['stage']=='semi' for g in league.games(y,done=False)): return ''   # the playoffs are not set yet

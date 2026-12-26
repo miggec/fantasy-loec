@@ -11,19 +11,20 @@ T={
   say('He used his last pick on Tim Tebow, who was released before the season started.',"picks(2015,'George')[-1]=='Tim Tebow'","note('tebow-released')")],
  [say("George and Phil both went {record(2015,'George')} and George finished first.","record(2015,'George')==record(2015,'Phil')","first(2015)=='George'"),say("Aaron went {record(2015,'Aaron')}.")]],
  [say("Rosen finished {nth(rank(2015,'Rosen'))} and won the title.","champion(2015)=='Rosen'"),say('The whole draft is on the <a href="drafts.html#first">drafts page</a>.')]),
-2016:(say('Aaron finishes first, Phil wins it',"first(2016)=='Aaron'","champion(2016)=='Phil'"),[
+2016:(say('Aaron finishes first and Rob probably wins it',"first(2016)=='Aaron'","champion(2016)=='Rob' and unsure(2016)"),[
  [say('Abs and the Taco team made it {word(SEASON[2016]["teams"])}.',"set(newcomers(2016))=={'Abs','Taco'}"),
   say("Aaron went {record(2016,'Aaron')}, one win ahead of Rosen.","wins(2016,'Aaron')-wins(2016,'Rosen')==1","rank(2016,'Rosen')==2"),
   say("It is the only time he has ever been top, and nobody beat {word(wins(2016,'Aaron'))} wins until {next(y for y in YEARS if any(t['wins']>11 for t in table(y)))}.","[y for y in YEARS if first(y)=='Aaron']==[2016]")],
  [say("Abs went {record(2016,'Abs')}."),say("He had the lowest score of the week {word(lowest_weeks(2016,'Abs'))} times.")]],
- [say("Phil went {record(2016,'Phil')}, finished {nth(rank(2016,'Phil'))} and won the title.","champion(2016)=='Phil'"),say('That was two years running for the team in fourth.','rank(2015,champion(2015))==rank(2016,champion(2016))==4')]),
+ [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and is thought to have won the title.","champion(2016)=='Rob' and unsure(2016)")]),
 2017:(say('First to last, the first time',"first(2016)==last(2017)","not any(first(y)==last(y+1) for y in YEARS if y<2016)"),[
  [say("Aaron went from {record(2016,'Aaron')} to {record(2017,'Aaron')} and from first to last.","first(2016)==last(2017)=='Aaron'"),
   say('He scored {p2(low(2017)[0])} in week {low(2017)[2]}, the lowest of the year, and {p2(high(2017)[0])} in week {high(2017)[2]}, the highest.',"low(2017)[1]==high(2017)[1]=='Aaron'")],
  [say("Rosen finished first with {word(wins(2017,'Rosen'))} wins and the most points.","first(2017)=='Rosen'","scoring_rank(2017,'Rosen')==1"),
   say("{names(with_record(2017,'8–6'))} all went {record(2017,'Phil')} behind him, and were separated on points.","len(with_record(2017,'8–6'))==4","record(2017,'Phil')=='8–6'")],
- [say('The Taco team had no owner.',"note('taco-2017') and played_in(2017,'Taco')"),say("It was given a middling score each week, won {word(wins(2017,'Taco'))}, and finished above Aaron.","note('taco-2017')","rank(2017,'Taco')<rank(2017,'Aaron')")]],
- [say("Rob beat Abs {score(2017,14,'Rob')} to {score(2017,14,'Abs')} in the last week, finished {nth(rank(2017,'Rob'))} and won the title.","against(2017,14,'Rob')=='Abs' and won(2017,14,'Rob')","SEASON[2017]['regular_weeks']==14","champion(2017)=='Rob'"),say('By the next draft he had left.',"'Rob' in leavers(2017)")]),
+ [say('The Taco team had no owner.',"note('taco-2017') and played_in(2017,'Taco')"),say("It was given a middling score each week, won {word(wins(2017,'Taco'))}, and finished above Aaron.","note('taco-2017')","rank(2017,'Taco')<rank(2017,'Aaron')")],
+ [say("Rob beat Abs {score(2017,14,'Rob')} to {score(2017,14,'Abs')} in the last week and finished {nth(rank(2017,'Rob'))}.","against(2017,14,'Rob')=='Abs' and won(2017,14,'Rob')","SEASON[2017]['regular_weeks']==14"),say('By the next draft he had left.',"'Rob' in leavers(2017)")]],
+ [say("Phil beat Rob in the semi-final and George, who had knocked out Rosen, in the final.","champion(2017)=='Phil' and beat(2017,'Phil','Rob') and beat(2017,'Phil','George') and beat(2017,'George','Rosen')")]),
 2018:(say('Miguel buys a quarterback',"traded_for(2018,'Miguel','Aaron Rodgers')"),[
  [say("The league moved to Sleeper, and O’Keefe came in as Rob went out.","SEASON[2017]['platform']=='ESPN' and SEASON[2018]['platform']=='Sleeper'","newcomers(2018)==[\"O'Keefe\"] and leavers(2017)==['Rob']"),
   say('The draft took {word(draft_days(2018))} days.'),
