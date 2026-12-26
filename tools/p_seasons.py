@@ -2,12 +2,53 @@ from base import *
 CHN={2015:'Rosen',2016:'Phil',2017:'Rob',2018:'Miguel',2019:'Phil',2020:'Ben',2021:'Miguel',2022:'Tommy',2023:"O'Keefe",2024:'Nelms',2025:'George'}
 NOTE={2015:'The champion is in bold. The points and fixtures are lost.',2016:'The champion is in bold. The points and fixtures are lost.',2017:'The champion is in bold. The points against come from fixtures worked out from the results.'}
 def disp(o): return 'The Ghost' if o=='Ghost' else 'The Spreadsheet' if o=='Spreadsheet' else nm(o)
+# Overall standings. Rates, because people joined in different years.
+TOILET={2018:'Phil',2019:"O'Keefe",2020:'Spreadsheet',2021:'Rosen',2022:'Rosen',2023:'Miguel',2024:'Fiely',2025:'Fiely'}  # who got the next year's first pick
+WHO=CUR+['Rob','Taco','Abs']
+PWK=lambda y:15 if y<=2020 else 16
+def tally():
+    A={o:dict(se=[],w=0,g=0,top=0,ap=0,wk=0,hi=0,lo=0,pf=0,rel=0,n=0,pw=0,pl=0,fin=0) for o in WHO}; wk={}
+    top={int(y):[r[0] for r in S[:4]] for y,S in D['stand'].items()}
+    for y,S in D['stand'].items():
+        for i,r in enumerate(S):
+            if r[0] in A: a=A[r[0]]; a['se'].append(int(y)); a['w']+=r[1]; a['g']+=r[1]+r[2]; a['top']+=i<4
+    for y,w,a,s,b,t in D['games']:
+        if w<PWK(y): wk.setdefault((y,w),{}).update({a:s,b:t})
+        elif y<2026 and a in top[y] and b in top[y]:
+            won,lost=(a,b) if s>t else (b,a)
+            if w==PWK(y): A[won]['pw']+=1; A[lost]['pl']+=1; A[won]['fin']+=1
+            elif CHN[y] in (a,b): A[won]['pw']+=1; A[lost]['pl']+=1; assert won==CHN[y]
+    for (y,w),L in wk.items():
+        m=sum(L.values())/len(L)
+        for o,p in L.items():
+            if o in A: a=A[o]; a['pf']+=p; a['rel']+=p-m; a['n']+=1
+    for L in list(wk.values())+[x for y in D['ranks'].values() for x in y]:
+        for o,p in L.items():
+            if o in A: a=A[o]; a['wk']+=1; a['ap']+=sum((p>q)+.5*(p==q) for k,q in L.items() if k!=o)/(len(L)-1); a['hi']+=p==max(L.values()); a['lo']+=p==min(L.values())
+    return A
+def standings():
+    A=tally(); R=lambda a,b,sub=True: (a/b,f'{int(100*a/b+.5)}%'+(f'<small>{a} of {b}</small>' if sub else '')) if b else (-1,'–')
+    P1=lambda a,b:(a/b,f'{100*a/b:.1f}%')
+    def row1(o):
+        a=A[o]; full=[y for y in a['se'] if y<2026]; sl=[y for y in full if y>=2018]
+        return [R(sum(CHN[y]==o for y in full),len(full)),R(a['fin'],len(sl)),R(a['pw'],a['pw']+a['pl']),R(a['top'],len(a['se'])),R(sum(TOILET[y]==o for y in sl),len(sl))]
+    def row2(o):
+        a=A[o]; return [P1(a['w'],a['g']),P1(a['ap'],a['wk']),(a['pf']/a['n'],f"{a['pf']/a['n']:.1f}"),(a['rel']/a['n'],f"{a['rel']/a['n']:+.1f}".replace('-','−')),P1(a['hi'],a['wk']),P1(a['lo'],a['wk'])]
+    def tab(head,row,k,cap):
+        rows=sorted(((o,row(o)) for o in WHO),key=lambda r:(-r[1][k][0],-A[r[0]]['w']/A[r[0]]['g']))
+        best=[max(v[i][0] for o,v in rows if o in CUR) for i in range(len(head))]
+        return f'<div class="scroll" tabindex="0" role="region" aria-label="{cap}"><table class="ov"><thead><tr><th>{cap}</th>'+''.join(f'<th class="n" aria-sort="{"descending" if i==k else "none"}"><button type="button">{h}</button></th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{"" if o in CUR else " class=gone"}><th scope="row">{nm(o)}{"" if o in CUR else "<small>left</small>"}</th>'+''.join(f'<td class="n{" top" if o in CUR and c[0]==best[i] else ""}" data-v="{c[0]:.5f}">{c[1]}</td>' for i,c in enumerate(v))+'</tr>' for o,v in rows)+'</tbody></table></div>'
+    for o in WHO: print(o,[c[1] for c in row1(o)+row2(o)])
+    return ('<style>.ov{min-width:680px}.ov small{display:block;font-size:14px;font-weight:500}.ov tbody th{font:700 18px/1.25 Vollkorn,Georgia,serif;border-bottom:1px solid var(--ink);position:sticky;left:0;background:var(--paper);padding:7px 12px 7px 0;vertical-align:top}.ov thead th:first-child{position:sticky;left:0;background:var(--paper)}.ov button{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:right;text-decoration:underline;text-underline-offset:4px}.ov [aria-sort=descending] button::after{content:" ▼";font-size:.6em}.ov [aria-sort=ascending] button::after{content:" ▲";font-size:.6em}.ov .top{font-weight:900;color:var(--red)}.ov .gone{font-style:italic}.ovs .scroll+.scroll{margin-top:38px}.ovs p{margin:16px auto 0}</style>'
+     +'<div class="ovs">'+tab(['Titles','Finals','Playoff games won','Top-four finishes','Toilet bowls'],row1,0,'By season')+tab(['Games won','Against everyone','Points a game','Against the average','Best of the week','Worst of the week'],row2,0,'By week')+NOTES+'</div>')
+NOTES=P('Nelms wins the largest share of his games with scores just below the average. Miguel beats the average by the most. Fiely has never won a title, but he wins the toilet bowl one year in three.','<b>How it is counted.</b> Titles, top-four finishes, games won, “against everyone” and best and worst weeks go back to 2015. Points start in 2017, and finals, playoff games and toilet bowls in 2018, because the earlier ones are lost. Titles, finals, playoff games and toilet bowls leave out 2026, which is not finished.','<b>Against everyone</b> is the share of the other teams he outscored each week, which takes the luck of the fixtures out. <b>Against the average</b> is how far he was above or below the league’s average score that week. It is fairer than points a game, because line-ups have got bigger. A <b>toilet bowl</b> goes to whoever earned the first pick of the next draft from the consolation games. Up to 2020 you did that by losing them, and since 2021 by winning them.')
 def st(y):
     S=D['stand'][str(y)]
     if y==2021: S=[r for r in S]
     return f'<details><summary>Final table, {y}</summary>'+table(['','','Won','Lost','For','Against'],[[i+1,disp(r[0]),r[1],r[2],*(f'{v:,.1f}' if v else '–' for v in r[4:6])] for i,r in enumerate(S)],num=(2,3,4,5),win=lambda r,y=y:CHN.get(y) and r[1]==disp(CHN[y]))+(f'<p style="margin-top:10px">{NOTE[y]}</p>' if y in NOTE else '<p style="margin-top:10px">The champion is in bold.</p>' if y in CHN else '<p style="margin-top:10px">After week 15.</p>')+'</details>'
 def yr(y,who,title,text,end): return act(who,title,text,end,date=str(y),id=f'y{y}').replace('</div></article>',st(y)+'</div></article>')
 body=f'''<h1>Twelve seasons</h1><p class="lead">Told in order. Six teams in 2015, eight from 2016 and ten since 2020. The first three years were on ESPN, which has deleted them, so they are shorter.</p>
+{sec('Overall standings',standings(),'Rates, not totals, because people joined in different years. Press a heading to sort. Red is the best or most of the current ten.',id='standings')}
 <section>{yr(2015,[('Rosen','win')],'Six people and Tim Tebow','Miguel had the first pick of the first draft and took Adrian Peterson. George found Cam Newton in the seventh round, in the year Newton was the NFL’s most valuable player, and Todd Gurley in the tenth. He used his last pick on Tim Tebow, who was released before the season started.|George and Phil both went 8–5 and George finished first. Aaron went 3–10.','Rosen finished fourth and won the title. The whole draft is on the <a href="drafts.html#first">drafts page</a>.')}
 {yr(2016,[('Phil','win'),('Aaron','')],'Aaron finishes first, Phil wins it','Abs and the Taco team made it eight. Aaron went 11–3, one win ahead of Rosen. It is the only time he has ever been top, and nobody beat eleven wins until 2026.|Abs went 1–13. He had the lowest score of the week seven times.','Phil went 8–6, finished fourth and won the title. That was two years running for the team in fourth.')}
 {yr(2017,[('Rob',''),('Aaron','sad')],'First to last, the first time','Aaron went from 11–3 to 3–11 and from first to last. He scored 66.5 in week 1, the lowest of the year, and 174.7 in week 4, the highest.|Rosen finished first with nine wins and the most points. Phil, Rob, George and Miguel all went 8–6 behind him, and were separated on points.|The Taco team had no owner. It was given a middling score each week, won six, and finished above Aaron.','Rob beat Abs 172.7 to 165.8 in the last week, finished third and won the title. By the next draft he had left.')}
@@ -21,4 +62,4 @@ body=f'''<h1>Twelve seasons</h1><p class="lead">Told in order. Six teams in 2015
 {yr(2024,[('Nelms','win'),('George','sad')],'The best final there has been','George won nine in a row, finished 11–4 and scored 196.26 in the final. That would have won every other final this league has played.|Nelms scored 207.94. His quarterbacks were Baker Mayfield, a tenth-round pick, who had 34.56, and Aidan O’Connell, a ten-dollar pick-up, who had 17.58.|He also had 22.0 from Jameson Williams, who had been on George’s own bench in October. George lost by 11.68.','404.20 between them, the most in any game. George’s is the second-highest losing score ever. He also has the highest.')}
 {yr(2025,[('George','win')],'Believe it or not','George won it. He finished top again, with more points than anyone, and nobody got within twenty of him in the playoffs.|Puka Nacua scored 40.5 in the semi-final. Bijan Robinson scored 37.4 in the final, Drake Maye 32.44 and Trevor Lawrence, a tenth-round pick, 24.12. O’Keefe managed 88.86, the lowest score in any final, and lost by 106.40, the widest margin in one.|Rosen scored 39.2 in week 12 with eight men who did not play.','There is a thirteen-minute film about George trying to reach the playoffs in the dynasty league. Nobody has made one about this.')}
 {yr(2026,[('Nelms',''),('Miguel','')],'So far','Nelms and Miguel both finished 12–3. Nobody had won more than eleven before.|Nobody has made a trade, for the first time since 2019. Rosen has not made a move of any kind. George, the champion, started 2–9 and finished eighth.|Aaron let Patrick Mahomes back into the draft after keeping him for four years, got him again in the fourth round, and went 3–12.','Four former champions are left.')}</section>'''
-page('seasons.html','Twelve seasons','Every season of the redraft league from 2015 to 2026, with final tables.',body)
+page('seasons.html','Twelve seasons','Every season of the redraft league from 2015 to 2026, with final tables.',body,'''<script>document.querySelectorAll('.ov').forEach(t=>t.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const h=b.parentNode,d=h.getAttribute('aria-sort')==='descending'?1:-1,B=t.tBodies[0];t.querySelectorAll('[aria-sort]').forEach(x=>x.setAttribute('aria-sort','none'));h.setAttribute('aria-sort',d<0?'descending':'ascending');[...B.rows].sort((x,y)=>d*(x.cells[i+1].dataset.v-y.cells[i+1].dataset.v)).forEach(r=>B.append(r))}))</script>''')

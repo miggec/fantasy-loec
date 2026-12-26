@@ -8,13 +8,7 @@ luck={}
 for L in al.values():
     for p,o in L: luck[o]=luck.get(o,0)+sum(p>q for q,_ in L if q is not p)/(len(L)-1)
 luck={o:reg[o][0]-luck[o] for o in CUR}
-ALL={}
-for S in D['stand'].values():
-    for r in S: q=ALL.setdefault(r[0],[0,0]); q[0]+=r[1]; q[1]+=r[2]
-TI={'Miguel':2,'Phil':2,'Rosen':1,'Ben':1,'Tommy':1,"O'Keefe":1,'Nelms':1,'George':1}; FI={'Miguel':3,'Phil':1,'Ben':2,'Tommy':2,"O'Keefe":3,'Nelms':1,'George':3,'Aaron':1}
-PO={o:sum(o in [r[0] for r in S[:4]] for y,S in D['stand'].items() if int(y)>=2018) for o in CUR}
-at=[[nm(o),*ALL[o],f'{reg[o][2]/(reg[o][0]+reg[o][1]):.1f}',PO[o],FI.get(o,0),TI.get(o,0)] for o in sorted(CUR,key=lambda o:-ALL[o][0]/sum(ALL[o]))]
-lk=sorted(CUR,key=lambda o:-luck[o]); m=max(abs(v) for v in luck.values()); print({o:round(v,2) for o,v in luck.items()},PO)
+lk=sorted(CUR,key=lambda o:-luck[o]); m=max(abs(v) for v in luck.values()); print({o:round(v,2) for o,v in luck.items()})
 def R(L): return '<ol class="rk">'+''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in L)+'</ol>'
 body=f'''<style>.rk{{list-style:none;margin:0;padding:0}}.rk li{{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--ink);line-height:1.35}}.rk b{{font:400 31px/1 var(--thin);color:var(--red)}}</style>
 <h1>Records</h1><p class="lead">The best and worst of 753 games since 2017. The scores from 2015 and 2016 are lost.</p>
@@ -27,5 +21,5 @@ body=f'''<style>.rk{{list-style:none;margin:0;padding:0}}.rk li{{display:grid;gr
 {sec('The idiot tax',act([('George','sad')],'George, minus five','George scored 116.10 and was given 111.10. Five points is the price set by the <a href="rules.html#c7b.iii">George rule</a>, voted in that season. You may fix an illegal line-up late if the league agrees and you declare in public that you are an idiot.','He lost to Fiely by 50.56, so it made no difference.',date='Week 7, 2021'))}
 {sec('Streaks',two([('10','Wins for Miguel','From week 9 of 2021 to week 3 of 2022. With the playoffs in the middle it was twelve.'),('9','Wins for George','Weeks 7 to 15 of 2024. He then won the semi-final as well.'),('11','Defeats for Abs','From week 11 of 2017 to week 7 of 2018. The longest since is nine, by Aaron.'),('82','Games of 100 or more','Miguel, every regular-season game since week 9 of 2021. Still going.')]))}
 {sec('Who has been lucky','<div class="lk" role="list">'+''.join(f'<div role="listitem"><span>{nm(o)}</span><span class="ax"><i class="{"p" if luck[o]>0 else "m"}" style="width:{abs(luck[o])/m*50:.1f}%"></i></span><b>{"+" if luck[o]>0 else "−"}{abs(luck[o]):.1f}</b></div>' for o in lk)+'</div><style>.lk{display:grid;gap:6px;max-width:720px;margin:0 auto}.lk>div{display:grid;grid-template-columns:86px minmax(0,1fr) 52px;gap:12px;align-items:center}.ax{position:relative;height:28px;background:linear-gradient(var(--ink),var(--ink)) 50% 0/3px 100% no-repeat}.ax i{position:absolute;top:3px;bottom:3px}.ax .p{left:50%;background:var(--ink)}.ax .m{right:50%;background:var(--red)}.lk b{text-align:right}</style>','Wins above or below what each week’s scores deserved, if everyone had played everyone. Since 2018.')}
-{sec('All-time table',table(['','Won','Lost','Average','Playoffs','Finals','Titles'],at,num=(1,2,3,4,5,6)),'Wins and losses go back to 2015. The average, playoffs and finals start in 2018, because those records are lost before then. Nelms joined in 2022, and Ben, Fiely and Tommy in 2020.')}'''
+{sec('Overall standings',P('Win rates, titles, points a game and toilet bowls for everyone are at the top of <a href="seasons.html#standings">Twelve seasons</a>.').replace('<p>','<p style="margin:0 auto;text-align:center">'))}'''
 page('records.html','Records','Highest, lowest, closest, widest and luckiest in the redraft league.',body)
