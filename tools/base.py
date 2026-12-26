@@ -28,7 +28,7 @@ const hide=()=>{T.hidden=true;on=null;pin=false},show=b=>{on=b;T.textContent=b.d
 document.querySelectorAll('.tip').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b)});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)hide()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',hide);b.addEventListener('click',e=>{e.stopPropagation();if(on===b&&pin)hide();else{show(b);pin=true}})});
 document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('resize',hide)})()</script>'''
 def P(*a): return ''.join(f'<p>{x}</p>' for x in a)
-def scene(n,alt,cap=''): return f'<figure class="scene"><img src="img/s-{n}.webp" width="1800" height="840" alt="{html.escape(alt)}"{"" if n=="stage" else " loading=lazy"}>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
+def scene(n,alt,cap=''): return f'<figure class="scene"><img src="img/s-{n}.webp" width="1800" height="840" alt="{html.escape(alt)}"{"" if n=="stage" or n.startswith("champion") else " loading=lazy"}>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
 _f=[0]
 def act(who,title,text,end='',date='',deal=None,id=''):
     """who: [(name,mood),…]; text: paragraphs split by |; deal: [(name,got),(name,got)]"""

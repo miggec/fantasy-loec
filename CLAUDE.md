@@ -54,6 +54,10 @@ The main pages are Home, Commentary, History, Rules and League lore. Commentary 
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.
 
+## The picture on the home page
+
+It shows the reigning champion on stage with the rest of the league in front, and it changes by itself when a final has been decided. There is one drawing for each manager, `img/s-champion-<manager>.webp`. If someone joins, leaves or gets a new look, add them to `TEN` in `tools/scenes.js` and draw the whole set again, so that nobody is missing from the picture. The link previews use `s-stage.webp`, which has everyone and no champion.
+
 ## Addresses never break
 
 People share links to these pages, and the Data pages link to the archive. These rules have no exceptions:

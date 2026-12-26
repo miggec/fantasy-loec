@@ -30,7 +30,7 @@ section>h2{text-align:center;padding-bottom:.45em;margin-bottom:.8em;border-bott
 section>h2+p.sub{text-align:center;margin:-.8em auto 1.8em}
 .scene{margin:clamp(24px,4vw,44px) 0}
 .scene img{width:100%;border:5px solid var(--ink)}
-figcaption{font-style:italic;margin-top:8px;font-size:17px}
+figcaption{font-style:italic;text-wrap:balance;margin-top:8px;font-size:17px}
 /* medallions */
 .med{margin:0;width:var(--s,150px);flex:none;text-align:center}
 .med span{display:block;border:5px solid var(--ink);border-radius:50%/50%;background:var(--c);overflow:hidden;aspect-ratio:4/5;box-shadow:inset 0 0 0 4px #ffffff80}
