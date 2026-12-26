@@ -12,10 +12,10 @@
 6. **Never weaken, skip or delete a check to get something published.** If a check is wrong, tell the user and agree the change first. Add a case to `tools/db/test_check.py` for every new check.
 7. **This repository is public.** No surnames, Sleeper league or account IDs or email addresses anywhere, and no team names, player nicknames or league messages in the database. The league ID lives only in the `SLEEPER_LEAGUE_ID` secret.
 
-Before every commit, all three must pass. GitHub runs them again and publishes nothing if one fails:
+Before every commit, all of these must pass. GitHub runs them again and publishes nothing if one fails:
 
 ```bash
-python3 tools/db/check.py && python3 tools/db/test_check.py && python3 tools/build.py
+python3 tools/db/check.py && python3 tools/db/test_check.py && python3 tools/build.py && python3 tools/test_commentary.py
 ```
 
 ## Writing on the Summaries page (`tools/summary.py`)
@@ -48,12 +48,26 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, This week, History, Rules and League lore. History has the overall standings, and Summaries (`seasons.html`) and Data (`data.html`) are under it. Everything else goes under League lore. The lists are `MAIN`, `HIST` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+The main pages are Home, Commentary, History, Rules and League lore. Commentary leads to This week, Last week and Archive. History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`. The home page only links to pages and has no content of its own.
+
+## Commentary and the archive
+
+[`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.
+
+## Addresses never break
+
+People share links to these pages, and the Data pages link to the archive. These rules have no exceptions:
+
+1. **An address that has been published keeps working for good.** Every one is listed in `commentary/addresses.txt`. Lines are only ever added to it, and the build fails if a listed address, or the place after its `#`, stops working.
+2. **If a page has to move, leave a redirect** at the old address with `moved('old.html','new.html')` from `tools/base.py`, keep every place after the `#` working at the new one, and add the new address to the list. Never delete a redirect.
+3. **When you add a page, add its address to the list** in the same commit.
+4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/week`, `#/game`, `#/manager` and `#/player` addresses on the Data page.
+5. The Data pages find the commentary on a week by themselves. Never type a link to an archived article: use `address()` and `anchor()` in `tools/commentary.py`.
 
 ## Figures
 
 - On History and Summaries, every figure and claim is worked out or tested against the database. See below.
-- This week and the League lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
+- The League lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
 - Write “points per game”, not “points a game”.
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.

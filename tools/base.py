@@ -1,5 +1,5 @@
 """Shared pieces for the redraft bills. Run build.py to write ../*.html"""
-import json,os,sys,html,hashlib
+import json,os,re,sys,html,hashlib
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
 import league
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=league.legacy()
@@ -7,11 +7,12 @@ CHN={y:league.champion(y) for y in league.YEARS if league.champion(y)}; TOILET={
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']; assert set(CUR)==set(league.CURRENT),'the managers in base.py are not the current ones in the database'
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
-MAIN=[('index.html','Home','#f7a9b8'),('semis.html','This week','#f9d648'),('history.html','History','#a8cfe8'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
+MAIN=[('index.html','Home','#f7a9b8'),('commentary.html','Commentary','#f9d648'),('history.html','History','#a8cfe8'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
 LORE=[('cast.html','The cast','#f7b56c'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
 HIST=[('seasons.html','Summaries','#c3dff0'),('data.html','Data','#cfe0a4')]
-SUB={'history.html':HIST,'lore.html':LORE}  # the pages under each main page
-PAGES=MAIN+HIST+LORE
+COMM=[('this-week.html','This week','#fbe489'),('last-week.html','Last week','#ffcf8a'),('archive.html','Archive','#e8dcae')]
+SUB={'commentary.html':COMM,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
+PAGES=MAIN+COMM+HIST+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
 PAPER={p:c for p,_,c in PAGES}
 def nm(o): return 'Taco team' if o=='Taco' else html.escape(o.replace("'",'’'),quote=False)
@@ -38,10 +39,11 @@ def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</sp
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
 def page(f,title,desc,body,js=''):
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
-    up=next((m for m,L in SUB.items() if f==m or f in [p for p,_,_ in L]),None)
-    links=lambda L:''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " class=on" if p==up else ""}>{n}</a>' for p,n,c in L)
+    deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
+    up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
+    links=lambda L:''.join(f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " class=on" if p in(up,home) else ""}>{n}</a>' for p,n,c in L)
     nav=f'<nav aria-label="Pages">{links(MAIN)}</nav>'+(f'<nav class="sub" aria-label="{dict((p,n) for p,n,_ in MAIN)[up]}">{links(SUB[up])}</nav>' if up else '')
-    red={'semis.html':'#a50f1b','trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
+    red={'trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
     h=f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -53,12 +55,12 @@ def page(f,title,desc,body,js=''):
 <meta name="theme-color" content="#4b2736">
 <meta property="og:title" content="{html.escape(t)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://loec.miguelcortes.co.uk/{"share.jpg" if f=="index.html" else "share/"+f[:-5]+".jpg"}">
+<meta property="og:image" content="https://loec.miguelcortes.co.uk/{"share.jpg" if f=="index.html" else "share/"+("commentary" if up=="commentary.html" else f[:-5])+".jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ghost.webp">
 <link rel="preload" href="fonts/gravitas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bill.css?v={CSSV}">
-<style>:root{{--paper:{PAPER[f]};--red:{red}}}</style>
+<style>:root{{--paper:{PAPER[home]};--red:{red}}}</style>
 </head>
 <body>
 {nav}
@@ -71,4 +73,10 @@ def page(f,title,desc,body,js=''):
 </body>
 </html>
 '''
+    if deep: h=re.sub(r'((?:href|src)=")(?![a-z]+:|#|/)(?:\./)?',r'\1../',h); os.makedirs(os.path.dirname(os.path.join(OUT,f)),exist_ok=True)
     open(os.path.join(OUT,f),'w').write(h); print(f'{f:14}{len(h)//1024:4} KB')
+def moved(old,new):
+    """An old address that sends people on to the new one. Never delete one of these."""
+    open(os.path.join(OUT,old),'w').write(f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Moved | The redraft league</title><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace({json.dumps(new)}+location.hash)</script></head><body><p>This page has moved: <a href="{new}">{new}</a></p></body></html>
+''')

@@ -1,6 +1,6 @@
 # The League of Extraordinary C——s
 
-The history of our redraft league, 2015 to 2026, as fourteen music-hall playbills. The home page links to This week, History, Rules and League lore. History leads to Summaries and Data (`MAIN`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
+The history of our redraft league, 2015 to 2026, as music-hall playbills. The home page links to Commentary, History, Rules and League lore. History leads to Summaries and Data (`MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
 
 The `.html` files are generated, so change `tools/` instead and run `python3 tools/build.py`.
 
@@ -11,6 +11,8 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 | `tools/base.py`, `bill.css` | Shared pieces and styles |
 | `data/` | The database: every score, line-up, pick and move on record. See [`data/README.md`](data/README.md) |
 | `tools/summary.py` | The words of the Summaries page, each sentence tested against the database |
+| `commentary/` | The weekly look-aheads and look-backs, and the list of addresses that must never break. See [`COMMENTARY.md`](COMMENTARY.md) |
+| `tools/commentary.py`, `archive/` | Checks and saves an article, and the pages made from them |
 | `tools/db/` | Reads Sleeper, checks and locks the database, and answers questions about it |
 | `explore.js`, `explore.css`, `lib/` | The Data page. `lib/` is [sql.js](https://github.com/sql-js/sql.js) 1.13.0 (MIT licence) |
 | `tools/refresh.sh` | The daily job. `.github/workflows/refresh.yml` runs it on GitHub |

@@ -25,12 +25,12 @@ jobs:
       - name: Check the database
         run: python3 tools/db/check.py
       - name: Test the checks
-        run: python3 tools/db/test_check.py
+        run: python3 tools/db/test_check.py && python3 tools/test_commentary.py
       - name: Build the site
         run: |
           python3 tools/build.py
           mkdir _site
-          cp -r *.html *.css *.js *.jpg robots.txt CNAME data fonts img lib share _site/
+          cp -r *.html *.css *.js *.jpg robots.txt CNAME data archive fonts img lib share _site/
           rm _site/data/owners.csv
       - name: Is GitHub Pages set to publish from here?
         id: pages

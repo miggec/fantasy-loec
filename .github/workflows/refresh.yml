@@ -42,7 +42,7 @@ jobs:
         id: save
         if: steps.due.outputs.go == 'yes'
         run: |
-          git add -A data *.html
+          git add -A data archive *.html
           if git diff --cached --quiet; then echo changed=no >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

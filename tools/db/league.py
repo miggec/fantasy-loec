@@ -34,8 +34,9 @@ def last(y): return table(y)[-1]['manager']
 def with_record(y,r): return [t['manager'] for t in table(y) if record(y,t['manager'])==r]
 def scoring_rank(y,m): return 1+sum(t['points_for']>points_for(y,m) for t in table(y))
 # ---- games and scores
+COUNT_PLAYED=set()   # (season, week) that is over but that Sleeper has not called final yet. Only tools/commentary.py sets this
 @lru_cache(None)
-def games(y,stage=None,done=True): return [g for g in R('games',y) if (stage is None or g['stage']==stage) and (not done or g['status']=='final')]
+def games(y,stage=None,done=True): return [g for g in R('games',y) if (stage is None or g['stage']==stage) and (not done or g['status']=='final' or (y,g['week']) in COUNT_PLAYED)]
 @lru_cache(None)
 def _s(y): return {(r['week'],r['manager']):r['points'] for r in R('scores',y)}
 def score(y,w,m): return _s(y)[w,m]
@@ -67,6 +68,8 @@ def table_after(y,w):
     return [(o,W[o],w-W[o]) for o in sorted(P,key=lambda o:(-W[o],-P[o]))]
 def record_after(y,w,m): r=next(x for x in table_after(y,w) if x[0]==m); return f'{r[1]}–{r[2]}'
 def rank_after(y,w,m): return [x[0] for x in table_after(y,w)].index(m)+1
+def points_after(y,w,m): return round(sum(p for p,o,k in season_scores(y,True) if o==m and k<=w),2)
+def wins_after(y,w,m): return next(x[1] for x in table_after(y,w) if x[0]==m)
 def path(m,stages=PLAYED):
     """Every game a manager has played, in order: (season, week, won)."""
     return [(y,g['week'],won(y,g['week'],m)) for y in YEARS for g in sorted(games(y),key=lambda g:g['week']) if g['stage'] in stages and m in(g['a'],g['b'])]
@@ -77,6 +80,17 @@ def run(m,y,w,stages=PLAYED):
         if (a,b)>(y,w): break
         n=n+1 if k else 0
     return n
+def losing_run(m,y,w,stages=PLAYED):
+    """How many games in a row he had lost, up to and including this one."""
+    n=0
+    for a,b,k in path(m,stages):
+        if (a,b)>(y,w): break
+        n=0 if k else n+1
+    return n
+def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage']) for y,g in all_games() if {g['a'],g['b']}=={a,b}]   # (season, week, winner, stage), oldest first
+def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
+def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
+def week_scores(y,w): return sorted(((score(y,w,m),m) for m in managers(y)),reverse=True)
 def longest_run(m,y=None,stages=PLAYED):
     n=best=0
     for a,_,k in path(m,stages):

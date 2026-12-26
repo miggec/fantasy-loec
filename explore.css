@@ -43,3 +43,4 @@ textarea{width:100%;font:500 16px/1.45 ui-monospace,Menlo,Consolas,monospace;min
 
 .dt .pts{text-decoration-style:dotted;text-decoration-thickness:2px;cursor:help;position:relative}.dt .pts:hover{text-decoration-style:solid}
 #tip.worth{max-width:min(380px,calc(100vw - 16px))}#tip.worth table{width:auto;min-width:0;margin:6px 0 0;border-collapse:collapse;font-size:16px}#tip.worth td{padding:3px 0;border:0;color:#fff;font-variant-numeric:tabular-nums lining-nums}#tip.worth td+td{text-align:right;padding-left:18px}#tip.worth .t td{border-top:2px solid #fff;font-weight:800}#tip.worth p{margin:8px 0 0;font-size:15px}
+.notes{margin:0 0 16px}.notes a{margin-left:8px;font-weight:700}
