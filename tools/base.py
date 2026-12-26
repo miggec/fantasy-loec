@@ -7,12 +7,12 @@ CHN={y:league.champion(y) for y in league.YEARS if league.champion(y)}; TOILET={
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']; assert set(CUR)==set(league.CURRENT),'the managers in base.py are not the current ones in the database'
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
-MAIN=[('index.html','Home','#f7a9b8'),('commentary.html','News','#f9d648'),('league.html','League','#a9d8b8'),('history.html','History','#a8cfe8'),('lore.html','League lore','#e3d3b4')]
+MAIN=[('index.html','News','#f9d648'),('league.html','League','#a9d8b8'),('history.html','History','#a8cfe8'),('lore.html','Lore','#e3d3b4')]
 LEAGUE=[('rules.html','Rules','#fff3d6'),('managers.html','Managers','#f7b56c'),('trophies.html','Trophy hall','#bfe3ef')]
-LORE=[('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
+LORE=[('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7'),('ghost.html','The ghost','#c9b8e8')]
 HIST=[('seasons.html','Summaries','#c3dff0'),('data.html','Data','#cfe0a4')]
 COMM=[('this-week.html','This week','#fbe489'),('last-week.html','Last week','#ffcf8a'),('archive.html','Archive','#e8dcae')]
-SUB={'commentary.html':COMM,'league.html':LEAGUE,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
+SUB={'index.html':COMM,'league.html':LEAGUE,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
 PAGES=MAIN+COMM+LEAGUE+HIST+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
 PAPER={p:c for p,_,c in PAGES}
@@ -58,7 +58,7 @@ def page(f,title,desc,body,js='',cls=''):
 <meta name="theme-color" content="#4b2736">
 <meta property="og:title" content="{html.escape(t)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://loec.miguelcortes.co.uk/{"share.jpg" if f=="index.html" else "share/"+("commentary" if up=="commentary.html" else f[:-5])+".jpg"}">
+<meta property="og:image" content="https://loec.miguelcortes.co.uk/{"share.jpg" if f=="index.html" else "share/"+("commentary" if up=="index.html" else f[:-5])+".jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ghost.webp">
 <link rel="preload" href="fonts/gravitas.woff2" as="font" type="font/woff2" crossorigin>

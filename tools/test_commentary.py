@@ -17,7 +17,7 @@ CASES={
  'a saved article that was deleted':(rm(J),'has been deleted'),
  'a saved article moved to another week':(sub(J,'"week": 16','"week": 14'),'has changed'),
  'a photograph that has gone':(rm('img/news/2026-15-sanders.webp'),'has gone'),
- 'a link to a page that is not there':(sub('commentary.html','archive.html','archives.html'),'goes nowhere'),
+ 'a link to a page that is not there':(sub('index.html','archive.html','archives.html'),'goes nowhere'),
 }
 def run(n):
     change,want=CASES[n]

@@ -94,7 +94,5 @@ for y in sorted({a['year'] for a in A},reverse=True):
     cell=lambda w,k:f'<a href="{c.address(y,w,k)}">{T[w,k]["title"]}</a>' if (w,k) in T else '–'
     rows+=f'<section id="y{y}"><h2>{y}</h2><div class="scroll"><table class="arc"><thead><tr><th>Week</th><th>Look-ahead</th><th>Look-back</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="data.html#/week/{y}/{w}">{w}</a></td><td>{cell(w,"ahead")}</td><td>{cell(w,"back")}</td></tr>' for w in W)+'</tbody></table></div></section>'
 page('archive.html','Archive','Every look-ahead and look-back, week by week.','<style>.arc td{vertical-align:top}.arc td:first-child{width:3.5em}.arc a{display:inline-block;padding:4px 0}</style><h1>Archive</h1>'+rows)
-b,n=c.newest('back'),c.newest('ahead'); card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span></a>'
-say_=lambda a,x:f'Week {a["week"]}. {a["title"]}' if a else x
-page('commentary.html','News','A look-ahead to each week of the redraft league, a look-back at the last one, and an archive.',f'''<style>h1{{font-size:clamp(22px,8.4cqw,100px)}}</style><h1>News</h1><section><div class="on2">{card('this-week.html','This week',say_(n,'The look-ahead.'))}{card('last-week.html','Last week',say_(b,'The look-back.'))}{card('archive.html','Archive','Every look-ahead and look-back, week by week.').replace('<a ','<a class="wide" ')}</div></section>''')
+moved('commentary.html','./')
 moved('semis.html',c.address(2026,16,'ahead'))

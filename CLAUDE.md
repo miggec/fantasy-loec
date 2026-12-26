@@ -48,7 +48,7 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, News, League, History and League lore. News (`commentary.html`, its old name, which never changes) leads to This week, Last week and Archive. League (`league.html`) leads to Rules, Managers (`managers.html`, once `cast.html`) and the Trophy hall (`trophies.html`). History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. On a narrow screen one button opens the same list. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
+The main pages are News, League, History and Lore. News is the home page (`index.html`; `commentary.html` sends people there) and leads to This week, Last week and Archive. League (`league.html`) leads to Rules, Managers (`managers.html`, once `cast.html`) and the Trophy hall (`trophies.html`). History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under Lore, with the ghost always last. The lists are `MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. On a narrow screen one button opens the same list. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
 
 ## The Managers page (`tools/p_managers.py`)
 
@@ -91,7 +91,7 @@ People share links to these pages, and the Data pages link to the archive. These
 ## Figures
 
 - On History and Summaries, every figure and claim is worked out or tested against the database. See below.
-- The League lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
+- The Lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
 - Write “points per game”, not “points a game”.
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.
