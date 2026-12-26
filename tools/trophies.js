@@ -2,7 +2,7 @@
 // To add an award: draw it here in a 300 x 360 box, standing on y = 350, then add it to AWARDS in tools/trophies.py
 const { p, c, g, clip, text, INK } = require('./cast.js'), { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const n = { s: 0 }, S = '#dfe5ec', M = '#b3bdca', D = '#8793a4', Y = '#ffc928', O = '#d99a12', mir = s => s + g(s, 'translate(300 0) scale(-1 1)');
-const COL = { phil: ['#ffd23f', '#1f5fd6'], nelms: ['#e8472e', '#ffc36b'], ben: ['#ff8a1f', '#26242b'], tommy: ['#26242b', '#e9edf2'], rosen: ['#1f5fd6', '#ffffff'], fiely: ['#19a7e0', '#d81e2a'], okeefe: ['#e8641b', '#5a3420'], aaron: ['#16305e', '#e8641b'], miguel: ['#0b8a4b', '#d81e2a'], george: ['#2747d1', '#d81e2a'], tpower: ['#8c4fc4', '#ffc928'], abdulla: ['#16a08c', '#ffffff'], rob: ['#b3121d', '#ffffff'], sheet: ['#2f8a4c', '#ffffff'], ghost: ['#6a55a0', '#e9e2ff'] };
+const COL = { phil: ['#ffd23f', '#1f5fd6'], nelms: ['#e8472e', '#ffc36b'], ben: ['#ff8a1f', '#26242b'], tommy: ['#26242b', '#e9edf2'], rosen: ['#1f5fd6', '#ffffff'], fiely: ['#19a7e0', '#d81e2a'], okeefe: ['#4a2fb0', '#e3b23a'], aaron: ['#16305e', '#e8641b'], miguel: ['#0b8a4b', '#d81e2a'], george: ['#2747d1', '#d81e2a'], tpower: ['#8c4fc4', '#ffc928'], abdulla: ['#16a08c', '#ffffff'], rob: ['#b3121d', '#ffffff'], sheet: ['#2f8a4c', '#ffffff'], ghost: ['#6a55a0', '#e9e2ff'] };
 const tx1 = () => p('M130 246 L156 226 H168 V300 H184 V318 H128 V300 H146 V256 L134 262 z', '#fff6dc', { s: 5 });
 const stand = (w, y, f, hi) => p(`M${150 - w / 2} ${y} H${150 + w / 2} L${150 + w / 2 + 8} 350 H${150 - w / 2 - 8} z`, f) + p(`M${150 - w / 2 + 12} ${y + 12} H${150 + w / 2 - 40}`, 'none', { s: 5, c: hi });
 const A = {
