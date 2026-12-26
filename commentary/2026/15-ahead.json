@@ -1,0 +1,425 @@
+{
+ "year": 2026,
+ "week": 15,
+ "kind": "ahead",
+ "title": "Phil v O’Keefe for the last playoff place",
+ "lead": "The regular season ends this week, and George, the champion, is playing for a place in the toilet bowl.",
+ "written": "2026-12-26",
+ "corrected": [],
+ "headline": {
+  "title": "Beating Phil is not enough",
+  "body": "<p>Nelms, Miguel and Ben are in, and Phil holds the last place in the playoffs. If O’Keefe beats him, they finish level on wins and the place goes to whoever has scored more points. O’Keefe starts 67.32 behind. He has to win by more than that, which he has done once this season, against Rosen.</p>"
+ },
+ "circle": null,
+ "card": {
+  "final": true,
+  "swing": 128,
+  "top": 4,
+  "weeks": 14,
+  "cut": [
+   [
+    "Nelms",
+    11,
+    3
+   ],
+   [
+    "Miguel",
+    11,
+    3
+   ],
+   [
+    "Ben",
+    9,
+    5
+   ],
+   [
+    "Phil",
+    8,
+    6
+   ],
+   [
+    "O'Keefe",
+    7,
+    7
+   ],
+   [
+    "Tommy",
+    7,
+    7
+   ],
+   [
+    "Fiely",
+    6,
+    8
+   ],
+   [
+    "George",
+    4,
+    10
+   ],
+   [
+    "Rosen",
+    4,
+    10
+   ],
+   [
+    "Aaron",
+    3,
+    11
+   ]
+  ]
+ },
+ "games": [
+  {
+   "a": "Phil",
+   "b": "O'Keefe",
+   "stage": "regular",
+   "name": "Eight all, one place left",
+   "rounds": [],
+   "text": "They have won eight each. O’Keefe won the biggest, the 2023 semi-final, and went on to take the title. He has also won the last two. But his quarterback Sam Darnold throws to Phil’s Jaxon Smith-Njigba, and every touchdown between them is worth more to Phil.",
+   "tape": [
+    [
+     "Place",
+     "4th",
+     "5th",
+     "a"
+    ],
+    [
+     "Record",
+     "8–6",
+     "7–7",
+     "a"
+    ],
+    [
+     "Head to head",
+     "8",
+     "8",
+     ""
+    ],
+    [
+     "Winning run",
+     "2",
+     "0",
+     "a"
+    ],
+    [
+     "Titles",
+     "2",
+     "1",
+     "a"
+    ]
+   ],
+   "main": true,
+   "stake": "If O’Keefe wins by enough, Phil is out and O’Keefe plays Nelms or Miguel, who have beaten him four times out of four this season. If Phil gets through, he plays one of them too, and he has beaten both. He would be two wins from a third title, which nobody has.",
+   "place": [
+    4,
+    5
+   ],
+   "ways": [
+    [
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    [
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "Miguel",
+   "b": "Ben",
+   "stage": "regular",
+   "name": "Ben’s Miguel problem",
+   "rounds": [],
+   "text": "Miguel ended Ben’s last two playoff runs, in the 2021 final and the 2022 semi-final. He beat him again in week 6, during a run of four defeats. Ben has won all six games since, with Chuba Hubbard averaging 26.7 points a start, and is in the playoffs for the first time since 2022.",
+   "tape": [
+    [
+     "Place",
+     "2nd",
+     "3rd",
+     "a"
+    ],
+    [
+     "Record",
+     "11–3",
+     "9–5",
+     "a"
+    ],
+    [
+     "Head to head",
+     "9",
+     "5",
+     "a"
+    ],
+    [
+     "Winning run",
+     "0",
+     "6",
+     "b"
+    ],
+    [
+     "Titles",
+     "2",
+     "1",
+     "a"
+    ]
+   ],
+   "main": true,
+   "stake": "As the table stands, they meet again in the semi-final next week. If Ben wins, he goes there with his first win over Miguel since 2024. If Miguel wins, he has beaten Ben four times in a row, and he finishes first if Nelms loses.",
+   "place": [
+    2,
+    3
+   ],
+   "ways": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "Nelms",
+   "b": "Tommy",
+   "stage": "regular",
+   "name": "Miguel needs a favour",
+   "rounds": [],
+   "text": "Tommy is sixth, but nobody else outside the top three has beaten all three of them this season. Nelms has won five in a row and is first. If Tommy beats him again, Miguel can take first place by beating Ben.",
+   "tape": [
+    [
+     "Place",
+     "1st",
+     "6th",
+     "a"
+    ],
+    [
+     "Record",
+     "11–3",
+     "7–7",
+     "a"
+    ],
+    [
+     "Head to head",
+     "5",
+     "4",
+     "a"
+    ],
+    [
+     "Winning run",
+     "5",
+     "1",
+     "a"
+    ],
+    [
+     "Titles",
+     "1",
+     "1",
+     ""
+    ]
+   ],
+   "main": false,
+   "stake": null,
+   "place": [
+    1,
+    6
+   ],
+   "ways": [
+    [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "George",
+   "b": "Aaron",
+   "stage": "regular",
+   "name": "The champion in the toilet",
+   "rounds": [],
+   "text": "George won the title last year. Now he is eighth, the last place that goes into the toilet bowl, where the prize is the first pick of the next draft. Aaron has lost five in a row, and if he loses again he finishes last, as he did in 2021.",
+   "tape": [
+    [
+     "Place",
+     "8th",
+     "10th",
+     "a"
+    ],
+    [
+     "Record",
+     "4–10",
+     "3–11",
+     "a"
+    ],
+    [
+     "Head to head",
+     "8",
+     "12",
+     "b"
+    ],
+    [
+     "Winning run",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "Titles",
+     "1",
+     "0",
+     "a"
+    ]
+   ],
+   "main": false,
+   "stake": null,
+   "place": [
+    8,
+    10
+   ],
+   "ways": [
+    [
+     [
+      8,
+      10
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     [
+      10,
+      10
+     ],
+     [
+      8,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "Fiely",
+   "b": "Rosen",
+   "stage": "regular",
+   "name": "Fiely, back in the toilet",
+   "rounds": [],
+   "text": "Fiely won the last two toilet bowls, and spent this year’s first pick on Josh Allen. Only Jahmyr Gibbs has scored more this season than Allen and Joe Burrow, Fiely has them both, and he is going back. Rosen joins him if he wins and George loses.",
+   "tape": [
+    [
+     "Place",
+     "7th",
+     "9th",
+     "a"
+    ],
+    [
+     "Record",
+     "6–8",
+     "4–10",
+     "a"
+    ],
+    [
+     "Head to head",
+     "6",
+     "6",
+     ""
+    ],
+    [
+     "Winning run",
+     "1",
+     "0",
+     "a"
+    ],
+    [
+     "Titles",
+     "0",
+     "1",
+     "b"
+    ]
+   ],
+   "main": false,
+   "stake": null,
+   "place": [
+    7,
+    9
+   ],
+   "ways": [
+    [
+     [
+      7,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    [
+     [
+      8,
+      10
+     ],
+     [
+      8,
+      9
+     ]
+    ]
+   ]
+  }
+ ],
+ "more": [
+  {
+   "title": "Tommy’s way in",
+   "body": "<p>If Phil loses and Tommy beats Nelms, Tommy is level with Phil on wins too. He is 181.68 points behind. The biggest gap between any two teams in a week this season is 127.80.</p>"
+  },
+  {
+   "title": "What first place is worth",
+   "body": "<p>First plays fourth in the semi-final. It has won the title only twice since 2018, for Ben in 2020 and George last year. Nelms won his from second.</p>"
+  }
+ ],
+ "late": true
+}

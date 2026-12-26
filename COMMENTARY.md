@@ -64,6 +64,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - The scores of old games, or how many points a team scored or averages. “166.22 to 122.86” is dull. “Phil won” is enough.
 - That goes for whole teams. A player may be the league’s top scorer, and a team may be carried by somebody, but “only Miguel has scored more than Aaron” is about points and stays out.
 - More than one player’s figure in a game.
+- One exception: in the last two weeks of the regular season, say how far apart two teams are on points if that decides who gets into the playoffs.
 - Who was started, benched or left out, empty slots, what a better line-up would have scored, or what a keeper cost. That is for the look-back.
 - A list of facts with no story in it.
 
@@ -98,6 +99,10 @@ python3 tools/fights.py <year> <week>
 4. **Tell each game as a story with a question in it.** Who did what to whom, what has happened since, and what this game would settle. One turn in it is worth more than four facts. If two facts have nothing to do with each other, keep one.
 5. **Every main event says what a win and a loss would do**, in `stake`. Tie it to the story, not only to the table: who gets revenge, whose run ends, who is as good as out. The page already shows everyone’s place now and the best and worst place for a win and a loss, so never list those in a sentence.
 6. The other games get one to three sentences each and a different angle from each other.
+
+Fifth to eighth go into the toilet bowl, and its winner has had the first pick of the next draft every year since 2021. Late in the season that is worth a mention for teams who cannot make the playoffs.
+
+Copy the shape of `commentary/2026/15-ahead.py`.
 
 Things worth looking for: a playoff game or a final between the two; who has won the last few; a run about to end or start; a champion or last year’s bottom team doing the opposite; a player facing the manager who had him last year; what has become of other teams with that record; a manager who has never won a title or not been in the playoffs for years.
 
