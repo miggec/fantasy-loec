@@ -47,7 +47,7 @@ def page(f,title,desc,body,js=''):
 <main class="bill"><div class="in">
 {body}
 </div></main>
-<footer><p>From the league’s Sleeper records, August 2018 to Christmas Day 2026, and a spreadsheet from the ESPN years, 2015 to 2017. ESPN has deleted its own copy, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures have been worked out from the results, and the first three champions are from memory. Regular-season figures run to week 15 of 2026. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
+<footer><p>From the league’s Sleeper records, August 2018 to Christmas Day 2026, and a spreadsheet from the ESPN years, 2015 to 2017. ESPN has deleted its own copy, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures have been worked out from the results, and the first three champions come from the league’s old hall of fame. Regular-season figures run to week 15 of 2026. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
 {js}
 </body>
 </html>
