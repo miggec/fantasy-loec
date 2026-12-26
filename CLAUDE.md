@@ -58,10 +58,10 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 The hall is a house cut open. Every manager has a room, drawn in `tools/rooms.js`, with everything he has won on the shelves. Rooms go in order of titles, then finals, then playoffs, and anyone who has left is in the cellar. The champion celebrates in his room and has the flag on the roof. The switches light up one kind of trophy. All of it changes by itself.
 
-Every award has one line in `AWARDS` in `tools/trophies.py`, with its winners worked out from the database, and one drawing in `tools/trophies.js` in each manager’s colours. To add an award:
+There are two kinds of trophy in `tools/trophies.py`, all worked out from the database. `AWARDS` are won once a season and kept: the championship, the league shield, the toilet bowl and the medal for most points. `RECORDS` move to whoever holds them now, with a copy for everyone if it is a tie: the championship belt (beat the holder in any game and it is yours), most titles, most playoff wins, highest score and longest win streak. `python3 tools/trophies.py <year> <week>` lists what changed hands, and the Gazette has to report changes to the records (see `COMMENTARY.md`). Each trophy has one drawing in `tools/trophies.js` in each manager’s colours. To add an award:
 
 1. Draw it, run `node tools/trophies.js <folder>`, and save the pictures as `img/trophies/<award>-<manager>.webp`.
-2. Add its line to `AWARDS`, and what a trophy says when you tap it to `story()`.
+2. Add its line to `AWARDS` (and what it says when you tap it to `story()`) or to `RECORDS` (and how to recognise a story about it to `NEWS`), and its key to `ORDER` and to the list at the top of `tools/p_trophies.py`.
 3. Add `trophies.html#<award>` to `commentary/addresses.txt`.
 
 If someone joins, draw a full set of trophies and a room for him (`node tools/rooms.js <folder>`, saved in `img/rooms/`). If someone leaves, move him to `GONE`.

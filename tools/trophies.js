@@ -3,6 +3,7 @@
 const { p, c, g, clip, text, INK } = require('./cast.js'), { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const n = { s: 0 }, S = '#dfe5ec', M = '#b3bdca', D = '#8793a4', Y = '#ffc928', O = '#d99a12', mir = s => s + g(s, 'translate(300 0) scale(-1 1)');
 const COL = { phil: ['#ffd23f', '#1f5fd6'], nelms: ['#e8472e', '#ffc36b'], ben: ['#ff8a1f', '#26242b'], tommy: ['#26242b', '#e9edf2'], rosen: ['#1f5fd6', '#ffffff'], fiely: ['#19a7e0', '#d81e2a'], okeefe: ['#e8641b', '#5a3420'], aaron: ['#16305e', '#e8641b'], miguel: ['#0b8a4b', '#d81e2a'], george: ['#2747d1', '#d81e2a'], tpower: ['#8c4fc4', '#ffc928'], abdulla: ['#16a08c', '#ffffff'], rob: ['#b3121d', '#ffffff'], sheet: ['#2f8a4c', '#ffffff'], ghost: ['#6a55a0', '#e9e2ff'] };
+const tx1 = () => p('M130 246 L156 226 H168 V300 H184 V318 H128 V300 H146 V256 L134 262 z', '#fff6dc', { s: 5 });
 const stand = (w, y, f, hi) => p(`M${150 - w / 2} ${y} H${150 + w / 2} L${150 + w / 2 + 8} 350 H${150 - w / 2 - 8} z`, f) + p(`M${150 - w / 2 + 12} ${y + 12} H${150 + w / 2 - 40}`, 'none', { s: 5, c: hi });
 const A = {
   // a tall silver urn under a gold crown, with a gold lion on each handle, on a green stone base
@@ -30,6 +31,24 @@ const A = {
       + g(p('M-46 0 Q0 -50 46 0 Q0 50 -46 0 z', '#a5552a') + p('M-31 -12 Q-25 0 -31 12 M31 -12 Q25 0 31 12', 'none', { s: 5, c: '#fff' }) + p('M-14 -7 H14 M-9 -13 v12 M0 -13 v12 M9 -13 v12', 'none', { s: 3.5, c: '#fff' }), 'translate(150 150) rotate(-20)')
       + [[80, 104, 0], [84, 152, 0], [102, 200, 0], [220, 104, 0], [216, 152, 0], [198, 200, 0], [150, 68, 0], [150, 246, 0]].map(q => small(...q)).join('');
   },
+  // the most titles: a big gold cup in a laurel wreath
+  titles: ([a, b]) => {
+    const B = 'M88 74 C86 160 106 206 140 222 H160 C194 206 214 160 212 74 z', leaf = (x, y, r) => g(p('M0 0 C-18 -10 -18 -30 0 -40 C18 -30 18 -10 0 0 z', '#3f9a5a', { s: 4 }), `translate(${x} ${y}) rotate(${r})`);
+    return mir([[96, 306, -62], [66, 282, -46], [44, 250, -30], [30, 214, -14], [26, 176, 2], [32, 138, 14]].map(q => leaf(...q)).join('')) + mir(p('M90 92 C48 84 46 150 104 164', 'none', { s: 24 }) + p('M90 92 C48 84 46 150 104 164', 'none', { s: 12, c: Y })) + p('M138 216 H162 L170 278 H130 z', O) + p(B, Y) + clip(B, p('M178 60 C190 150 172 190 156 230 H230 V60 z', O, n) + p('M106 92 C106 140 112 168 126 188', 'none', { s: 11, c: '#fff3c0' })) + p(B) + p('M80 62 H220 V82 H80 z', Y)
+      + p('M150 100 l11 24 l26 3 l-19 18 l5 26 l-23 -13 l-23 13 l5 -26 l-19 -18 l26 -3 z', a, { s: 5 }) + p('M112 272 H188 V288 H112 z', Y) + stand(118, 288, a, b);
+  },
+  // the most playoff wins: a silver football on a tall stand
+  playoffs: ([a, b]) => p('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z', S) + clip('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z', p('M158 150 C156 230 166 280 180 330 H220 V150 z', M, n)) + p('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z') + p('M114 262 H186 L192 284 H108 z', a, { s: 5 })
+    + g(p('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z', S) + clip('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z', p('M-98 0 Q0 60 98 0 V80 H-98 z', M, n)) + p('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z') + p('M-66 -28 Q-52 0 -66 28 M66 -28 Q52 0 66 28', 'none', { s: 9, c: b === '#ffffff' ? a : b }) + p('M-28 -16 H28 M-18 -28 v24 M0 -28 v24 M18 -28 v24', 'none', { s: 6 }), 'translate(150 104) rotate(-28)') + p('M80 318 H220 V350 H80 z', '#26242b') + p('M92 330 h70', 'none', { s: 5, c: '#8793a4' }),
+  // the belt: beat the man who has it and it is yours
+  belt: ([a, b]) => p('M96 262 H204 L214 350 H86 z', '#5a3018') + p('M104 276 H170', 'none', { s: 5, c: '#a5663a' }) + p('M8 150 C40 112 260 112 292 150 L286 238 C250 208 50 208 14 238 z', a) + p('M20 160 C60 130 240 130 280 160 M24 220 C60 196 240 196 276 220', 'none', { s: 4, c: b, x: ' stroke-dasharray="9 9"' }) + mir(p('M30 158 L72 146 V204 L34 216 z', Y) + c(52, 180, 11, '#e0202c', { s: 4 }))
+    + p('M150 78 L176 96 L212 100 L216 140 L236 176 L212 212 L200 244 L150 262 L100 244 L88 212 L64 176 L84 140 L88 100 L124 96 z', Y) + c(150, 172, 62, O) + c(150, 172, 48, a, { s: 5 }) + g(p('M-38 0 Q0 -42 38 0 Q0 42 -38 0 z', '#a5552a', { s: 5 }) + p('M-13 -6 H13 M-8 -12 v11 M0 -12 v11 M8 -12 v11', 'none', { s: 3.5, c: '#fff' }), 'translate(150 172) rotate(-20)') + p('M122 104 L116 76 L136 90 L150 66 L164 90 L184 76 L178 104 z', Y, { s: 5 }) + mir(c(94, 124, 6, '#fff', { s: 3 })) + mir(c(98, 226, 6, '#fff', { s: 3 })),
+  // the highest score: a gold star shooting off its stand
+  score: ([a, b]) => p('M128 330 C130 250 138 210 172 150 L200 164 C176 214 172 260 172 330 z', a) + p('M146 330 C148 256 156 214 184 158', 'none', { s: 9, c: b }) + g(p('M0 -98 L27 -34 L96 -30 L43 14 L60 80 L0 44 L-60 80 L-43 14 L-96 -30 L-27 -34 z', Y) + p('M0 -98 L27 -34 L96 -30 L43 14 L60 80 L0 44 z', O, n) + p('M0 -98 L27 -34 L96 -30 L43 14 L60 80 L0 44 L-60 80 L-43 14 L-96 -30 L-27 -34 z') + p('M-58 -18 L-22 -20 L-8 -54', 'none', { s: 8, c: '#fff3c0' }), 'translate(176 98) rotate(14)') + p('M40 150 l26 -10 M34 190 l34 -8 M58 226 l26 -6', 'none', { s: 8, c: '#ffe58a' }) + stand(130, 312, '#26242b', '#8793a4'),
+  // the longest run of wins: a flame that has not gone out
+  streak: ([a, b]) => p('M150 256 C70 256 48 190 84 134 C92 158 104 164 112 158 C100 104 132 66 172 26 C166 74 204 92 214 140 C222 132 224 122 222 112 C262 176 242 256 150 256 z', '#ff7a1a') + p('M150 256 C104 252 96 208 122 176 C130 188 138 188 142 180 C140 148 156 130 172 114 C172 150 200 168 198 206 C196 238 178 254 150 256 z', '#ffd23f', { s: 5 }) + p('M150 254 C130 248 130 222 150 202 C170 222 170 248 150 254 z', '#fff6dc', n) + p('M74 244 H226 L200 292 H100 z', Y) + p('M92 258 H180', 'none', { s: 6, c: '#fff3c0' }) + stand(108, 290, a, b),
+  // the most points in a season: only a medal
+  points: ([a, b]) => p('M86 20 H140 L176 178 H132 z', a) + p('M214 20 H160 L124 178 H168 z', a) + p('M104 20 H122 L158 178 H146 z M196 20 H178 L142 178 H154 z', b, { s: 3 }) + c(150, 182, 15, Y, { s: 6 }) + c(150, 268, 80, Y) + c(150, 268, 60, O, { s: 5 }) + tx1() + p('M96 236 C104 218 118 208 134 202', 'none', { s: 8, c: '#fff3c0' }),
 };
 (async () => { const [, , out] = process.argv, b = await chromium.launch(), Q = Object.keys(A).flatMap(k => Object.keys(COL).map(i => [k, i]));
   const ps = await Promise.all([0, 1, 2, 3].map(() => b.newPage({ viewport: { width: 330, height: 400 }, deviceScaleFactor: 4 / 3 })));

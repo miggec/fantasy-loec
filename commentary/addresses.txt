@@ -84,3 +84,9 @@ trophies.html#room-tpower
 trophies.html#room-abdulla
 trophies.html#room-sheet
 trophies.html#room-ghost
+trophies.html#belt
+trophies.html#titles
+trophies.html#playoffs
+trophies.html#score
+trophies.html#streak
+trophies.html#points

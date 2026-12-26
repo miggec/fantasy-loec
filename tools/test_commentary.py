@@ -31,7 +31,13 @@ def run(n):
         git('init','-q'); git('add','-A'); git('commit','-qm','before'); change(D)
         o=subprocess.run([sys.executable,os.path.join(HERE,'commentary.py'),'check'],env=dict({k:v for k,v in os.environ.items() if k!='CHECK_BASE'},LOEC_ROOT=D),capture_output=True,text=True)
     return n,(o.returncode==0 if want is None else o.returncode!=0 and want in o.stdout),(o.stdout+o.stderr)[:400]
-with ThreadPoolExecutor(os.cpu_count() or 2) as p: R=list(p.map(run,CASES))
+def belt():
+    """A newspaper that leaves out the belt changing hands is refused. In week 15 of 2026 Miguel took it from Ben, and that paper came out before there was a belt."""
+    with tempfile.TemporaryDirectory() as t:
+        os.makedirs(os.path.join(t,'commentary/2026')); shutil.copy(os.path.join(ROOT,'commentary/2026/15-back.py'),os.path.join(t,'commentary/2026')); shutil.copytree(os.path.join(ROOT,'img/news'),os.path.join(t,'img/news'))
+        o=subprocess.run([sys.executable,os.path.join(HERE,'commentary.py'),'write','2026','15','back'],env=dict(os.environ,LOEC_ROOT=t),capture_output=True,text=True)
+    return 'a newspaper that leaves out the belt',o.returncode!=0 and 'Championship belt went to Miguel' in o.stderr,(o.stdout+o.stderr)[:400]
+with ThreadPoolExecutor(os.cpu_count() or 2) as p: q=p.submit(belt); R=list(p.map(run,CASES))+[q.result()]
 for n,ok,o in R:
     if not ok: print('WRONG:',n,'\n   ',o)
 print(sum(r[1] for r in R),'of',len(R),'archive tests passed'); sys.exit(any(not r[1] for r in R))

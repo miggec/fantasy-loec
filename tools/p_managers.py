@@ -15,7 +15,7 @@ def honours(m):
 def who(m,role,facts,called='',extra=None):
     side[0]+=1
     w,l=league.total(m); W=trophies.of(m); r=if_true(role,m) or ''; x=extra and if_true(extra,m)
-    T=''.join(f'<a href="trophies.html#{k}" title="{n}, {y}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{n}, {y}"></a>' for k,n,y in W)
+    T=''.join(f'<a href="trophies.html#{k}" title="{html.escape(t)}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{html.escape(t)}"></a>' for k,n,_,t in W)
     F=[(a,if_true(s,f'{m}, {a}')) for a,s in facts]; n=f'<p class="as"><b>Has appeared as</b> {called}</p>' if called else ''
     return f'<article class="act mgr{"" if side[0]%2 else " r"}" id="{ID[m]}"><div class="who">{med(m,"win" if m==CHN[max(CHN)] else "")}</div><div><h3>{nm(m)}</h3><p class="gt role">{r}</p><p class="d">{w}–{l} in the regular season. {honours(m)}{" "+x if x else ""}</p>{f"<div class=won>{T}</div>" if T else ""}{P(*[f"<b>{a}</b> {t}" for a,t in F if t])}{n}</div></article>'
 NOWP={

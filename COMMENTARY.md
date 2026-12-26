@@ -29,6 +29,11 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
    - `write <year> <week> back` or `ahead`: write it, as below. Do the look-back first if both are due.
    - `back, once the results are in`: the last game has not been counted yet. Refresh again after an hour, up to three times, then leave it for the next run.
    - `correct …`: the NFL has changed a score since a look-back was saved. Update what it affects and save it with `--correct "The NFL changed …"`.
+   Then, on a look-back, ask what happened to the trophies, even if nothing else is due:
+   ```bash
+   python3 tools/trophies.py <year> <week>
+   ```
+   The Trophy hall moves them by itself when the data is refreshed. Tell the user in the chat who won or lost what. If the hall disagrees with this list, find out why before you publish anything.
 4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead is a fight promo: see “The look-ahead is a fight promo”.
 5. Check it and save it:
    ```bash
@@ -133,6 +138,15 @@ Before you save it, read it as somebody in the league would, and rewrite any par
 - Does it say something the reader has forgotten, or did not know?
 
 To try the writing on an old week, `python3 tools/fights.py <year> <week> --rewind <folder>` makes a copy of the database as it stood then. Put `LOEC_DATA=<folder>` in front of each command.
+
+### Trophies in the news
+
+These are stories, and the save is refused if a look-back leaves one out:
+
+- **The belt**, only when it changes hands. Say who took it and from whom. When the holder keeps it, or does not play, leave it out.
+- **Highest score, longest win streak, most playoff wins and most titles**, only when somebody takes, matches or extends one.
+
+It can be a story of any size or a brief, whichever it deserves. It has to name the new holder and the belt or the record. Test it with `belt((y,w))`, `streak((y,w))`, `high_score((y,w))`, `most_playoff_wins((y,w))` or `most_titles((y,w))`: `belt((2026,15))[-1][0]=='Miguel'` and `belt((2026,15))[-1][3]=='Ben'`. A look-ahead can say that the belt is at stake.
 
 ### The look-back is a newspaper
 

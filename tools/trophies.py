@@ -1,21 +1,118 @@
-"""Every trophy ever won, worked out from the database.
+"""Every trophy, worked out from the database.
 
-To add an award: draw it in tools/trophies.js, put the pictures in img/trophies/, and add a line to AWARDS here. The Trophy hall and the Managers page do the rest.
+    python3 tools/trophies.py                 who has what
+    python3 tools/trophies.py 2026 16         what changed hands in that week
+
+Two kinds: AWARDS are won once a season and kept for good. RECORDS are one trophy each, which moves to whoever holds it now. If it is a tie, everyone level gets a copy.
+To add one: draw it in tools/trophies.js, put the pictures in img/trophies/, and add a line here. The Trophy hall and the Managers page do the rest.
 """
+import os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
 import league
-# (key, name, what it is for, {year: winner}, what the ? says)
+from collections import Counter
+from functools import lru_cache
+END=(9999,99); Y=league.YEARS
+show=lambda o:{'Taco':'the Taco team','Spreadsheet':'the spreadsheet','Ghost':'the ghost'}.get(o,o).replace("'",'’')
+def names(L): L=[show(x) for x in L]; return L[0] if len(L)==1 else ', '.join(L[:-1])+' and '+L[-1]
+def when(y,w): return f'week {w} of {y}'
+def playing(y,w,to): return (y,w)<=to
+def ended(y): return league.SEASON[y]['last_week'] or 99          # the week a season finished. ESPN's are not known
+def regular(y): return league.SEASON[y]['regular_weeks']
+def over(y,to): return league.finished_table(y) and (y,regular(y))<=to
+# ---- the records, each as it stood after a week: (holders, what the plate says, the story)
+def most(C): n=max(C.values()); return [m for m in league.MANAGER if C[m]==n],n
+def shared(L,m): return f' Shared with {names([x for x in L if x!=m])}.' if len(L)>1 else ''
+@lru_cache(None)
+def belt(to=END):
+    """Everyone who has held the belt, in order: (manager, season, week, who he took it from). It starts with the champion going into 2017, the first season whose fixtures are all known."""
+    h=league.champion(2016); log=[(h,2016,None,None)]
+    for y in Y:
+        if y<2017: continue
+        if not league.played_in(y,h) and playing(y,1,to): log.append((league.champion(y-1),y,1,None)); h=log[-1][0]   # he left with it, so it goes to the champion
+        for w in range(1,(league.finished(y) or regular(y))+1):
+            g=next((g for g in league.games(y) if g['week']==w and h in(g['a'],g['b'])),None)
+            if g and playing(y,w,to) and not league.won(y,w,h): o=league.against(y,w,h); log.append((o,y,w,h)); h=o
+        if y==2017 and (y,99)<=to:   # these playoffs have results but no scores
+            for a,b,win,_ in league.playoff(y):
+                if h in(a,b) and win and win!=h: log.append((win,y,None,h)); h=win
+    return log
+def titles(to=END):
+    L,n=most(Counter(league.champion(y) for y in Y if league.champion(y) and (y,ended(y))<=to)); return L,f'{n} titles',lambda m:f'Champion {"twice" if n==2 else f"{n} times"}.{shared(L,m)}'
+def playoff_wins(to=END):
+    C=Counter(win for y in Y if y<2018 and (y,99)<=to for _,_,win,_ in league.playoff(y) if win)
+    C.update(m for y in Y if y>2017 for g in league.games(y) if g['stage'] in('semi','final') and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m))
+    L,n=most(C); return L,f'{n} wins',lambda m:f'{n} playoff wins.{shared(L,m)}'
+def high(to=END):
+    n=max(p for y in Y for p,_,w in league.season_scores(y) if p and playing(y,w,to)); H=[(m,y,w) for y in Y for p,m,w in league.season_scores(y) if p==n and playing(y,w,to)]; L=list(dict.fromkeys(m for m,_,_ in H))
+    return L,f'{n:.2f}',lambda m:f'{n:.2f} in {" and ".join(when(y,w) for o,y,w in H if o==m)}.{shared(L,m)}'
+def streak(to=END):
+    B=[]
+    for m in league.MANAGER:
+        n=0
+        for y,w,k in league.path(m):
+            if not playing(y,w,to): break
+            n=n+1 if k else 0; s=(s if n>1 else (y,w)); B.append((n,m,s,(y,w)))
+    n=max(b[0] for b in B); T=[b for b in B if b[0]==n]; L=list(dict.fromkeys(b[1] for b in T))
+    return L,f'{n} wins',lambda m:' '.join(f'{n} in a row, from {when(*a)} to {when(*b)}.' for _,o,a,b in T if o==m)+shared(L,m)
+def holder(to=END):
+    B=belt(to); m,y,w,x=B[-1]; return [m],'Holder',lambda _:(f'{show(m)} took it from {show(x)} in {when(y,w) if w else f"the {y} playoffs"}.' if x else f'{show(m)} got it as the champion.')+f' It has changed hands {len(B)-1} times.'
+# ---- (key, name, what it is for, {year: winner} after a week, what the ? says)
+def _final(y,to): return league.champion(y) and (y,ended(y))<=to
 AWARDS=[
- ('cup','The championship','Winning the final',{y:league.champion(y) for y in league.YEARS if league.champion(y)},'ESPN deleted the first three seasons. The champions of 2015, 2016 and 2017 are confirmed by a member.'),
- ('shield','The league shield','Finishing top of the regular season',{y:league.first(y) for y in league.YEARS if league.finished_table(y)},'Awarded as soon as the regular season is over, on wins and then on points.'),
- ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',{y:league.toilet(y) for y in league.YEARS if league.toilet(y)},'Until 2020 the losers went through, so it went to whoever kept losing. Since 2021 the winners have gone through. No toilet bowl is known before 2018.'),
+ ('cup','The championship','Winning the final',lambda to=END:{y:league.champion(y) for y in Y if _final(y,to)},'ESPN deleted the first three seasons. The champions of 2015, 2016 and 2017 are confirmed by a member.'),
+ ('shield','The league shield','Finishing top of the regular season',lambda to=END:{y:league.first(y) for y in Y if over(y,to)},'Awarded as soon as the regular season is over, on wins and then on points.'),
+ ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'Until 2020 the losers went through, so it went to whoever kept losing. Since 2021 the winners have gone through. No toilet bowl is known before 2018.'),
+ ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'Only a medal. The scores of 2015 and 2016 are lost.'),
 ]
+RECORDS=[
+ ('belt','Championship belt','Beating whoever has it',holder,'It works as in boxing: beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
+ ('titles','Most titles','Winning the most championships',titles,'If it is a tie, everyone level gets one.'),
+ ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Two results are in doubt. Phil’s win over Aaron in 2016 is not confirmed. Either Phil or Miguel won the other semi-final in 2015, but nobody remembers which, so neither has it counted.'),
+ ('score','Highest score','The highest score of all time',high,'The scores of 2015 and 2016 are lost.'),
+ ('streak','Longest win streak','The most wins in a row',streak,'Regular season and playoffs, and it carries on into the next season. Fixtures are known from 2017, apart from that year’s playoffs.'),
+]
+ORDER=['cup','titles','shield','belt','playoffs','score','streak','points','toilet']   # on a manager's shelves
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
-    """What the trophy was for, in a line."""
+    """What a season's award was for, in a line."""
     if k=='cup':
-        g=league.final(y); show=lambda o:o.replace("'",'’')
-        return f'{show(m)} beat {show(league.beaten_finalist(y))} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],league.beaten_finalist(y)):.2f} in the final.' if g else 'The score of the final is lost.'
+        g=league.final(y); b=g and league.beaten_finalist(y)
+        return f'{show(m)} beat {show(b)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],b):.2f} in the final.' if g else 'The score of the final is lost.'
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
+    if k=='points': return f'{league.points_for(y,m):,.2f} points in the regular season.'
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
-def of(m): return [(k,n,y) for k,n,_,W,_ in AWARDS for y in sorted(W) if W[y]==m]
+_W={k:f() for k,_,_,f,_ in AWARDS}; _H={k:f() for k,_,_,f,_ in RECORDS}
+def now(k): return _W[k][max(_W[k])] if k in _W else _H[k][0][0]   # who has it, or won it last
+def of(m):
+    """Everything on a manager's shelves: (key, name, plate, story)."""
+    L=[(k,n,str(y),f'{n}, {y}. {story(k,y,m)}'.strip()) for k,n,*_ in AWARDS for y in sorted(_W[k]) if _W[k][y]==m]
+    L+=[(k,n,_H[k][1],f'{n}. {_H[k][2](m)}') for k,n,*_ in RECORDS if m in _H[k][0]]
+    return sorted(L,key=lambda x:ORDER.index(x[0]))
+NEWS={'belt':r'\bbelt\b','titles':r'\b(?:titles|championships)\b','playoffs':r'\bplayoff wins\b','score':r'\bhighest score\b','streak':r'\b(?:in a row|streak|on the trot|run)\b'}   # how a story about each record can be recognised
+def news(y,w):
+    """The records that were taken, matched or extended in one week: [(key, name, who has it now, who is new)]. The Gazette has to report each of them."""
+    out=[]
+    for k,n,_,f,_ in RECORDS:
+        (A,p,_),(B,q,_)=f((y,w-1)),f((y,w))
+        if A!=B or p!=q: out.append((k,n,B,[m for m in B if m not in A] or B))
+    return out
+def changes(y,w):
+    """What moved in one week, as sentences."""
+    a,b=(y,w-1),(y,w); out=[]
+    for k,n,_,f,_ in AWARDS:
+        for s in sorted(set(f(b))-set(f(a))): out.append(f'{n}, {s}: won by {show(f(b)[s])}. {story(k,s,f(b)[s])}'.strip())
+    for k,n,_,f,_ in RECORDS:
+        (A,p,_),(B,q,t)=f(a),f(b)
+        if A!=B: out.append(f'{n}: was with {names(A)}, now with {names(B)}. {t(B[0])}')
+        elif p!=q: out.append(f'{n}: {names(B)} kept it and raised it from {p} to {q}.')
+    return out
+if __name__=='__main__':
+    if len(sys.argv)==3:
+        y,w=map(int,sys.argv[1:])
+        if not any(g['week']==w for g in league.games(y)): raise SystemExit(f'Week {w} of {y} has not finished yet, so no trophy can have moved.')
+        L=changes(y,w); print('\n'.join(L) if L else f'No trophy changed hands in week {w} of {y}.')
+        h=holder((y,w))[0][0]; g=next((g for g in league.R('games',y) if g['week']==w+1 and h in(g['a'],g['b'])),None)
+        if g: print(f'Next for the belt: {show(h)} against {show(league.against(y,w+1,h))} in week {w+1}.')
+    else:
+        for m in sorted(league.MANAGER,key=order): print(f'\n{m}'); [print('  ',t) for *_,t in of(m)]

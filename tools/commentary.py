@@ -64,6 +64,8 @@ def write(y,w,k,correct=None):
     league.COUNT_PLAYED={(y,w)} if k=='back' else set()
     import prose
     say_fig=lambda f,x:prose.say(f,*x['text'].tests)
+    import trophies
+    prose.NS.update(belt=trophies.belt,holder=trophies.holder,streak=trophies.streak,high_score=trophies.high,most_playoff_wins=trophies.playoff_wins,most_titles=trophies.titles)
     from base import med,table,nm
     src,dst=file(y,w,k,'py'),file(y,w,k); old=json.load(open(dst,encoding='utf-8')) if os.path.exists(dst) else None
     if old and not correct: sys.exit('That article is already saved. To correct a mistake in it, use --correct "why".')
@@ -130,6 +132,12 @@ def write(y,w,k,correct=None):
             stories.append(dict(id=i,size=t['size'],title=h,body=body,photo=f,**{x:one(t[x]) if t[x] else None for x in('kicker','deck','alt','caption')}))
         for g in sorted(G,key=lambda g:-max(g['a_points'],g['b_points'])):
             a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
+    if k=='back':
+        # a record that was taken, matched or extended is news, and so is the belt when it changes hands
+        A_=[re.sub('<[^>]+>',' ',f'{s["title"]} {s["deck"]} {s["body"]}') for s in stories]+[f'{one(t)} {one(b)}' for t,b in X['BRIEFS']]
+        for r,n,_,new in trophies.news(y,w):
+            for m in new:
+                if not any(re.search(trophies.NEWS[r],t,re.I) and re.search(rf'\b{re.escape(trophies.show(m))}\b',t) for t in A_): bad.append(f'{n} went to {m} this week, or he extended it, and no story or brief says so. See python3 tools/trophies.py {y} {w}')
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
     A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)
