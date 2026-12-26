@@ -62,7 +62,7 @@ def page(f,title,desc,body,js='',cls=''):
 <link rel="icon" href="img/ghost.webp">
 <link rel="preload" href="fonts/gravitas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bill.css?v={CSSV}">
-<style>:root{{--paper:{"#f1ebdc" if cls=="news" else PAPER[home]};--red:{red}}}</style>
+<style>:root{{--paper:{dict(news="#f1ebdc",tape="#fff").get(cls) or PAPER[home]};--red:{red}}}</style>
 </head>
 <body>
 <div class="folder"><a class="label" href="./">The League of Extraordinary C——s</a>

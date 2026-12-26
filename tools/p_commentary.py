@@ -8,7 +8,7 @@ wk=lambda a:f"Week {a['week']}, {a['year']}"
 A=c.articles(); has={(a['year'],a['week'],a['kind']) for a in A}
 def other(a): k='back' if a['kind']=='ahead' else 'ahead'; return (a['year'],a['week'],k) if (a['year'],a['week'],k) in has else None
 ROMAN=lambda n:'X'*(n//10)+['','I','II','III','IV','V','VI','VII','VIII','IX'][n%10]
-news=lambda a:'news' if a and 'paper' in a else ''
+news=lambda a:'news' if a and 'paper' in a else 'tape' if a and a.get('games') and 'tape' in a['games'][0] else ''
 dropcap=lambda b:re.sub(r'^<p>(\w)',r'<p><span class="cap">\1</span>',b)
 def newspaper(a,keep):
     """The look-back, laid out as the front page of a newspaper."""
@@ -26,7 +26,27 @@ def newspaper(a,keep):
 <div class="front"><div class="lead_">{st(one('main'))}<div class="under n{len(minor)}">{''.join(st(s) for s in minor)}</div></div><div class="side">{''.join(st(s) for s in side)}</div></div>
 <div class="foot">{box('Results',res)}{''.join(box('The table' if m['title'].startswith('The table') else m['title'],m['body'],'tab') for m in a['more'])}{box('In brief',items(a['briefs']))}{box('Small ads',items(a['ads']),'ads')}</div>
 <p class="also">{" ".join(links)}</p>'''
+def glove(m,corner): return f'<img src="img/box/{ID[m]}-{corner}.webp" width="480" height="600" alt="">'
+def tapes(a,keep):
+    """A playoff look-ahead: the tale of the tape, one semi-final at a time."""
+    big=[g for g in a['games'] if g['rounds']]; small=[g for g in a['games'] if not g['rounds']]; days=c.weekend(a['year'],a['week']); o=other(a)
+    def ring(g):
+        A,B=nm(g['a']),nm(g['b']); rows=''.join(f'<tr class="w{w}"><td>{x}</td><th scope="row">{l}</th><td>{y}</td></tr>' for l,x,y,w in g['tape'])
+        return f'''<section class="ring" id="{c.anchor(g["a"],g["b"])}"><div class="corner"><div class="cr">{glove(g["a"],"red")}<h2>{A}</h2></div><div class="cb">{glove(g["b"],"blue")}<h2>{B}</h2></div>
+<table><caption>{g["name"]}</caption><thead class="sr"><tr><th>{A}</th><th></th><th>{B}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<ol class="rounds">{''.join(f'<li class="{"cr" if r["corner"]=="a" else "cb"}"><span class="n">Round {i}</span><b>{r["figure"]}</b><div><h3>{r["title"]}</h3><p>{r["body"]}</p></div></li>' for i,r in enumerate(g["rounds"],1))}</ol></section>'''
+    strip=lambda g:f'<article id="{c.anchor(g["a"],g["b"])}"><div class="vs"><div class="cr">{glove(g["a"],"red")}<b>{nm(g["a"])}</b></div><div class="cb">{glove(g["b"],"blue")}<b>{nm(g["b"])}</b></div></div><h3>{g["name"]}</h3><p>{g["text"]}</p></article>'
+    fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
+    links=([f'<a href="{c.address(a["year"],a["week"],a["kind"])}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">Look-back at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>','<a href="archive.html">Archive</a>']
+    face=lambda m:f'<img src="img/{ID[m]}_win.webp" width="480" height="600" loading="lazy" alt="">'
+    ro=a['circle']; rps=f'<section><h2>Rock, paper, scissors</h2><div class="rps">{"".join(f"<div>{face(p)}<p><b>{nm(p)}</b> beats <b>{nm(q)}</b></p><strong>{x}–{y}</strong></div>" for p,q,x,y in ro["sides"])}</div><p>{ro["text"]}</p></section>' if ro else ''
+    return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{fix}</p><div class="pick" role="group" aria-label="Pick a game" hidden>{''.join(f'<button type="button" data-g="{c.anchor(g["a"],g["b"])}">{nm(g["a"])} v {nm(g["b"])}</button>' for g in big) if len(big)>1 else ''}</div></header>
+<section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
+{''.join(ring(g) for g in big)}
+<div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>
+<script>(()=>{{const P=document.querySelector('.pick'),B=[...P.children],R=[...document.querySelectorAll('.ring')],go=i=>{{B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.forEach((r,j)=>r.hidden=i!==j)}},at=()=>{{const i=B.findIndex(b=>'#'+b.dataset.g===location.hash);if(i>=0){{go(i);R[i].scrollIntoView()}}}};if(B.length<2)return;P.hidden=false;go(0);at();addEventListener('hashchange',at);B.forEach((b,i)=>b.onclick=()=>go(i))}})()</script>'''
 def article(a,h1,keep=True):
+    if news(a)=='tape': return tapes(a,keep)
     if 'paper' in a: return newspaper(a,keep)
     data=lambda g:f'data.html#/game/{a["year"]}/{a["week"]}/{html.escape(g["a"])}'
     told={s['id'] for s in a.get('stories',[])}; rid=lambda g:'' if c.anchor(g['a'],g['b']) in told else f' id="{c.anchor(g["a"],g["b"])}"'

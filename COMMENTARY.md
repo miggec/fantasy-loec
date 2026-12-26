@@ -27,7 +27,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
    - `write <year> <week> back` or `ahead`: write it, as below. Do the look-back first if both are due.
    - `back, once the results are in`: the last game has not been counted yet. Refresh again after an hour, up to three times, then leave it for the next run.
    - `correct …`: the NFL has changed a score since a look-back was saved. Update what it affects and save it with `--correct "The NFL changed …"`.
-4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead has a `TITLE`, a `LEAD`, and if it is worth it `MORE`, a list of `(title, paragraphs)`. A look-ahead has `GAMES`, a dictionary of `(manager, manager): (title, paragraphs)` with every game of the week in it.
+4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead is a fight promo: see “The look-ahead is a fight promo”.
 5. Check it and save it:
    ```bash
    python3 tools/commentary.py write <year> <week> back
@@ -41,11 +41,48 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 
 - Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
-- **Look-ahead:** what each side needs, their last few results, their record against each other, who is in form, injuries only if the data shows them. Do not predict a winner as if it were a fact.
-- In a look-ahead, two to four sentences a paragraph and one to three paragraphs a game. In the playoffs, cover the toilet bowl too, briefly.
 - Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines are puns and wordplay. Everywhere else, no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - First names only. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
+
+### The look-ahead is a fight promo
+
+“This week” sells the games. Its only purpose is to make people want to watch them. It is about rivalries, runs, revenge and what a win would mean. Copy the shape of `commentary/2026/16-ahead.py`.
+
+**What to write about**
+
+- **What a win does.** It levels the series, ends a run, puts somebody in his second final, knocks out the champion. Put this first.
+- **The history between the two.** Who leads, who won the one that mattered, who has not beaten whom since when.
+- **Runs and revenge.** What each has done since they last met, and who ended whose run.
+- **The one player who is carrying a team**, named, with one figure at most, such as his average for each start since a turning point.
+- **The biggest story of the season**, at the top of the page. In 2026 it was the first manager to win three titles, for as long as Miguel or Phil could still do it. Find it before you write anything else, and say where it stands every week until it is settled.
+
+**What never to write about**
+
+- The scores of old games, or how many points a team scored or averages. “166.22 to 122.86” is dull. “Phil won” is enough.
+- Who was started, benched or left out, empty slots, what a better line-up would have scored, or what a keeper cost. That is for the look-back.
+- A list of facts with no story in it.
+
+| Dull | Good |
+|---|---|
+| He has won five of their nine. The last was in week 9, 166.22 to 122.86, and he did it with nobody in his defence slot. The Chiefs were on his bench with 22.5. | Phil leads the series 5–4. A win for Nelms levels it, and puts him in his second final. |
+| Won six in a row, scoring more than 165 in five of them. Gibbs averages 27.2 a start. Keeping him cost a first-round pick. | Phil beat Nelms in week 9. Nelms has won all six games since, with star running back Jahmyr Gibbs averaging 32.4 points a start. |
+
+If a figure goes with a stretch of games, work it out for those games (`per_start`), not for the season. Series are counted from 2017, as on the Rivals page (`series`). The program refuses scores, benches and line-ups, and anything over 55 words.
+
+**The playoffs: “Tale of the tape”**
+
+This is the standard design for every playoff week, the final included. The page draws the managers in boxing gloves and works out the tape by itself. You write:
+
+- `TITLE`, and a `LEAD` of one short sentence.
+- `STORY`: the biggest story, a title and two or three sentences.
+- `GAMES`: every game of the week. A semi-final or final is `bout(name, rnd(figure, corner, title, text), …)` with three to five rounds. `corner` is the manager the round favours, and the higher seed goes first in the pair. A toilet bowl game is `bout(name, text)`, one to three sentences.
+- `CIRCLE` and `CIRCLE_TEXT`, only when three of the teams left have each beaten the next one more often than not. The page calls it “Rock, paper, scissors”.
+- `MORE`, if it is worth it: up to three short pieces of `(title, paragraphs)`.
+
+**The regular season**
+
+The design is waiting for the user to approve it. Ask before writing the first one of the season.
 
 ### The look-back is a newspaper
 

@@ -39,18 +39,38 @@ def due(now=None):
         if max(D[w])<t and (t-max(D[w])).days<=6 and not os.path.exists(file(y,w,'back')): out.append((y,w,'back') if played(y,w) else (y,w,'back, once the results are in. Refresh the data first'))
     return sorted(out,key=lambda x:x[1])
 def paperdate(y,w): return (max(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w)+dt.timedelta(1)).isoformat()   # the paper is dated the morning after the last game
+def weekend(y,w):
+    """The days a week is played over, as in 24 to 28 December."""
+    D=sorted(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w); a,b=D[0],D[-1]; return f'{a.day}{"" if a.month==b.month else f" {a:%B}"} to {b.day} {b:%B %Y}'
 def story(head,text,size='minor',kicker=None,deck=None,pair=None,photo=None,alt=None,caption=None): return dict(head=head,text=text,size=size,kicker=kicker,deck=deck,pair=pair,photo=photo,alt=alt,caption=caption)
+def rnd(figure,corner,head,text): return dict(figure=figure,corner=corner,head=head,text=text)   # a round of a playoff game: a big figure, whose corner it belongs to, and the story
+def bout(name,*x): return dict(name=name,rounds=[r for r in x if isinstance(r,dict)],text=[r for r in x if not isinstance(r,dict)])   # a game in a look-ahead: a name for it, then rounds or a sentence or two
+def tape(y,w,a,b,playoff):
+    """The tale of the tape: what each side brings, worked out from the database. (label, a's, b's, who has the better of it)"""
+    import league as l
+    before=min(w-1,l.SEASON[y]['regular_weeks']); L=[]
+    def row(t,f,better=1,show=str): p,q=f(a),f(b); L.append([t,show(p),show(q),'' if p==q or not better or None in(p,q) else 'ab'[(p<q)==(better>0)]])
+    if before>0:
+        R={x[0]:x for x in l.table_after(y,before)}; row('Finished' if playoff else 'Place',lambda m:l.rank(y,m) if playoff else l.rank_after(y,before,m),-1,lambda n:f"{n}{'th' if 10<n<14 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')}"); row('Record',lambda m:R[m][1],1,lambda n:f'{n}–{before-n}')
+    M=[m for m in l.series(a,b) if (m[0],m[1])<(y,w)]; row('Head to head',lambda m:sum(x[2]==m for x in M))
+    if before>0: row('Winning run',lambda m:next((i for i in range(before) if not l.won(y,before-i,m)),before))
+    if playoff: row('Finals since 2018',lambda m:l.finals_since(m,2018))
+    row('Titles',lambda m:sum(z<y for z in l.titles(m)))
+    if playoff: row('Last title',lambda m:max((z for z in l.titles(m) if z<y),default=None),1,lambda z:str(z or '–')); row('Waiver moves',lambda m:len([t for t in l.moves(y,m) if t['week']<w]),0)
+    return L
+DULL=r'(?<![\d.])\d{2,3}\.\d+ (?:to|against) \d|\b(?:bench(?:ed|es)?|line-?ups?|slots?|starters?|sit|sat)\b'   # scores, and who was started or left out
 def write(y,w,k,correct=None):
     import league
     league.COUNT_PLAYED={(y,w)} if k=='back' else set()
     import prose
+    say_fig=lambda f,x:prose.say(f,*x['text'].tests)
     from base import med,table,nm
     src,dst=file(y,w,k,'py'),file(y,w,k); old=json.load(open(dst,encoding='utf-8')) if os.path.exists(dst) else None
     if old and not correct: sys.exit('That article is already saved. To correct a mistake in it, use --correct "why".')
     G=matches(y,w)
     if not G: sys.exit(f'There are no games in week {w} of {y}.')
     if k=='back' and not played(y,w): sys.exit(f'Week {w} is not over yet.')
-    X=dict(say=prose.say,story=story); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
+    X=dict(say=prose.say,story=story,rnd=rnd,bout=bout); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
     at=f'{y} week {w}, {k}'; one=lambda s:s.render(at); para=lambda L:''.join(f'<p>{" ".join(one(s) for s in p)}</p>' for p in L); bad=[]
     stage=G[0]['stage']; reg=lambda g:g['stage']=='regular'; before=w-1; games=[]; stories=[]
     if k=='back': X['GAMES']={}
@@ -58,14 +78,26 @@ def write(y,w,k,correct=None):
     if k=='ahead':
         for a in want.keys()-have.keys(): bad.append(f'{a} is missing')
     for a in have.keys()-want.keys(): bad.append(f'{a} is not a game in week {w}')
-    for pair,(title,paras) in X['GAMES'].items():
+    for pair,B in X['GAMES'].items():
         g=want.get(anchor(*pair))
         if not g: continue
-        a,b=pair; sc={g['a']:g['a_points'],g['b']:g['b_points']}
-        if before<1: mid=''
-        else: R={x[0]:f'{x[1]}–{x[2]}' for x in league.table_after(y,min(before,league.SEASON[y]['regular_weeks']))}; mid=f'{R[a]} against {R[b]}'
-        games.append(dict(a=a,b=b,stage=g['stage'],body=f'<div class="tie">{med(a)}<div>{f"<p class=gt>{mid}</p>" if mid else ""}<h3>{one(title)}</h3></div>{med(b)}</div><div class="tale">{para(paras)}</div>'))
-    more=[dict(title=one(t),body=f'<div class="tale">{para(p)}</div>') for t,p in X.get('MORE',[])]
+        a,b=pair; playoff=g['stage'] in('semi','final'); at_=f'{a} v {b}'
+        if playoff and not 3<=len(B['rounds'])<=5: bad.append(f'{at_} needs three to five rounds')
+        if not playoff and not 1<=len(B['text'])<=3: bad.append(f'{at_} needs one to three sentences')
+        r=[dict(figure=one(say_fig(x['figure'],x)),corner='ab'[x['corner']==b],title=one(x['head']),body=one(x['text'])) for x in B['rounds']]; t=' '.join(one(x) for x in B['text'])
+        for x in r:
+            if x['corner']=='a' and B['rounds'][r.index(x)]['corner']!=a: bad.append(f'{at_}: a round belongs to neither of them')
+        for x in [z['body'] for z in r]+[t]:
+            if re.search(DULL,x): bad.append(f'{at_}: “{x[:60]}…” is about scores or who was started. Tell the story instead')
+            if len(x.split())>55: bad.append(f'{at_}: “{x[:60]}…” runs to {len(x.split())} words. Cut it to 55')
+        games.append(dict(a=a,b=b,stage=g['stage'],name=one(B['name']),rounds=r,text=t,tape=tape(y,w,a,b,playoff)))
+    more=[dict(title=one(t),body=para(p)) for t,p in X.get('MORE',[])]
+    if k=='ahead':
+        import league
+        circle=[(a,b,*[sum(m[2]==o for m in league.series(a,b)) for o in(a,b)]) for a,b in X.get('CIRCLE',[])]
+        for a,b,p,q in circle:
+            if p<=q: bad.append(f'{a} does not have the better of {b}')
+        card=dict(headline=dict(title=one(X['STORY'][0]),body=para(X['STORY'][1])),circle=dict(sides=circle,text=one(X['CIRCLE_TEXT'])) if circle else None)
     if k=='back':
         # the newspaper. Each story belongs to one game, or to none; every score is listed on the page anyway
         told=set(); size=[t['size'] for t in X['STORIES']]
@@ -89,7 +121,7 @@ def write(y,w,k,correct=None):
             a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
-    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else {}),games=games,more=more)
+    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
 def save(A):

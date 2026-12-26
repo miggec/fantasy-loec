@@ -33,5 +33,6 @@ const taco = () => { const sh = 'M26 262 C22 150 78 84 158 84 C236 84 284 152 27
     + p('M124 212 Q153 222 182 212 Q178 246 153 246 Q128 246 124 212 z', '#7c1f2b', { s: 5 }) + p('M129 215 Q153 223 177 215 l-3 8 q-21 7 -42 0 z', '#fff', n) + c(153, 240, 8, '#e8705f', { s: 0, ry: 5 }) + limb('M32 226 Q0 250 14 286') + c(16, 292, 17, L, { s: 5 }), 'translate(15 8) scale(.87)'); };
 const X = { ghost, sheet, tpower: taco, abdulla: donkey, rob };
 const TILT = { sad: 'rotate(5 150 210) translate(0 8)', win: 'translate(0 -2)' };
-const draw = (id, m = '') => X[id] ? X[id]() : T.draw(id, m) + g(HAT[id], TILT[m] || '');
+// box is a glove colour: draw(id, '', '#e0202c') is the manager with his guard up
+const draw = (id, m = '', box) => X[id] ? X[id]() : T.draw(id, m, box) + g(HAT[id], TILT[m] || '');
 module.exports = { ...T, draw };

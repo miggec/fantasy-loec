@@ -13,7 +13,7 @@ CASES={
  'an old address that has gone':(rm('semis.html'),'no longer opens'),
  'an address taken off the list':(sub('commentary/addresses.txt',A+'\n',''),'can only be added to'),
  'a game whose place on the page has changed':(sub(A,'id="nelms-v-phil"','id="phil-nelms"'),'the part after the # has gone'),
- 'a saved article that was rewritten':(sub(J,'Phil has the edge','Phil has no chance'),'without a correction'),
+ 'a saved article that was rewritten':(sub(J,'Phil leads the series','Phil trails the series'),'without a correction'),
  'a saved article that was deleted':(rm(J),'has been deleted'),
  'a saved article moved to another week':(sub(J,'"week": 16','"week": 14'),'has changed'),
  'a photograph that has gone':(rm('img/news/2026-15-sanders.webp'),'has gone'),
