@@ -15,7 +15,14 @@ Never delete or rewrite older `LOG` entries. Never change a rule unless the user
 
 The only text to leave out of a quote is private detail (surnames, Sleeper links or IDs). Put a description in square brackets in its place.
 
+## Explanations go in tooltips
+
+Never put a paragraph on a page to explain how something is counted, what a column means, where data comes from or what is missing. Put it in a tooltip next to the thing it explains, with `tip('…')` from `tools/base.py`. The visible page is for results and stories. A colour key or a label of a few words is fine.
+
 ## Figures
 
 - Check every number against `tools/data.json` before publishing it.
-- When comparing managers, prefer rates (per season, per game, percentages) to totals, because they joined in different years.
+- Use totals for things that are won: titles, finals, playoff wins, top fours, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
+- Write “points per game”, not “points a game”.
+- In a comparison table, highlight both the highest and the lowest figure in each column.
+- Toilet bowl: until 2020 the losers went through on Sleeper, and since 2021 the winners have. Whoever comes out of it gets the first pick of the next draft. There is no known toilet bowl before 2018.

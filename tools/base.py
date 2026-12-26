@@ -10,6 +10,14 @@ def nm(o): return 'Taco team' if o=='Taco' else html.escape(o.replace("'",'’')
 def med(o,mood='',cap=None,s=None):
     i=ID[o]; m='' if i in('ghost','sheet','tpower','abdulla','rob') else mood
     return f'<figure class="med"{f" style=--s:{s}px" if s else ""}><span style="--c:{COL[i]}"><img src="img/{i}{"_"+m if m else ""}.webp" width="480" height="600" loading="lazy" alt=""></span><figcaption>{cap or nm(o)}</figcaption></figure>'
+def tip(t,about='More about this'):
+    """A ? button that shows an explanation. How a figure is worked out goes in one of these, never in a paragraph."""
+    e=html.escape(t); return f'<button type="button" class="tip" data-tip="{e}" aria-label="{html.escape(about)}. {e}">?</button>'
+SRC='Results run to week 15 of 2026, plus the Thursday game on Christmas Eve. ESPN deleted the first three seasons, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures are worked out from the results, and the first three champions come from the league’s old hall of fame. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.'
+TIPJS='''<div id="tip" role="tooltip" hidden></div><script>(()=>{const T=document.getElementById('tip');let on=null,pin=false;
+const hide=()=>{T.hidden=true;on=null;pin=false},show=b=>{on=b;T.textContent=b.dataset.tip;T.hidden=false;const r=b.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight,W=document.documentElement.clientWidth;T.style.left=Math.max(8,Math.min(W-w-8,r.left+r.width/2-w/2))+'px';T.style.top=(r.bottom+h+12>innerHeight&&r.top>h+12?r.top-h-8:r.bottom+8)+'px'};
+document.querySelectorAll('.tip').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b)});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)hide()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',hide);b.addEventListener('click',e=>{e.stopPropagation();if(on===b&&pin)hide();else{show(b);pin=true}})});
+document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('resize',hide)})()</script>'''
 def P(*a): return ''.join(f'<p>{x}</p>' for x in a)
 def scene(n,alt,cap=''): return f'<figure class="scene"><img src="img/s-{n}.webp" width="1800" height="840" alt="{html.escape(alt)}"{"" if n=="stage" else " loading=lazy"}>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
 _f=[0]
@@ -47,8 +55,9 @@ def page(f,title,desc,body,js=''):
 <main class="bill"><div class="in">
 {body}
 </div></main>
-<footer><p>From the league’s Sleeper records, August 2018 to Christmas Day 2026, and a spreadsheet from the ESPN years, 2015 to 2017. ESPN has deleted its own copy, so the fixtures and playoffs of 2015 and 2016 are lost, 2017’s fixtures have been worked out from the results, and the first three champions come from the league’s old hall of fame. Regular-season figures run to week 15 of 2026. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
+<footer><p>Sleeper records since 2018, and a spreadsheet from ESPN before that. {tip(SRC,'Sources')}</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
 {js}
+{TIPJS}
 </body>
 </html>
 '''
