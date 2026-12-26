@@ -56,8 +56,8 @@ def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat show
 <meta name="description" content="{html.escape(desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4b2736">
-<meta property="og:title" content="{html.escape(share[0] if share else t)}">
-<meta property="og:description" content="{html.escape(share[1] if share else desc)}">
+<meta property="og:title" content="{html.escape(share[0] if share else t.replace("The redraft league","League of Extraordinary Cunts"))}">
+<meta property="og:description" content="{html.escape(share[1] if share else desc.replace("redraft league","league"))}">
 <meta property="og:image" content="https://loec.miguelcortes.co.uk/{share[2] if share else "share.jpg" if f=="index.html" else "share/"+("commentary" if up=="index.html" else f[:-5])+".jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ghost.webp">
