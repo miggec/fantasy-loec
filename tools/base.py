@@ -2,7 +2,7 @@
 import json,os,re,sys,html,hashlib
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
 import league
-HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); D=league.legacy()
+HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..'); import pips; D=league.legacy()
 CHN={y:league.champion(y) for y in league.YEARS if league.champion(y)}; TOILET={y:league.toilet(y) for y in league.YEARS if league.toilet(y)}; NOW=league.YEARS[-1]; LIVE=league.is_live(NOW)
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']; assert set(CUR)==set(league.CURRENT),'the managers in base.py are not the current ones in the database'
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
@@ -71,13 +71,16 @@ def page(f,title,desc,body,js='',cls=''):
 <div class="sheet"><main class="bill{" "+cls if cls else ""}"><div class="in">
 {body}
 </div></main>
-<footer><p>Sleeper records since 2018, and a spreadsheet from ESPN before that. {tip(SRC,'Sources')}</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
+<footer><p>{pips.pip(1)} One for every championship a manager has won.</p><p>Sleeper records since 2018, and a spreadsheet from ESPN before that. {tip(SRC,'Sources')}</p><p><a href="https://fantasy.miguelcortes.co.uk/">All leagues</a> · <a href="https://dynasty.miguelcortes.co.uk/album/">The dynasty league’s sticker album</a></p></footer>
 </div></div>
 {js}
 {TIPJS}
 </body>
 </html>
 '''
+    if f in('data.html','rivals.html'): h=h.replace('</body>',pips.SCRIPT+'\n</body>')
+    if cls!='news': h=pips.add(h)
+    if '<x-pip' not in h.split('<footer>')[0] and f not in('data.html','rivals.html'): h=re.sub(r'<p>(<x-pip[^>]*></x-pip>) One for every.*?</p>','',h,count=1)
     if deep: h=re.sub(r'((?:href|src)=")(?![a-z]+:|#|/)(?:\./)?',r'\1../',h); os.makedirs(os.path.dirname(os.path.join(OUT,f)),exist_ok=True)
     open(os.path.join(OUT,f),'w').write(h); print(f'{f:14}{len(h)//1024:4} KB')
 def moved(old,new):

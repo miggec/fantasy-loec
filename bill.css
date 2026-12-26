@@ -227,3 +227,6 @@ section>.yr:first-of-type{border-top:0;padding-top:0}
 @container(max-width:760px){.fight .corner>div{height:clamp(290px,82cqw,560px);min-height:0}.fight .corner img{width:min(96%,330px)}.fight table{width:100%;height:auto}.say{grid-template-columns:minmax(0,1fr);padding:14px}}
 @container(max-width:640px){.stakes,.bouts .stakes{grid-template-columns:minmax(0,1fr)}.stakes>div{padding:10px 14px 13px}.corner i{font-size:34px;padding:7px 10px 3px}.tape .key{padding:10px 14px}.key .k{display:none}.key span:not([class]){margin:0}.tape .also2{padding:12px 14px 5px}}
 @container(max-width:560px){.fight .vs>div{height:210px}.fight .vs img{width:172px}.cut li{grid-template-columns:20px 40px 74px minmax(0,1fr) 48px;gap:6px;font-size:24px}.cut img{width:40px}}
+
+/* a gold pip for every championship. It is inline padding, so it never breaks away from the name */
+x-pip{--s:min(.42em,17px);min-height:1em;flex:none;margin:0 .06em 0 .12em;padding-left:calc(var(--n)*var(--s));background:radial-gradient(circle closest-side,#ffcb2e 62%,#4a3000 70% 82%,#0000 90%) 0 45%/var(--s) var(--s) repeat-x}

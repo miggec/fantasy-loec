@@ -1,0 +1,39 @@
+"""The gold pips after a manager's name, one for each championship. page() in base.py puts every page through add(), so nothing has to be written by hand.
+Only a name that stands alone gets them: a table cell, a heading, a name plate, a caption. Never a name in a sentence, and never anything in the newspaper.
+Pages that write names in the browser (Data and Rivals) also get SCRIPT, which does the same there."""
+import html,json,re
+import league
+N={m:len(league.titles(m)) for m in league.MANAGER if league.titles(m)}
+_tag=re.compile(r'''(<!--.*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>)''',re.S)
+SKIP={'script','style','title','select','option','textarea','svg','noscript'}
+INLINE={'a','b','i','em','strong','span','small','u'}   # a sentence can run on through these
+def pip(n): return f'<x-pip style="--n:{n}"></x-pip>'
+def add(h):
+    L=_tag.split(h); off=[]; ok=[]
+    def beside(i,d):
+        """The text that touches this one, if nothing but inline tags is in between."""
+        i+=d
+        while 0<=i<len(L):
+            if L[i][:1]=='<':
+                if re.match(r'</?([\w-]*)',L[i])[1].lower() not in INLINE: return ''
+            elif L[i]: return L[i]
+            i+=d
+        return ''
+    for i,t in enumerate(L):
+        g=re.match(r'<(/?)([a-zA-Z][\w-]*)',t)
+        if g and g[2].lower() in SKIP:
+            if not g[1]: off.append(1)
+            elif off: off.pop()
+        elif not g and not off:
+            n=html.unescape(t).strip().replace('’',"'")
+            if n in N and not re.search(r'[\w,;:(] $',beside(i,-1)+(' ' if t[:1]==' ' else '')) and not re.match(r'\s*[,.;:’)]|\s+\w',(' ' if t[-1:]==' ' else '')+beside(i,1)): ok.append((i,n))
+    for i,n in ok: s=L[i].rstrip(); L[i]=s+pip(N[n])+L[i][len(s):]
+    return ''.join(L)
+if N.get('Miguel'):
+    a=pip(N['Miguel']); same=lambda s:add(s)==s
+    assert add('<td><a title="Miguel">Miguel</a></td><option>Miguel</option>')==f'<td><a title="Miguel">Miguel{a}</a></td><option>Miguel</option>'
+    assert same('<p>Miguel won.</p>') and same('<p><b>Miguel</b> won.</p>') and same('<p>Ask <b>Miguel</b>.</p>') and same('<p>Beat <a>Miguel</a></p>')
+SCRIPT='<script>(()=>{const N='+json.dumps(N)+''',I=/^(A|B|I|EM|STRONG|SPAN|SMALL|U)$/,skip='script,style,select,option,textarea,svg';
+const beside=(t,d)=>{for(let n=t;;){while(!n[d]){n=n.parentNode;if(!n||!I.test(n.nodeName))return''}n=n[d];if(n.nodeType===1&&!I.test(n.nodeName))return'';if(n.textContent)return n.textContent}};
+const go=r=>{const w=document.createTreeWalker(r,4),L=[];while(w.nextNode())L.push(w.currentNode);for(const t of L){const n=N[t.data.trim().replace('’',"'")];if(!n||t.nextSibling?.nodeName==='X-PIP'||t.parentElement?.closest(skip)||/[\\w,;:(] $/.test(beside(t,'previousSibling'))||/^\\s*[,.;:’)]|^\\s+\\w/.test(beside(t,'nextSibling')))continue;const p=document.createElement('x-pip');p.style.setProperty('--n',n);t.after(p)}};
+document.querySelectorAll('#app,#hist').forEach(e=>{go(e);new MutationObserver(()=>go(e)).observe(e,{childList:true,subtree:true})})})()</script>'''
