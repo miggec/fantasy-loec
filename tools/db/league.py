@@ -90,6 +90,11 @@ def losing_run(m,y,w,stages=PLAYED):
 def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage']) for y,g in all_games() if {g['a'],g['b']}=={a,b}]   # (season, week, winner, stage), oldest first
 def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
 def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
+def regular_weeks(y): return range(1,min(SEASON[y]['regular_weeks'],finished(y))+1)
+def perfect_wins(y,m): return sum(best_possible(y,w,m)>score(y,w,against(y,w,m)) for w in regular_weeks(y))   # how many he would have won with the best line-up every week, against what his opponents really scored
+def bench_waste(y,m): return round(sum(best_possible(y,w,m)-score(y,w,m) for w in regular_weeks(y)))   # points left on the bench over the season
+def idle(y,w,m): return [name(r['player']) for r in did_not_play(y,w,m) if r['player']]   # starters who did not play
+def position_used(y,m,pos): return {r['player'] for (w,o),v in _l(y).items() if o==m and w<=finished(y) for r in v if r['player'] and PLAYER[r['player']]['position']==pos}   # everyone he has had in his team at a position
 def week_scores(y,w): return sorted(((score(y,w,m),m) for m in managers(y)),reverse=True)
 def longest_run(m,y=None,stages=PLAYED):
     n=best=0

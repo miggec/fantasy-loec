@@ -27,7 +27,7 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
    - `write <year> <week> back` or `ahead`: write it, as below. Do the look-back first if both are due.
    - `back, once the results are in`: the last game has not been counted yet. Refresh again after an hour, up to three times, then leave it for the next run.
    - `correct …`: the NFL has changed a score since a look-back was saved. Update what it affects and save it with `--correct "The NFL changed …"`.
-4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. Copy the shape of `commentary/2026/15-back.py`: `TITLE`, `LEAD`, `GAMES` with every game of the week in it, and if it is worth it `MORE`, a list of `(title, paragraphs)`.
+4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. Both have a `TITLE`, a `LEAD`, and if it is worth it `MORE`, a list of `(title, paragraphs)`. A look-back has `STORIES`: copy the shape of `commentary/2026/15-back.py`. A look-ahead has `GAMES`, a dictionary of `(manager, manager): (title, paragraphs)` with every game of the week in it.
 5. Check it and save it:
    ```bash
    python3 tools/commentary.py write <year> <week> back
@@ -42,11 +42,31 @@ Run this on Tuesdays and Wednesdays from September to January. It is safe to run
 - Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - **Look-ahead:** what each side needs, their last few results, their record against each other, who is in form, injuries only if the data shows them. Do not predict a winner as if it were a fact.
-- **Look-back:** what decided each game, the best and worst line-up decisions, what it did to the table. Name the bench player only if starting him was allowed by the line-up slots.
-- Two to four sentences a paragraph, one to three paragraphs a game. The important games get more. In the playoffs, cover the toilet bowl too, briefly.
+- Two to four sentences a paragraph, one to three paragraphs a game or story. In the playoffs, cover the toilet bowl too, briefly.
 - Plain, factual British English. Say what happened and let it be funny by itself. No puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - First names only. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
+
+### The look-back tells stories
+
+The look-back is not a match report. The scores are listed at the bottom of the page by themselves, and every line-up is one click away. The article is about what the week meant.
+
+Write `STORIES`, three to five of them, most interesting first: `(title, [(manager, 'win' or 'sad' or '')], (manager, manager) or None, paragraphs)`. The pair is the game the story belongs to. A game with no story still gets its score and its link.
+
+**Before writing, go looking.** Spend most of the time here. Compare the week with the whole season and with every season before it:
+
+- **Season-long threads that moved or ended:** a run of wins, a collapse, two managers changing places over a month, someone who has been unlucky or lucky all year, a team nobody has touched since the draft.
+- **Match-ups that mattered:** old scores between the two, a rematch to come, a result that changed who plays whom. Say what would have happened otherwise.
+- **People and players:** the player somebody dropped who beats him, the expensive bid that paid off or did not, the keeper who failed, the same mistake three weeks running.
+- **Oddities:** a first, a worst ever, a statistic nobody has noticed. Check it against every season with line-ups before saying “ever”.
+- **Threads from earlier articles.** Read the last few in the archive. Pick up what they left open, and do not tell the same story twice unless it has moved on.
+
+Rules for it:
+
+- If a paragraph could be written from the score sheet alone, cut it. At most two scores in a story, and only where the number is the point. No lists of who scored what.
+- Titles are claims too. A test has to prove the whole of the title, not just part of it.
+- Each story needs a point you can say in one sentence. If you cannot, leave it out. Three good ones beat five.
+- Do not go round the games in order, and do not feel you must mention everyone.
 
 ## The archive
 

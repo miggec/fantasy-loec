@@ -2,40 +2,87 @@
  "year": 2026,
  "week": 15,
  "kind": "back",
- "title": "Phil takes the last playoff place",
- "lead": "Nelms and Miguel both won and finished 12–3. Phil beat O’Keefe to finish 9–6 and go through in fourth.",
+ "title": "Three points decide the semi-finals",
+ "lead": "The regular season is over. O’Keefe led the league after a week and is out, Rosen won with a team he has not touched since August, and Ben has to play Miguel again.",
  "written": "2026-12-26",
- "corrected": [],
+ "corrected": [
+  {
+   "date": "2026-12-26",
+   "why": "Rewritten to be about the season and not the scores."
+  }
+ ],
+ "stories": [
+  {
+   "id": "nelms-v-tommy",
+   "title": "Tommy’s bench picks the semi-finals",
+   "body": "<div class=\"act\"><div class=\"who\"><figure class=\"med\"><span style=\"--c:#c5cbd6\"><img src=\"img/tommy_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Tommy</figcaption></figure></div><div><p>Tommy had little to play for and still settled who meets whom in the playoffs. He lost to Nelms by 3.06 with Jordan Addison on his bench. Addison for DK Metcalf would have won it.</p><p>Nelms and Miguel finished level on wins and Nelms went first on points. Had Nelms lost, Miguel would be first and playing Phil, and Nelms would have Ben. Instead it is Nelms against Phil and Miguel against Ben.</p><p>Tommy’s best player was Fernando Mendoza, whom Fiely drafted in the eleventh round and dropped after two games without starting him. Tommy paid thirty-three dollars for him. Fiely has been through eight quarterbacks this season.</p></div></div>"
+  },
+  {
+   "id": "fiely-v-rosen",
+   "title": "Rosen has not touched his team since the draft",
+   "body": "<div class=\"act r\"><div class=\"who\"><figure class=\"med\"><span style=\"--c:#8bb0f5\"><img src=\"img/rosen_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Rosen</figcaption></figure></div><div><p>Rosen has not picked up, dropped or traded a player all season. No manager has done that before in the years we have records for. He made 51 moves in 2020 and eleven last year.</p><p>For the third week running he started Colston Loveland, and for the third week running Loveland did not play. Rosen beat Fiely anyway.</p><p>He left 524 points on the bench over the season, the most on record. With the right line-up every week he would have won ten games. He won five.</p></div></div>"
+  },
+  {
+   "id": "okeefe-v-phil",
+   "title": "O’Keefe runs out of road",
+   "body": "<div class=\"act\"><div class=\"who\"><figure class=\"med\"><span style=\"--c:#f7a06f\"><img src=\"img/okeefe_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>O’Keefe</figcaption></figure><figure class=\"med\"><span style=\"--c:#ffd23f\"><img src=\"img/phil_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Phil</figcaption></figure></div><div><p>After week 12 O’Keefe was fourth and Phil was fifth. Phil had lost three in a row, the second of them by 59 points to Rosen. Then Phil won his last three and O’Keefe lost his.</p><p>O’Keefe’s three were against Nelms, Ben and finally Phil, all of whom are in the playoffs. He was top after the first week and second after the sixth.</p><p>For the last of them Phil had put fifty dollars on Sean Tucker, the biggest bid anyone has made this year. He would have won without him.</p></div></div>"
+  },
+  {
+   "id": "ben-v-miguel",
+   "title": "Ben has to play Miguel again",
+   "body": "<div class=\"act r\"><div class=\"who\"><figure class=\"med\"><span style=\"--c:#ffb75e\"><img src=\"img/ben_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Ben</figcaption></figure><figure class=\"med\"><span style=\"--c:#7fd6c4\"><img src=\"img/miguel_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Miguel</figcaption></figure></div><div><p>Ben had won six in a row, including 221.14 against Fiely, the highest score of the season. Miguel ended it.</p><p>Ben’s two lowest scores of the season both came against Miguel. He has not beaten him since the second week of 2024, and they play again in the semi-final.</p><p>They have met in two semi-finals before. Ben won the first, in 2020, and then the title. Miguel won the second, in 2022.</p></div></div>"
+  },
+  {
+   "id": "aaron-v-george",
+   "title": "Aaron was never going to win this",
+   "body": "<div class=\"act\"><div class=\"who\"><figure class=\"med\"><span style=\"--c:#f4b8a0\"><img src=\"img/aaron_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Aaron</figcaption></figure></div><div><p>Aaron finished last, with six defeats in a row at the end. Had he picked the perfect line-up every single week, he would have won four games instead of three. The only team on record with less to work with is the ghost of 2021, which was made of players who were not playing.</p><p>Some of that is luck, because more points were scored against him than against anyone else. Most of it is not, because nobody scored fewer.</p></div></div>"
+  }
+ ],
  "games": [
   {
    "a": "Phil",
    "b": "O'Keefe",
    "stage": "regular",
-   "body": "<div class=\"tie\"><figure class=\"med\"><span style=\"--c:#ffd23f\"><img src=\"img/phil_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Phil</figcaption></figure><div><p class=gt>171.30–136.74</p><h3>Fourth against fifth</h3></div><figure class=\"med\"><span style=\"--c:#f7a06f\"><img src=\"img/okeefe_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>O’Keefe</figcaption></figure></div><div class=\"tale\"><p>Phil went into the last week 8–6 and fourth, with O’Keefe 7–7 and fifth. O’Keefe needed to win by more than 67.32, because a tie on wins would have been settled on points. Phil won by 34.56, his third win in a row.</p><p>Bryce Young scored 30.5 for him, Jordan Love 27.3 and Ja’Marr Chase 22.6. Sean Tucker had cost him fifty dollars and scored 21.3.</p><p>O’Keefe’s best was Josh Jacobs with 17.0. The best team he could have picked would have scored 154.74, which would not have been enough either.</p></div>"
+   "score": [
+    171.3,
+    136.74
+   ]
   },
   {
    "a": "Nelms",
    "b": "Tommy",
    "stage": "regular",
-   "body": "<div class=\"tie\"><figure class=\"med\"><span style=\"--c:#f58f7f\"><img src=\"img/nelms_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Nelms</figcaption></figure><div><p class=gt>165.66–162.60</p><h3>Decided by 3.06</h3></div><figure class=\"med\"><span style=\"--c:#c5cbd6\"><img src=\"img/tommy_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Tommy</figcaption></figure></div><div class=\"tale\"><p>This was the closest game of the week, and Nelms’s sixth win in a row. Tetairoa McMillan scored 31.6 and Jahmyr Gibbs 28.7.</p><p>Tommy had Jordan Addison’s 20.1 on the bench and DK Metcalf’s 9.7 in a flex spot. Swapping them would have won it. He finished 7–8.</p></div>"
+   "score": [
+    165.66,
+    162.6
+   ]
   },
   {
    "a": "Miguel",
    "b": "Ben",
    "stage": "regular",
-   "body": "<div class=\"tie\"><figure class=\"med\"><span style=\"--c:#7fd6c4\"><img src=\"img/miguel_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Miguel</figcaption></figure><div><p class=gt>159.86–114.46</p><h3>A rehearsal for the semi-final</h3></div><figure class=\"med\"><span style=\"--c:#ffb75e\"><img src=\"img/ben_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Ben</figcaption></figure></div><div class=\"tale\"><p>Miguel won by 45.4, and the two of them play again in the semi-final. DJ Moore scored 26.3 and Kenneth Walker 24.3.</p><p>Ben got 24.5 from Chuba Hubbard, and 12.46 between Jared Goff and Baker Mayfield, his two quarterbacks. His best possible team would have scored 120.66 and still lost.</p></div>"
+   "score": [
+    159.86,
+    114.46
+   ]
   },
   {
    "a": "Rosen",
    "b": "Fiely",
    "stage": "regular",
-   "body": "<div class=\"tie\"><figure class=\"med\"><span style=\"--c:#8bb0f5\"><img src=\"img/rosen_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Rosen</figcaption></figure><div><p class=gt>154.82–142.22</p><h3>Rosen wins with eleven men</h3></div><figure class=\"med\"><span style=\"--c:#7ccbf4\"><img src=\"img/fiely_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Fiely</figcaption></figure></div><div class=\"tale\"><p>Colston Loveland did not play, and Rosen started him. Khalil Shakir’s 22.5 and Blake Corum’s 22.4 were on his bench. He won by 12.6 anyway, with 24.7 from Christian McCaffrey.</p><p>Josh Allen scored 33.54 for Fiely, the best of the week by anyone who started. Drake London scored 0.</p></div>"
+   "score": [
+    154.82,
+    142.22
+   ]
   },
   {
    "a": "George",
    "b": "Aaron",
    "stage": "regular",
-   "body": "<div class=\"tie\"><figure class=\"med\"><span style=\"--c:#a9b9ff\"><img src=\"img/george_win.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>George</figcaption></figure><div><p class=gt>143.74–96.70</p><h3>Aaron finishes last</h3></div><figure class=\"med\"><span style=\"--c:#f4b8a0\"><img src=\"img/aaron_sad.webp\" width=\"480\" height=\"600\" loading=\"lazy\" alt=\"\"></span><figcaption>Aaron</figcaption></figure></div><div class=\"tale\"><p>Aaron had the lowest score of the week and finished 3–12. Caleb Williams scored 32.04 of his 96.7, and only one other starter reached double figures.</p><p>George, the champion, finished 5–10. Joe Milton gave him 22.8 and Justin Herbert 22.44.</p></div>"
+   "score": [
+    143.74,
+    96.7
+   ]
   }
  ],
  "more": [

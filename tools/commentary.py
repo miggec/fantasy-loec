@@ -50,24 +50,34 @@ def write(y,w,k,correct=None):
     if k=='back' and not played(y,w): sys.exit(f'Week {w} is not over yet.')
     X=dict(say=prose.say); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
     at=f'{y} week {w}, {k}'; one=lambda s:s.render(at); para=lambda L:''.join(f'<p>{" ".join(one(s) for s in p)}</p>' for p in L); bad=[]
-    stage=G[0]['stage']; reg=lambda g:g['stage']=='regular'; before=w-1 if k=='ahead' else w; games=[]
+    stage=G[0]['stage']; reg=lambda g:g['stage']=='regular'; before=w-1; games=[]; stories=[]
+    if k=='back': X['GAMES']={}
     want={anchor(g['a'],g['b']):g for g in G}; have={anchor(*p):v for p,v in X['GAMES'].items()}
-    for a in want.keys()-have.keys(): bad.append(f'{a} is missing')
+    if k=='ahead':
+        for a in want.keys()-have.keys(): bad.append(f'{a} is missing')
     for a in have.keys()-want.keys(): bad.append(f'{a} is not a game in week {w}')
     for pair,(title,paras) in X['GAMES'].items():
         g=want.get(anchor(*pair))
         if not g: continue
         a,b=pair; sc={g['a']:g['a_points'],g['b']:g['b_points']}
-        if k=='back':
-            if sc[a]<sc[b]: a,b=b,a       # the winner goes first
-            mid=f'{sc[a]:.2f}–{sc[b]:.2f}'
-        elif before<1: mid=''
+        if before<1: mid=''
         else: R={x[0]:f'{x[1]}–{x[2]}' for x in league.table_after(y,min(before,league.SEASON[y]['regular_weeks']))}; mid=f'{R[a]} against {R[b]}'
-        games.append(dict(a=a,b=b,stage=g['stage'],body=f'<div class="tie">{med(a,"win" if k=="back" else "")}<div>{f"<p class=gt>{mid}</p>" if mid else ""}<h3>{one(title)}</h3></div>{med(b,"sad" if k=="back" else "")}</div><div class="tale">{para(paras)}</div>'))
+        games.append(dict(a=a,b=b,stage=g['stage'],body=f'<div class="tie">{med(a)}<div>{f"<p class=gt>{mid}</p>" if mid else ""}<h3>{one(title)}</h3></div>{med(b)}</div><div class="tale">{para(paras)}</div>'))
     more=[dict(title=one(t),body=f'<div class="tale">{para(p)}</div>') for t,p in X.get('MORE',[])]
+    if k=='back':
+        # the stories first. Each belongs to one game, or to none; every score is listed at the end
+        told=set()
+        for title,who,pair,paras in X['STORIES']:
+            i=anchor(*pair) if pair else None
+            if i and i not in want: bad.append(f'{i} is not a game in week {w}')
+            if i in told: bad.append(f'{i} has two stories. Give the second one None')
+            if i: told.add(i)
+            stories.append(dict(id=i,title=one(title),body=f'<div class="act{" r" if len(stories)%2 else ""}"><div class="who">{"".join(med(m,o) for m,o in who)}</div><div>{para(paras)}</div></div>'))
+        for g in sorted(G,key=lambda g:-max(g['a_points'],g['b_points'])):
+            a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
-    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']),written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),games=games,more=more)
+    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']),written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(stories=stories) if k=='back' else {}),games=games,more=more)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
 def save(A):
@@ -123,8 +133,8 @@ def stale():
         if a['kind']!='back': continue
         S={r['manager']:r['points'] for r in store.read('scores',a['year']) if r['week']==a['week']}
         for g in a['games']:
-            m=re.search(r'<p class="?gt"?>([\d.]+)–([\d.]+)',g['body'])
-            if m and (abs(float(m[1])-S[g['a']])>.001 or abs(float(m[2])-S[g['b']])>.001): out.append(f"{a['year']} week {a['week']}: {g['a']} v {g['b']} says {m[1]}–{m[2]}, now {S[g['a']]:.2f}–{S[g['b']]:.2f}")
+            m=g['score']
+            if abs(m[0]-S[g['a']])>.001 or abs(m[1]-S[g['b']])>.001: out.append(f"{a['year']} week {a['week']}: {g['a']} v {g['b']} says {m[0]:.2f}–{m[1]:.2f}, now {S[g['a']]:.2f}–{S[g['b']]:.2f}")
     return out
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('do',choices=['due','write','check']); p.add_argument('year',nargs='?',type=int); p.add_argument('week',nargs='?',type=int); p.add_argument('kind',nargs='?',choices=list(KIND)); p.add_argument('--correct'); a=p.parse_args()
