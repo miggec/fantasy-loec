@@ -1,5 +1,6 @@
 """The History page: the overall standings, and the way in to the summaries and the data."""
 from base import *
+import timeline
 # Overall standings. Rates, because people joined in different years.
 # No known toilet bowl before 2018.
 WHO=CUR+['Rob','Taco','Abs']
@@ -65,7 +66,7 @@ card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span><
 body=f'''<h1>History</h1>
 <section><div class="on2">{card('seasons.html','Summaries',f'What happened in every season since {league.YEARS[0]}, with playoff brackets and final tables.')}{card('data.html','Data','Every game, line-up, draft pick and move on record.')}</div></section>
 {sec('Overall standings',standings(),id='standings')}'''
-page('history.html','History',f'The overall standings of the redraft league from {league.YEARS[0]} to {NOW}, a summary of every season and all the data.',body,'''<script>(()=>{const t=document.querySelector('.ov'),B=t.tBodies[0],R=[...B.rows],past=document.getElementById('past'),box=document.getElementById('pastbox'),last=document.getElementById('last'),name=r=>r.cells[0].dataset.m,cut=v=>v==null||v===''?null:+v;
+page('history.html','History',f'The overall standings of the redraft league from {league.YEARS[0]} to {NOW}, a summary of every season and all the data.',body+timeline.html_(),'''<script>(()=>{const t=document.querySelector('.ov'),B=t.tBodies[0],R=[...B.rows],past=document.getElementById('past'),box=document.getElementById('pastbox'),last=document.getElementById('last'),name=r=>r.cells[0].dataset.m,cut=v=>v==null||v===''?null:+v;
 document.getElementById('lastbox').hidden=false;LAST[0]=Object.fromEntries(R.map(r=>[name(r),[...r.cells].slice(1).map(c=>[cut(c.dataset.v),c.textContent])]));let by=1,dir=-1;
 const go=()=>{const n=+last.value,L=LAST[n],gone=r=>r.classList.contains('gone');
 document.getElementById('span').textContent=n===1?'':(n?YEARS[YEARS.length-n]:YEARS[0])+' to '+YEARS.at(-1);

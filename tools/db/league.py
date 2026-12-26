@@ -90,6 +90,9 @@ def losing_run(m,y,w,stages=PLAYED):
 def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage']) for y,g in all_games() if {g['a'],g['b']}=={a,b}]   # (season, week, winner, stage), oldest first
 def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
 def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
+def rule(y,key,section='slots'): return next((float(r['value']) for r in R('settings',y) if r['section']==section and r['key']==key),0)   # a Sleeper setting, 0 if it was not there
+def keepers(y): return [r['player_name'] for r in R('draft_picks',y) if r['keeper']]
+def all_scores(): return [(p,y) for y in YEARS for p,_,_ in season_scores(y) if p]
 def regular_weeks(y): return range(1,min(SEASON[y]['regular_weeks'],finished(y))+1)
 def perfect_wins(y,m): return sum(best_possible(y,w,m)>score(y,w,against(y,w,m)) for w in regular_weeks(y))   # how many he would have won with the best line-up every week, against what his opponents really scored
 def bench_waste(y,m): return round(sum(best_possible(y,w,m)-score(y,w,m) for w in regular_weeks(y)))   # points left on the bench over the season
@@ -165,6 +168,7 @@ def traded_for(y,m,n): return next((t for t in got(y,m,n) if t['type']=='trade')
 def note(i): return next(r for r in R('notes') if r['note']==i) and True
 # ---- careers
 def titles(m): return [y for y in YEARS if champion(y)==m]
+def lost_finals(m): return [y for y in YEARS if any(place==1 and win and win!=m and m in(a,b) for a,b,win,place in playoff(y))]
 def seasons_of(m): return [y for y in YEARS if played_in(y,m)]
 def newcomers(y): return [m for m in managers(y) if not any(played_in(z,m) for z in YEARS if z<y)]
 def leavers(y): return [m for m in managers(y) if y+1 in SEASON and not played_in(y+1,m)]

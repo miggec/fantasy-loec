@@ -6,6 +6,7 @@ last-week.html
 archive.html
 history.html
 history.html#standings
+history.html#timeline
 seasons.html
 seasons.html#y2015
 seasons.html#y2016

@@ -58,6 +58,10 @@ The main pages are Home, Commentary, History, Rules and League lore. Commentary 
 
 It shows the reigning champion on stage with the rest of the league in front, and it changes by itself when a final has been decided. There is one drawing for each manager, `img/s-champion-<manager>.webp`. If someone joins, leaves or gets a new look, add them to `TEN` in `tools/scenes.js` and draw the whole set again, so that nobody is missing from the picture. The link previews use `s-stage.webp`, which has everyone and no champion.
 
+## The timeline
+
+The timeline at the bottom of the History page is in `tools/timeline.py`. The champion of each year appears by himself. Add a moment only when the league agrees that it was one, with a test that proves it, and word it so that it stays true in later years (“nobody had scored more”, not “the highest ever”). The small pictures come from `tools/props.js`. ESPN’s settings for the first three seasons are gone, so half PPR in 2016 and two quarterbacks in 2017 are marked as worked out, not recorded.
+
 ## Addresses never break
 
 People share links to these pages, and the Data pages link to the archive. These rules have no exceptions:
