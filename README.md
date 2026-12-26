@@ -1,6 +1,6 @@
 # The League of Extraordinary C——s
 
-The history of our redraft league, 2015 to 2026, as music-hall playbills. The home page links to News, History, Rules and League lore. History leads to Summaries and Data (`MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
+The history of our redraft league, 2015 to 2026, as music-hall playbills. The home page links to News, League, History and League lore. League leads to Rules, Managers and the Trophy hall, and History leads to Summaries and Data (`MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`). Live at https://loec.miguelcortes.co.uk
 
 The `.html` files are generated, so change `tools/` instead and run `python3 tools/build.py`.
 
@@ -8,6 +8,7 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 |---|---|
 | `tools/p_*.py` | The text of each page |
 | `tools/p_rules.py` | The Cuntstitution (league rules). Record every amendment in `LOG` |
+| `tools/trophies.py`, `tools/trophies.js`, `img/trophies/` | Who won every award, and the drawings of the trophies |
 | `tools/base.py`, `bill.css` | Shared pieces and styles |
 | `data/` | The database: every score, line-up, pick and move on record. See [`data/README.md`](data/README.md) |
 | `tools/summary.py` | The words of the Summaries page, each sentence tested against the database |

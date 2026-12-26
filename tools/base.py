@@ -7,12 +7,13 @@ CHN={y:league.champion(y) for y in league.YEARS if league.champion(y)}; TOILET={
 CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','George']; assert set(CUR)==set(league.CURRENT),'the managers in base.py are not the current ones in the database'
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
-MAIN=[('index.html','Home','#f7a9b8'),('commentary.html','News','#f9d648'),('history.html','History','#a8cfe8'),('rules.html','Rules','#fff3d6'),('lore.html','League lore','#e3d3b4')]
-LORE=[('cast.html','The cast','#f7b56c'),('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
+MAIN=[('index.html','Home','#f7a9b8'),('commentary.html','News','#f9d648'),('league.html','League','#a9d8b8'),('history.html','History','#a8cfe8'),('lore.html','League lore','#e3d3b4')]
+LEAGUE=[('rules.html','Rules','#fff3d6'),('managers.html','Managers','#f7b56c'),('trophies.html','Trophy hall','#e2bd8c')]
+LORE=[('ghost.html','The ghost','#c9b8e8'),('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7')]
 HIST=[('seasons.html','Summaries','#c3dff0'),('data.html','Data','#cfe0a4')]
 COMM=[('this-week.html','This week','#fbe489'),('last-week.html','Last week','#ffcf8a'),('archive.html','Archive','#e8dcae')]
-SUB={'commentary.html':COMM,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
-PAGES=MAIN+COMM+HIST+LORE
+SUB={'commentary.html':COMM,'league.html':LEAGUE,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
+PAGES=MAIN+COMM+LEAGUE+HIST+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
 PAPER={p:c for p,_,c in PAGES}
 def nm(o): return 'Taco team' if o=='Taco' else html.escape(o.replace("'",'’'),quote=False)
@@ -45,7 +46,7 @@ def page(f,title,desc,body,js='',cls=''):
     here=next(n for p,n,_ in PAGES if p==home)
     nav=f'''<nav class="index" aria-label="Pages"><button type="button" class="open" aria-expanded="false" aria-controls="index"><span>{here}</span><b>All pages</b></button><ul id="index">{''.join(f'<li>{link(p,n,c)}'+('<ul>'+''.join(f'<li>{link(q,m,d)}</li>' for q,m,d in SUB[p])+'</ul>' if p in SUB else '')+'</li>' for p,n,c in MAIN)}</ul></nav>
 <script>document.documentElement.classList.add('js');document.querySelector('.open').onclick=e=>{{const b=e.currentTarget,o=b.parentNode.classList.toggle('on');b.setAttribute('aria-expanded',o)}}</script>'''
-    red={'trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','cast.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
+    red={'trades.html':'#8f0d18','seasons.html':'#8f0d18','data.html':'#7d0c15','ghost.html':'#7d0c15','rivals.html':'#8f0d18','managers.html':'#8a0c16','records.html':'#8f0d18','money.html':'#8f0d18'}.get(f,'#8f0d18')
     h=f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>

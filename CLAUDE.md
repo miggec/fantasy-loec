@@ -48,7 +48,15 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are Home, News, History, Rules and League lore. News (`commentary.html`, its old name, which never changes) leads to This week, Last week and Archive. History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. On a narrow screen one button opens the same list. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
+The main pages are Home, News, League, History and League lore. News (`commentary.html`, its old name, which never changes) leads to This week, Last week and Archive. League (`league.html`) leads to Rules, Managers (`managers.html`, once `cast.html`) and the Trophy hall (`trophies.html`). History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under League lore. The lists are `MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. On a narrow screen one button opens the same list. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
+
+## The Managers page (`tools/p_managers.py`)
+
+Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them.
+
+## The Trophy hall (`tools/trophies.py`)
+
+Every award has one line in `AWARDS`, with its winners worked out from the database, and one drawing in `tools/trophies.js` in each manager’s colours. The hall and the Managers page show whatever is in the list, and a new winner appears by himself. To add an award, draw it, run `node tools/trophies.js <folder>`, save the pictures as `img/trophies/<award>-<manager>.webp`, add the line, and add `trophies.html#<award>` to `commentary/addresses.txt`. If someone joins, draw a full set for him.
 
 ## News and the archive
 

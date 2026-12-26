@@ -1,7 +1,7 @@
 from base import *
 import commentary as c
 C={p:x for p,_,x in PAGES}
-L=[('commentary.html','News','A look at the week ahead, a look back at the last one, and an archive.'),('history.html','History','Overall standings, a summary of every season since 2015, and all the data.'),('rules.html','Rules','The Cuntstitution, with a changelog.')]
+L=[('commentary.html','News','A look at the week ahead, a look back at the last one, and an archive.'),('league.html','League','The rules, the managers and the trophy hall.'),('history.html','History','Overall standings, a summary of every season since 2015, and all the data.')]
 card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span></a>'
 # The picture changes by itself when a final has been decided: there is one drawing for every manager
 Y=max(CHN); W=CHN[Y]; g=next((g for g in league.games(Y,'final')),None); w=nm(W)
@@ -30,5 +30,5 @@ body=f'''<style>.playbill{{text-align:center}}.playbill .band{{margin:26px 0 0;t
 {stories}
 {picture}
 <p class="lead">The redraft league, since 2015. Ten teams, superflex, half PPR and one keeper each.</p>
-<div class="go">{''.join(card(*x) for x in L)}{card('lore.html','League lore','The cast, the ghost, trades, money, drafts, records and rivals.')}</div></div>'''
+<div class="go">{''.join(card(*x) for x in L)}{card('lore.html','League lore','The ghost, trades, money, drafts, records and rivals.')}</div></div>'''
 page('index.html','','The redraft league since 2015: this week, the full history and the rules.',body)

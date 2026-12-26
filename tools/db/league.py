@@ -186,6 +186,51 @@ def lost_finals(m): return [y for y in YEARS if any(place==1 and win and win!=m 
 def seasons_of(m): return [y for y in YEARS if played_in(y,m)]
 def newcomers(y): return [m for m in managers(y) if not any(played_in(z,m) for z in YEARS if z<y)]
 def leavers(y): return [m for m in managers(y) if y+1 in SEASON and not played_in(y+1,m)]
+# ---- a manager's habits, for the Managers page. Line-ups and moves are on record since 2018
+SLEEPER=[y for y in YEARS if y>=2018]
+def total(m): return sum(wins(y,m) for y in seasons_of(m)),sum(losses(y,m) for y in seasons_of(m))
+def playoffs(m): return [y for y in seasons_of(m) if rank(y,m)<=4 and finished_table(y)]   # the top four every year since 2015
+def finished_table(y): return not is_live(y) or finished(y)>=SEASON[y]['regular_weeks']   # whether the regular season is over
+def close_games(m,k=5): L=[margin(y,g['week'],m) for y,g in all_games() if m in(g['a'],g['b']) and abs(margin(y,g['week'],m))<k]; return sum(x>0 for x in L),sum(x<0 for x in L)   # won and lost by less than k points
+def playoff_wins(m,since=0): return sum(won(y,g['week'],m) for y in YEARS if y>=since for g in games(y) if g['stage'] in('semi','final') and m in(g['a'],g['b']))
+def bench_losses(m): return sum(perfect_wins(y,m)-sum(won(y,w,m) for w in regular_weeks(y)) for y in SLEEPER if played_in(y,m))   # defeats he would have won with his best line-up
+def accuracy(m): Y=[(y,w) for y in SLEEPER if played_in(y,m) for w in regular_weeks(y)]; return 100*sum(score(y,w,m) for y,w in Y)/sum(best_possible(y,w,m) for y,w in Y)   # the share of the points his players scored that he started, regular season
+def defence(m): L=[r['points'] or 0 for y in SLEEPER for (w,o),v in _l(y).items() if o==m and w<=finished(y) for r in v if r['slot']=='DEF']; return sum(L)/len(L)   # points per game from his defences
+def quarterbacks(m): return len({r['player'] for y in SLEEPER for (w,o),v in _l(y).items() if o==m and w in regular_weeks(y) for r in v if r['slot']!='BN' and r['player'] and PLAYER[r['player']]['position']=='QB'})   # how many he has started, regular season
+def signed(m,n): return sum((n,m) in t['adds'] for y in SLEEPER for t in moves(y))   # how often he has picked a player up
+def all_moves(m,a=2018,b=9999): return sum(len(moves(y,m)) for y in SLEEPER if a<=y<=b)
+def lost_claims(m): return sum(t['type']=='waiver' and t['status']!='complete' and any(o==m for _,o in t['adds']) for y in SLEEPER for t in _tx(y))
+def bids(y,m): return [t['bid'] for t in _tx(y) if t['type']=='waiver' and t['bid'] and any(o==m for _,o in t['adds'])]   # every bid above nothing, won or lost
+def spent(y,m): return round(sum(t['bid'] or 0 for t in moves(y,m,('waiver',)) if any(o==m for _,o in t['adds'])))
+def night_signings(): return [(m,n,y) for y in SLEEPER for t in moves(y,kind=('free agent',)) if 2<=int(t['created'][11:13])<5 for n,m in t['adds']]   # free agents signed between two and five in the morning, Greenwich time
+@lru_cache(None)
+def best_pickup(): return max((starter_points(y,m,n),m,n,y) for y in SLEEPER for t in moves(y) for n,m in t['adds'] if len(_names()[n])==1)
+@lru_cache(None)
+def one_man():
+    """What each player has scored for each manager as a starter: {(manager, player): [starts, points]}."""
+    d=defaultdict(lambda:[0,0])
+    for p,y,w,m,n in all_starts():
+        if w<=finished(y): d[m,n][0]+=1; d[m,n][1]+=p
+    return d
+@lru_cache(None)
+def week_bests(a=0,b=9999):
+    """How many times each manager has had the best and the worst score of a regular-season week, and how many weeks there were."""
+    hi,lo,n=Counter(),Counter(),0
+    for y in YEARS:
+        if not a<=y<=b: continue
+        for w in range(1,min(SEASON[y]['regular_weeks'],finished(y) or 99)+1):
+            L={r['manager']:r['beaten'] for r in R('weekly_ranks',y) if r['week']==w} or {m:p for p,m in week_scores(y,w)}; n+=1
+            for m,x in L.items(): hi[m]+=x==max(L.values()); lo[m]+=x==min(L.values())
+    return hi,lo,n
+@lru_cache(None)
+def luck(m):
+    """Wins above what his scores deserved: against everyone every week, instead of one opponent. From 2017, when the scores begin."""
+    t=0
+    for y in YEARS:
+        if y<2017 or not played_in(y,m): continue
+        for w in range(1,min(SEASON[y]['regular_weeks'],finished(y) or 99)+1): L=[p for p,_ in week_scores(y,w)]; s=score(y,w,m); t+=won(y,w,m)-sum(s>p for p in L)/(len(L)-1)
+    return t
+def lead(f,who=None): return max(who or CURRENT,key=f)   # who has the most of something
 # ---- the old extract, for the pages that have not been moved over yet
 def legacy():
     f=lambda y:[[t['manager'],t['wins'],t['losses'],t['ties'],t['points_for'],t['points_against']] for t in table(y)]

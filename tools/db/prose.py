@@ -59,5 +59,10 @@ class Say:
             return p2(v) if isinstance(v,float) else str(v)
         return re.sub(r'\{(.+?)\}',calc,s.text)
 def say(text,*tests): return Say(text,*tests)
+def if_true(s,where=''):
+    """The sentence, or nothing if it has stopped being true. For pages that must survive a live season: a mistake in a test still stops the build."""
+    n=len(PROBLEMS); t=s.render(where); new=PROBLEMS[n:]
+    if new and all(' is not true: ' in x and not re.search(r'\[\w+: .*\]$',x) for x in new): del PROBLEMS[n:]; print('LEFT OUT, no longer true:',*new,sep='\n  '); return None
+    return t
 def finish():
     if PROBLEMS: raise SystemExit(f'{len(PROBLEMS)} problems in the writing:\n - '+'\n - '.join(PROBLEMS))
