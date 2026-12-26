@@ -9,6 +9,7 @@ The `.html` files are generated, so change `tools/` instead and run `python3 too
 | `tools/p_*.py` | The text of each page |
 | `tools/p_rules.py` | The Cuntstitution (league rules). Record every amendment in `LOG` |
 | `tools/trophies.py`, `tools/trophies.js`, `img/trophies/` | Who won every award, and the drawings of the trophies |
+| `tools/rooms.js`, `img/rooms/` | The managers’ rooms in the Trophy hall |
 | `tools/base.py`, `bill.css` | Shared pieces and styles |
 | `data/` | The database: every score, line-up, pick and move on record. See [`data/README.md`](data/README.md) |
 | `tools/summary.py` | The words of the Summaries page, each sentence tested against the database |

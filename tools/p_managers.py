@@ -12,7 +12,6 @@ def years(L): L=[str(y) for y in L]; return L[0] if len(L)==1 else ', '.join(L[:
 def honours(m):
     lost=[y for y in league.lost_finals(m) if not league.doubt(y)]; T=league.titles(m)
     return ' '.join(x for x in(f'Champion {years(T)}.' if T else '',f'Beaten finalist {years(lost)}.' if lost else '') if x)
-def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),league.CURRENT.index(m))
 def who(m,role,facts,called='',extra=None):
     side[0]+=1
     w,l=league.total(m); W=trophies.of(m); r=if_true(role,m) or ''; x=extra and if_true(extra,m)
@@ -102,7 +101,7 @@ assert set(NOWP)==set(CUR),'the Managers page needs an entry for every current m
 gone=''.join(who(m,v[0],v[1],v[2] if len(v)>2 else '',say(span(m).replace(str(league.seasons_of(m)[0]),'{%d}'%league.seasons_of(m)[0]).replace(str(league.seasons_of(m)[-1]),'{%d}'%league.seasons_of(m)[-1]) if len(league.seasons_of(m))>1 else '{%d}.'%league.seasons_of(m)[0])) for m,v in GONE.items())
 body=f'''<style>h1{{font-size:clamp(28px,10.5cqw,118px)}}.role{{color:var(--red);margin-bottom:.15em;font-size:clamp(25px,3.6cqw,34px)}}.as b{{font:400 22px/1 var(--thin)}}.act .who{{--s:clamp(130px,19cqw,200px)}}.mgr{{scroll-margin-top:8px}}.won{{display:flex;flex-wrap:wrap;gap:4px 8px;margin:10px 0 14px}}.won a{{display:block}}.won img{{height:74px;width:auto}}.won a:hover{{outline:3px solid var(--ink)}}@container(max-width:760px){{.act .who{{--s:150px}}}}</style>
 <h1>Managers</h1><p class="lead">{prose.cap(prose.word(len(CUR)))} managers, in order of titles, then finals, then playoffs, followed by {prose.word(len(GONE))} who are no longer with us.</p>
-<section>{''.join(who(m,*NOWP[m]) for m in sorted(CUR,key=order))}</section>
+<section>{''.join(who(m,*NOWP[m]) for m in sorted(CUR,key=trophies.order))}</section>
 {sec('No longer with us',gone)}'''
 prose.finish()
 page('managers.html','Managers','The ten managers of the redraft league and five who have gone.',body)

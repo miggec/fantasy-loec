@@ -54,9 +54,17 @@ The main pages are Home, News, League, History and League lore. News (`commentar
 
 Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them.
 
-## The Trophy hall (`tools/trophies.py`)
+## The Trophy hall (`tools/p_trophies.py`)
 
-Every award has one line in `AWARDS`, with its winners worked out from the database, and one drawing in `tools/trophies.js` in each manager’s colours. The hall and the Managers page show whatever is in the list, and a new winner appears by himself. To add an award, draw it, run `node tools/trophies.js <folder>`, save the pictures as `img/trophies/<award>-<manager>.webp`, add the line, and add `trophies.html#<award>` to `commentary/addresses.txt`. If someone joins, draw a full set for him.
+The hall is a house cut open. Every manager has a room, drawn in `tools/rooms.js`, with everything he has won on the shelves. Rooms go in order of titles, then finals, then playoffs, and anyone who has left is in the cellar. The champion celebrates in his room and has the flag on the roof. The switches light up one kind of trophy. All of it changes by itself.
+
+Every award has one line in `AWARDS` in `tools/trophies.py`, with its winners worked out from the database, and one drawing in `tools/trophies.js` in each manager’s colours. To add an award:
+
+1. Draw it, run `node tools/trophies.js <folder>`, and save the pictures as `img/trophies/<award>-<manager>.webp`.
+2. Add its line to `AWARDS`, and what a trophy says when you tap it to `story()`.
+3. Add `trophies.html#<award>` to `commentary/addresses.txt`.
+
+If someone joins, draw a full set of trophies and a room for him (`node tools/rooms.js <folder>`, saved in `img/rooms/`). If someone leaves, move him to `GONE`.
 
 ## News and the archive
 
