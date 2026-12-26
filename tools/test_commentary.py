@@ -18,6 +18,7 @@ CASES={
  'a saved article moved to another week':(sub(J,'"week": 16','"week": 14'),'has changed'),
  'a photograph that has gone':(rm('img/news/2026-15-sanders.webp'),'has gone'),
  'a chat preview that has gone':(rm('share/2026-15-back.jpg'),'picture for the chat preview'),
+ 'a look-ahead with nothing for the group chat':(rm('share/2026-16-ahead.json'),'what the group chat is told'),
  'a link to a page that is not there':(sub('index.html','archive.html','archives.html'),'goes nowhere'),
 }
 def run(n):

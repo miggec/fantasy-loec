@@ -85,7 +85,7 @@ def article(a,h1,keep=True):
     return f'{CSS}<h1>{h1}</h1><p class="when">{wk(a) if keep else a["year"]}. Written on {day(a["written"])}.{fix}</p><p class="lead">{a["lead"]}</p>{games}{more}<p class="also">{" ".join(links)}</p>'
 def chat(a):
     """What WhatsApp shows under a link to an article."""
-    h,d=(a['stories'][0]['title'],a['stories'][0]['deck']) if a['kind']=='back' else (a['headline']['title'],a['lead'])
+    h,d=(a['stories'][0]['title'],a['stories'][0]['deck']) if a['kind']=='back' else (lambda s:(s['title'],s['text']))(c.headlines(a)[0])
     return f"Week {a['week']} look-{a['kind']}, {a['year']} | League of Extraordinary Cunts",html.unescape(re.sub('<[^>]+>','',f'{h}. {d}')),c.preview(a)
 for f,k,t,none in(('this-week.html','ahead','This week','The first look-ahead of the season comes out on the Thursday of week 1.'),('last-week.html','back','Last week','The first look-back of the season comes out on the Tuesday after week 1.')):
     a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a),share=chat(a) if a else None)

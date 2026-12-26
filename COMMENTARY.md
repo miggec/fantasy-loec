@@ -42,6 +42,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
    python3 tools/commentary.py write <year> <week> back
    ```
    It refuses anything that is untrue, untested or missing. Fix the sentence. Never loosen a test, and never edit the saved `.json`.
+   For a look-ahead, write `commentary/<year>/<week>-chat.py` too, and save it with `python3 tools/commentary.py chat <year> <week>` (see “The WhatsApp message”).
    Then draw the picture that WhatsApp shows with the link, and look at it. The build fails without it:
    ```bash
    node tools/preview.js <year> <week> back
@@ -206,12 +207,22 @@ They are drawn with the league’s cartoon cast and made to look as if a paparaz
 Every new page is shared in the league’s WhatsApp group. A person sends it. Never try to send it yourself.
 
 ```bash
+python3 tools/whatsapp.py <year> <week> ahead                             # writes the look-ahead’s message and its link
 python3 tools/whatsapp.py <year> <week> back                              # lists the stories
 python3 tools/whatsapp.py <year> <week> back "<headline>" "<headline>"    # writes the message and its link
 ```
 
 - It starts “Main headline: …”, and has two or three stories in all. A third goes in only if it is a great story, one that people who are not in it would open the page for.
-- Every headline is the one on the page, and so is the line under it. Never write new ones for the message.
+- **A look-back** uses the headlines on the page and the lines under them. Never write new ones for the message.
+- **A look-ahead** has its own, in `commentary/<year>/<week>-chat.py`: `CHAT=[(say(headline), say(text)), …]`, the main story first, with tests as usual. The titles on the page (“The race for three”, “Round four”) only make sense beside the pictures and the text. In the chat nobody has those.
+  - The headline says who it is about and what is at stake, so that somebody who reads nothing else knows the story.
+  - The text under it explains that headline. Never describe the round or the format (“Two semi-finals, two places in the final”).
+  - Test each one by covering the page: would a member of the league know why the game matters?
+
+  | Says nothing | Tells the story |
+  |---|---|
+  | The race for three. Two semi-finals, two places in the final. | Miguel and Phil race to be the first to win three titles. Nobody has ever won this league three times. They have two each… |
+  | Round four. Miguel v Ben | Ben gets another go at Miguel, who ended his winning run last week. This time the loser is out… |
 - No emoji. WhatsApp’s link turns them into a black diamond.
 - Build the site and draw the preview before you write the message. The `?v=` on the end of the address comes from them. It makes WhatsApp fetch the preview again if it has changed, because it keeps an old one.
 - Give the message in the chat as it will look, and its link as one the user can tap. Offer it only once the page is live, or WhatsApp keeps an empty preview.

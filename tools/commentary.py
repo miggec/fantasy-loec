@@ -3,6 +3,7 @@
     python3 tools/commentary.py due                       what needs writing today, or "nothing"
     python3 tools/commentary.py write 2026 15 back        check commentary/2026/15-back.py against the database and save it for good
     python3 tools/commentary.py write 2026 15 back --correct "why"    save a corrected version at the same address
+    python3 tools/commentary.py chat 2026 16              check commentary/2026/16-chat.py and save what the group chat is told about a look-ahead
     python3 tools/commentary.py check                     nothing saved has been changed, moved or lost
 
 The .py file is the writing, with its tests. The .json file beside it is the finished article. Pages are built from the .json alone,
@@ -18,6 +19,8 @@ def key(m): return re.sub('[^a-z]','',m.lower())
 def anchor(a,b): return '-v-'.join(sorted((key(a),key(b))))          # the same whichever way round the game is given
 def address(y,w,k): return f'archive/{y}-week-{w}-look-{k}.html'
 def preview(a): return f"share/{a['year']}-{a['week']}-{a['kind']}.jpg"          # the picture a chat shows with the link, from tools/preview.js
+def told(y,w): return os.path.join(ROOT,'share',f'{y}-{w}-ahead.json')          # a look-ahead's stories as the group chat gets them, the main one first
+def headlines(a): return json.load(open(told(a['year'],a['week']),encoding='utf-8'))
 def file(y,w,k,ext='json'): return os.path.join(DIR,str(y),f'{w}-{k}.{ext}')
 def articles():
     """Every saved article, oldest first."""
@@ -147,6 +150,20 @@ def write(y,w,k,correct=None):
     if k=='ahead' and dt.date.today()>min(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w): A['late']=(old or {}).get('late',not old)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
+def chat(y,w):
+    """What the group chat is told about a look-ahead. It is not part of the article, so it can be written again."""
+    import league; league.COUNT_PLAYED=set()
+    import prose
+    src=file(y,w,'chat','py'); X=dict(say=prose.say); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X); at=f'{y} week {w}, chat'
+    L=[dict(title=h.render(at),text=t.render(at)) for h,t in X['CHAT']]; bad=[]
+    if not 2<=len(L)<=3: bad.append('CHAT needs two or three stories')
+    for i,s in enumerate(L):
+        if len(s['title'].split())<6: bad.append(f'“{s["title"]}” is too short to say what the story is. Name who it is about and what is at stake')
+        if len(s['title'])>85: bad.append(f'“{s["title"]}” is over 85 characters')
+        if not any(re.search(rf'\b{re.escape(m)}\b',s['title'].replace('’',"'")) for m in league.MANAGER): bad.append(f'“{s["title"]}” names nobody')
+        if len(s['text'].split())>45: bad.append(f'“{s["title"]}” has over 45 words under it')
+    if bad: sys.exit('\n'.join(bad))
+    prose.finish(); open(told(y,w),'w',encoding='utf-8').write(json.dumps(L,ensure_ascii=False,indent=1)+'\n'); print('Saved',os.path.relpath(told(y,w),ROOT))
 def save(A):
     p=file(A['year'],A['week'],A['kind']); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8').write(json.dumps(A,ensure_ascii=False,indent=1)+'\n')
@@ -172,6 +189,7 @@ def problems():
         elif i and i not in anchors(f): E.append(f'{u} opens, but the part after the # has gone')
     for a in articles():
         if not os.path.exists(os.path.join(ROOT,preview(a))): E.append(f'{preview(a)}, the picture for the chat preview, is missing. Run node tools/preview.js {a["year"]} {a["week"]} {a["kind"]}')
+        if a['kind']=='ahead' and not os.path.exists(told(a['year'],a['week'])): E.append(f'share/{a["year"]}-{a["week"]}-ahead.json, what the group chat is told, is missing. Write commentary/{a["year"]}/{a["week"]}-chat.py and run python3 tools/commentary.py chat {a["year"]} {a["week"]}')
         for t in a.get('stories',[]):
             if t.get('photo') and not os.path.exists(os.path.join(ROOT,t['photo'])): E.append(f'{t["photo"]}, a photograph in week {a["week"]} of {a["year"]}, has gone')
     # a saved article changes only as a correction
@@ -208,11 +226,12 @@ def stale():
             if abs(m[0]-S[g['a']])>.001 or abs(m[1]-S[g['b']])>.001: out.append(f"{a['year']} week {a['week']}: {g['a']} v {g['b']} says {m[0]:.2f}–{m[1]:.2f}, now {S[g['a']]:.2f}–{S[g['b']]:.2f}")
     return out
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('do',choices=['due','write','check']); p.add_argument('year',nargs='?',type=int); p.add_argument('week',nargs='?',type=int); p.add_argument('kind',nargs='?',choices=list(KIND)); p.add_argument('--correct'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('do',choices=['due','write','chat','check']); p.add_argument('year',nargs='?',type=int); p.add_argument('week',nargs='?',type=int); p.add_argument('kind',nargs='?',choices=list(KIND)); p.add_argument('--correct'); a=p.parse_args()
     if a.do=='due':
         for x in due(): print('write',*x)
         for x in stale(): print('correct',x)
         if not due() and not stale(): print('nothing')
+    elif a.do=='chat': chat(a.year,a.week)
     elif a.do=='write': write(a.year,a.week,a.kind,a.correct)
     else:
         E=problems(); print('\n'.join(E) or 'Every article and address is safe.'); sys.exit(bool(E))

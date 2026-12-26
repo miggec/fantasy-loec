@@ -1,0 +1,8 @@
+CHAT=[
+ (say('Miguel and Phil race to be the first to win three titles',"max(len(titles(m)) for m in MANAGER)==2","[m for m in MANAGER if len(titles(m))==2 and game(2026,16,m) and game(2026,16,m)['stage']=='semi']in(['Miguel','Phil'],['Phil','Miguel'])"),
+  say('Nobody has ever won this league three times. They have {word(len(titles("Miguel")))} each, and both are in the semi-finals. If they both win, they play each other in the final and one of them has to get there.',"max(len(titles(m)) for m in MANAGER)==2","len(titles('Miguel'))==len(titles('Phil'))==2","all(game(2026,16,m)['stage']=='semi' for m in('Miguel','Phil')) and against(2026,16,'Miguel')!='Phil'")),
+ (say('Nelms has not lost since Phil beat him in week {9}. Now they meet again',"won(2026,9,'Phil') and against(2026,9,'Phil')=='Nelms' and all(won(2026,w,'Nelms') for w in range(10,16))","against(2026,16,'Nelms')=='Phil'"),
+  say('That is {word(run("Nelms",2026,15))} wins in a row. They also met in the {2024} semi-final, when Nelms beat Phil and went on to win the title.',"run('Nelms',2026,15)==15-9","semi_winner(2024,'Nelms','Phil')=='Nelms' and champion(2024)=='Nelms'")),
+ (say('Ben gets another go at Miguel, who ended his winning run last week',"run('Ben',2026,14)==6 and won(2026,15,'Miguel') and against(2026,15,'Miguel')=='Ben' and against(2026,16,'Ben')=='Miguel'"),
+  say('Ben had won {word(run("Ben",2026,14))} in a row before that. This time the loser is out. It is their {nth(1+len([m for m in meetings("Miguel","Ben") if m[3] in("semi","final")]))} playoff game, and a win for Ben makes it {word(2)} each.',"run('Ben',2026,14)==6","game(2026,16,'Ben')['stage']=='semi'","[m[2] for m in meetings('Miguel','Ben') if m[3] in('semi','final')]==['Ben','Miguel','Miguel']")),
+]
