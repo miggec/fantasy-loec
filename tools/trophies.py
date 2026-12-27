@@ -164,6 +164,37 @@ def changes(y,w):
         if A!=B: out.append(f'{n}: was with {names(A)}, now with {names(B)}. {t(B[0])}')
         elif p!=q: out.append(f'{n}: {names(B)} kept it and raised it from {p} to {q}.')
     return out
+# ---- a season as it stood when it ended, for the Summaries page. Each one is (key, who, name, story)
+def won(k,y):
+    """Who won one of the AWARDS in a season."""
+    m=_W[k].get(y); return m and (k,m,next(a[1] for a in AWARDS if a[0]==k),story(k,y,m))
+def records_of(y):
+    """The records that were set, beaten, matched or extended in a season. Only one score from 2016 is known, so points and streaks start in 2017."""
+    out=[]
+    for k,n,_,f,_ in RECORDS:
+        first=2015 if k=='playoffs' else 2017
+        if k=='belt' or y<first or k=='season' and not league.finished_table(y): continue
+        L,v,_=f((y,99)); P,u,_=f((y-1,99)) if y>first else ([],None,0); now_=f(END)[1]
+        what=lambda m:{'season':f'{v} points in the regular season','playoffs':v.replace('wins','playoff wins')+' in all','streak':f'{v} in a row'}.get(k) or f'{v} points in {" and ".join(f"week {w}" for p,o,w in league.season_scores(y) if o==m and f"{p:.2f}"==v)}'
+        then='It is still the record.' if now_==v else 'It was the first on record.' if u is None else 'It was the record at the time.'
+        if u==v: then=f'It matched {names(P)}. '+then
+        out+=[(k,m,n,f'{what(m)}. {then}') for m in L if u!=v or m not in P]
+    return out
+def in_playoffs(y):
+    """The belt and Keeping George Out, where they were won in the playoffs: {'semi', 'final' or 'third': [...]}. Also whether the man who ended the season with the belt won it there."""
+    D={'semi':[],'final':[],'third':[]}; last=None; belts={k:n for k,n,*_ in RECORDS}
+    for m,z,w,x in belt((y,99)):
+        if z!=y or not x: continue
+        last=league.game(y,w,m)['stage'] if w else 'final' if any(place==1 and win==m and x in(a,b) for a,b,win,place in league.playoff(y)) else 'semi'
+        if last in D: D[last].append(('belt',m,belts['belt'],f'{show(m)} took it from {show(x)}.'))
+    k=kept_out(y)
+    if k and k[2] in('semi','final'): D[k[2]].append(won('keep-out',y))
+    return D,last in D
+def others(y):
+    """Everything else he could have won in a season: not the cup, the shield, the toilet bowl or anything that is on the bracket."""
+    D,there=in_playoffs(y); L=records_of(y); on=[x[0] for v in D.values() for x in v]
+    if y>=2017 and not there: L.append(('belt',belt((y,99))[-1][0],'Championship belt','He has it now.' if y==Y[-1] else 'He had it when the season ended.'))
+    return L+[x for k in('keep-out','points','rough') if k not in on and (x:=won(k,y))]
 if __name__=='__main__':
     if len(sys.argv)==3:
         y,w=map(int,sys.argv[1:])

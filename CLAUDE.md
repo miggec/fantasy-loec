@@ -52,7 +52,16 @@ The main pages are News, League, History and Lore. News is the home page (`index
 
 ## The gold pips
 
-A manager’s name that stands alone (a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence or a table never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. Data and Rivals write names in the browser, and a small script does the same there.
+A manager’s name that stands alone (a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence or a table never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. They show today’s titles everywhere except on Summaries, which shows how many he had at the time. Data and Rivals write names in the browser, and a small script does the same there.
+
+## The look of the Summaries page (`tools/p_seasons.py`, `tools/seasons.css`)
+
+The table at the top has a face for the champion only; everything else in it is text. Each season then has a prize-giving (champion, league shield and toilet bowl on the steps, everyone else who won something in a row underneath), the bracket, the story and the final table. All seasons are on one long page, with a row of years that stays on the screen.
+
+- **Everything is as it stood at the time.** The bracket shows the gold pips each man had before that year’s final. The champion’s place and the prizes include that year’s title. `<!--pips 2015-->` in a page does this (see `tools/pips.py`).
+- A record trophy appears in each season it was set, extended or matched (`records_of()` in `tools/trophies.py`), not only with whoever has it now.
+- The belt and Keeping George Out go on the bracket, beside the medal or the cup, if they were won in the playoffs (`in_playoffs()`). If not, they go in the row under the steps.
+- On the bracket, awards always hang in a row under the name plate, never on top of a face.
 
 ## The Managers page (`tools/p_managers.py`)
 

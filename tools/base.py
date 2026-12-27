@@ -84,6 +84,7 @@ def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat show
     if f in('data.html','rivals.html'): h=h.replace('</body>',pips.SCRIPT+'\n</body>')
     if cls!='news': h=pips.add(h)
     if '<x-pip' not in h.split('<footer>')[0] and f not in('data.html','rivals.html'): h=re.sub(r'<p>(<x-pip[^>]*></x-pip>) One for every.*?</p>','',h,count=1)
+    if f=='seasons.html': h=h.replace(' One for every championship a manager has won.',' One for every championship a manager had won at the time.')
     if deep: h=re.sub(r'((?:href|src)=")(?![a-z]+:|#|/)(?:\./)?',r'\1../',h); os.makedirs(os.path.dirname(os.path.join(OUT,f)),exist_ok=True)
     open(os.path.join(OUT,f),'w').write(h); print(f'{f:14}{len(h)//1024:4} KB')
 def moved(old,new):
