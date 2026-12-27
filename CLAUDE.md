@@ -65,7 +65,7 @@ The table at the top has a face for the champion only; everything else in it is 
 
 ## The Managers page (`tools/p_managers.py`)
 
-Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them.
+Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page.
 
 ## The Trophy hall (`tools/p_trophies.py`)
 
