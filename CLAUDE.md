@@ -71,7 +71,7 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 ## Player pages on the Data page (`player()` in `explore.js`)
 
-Each starts with two boxes, worked out in the browser from the line-ups, so they need no upkeep. **Closest bond** is the manager who has started him most often (level: more points for him; still level: all of them). **Championships** are the finals won by a team he was on that week, on the bench too. Both begin in 2018, the first season with line-ups.
+Each starts with a compact list of facts, one line each (two columns when there is room), worked out in the browser by `facts()`, so they need no upkeep: closest bond (who has started him most), championships (finals won by a team he was on that week, on the bench too), best game, best benched (his best score on the bench), favourite victim (highest average against, at least four games) and his teams’ record when he started. The user found cards with faces too big, so keep new facts to a line. A fact with nothing to show is left out. All begin in 2018, the first season with line-ups, and the last four count finished games only. The “?” beside each says what counts.
 
 ## The Trophy hall (`tools/p_trophies.py`)
 
