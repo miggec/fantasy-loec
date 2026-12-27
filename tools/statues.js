@@ -5,6 +5,9 @@ const { p, c, g, clip, INK } = require('./cast.js'), fs = require('fs'), path = 
 const r = (x, y, w, h, f, o) => p(`M${x} ${y} h${w} v${h} h${-w} z`, f, o), tx = (s, x, y, z, f = INK, o = '') => `<text x="${x}" y="${y}" font-family="Gravitas" font-size="${z}" text-anchor="middle" fill="${f}" ${o}>${s}</text>`;
 // ---- the statuettes, at the size of the room. Each stands on (0, 0) and is about 110 tall
 const at = (s, x, y, k = 1) => g(s, `translate(${x} ${y}) scale(${k})`), ln = (d, s = 4, k = INK) => p(d, 'none', { s, c: k }), limb = (d, f, w = 16, i = 8) => ln(d, w) + ln(d, i, f), sh = (w, f, x = 4, y = 0) => c(x, y, w, f, { ry: 8, s: 0 }), q = { s: 4 }, q5 = { s: 5 }, mr = s => s + g(s, 'scale(-1 1)');
+const star = (x, y, k, f) => p(`M${x} ${y - k} ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const t = Math.PI * i / 5 - Math.PI / 2, d = i % 2 ? k * .45 : k; return `L${(x + d * Math.cos(t)).toFixed(1)} ${(y + d * Math.sin(t)).toFixed(1)}`; }).join(' ')} z`, f, { s: 2 });
+// the black and gold plinth of the league's own trophies, with a stripe of the manager's colour
+const plinth = a => r(-30, -23, 60, 9, '#26242b', q) + ln('M-27 -20 H27', 2, '#ffc928') + r(-38, -14, 76, 16, '#26242b', q5) + ln('M-36 -1 H36', 3, a) + r(-14, -11, 28, 9, '#ffc928', { s: 2.4 }) + star(0, -6.5, 4, '#26242b');
 const ST = {
   avp: tie => { const B = '#d8c7a3', K = '#b39d72', body = 'M-19 -76 Q0 -84 19 -76 L21 -26 H-21 z';
     return mr(limb('M16 -70 Q38 -56 42 -72', B, 17, 8) + p('M36 -74 Q38 -84 46 -84 L58 -86 Q62 -78 52 -74 Q46 -68 38 -70 z', B, q)) + p(body, B, q5) + clip(body, p('M8 -90 V-20 H30 V-90 z', K, n)) + p(body, 'none', q5) + p('M-9 -79 L0 -64 L9 -79 z', '#f6efdc', { s: 3 }) + p('M-3 -72 H3 L5 -48 L0 -42 L-5 -48 z', tie, { s: 3 })
@@ -53,10 +56,41 @@ const ST = {
       + c(-2, -84, 19, F, { s: 5 }) + mr(c(0, 0, 0, F, n)) + ln('M-16 -99 l3 -7 M-4 -103 v-8 M8 -101 l4 -7', 3) + ln('M-12 -94 L-4 -89 M8 -94 L0 -89', 4) + c(-8, -85, 2.4, INK, n) + c(4, -85, 2.4, INK, n) + p('M-11 -78 Q-2 -82 7 -78 L5 -69 Q-2 -66 -9 -69 z', '#7a1420', { s: 3.5 }) + ln('M-8 -77 H4', 2.5, '#fff') + ln('M-30 -104 l-6 -7 M-24 -110 l-3 -9 M22 -108 l4 -8', 3.5, '#e0202c')
       + p('M-56 -30 L-14 -30 L-6 -42 L-48 -42 z', '#c98d4e', q) + c(-36, -44, 11, t === '#dfe5ec' ? '#1f5fd6' : t, q) + ln('M-45 -40 H-31 M-36 -55 V-46', 2.5, '#fff') + ln('M-22 -34 L-12 -52 M-12 -52 l5 -3 M-12 -52 l1 -6', 5, F)
       + r(-56, -32, 44, 34, '#dba86a', q5) + p('M-56 -32 L-66 -22 M-12 -32 L-3 -23', 'none', q5) + g(r(-17, -7, 34, 13, 'none', { s: 2.5, c: '#d81e2a' }) + tx('RETURN', 0, 3, 7.2, '#d81e2a'), 'translate(-34 -14) rotate(-8)') + r(-24, -14, 60, 16, '#4a4653', q5) },
+  // the best draft ever: the chosen one, in a long black coat and dark glasses, stopping footballs in the air with one hand
+  chosen: (a, b) => { const K = '#26242b', F = '#f0c8a8', coat = 'M-15 -72 Q0 -78 15 -72 L20 -42 Q30 -26 36 -14 H-36 Q-30 -26 -20 -42 z', ball = (x, y, t) => g(p('M-18 0 Q0 -21 18 0 Q0 21 -18 0 z', '#a5552a', q) + ln('M-7 0 H7 M-4 -3 V3 M0 -3 V3 M4 -3 V3', 2, '#fff'), `translate(${x} ${y}) rotate(${t}) scale(.5)`) + ln(`M${x + 12} ${y - 2} h8 M${x + 14} ${y + 3} h5`, 2.5, '#8793a4');
+    return at(limb('M-12 -66 Q-22 -48 -18 -34', K, 15, 8) + c(-18, -30, 5.5, F, { s: 3 }) + p(coat, K, q5) + clip(coat, p('M8 -80 Q24 -40 26 -10 H44 V-80 z', '#3e3b46', n)) + p(coat, 'none', q5) + p('M-5 -14 L0 -46 L5 -14 z', '#17151c', { s: 3 }) + p('M-9 -77 L0 -62 L9 -77', '#17151c', { s: 3 })
+      + limb('M11 -66 Q28 -70 38 -78', K, 15, 8) + p('M37 -76 V-92 Q37 -95 40 -95 Q42 -95 42 -92 V-96 Q42 -99 45 -99 Q48 -99 48 -96 V-93 Q48 -96 51 -96 Q53 -96 53 -93 V-78 Q53 -71 46 -71 Q38 -71 37 -76 z', F, { s: 3 }) + c(36, -80, 3.5, F, { s: 2.5, ry: 5 })
+      + p('M58 -104 Q64 -84 58 -64', 'none', { s: 2.5, c: '#9fe3a6' }) + ball(64, -100, -24) + ball(67, -82, 0) + ball(63, -64, 22)
+      + p('M-13 -100 C-13 -114 13 -114 13 -100 V-89 C13 -80 7 -76 0 -76 C-7 -76 -13 -80 -13 -89 z', F, q5) + p('M-14 -96 C-17 -118 15 -120 14 -97 L11 -104 Q0 -109 -11 -104 z', '#17151c', q) + c(-6, -93, 5, INK, { ry: 3.4, s: 0 }) + c(6, -93, 5, INK, { ry: 3.4, s: 0 }) + ln('M-12 -94 H12', 2) + ln('M-3 -83 H3', 2.5)
+      + r(-40, -14, 80, 16, a, q5) + tx('THE ONE', 0, -1.5, 11, b), -16, 0, .88) },
+  // the fewest trades: a starship captain in red, one palm up to stop anyone interfering and the other hand in his pocket, on a black and gold plinth
+  prime: a => { const F = '#f0c8a8', R = '#c8202a', K = '#26242b', G = '#ffc928', top = 'M-16 -76 Q0 -82 16 -76 L16 -48 H-16 z';
+    return p('M-15 -50 L-15 -22 H-2 L0 -42 L2 -22 H15 L15 -50 z', R, q) + clip('M-15 -50 L-15 -22 H-2 L0 -42 L2 -22 H15 L15 -50 z', p('M6 -50 H16 V-22 H8 z', '#0003', n)) + limb('M12 -72 Q22 -60 13 -50', R, 14, 7) + ln('M10 -52 l5 2', 2.5)
+      + p(top, R, q5) + clip(top, p('M-30 -90 H30 V-74 Q14 -72 8 -66 Q0 -64 -8 -66 Q-14 -72 -30 -74 z', K, n) + ln('M-30 -74 Q-14 -72 -8 -66 Q0 -64 8 -66 Q14 -72 30 -74', 2.5, G) + p('M8 -66 Q18 -58 16 -48 H24 V-66 z', '#0003', n)) + p(top, 'none', q5) + r(-16, -53, 32, 6, K, { s: 3 }) + c(-8, -61, 2.6, G, { s: 2 }) + p('M-7 -80 Q0 -76 7 -80 L6 -76 Q0 -73 -6 -76 z', K, { s: 2.5 })
+      + limb('M-13 -72 Q-30 -66 -28 -84', R, 14, 7) + ln('M-31 -82 L-25 -84', 5, K) + p('M-34 -86 L-35 -101 Q-35 -105 -31 -105 H-24 Q-21 -105 -21 -101 L-22 -86 Q-28 -83 -34 -86 z', F, { s: 2.8 }) + ln('M-31 -104 V-96 M-28 -105 V-96 M-25 -104 V-96', 1.4) + c(-20, -89, 3, F, { s: 2.5, ry: 5 })
+      + mr(c(13, -93, 3.5, F, { s: 3 })) + p('M-13 -98 C-13 -116 13 -116 13 -98 V-90 C13 -81 7 -77 0 -77 C-7 -77 -13 -81 -13 -90 z', F, q5) + c(-5, -108, 3.5, '#fff', { s: 0, ry: 2 }) + ln('M-12 -100 Q-13 -94 -11 -91 M12 -100 Q13 -94 11 -91', 3, '#b9b6aa')
+      + ln('M-9 -97 H-3 M3 -97 H9', 2.5) + mr(c(6, -92, 1.9, INK, n)) + ln('M-1 -91 V-86 H2', 2) + ln('M-4 -82 H4', 2.5) + plinth(a) },
+  // the most trades: a big-eared merchant from space, hugging his gold. The 21st Rule of Acquisition: never place friendship above profit
+  trader: (a, b) => { const F = '#e8a87c', D = '#c47e55', Y = '#ffcf33', O = '#d99a12', J = 'M-19 -66 Q0 -72 19 -66 L22 -14 H-22 z', bar = y => p(`M-14 ${y} H14 L18 ${y + 8} H-18 z`, Y, { s: 3 }) + p(`M14 ${y} L18 ${y + 8} H12 z`, O, n);
+    return p(J, a, q5) + clip(J, p('M-30 -46 H30 V-38 H-30 z', b, n) + p('M8 -72 Q22 -40 18 -10 H30 V-72 z', '#0003', n)) + p(J, 'none', q5) + p('M-8 -68 L0 -58 L8 -68', '#fff', { s: 3 })
+      + bar(-58) + bar(-50) + bar(-42) + bar(-34) + mr(limb('M16 -62 Q30 -48 20 -38', a, 15, 8) + c(17, -36, 5, F, { s: 3 }))
+      + mr(p('M10 -96 C22 -122 48 -112 42 -90 C38 -76 24 -76 12 -82 z', F, q) + p('M16 -94 C24 -108 38 -104 36 -92 C34 -84 26 -84 18 -86', 'none', { s: 2.4, c: D }))
+      + p('M-15 -98 C-16 -126 16 -126 15 -98 V-88 C15 -78 8 -73 0 -73 C-8 -73 -15 -78 -15 -88 z', F, q5) + ln('M-9 -112 Q0 -116 9 -112 M-7 -106 Q0 -109 7 -106 M-2 -99 V-87 M2 -99 V-87', 2.2, D)
+      + ln('M-11 -97 L-4 -94 M11 -97 L4 -94', 2.8) + mr(c(7, -91, 2, INK, n)) + p('M-9 -82 Q0 -76 9 -82 Q0 -72 -9 -82 z', '#fff', { s: 2.6 }) + ln('M-6 -80.5 l2 2.5 l2 -2.5 l2 2.5 l2 -2.5 l2 2.5', 1.4)
+      + r(-40, -14, 80, 16, a, q5) + tx('No. 21', 0, -1.5, 12, b) + c(34, -4, 5, Y, { s: 2.5, ry: 3 }) },
+  // the starter who was nobody's first pick: the ball he was thrown in, bursting open with a crack of yellow lightning, the lid flipped up on its hinge at the back, on a black and gold plinth
+  choose: a => { const Y = '#ffd23f', O = '#e8a91a', glow = 'M' + Array.from({ length: 15 }, (_, i) => { const t = Math.PI * (-170 + i * 160 / 14) / 180, d = i % 2 ? 24 : 50; return `${(2 + d * Math.cos(t)).toFixed(1)} ${(-46 + d * Math.sin(t)).toFixed(1)}`; }).join(' L') + ' z';
+    const bolt = (d, k = Y) => p(d, k, { s: 3 });
+    return p(glow, '#fff3a6', { s: 0 })
+      + c(0, -70, 20, '#e0202c', { ry: 17, s: 5 }) + p('M-12 -80 Q-6 -86 2 -87', 'none', { s: 3, c: '#ff8a8a' }) + c(0, -64, 20, '#9e1620', { ry: 13, s: 4 }) + c(0, -63, 14, '#7a1420', { ry: 8, s: 0 }) + r(-5, -54, 10, 9, INK, n)
+      + bolt('M-2 -46 L-6 -76 L1 -74 L-3 -108 L12 -70 L5 -72 L10 -46 z') + bolt('M-10 -46 L-30 -66 L-24 -68 L-42 -88 L-18 -72 L-22 -70 L-4 -48 z') + bolt('M14 -46 L30 -64 L24 -66 L40 -84 L34 -62 L40 -60 L18 -44 z')
+      + ln('M-30 -98 l-5 -6 M18 -108 l3 -7 M42 -100 l6 -4 M-46 -60 l-6 -1 M48 -54 l6 1', 3, O) + c(-14, -96, 2.4, Y, n) + c(28, -94, 2.4, Y, n)
+      + p('M-20 -44 A20 20 0 0 0 20 -44 z', '#fff', q5) + clip('M-20 -44 A20 20 0 0 0 20 -44 z', p('M6 -44 Q16 -34 14 -24 H24 V-44 z', '#dfe5ec', n)) + p('M-20 -44 A20 20 0 0 0 20 -44 z', 'none', q5) + r(-20, -46, 40, 5, INK, n) + c(0, -41, 6, '#fff', { s: 3.5 }) + c(0, -41, 2.6, '#fff', { s: 2 })
+      + plinth(a) },
 };
 const font = `@font-face{font-family:Gravitas;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, '../fonts/gravitas.woff2')).toString('base64')})}`;
 // half the width of each, shadow included
-const HALF = { avp: 64, havisham: 56, center: 64, flake: 46, sucks: 60, chains: 70, adult: 64, deal: 58, refund: 70 };
+const HALF = { avp: 64, havisham: 56, center: 64, flake: 46, sucks: 60, chains: 70, adult: 64, deal: 58, refund: 70, chosen: 62, prime: 48, trader: 56, choose: 56 };
 const COL = { phil: ['#ffd23f', '#1f5fd6'], nelms: ['#e8472e', '#ffc36b'], ben: ['#ff8a1f', '#26242b'], tommy: ['#26242b', '#e9edf2'], rosen: ['#1f5fd6', '#ffffff'], fiely: ['#19a7e0', '#d81e2a'], okeefe: ['#4a2fb0', '#e3b23a'], aaron: ['#16305e', '#e8641b'], miguel: ['#0b8a4b', '#d81e2a'], george: ['#2747d1', '#d81e2a'], tpower: ['#8c4fc4', '#ffc928'], abdulla: ['#16a08c', '#ffffff'], rob: ['#b3121d', '#ffffff'] };
 const wob = (f, k) => `<filter id="wob" filterUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="700"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="${k}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 (async () => { const [, , out, only] = process.argv, b = await require('playwright').chromium.launch(), Q = Object.keys(ST).filter(k => !only || only.split(',').includes(k)).flatMap(k => Object.keys(COL).map(i => [k, i]));
