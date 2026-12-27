@@ -94,10 +94,10 @@ def kept_out(y):
 AWARDS=[
  ('cup','The championship','Winning the final',lambda to=END:{y:league.champion(y) for y in Y if _final(y,to)},'ESPN deleted the first three seasons. The champions of 2015, 2016 and 2017 are confirmed by a member.'),
  ('shield','The league shield','Finishing top of the regular season',lambda to=END:{y:league.first(y) for y in Y if over(y,to)},'It is awarded as soon as the regular season is over.'),
- ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'No toilet bowl is known before 2018.'),
+ ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'Sleeper did not record which way the toilet bowl of 2018 went, but the bracket shows that the losers went through.'),
  ('keep-out','Prevented George','Knocking George out of the playoffs, or keeping him from reaching them',lambda to=END:{y:kept_out(y)[0] for y in Y if kept_out(y) and (y,kept_out(y)[1])<=to},'George missed the playoffs in 2016 too, but the fixtures are lost, so nobody knows who has that one.'),
  ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'The points of 2016 are lost.'),
- ('rough','Unnecessary Roughness','The biggest win of a season',rough,'The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
+ ('rough','Unnecessary Roughness','The biggest win of a season',rough,'The scores of the 2017 playoffs are lost.'),
 ]
 def finalists(to=END):
     """Who reached each final: whoever won a semi-final."""
@@ -121,10 +121,10 @@ MEDALS=[   # {year: [everyone who won one]}
 ]
 RECORDS=[
  ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,'It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. It had 13 in 2015. The points of 2016 are lost.'),
- ('belt','Championship belt','Beating whoever has it',holder,'Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
+ ('belt','Championship belt','Beating whoever has it',holder,'The scores of the 2017 playoffs are lost, but the results are known, so they count.'),
  ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'The playoffs of 2015 to 2017 come from old messages, a screenshot and what members remember, because ESPN deleted those seasons.'),
- ('score','Giving him the business','The highest score anybody has ever had in one week',high,'The scores of 2015 and 2016 are lost.'),
- ('streak','Longest win streak','The most wins in a row',streak,'Fixtures are known from 2017, apart from that year’s playoffs.'),
+ ('score','Giving him the business','The highest score anybody has ever had in one week',high,'The scores of the 2017 playoffs are lost.'),
+ ('streak','Longest win streak','The most wins in a row',streak,'The 2017 playoffs do not count, because their scores are lost.'),
 ]
 ORDER=['season','cup','shield','playoffs','belt','streak','score','keep-out','silver','bronze','points','rough','almost','toilet']   # on a manager's shelves
 LESSER=ORDER[ORDER.index('keep-out'):]   # medals and lesser awards: always smaller, and kept apart from the winners' trophies

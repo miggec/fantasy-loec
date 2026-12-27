@@ -66,6 +66,15 @@ ABOUT={
  [say('Josh Allen is the usual choice. Rosen took him first in {2022} and {2023}, Miguel in {2024} and Fiely in {2026}.','all(pick(y,"Josh Allen")["pick"]==1 and drafted_by(y,"Josh Allen")==m for y,m in ((2022,"Rosen"),(2023,"Rosen"),(2024,"Miguel"),(2026,"Fiely")))')],
  [say('In {2020} it went to the spreadsheet, which finished last.','toilet(2020)=="Spreadsheet" and last(2020)=="Spreadsheet"')]],('ghost.html','The spreadsheet and the ghost')),
 }
+# the awards that count from a later season than the league's first, and why. It is in the window, after how it is won
+SINCE={
+'belt':say('It counts from {2017}, the first season whose fixtures are all known. The ones before that were lost when ESPN deleted the league.','T.belt()[1][1]==2017','len(games(2017))==56 and len(games(2016))==2 and not games(2015)'),
+'score':say('It counts from {2017}. Almost all the scores before that were lost when ESPN deleted the league.','T.moves("score")[0][0]==2017','len(games(2016))==2 and not games(2015)'),
+'streak':say('It counts from {2017}, the first season whose fixtures are all known. The ones before that were lost when ESPN deleted the league.','T.moves("streak")[0][0]==2017','len(games(2016))==2 and not games(2015)'),
+'rough':say('It counts from {2017}. Almost all the scores before that were lost when ESPN deleted the league.','min(T.rough())==2017','len(games(2016))==2 and not games(2015)'),
+'toilet':say('It counts from {2018}, the league’s first season on Sleeper. ESPN deleted the seasons before that, and nobody has a record of a toilet bowl in them.','[y for y in YEARS if toilet(y)][0]==2018 and SLEEPER[0]==2018'),
+}
+def since(k): return prose.if_true(SINCE[k],f'Trophy hall, {k}') if k in SINCE else ''
 def text(k):
     """(how it is won, [stories], link) as plain sentences, without any that have stopped being true."""
     f=lambda L:' '.join(t for s in L if (t:=prose.if_true(s,f'Trophy hall, {k}'))); how,S,link=ABOUT[k]; return f(how),[t for s in S if (t:=f(s))],link

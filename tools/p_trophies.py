@@ -46,6 +46,7 @@ def winners(k):
         elif k=='almost': R+=[([m],[yr(y),who(m),told(k,y,m)]) for m in dict.fromkeys(D[y])]
         else: R.append(([D[y]],[yr(y),who(D[y]),cap(told(k,y,D[y]))]))
     return 'Who has one' if k=='almost' else 'Winners',tally(C)+grid(['Season','Finalists','Final'] if k=='silver' else ['Season','Managers'] if k=='bronze' else ['Season','Manager','What happened'] if k=='almost' else ['Season','Winner','What he did'],R)
+since=lambda t:f'<p class="since">{t}</p>' if t else ''
 def window(a):
     k,n,why,f,lost=a; how,S,link=awards.text(k); rec=a in trophies.RECORDS; m=trophies.now(k); H=f()[0] if rec else None; V=f() if not rec else None
     if rec: held=f'Held by {trophies.names(H)}' ; fig='' if k=='belt' else f()[1]+(' points' if k in('season','score') else '')
@@ -53,14 +54,14 @@ def window(a):
     h,W=winners(k)
     return f'''<dialog class="award" id="about-{k}" aria-labelledby="t-{k}" data-k="{k}" style="--c:{COL[ID[m]]}"><div class="aw-in"><form method="dialog"><button aria-label="Close">×</button></form>
 <header><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt=""><div><h2 id="t-{k}">{n}</h2><p class="held">{html.escape(held,quote=False)}{f" <span>{fig}</span>" if fig else ""}</p></div></header>
-<div class="txt"><p class="how">{how}</p>{f"<h3>Stories</h3>{P(*S)}" if S else ""}{f'<p class="more"><a href="{link[0]}">{link[1]}</a></p>' if link else ""}
+<div class="txt"><p class="how">{how}</p>{since(awards.since(k))}{f"<h3>Stories</h3>{P(*S)}" if S else ""}{f'<p class="more"><a href="{link[0]}">{link[1]}</a></p>' if link else ""}
 <h3>{h} {tip(lost,h)}</h3>{W}</div></div></dialog>'''
 def statuette(a):
     """The window for a statuette: how it is won, who has it, and the ten best in the running."""
     k,n,note,how,_,head=a; H=statues.holders(k); m=H[0]; R=statues.rows(k)[:10]
     return f'''<dialog class="award" id="about-{k}" aria-labelledby="t-{k}" data-k="{k}" style="--c:{COL[ID[m]]}"><div class="aw-in"><form method="dialog"><button aria-label="Close">×</button></form>
 <header><img src="img/trophies/{statues.picture(k,ID[m])}.webp" width="440" height="533" loading="lazy" alt=""><div><h2 id="t-{k}">{n}</h2><p class="held">Held by {html.escape(statues.names(H),quote=False)}</p></div></header>
-<div class="txt">{"".join(f'<p class="how">{x}</p>' for x in how.split("|"))}{P(*[html.escape(statues.story(k,x).split(" Shared with")[0],quote=False) for x in H])}
+<div class="txt">{"".join(f'<p class="how">{x}</p>' for x in how.split("|"))}{since(statues.since(k))}{P(*[html.escape(statues.story(k,x).split(" Shared with")[0],quote=False) for x in H])}
 <h3>The standings {tip(note,'The standings')}</h3>{grid(head,[([x[1]],[who(x[1]),*x[2]]) for x in R])}</div></div></dialog>'''
 UNIQUE=[a for a in A if a in trophies.RECORDS and a[0] not in LESS]; ANNUAL=[a for a in A if a in trophies.AWARDS and a[0] not in LESS]; assert UNIQUE[0]==A[0]
 tier=lambda n,t,L,top='',k='',more='': f'<div class="tier{k}"><b>{n} {tip(t,n)}</b><div>{top}<div class="sws" style="--n:{len(L)}">{"".join(switch(*a) for a in L)}{more}</div></div></div>'
@@ -85,7 +86,7 @@ body=f'''<style>.bill{{background:linear-gradient(#8fcdea,#d9f0f4 520px,#d9f0f4)
 .award{{width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:0;border:5px solid #1b1a22;background:#fff6dc;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 60px #000a}}.award::backdrop{{background:#0b0914cc}}html:has(.award[open]){{overflow:hidden}}
 .aw-in{{container-type:inline-size}}.award form{{position:sticky;top:0;height:0;z-index:4;text-align:right}}.award form button{{width:46px;height:46px;font:400 34px/1 var(--thin);color:#fff;background:#1b1a22;border:0;cursor:pointer}}.award form button:hover{{background:var(--red)}}
 .award header{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,4cqw,30px);align-items:end;padding:22px 26px 0;background:linear-gradient(#0000 calc(100% - 16px),#a5663a 0),var(--c);border-bottom:4px solid #1b1a22}}.award header img{{width:clamp(104px,27cqw,190px);height:auto;margin-bottom:12px;filter:drop-shadow(3px 4px 1px #0005)}}.award header>div{{align-self:center;padding:14px 20px 30px 0}}.award h2{{font-size:clamp(24px,5.3cqw,38px);text-wrap:balance}}.held{{font:400 clamp(22px,4.6cqw,30px)/1.1 var(--thin);margin:10px 0 0}}.held span{{white-space:nowrap}}.held span::before{{content:"· "}}
-.txt{{padding:20px 26px 28px}}.txt p{{margin:0 0 .8em;font-size:18.5px;line-height:1.45}}.txt .how{{font-size:21px}}.txt h3{{font-size:27px;margin:1.1em 0 .45em}}.txt .more{{margin:0}}
+.txt{{padding:20px 26px 28px}}.txt p{{margin:0 0 .8em;font-size:18.5px;line-height:1.45}}.txt .how{{font-size:21px}}.txt .since{{border-left:5px solid var(--ink);padding-left:12px}}.txt h3{{font-size:27px;margin:1.1em 0 .45em}}.txt .more{{margin:0}}
 .tally{{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}}.tally li{{display:grid;grid-template-columns:38px auto;column-gap:6px;align-items:center;border:2px solid var(--ink);background:#fff;padding:0 9px 0 4px;overflow:hidden}}.tally img{{grid-row:1/3;width:38px;height:auto;align-self:end}}.tally b{{font:400 24px/1 var(--thin);padding-top:5px}}.tally span{{font-size:14px;line-height:1.1;padding-bottom:4px;white-space:nowrap}}
 .award td{{vertical-align:middle}}.award td:first-child{{white-space:nowrap}}.award td:last-child,.award th:last-child{{padding-right:6px}}.award td:first-child,.award th:first-child{{padding-left:6px}}.wn{{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:800;margin-right:8px}}.wn img{{flex:none;width:28px;max-width:none;height:auto}}.award tr.me td,.tally li.me{{background:#ffe07a}}.award td small{{font-size:14px}}
 #about-streak td:first-child{{white-space:normal}}@container(max-width:460px){{.award header{{grid-template-columns:minmax(0,1fr);padding:16px 14px 0;gap:0;text-align:center}}.award header>div{{padding:0 0 8px}}.award header img{{order:1;width:132px;margin:0 auto 12px}}.award header h2{{padding:0 40px;margin-inline:-6px;font-size:6.6cqw}}.held{{margin-top:6px}}.award table{{hyphens:none}}.txt{{padding:16px 14px 24px}}.award table{{font-size:15.5px}}.award td,.award th{{padding-right:7px}}.wn{{gap:4px;margin-right:0}}.wn img{{width:22px}}.txt .how{{font-size:19px}}}}

@@ -44,7 +44,7 @@ The only text to leave out of a quote is private detail (surnames, Sleeper links
 
 ## Explanations go in tooltips
 
-Never put a paragraph on a page to explain how something is counted, what a column means, where data comes from or what is missing. Put it in a tooltip next to the thing it explains, with `tip('…')` from `tools/base.py`. The visible page is for results and stories. A colour key or a label of a few words is fine.
+Never put a paragraph on a page to explain how something is counted, what a column means, where data comes from or what is missing. Put it in a tooltip next to the thing it explains, with `tip('…')` from `tools/base.py`. The visible page is for results and stories. A colour key or a label of a few words is fine. The one exception is an award that does not go back to the league's first season: its window says so in the open, with the reason (`SINCE` in `tools/awards.py` and `tools/statues.py`).
 
 ## Pages
 
