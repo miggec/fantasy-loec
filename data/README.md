@@ -41,6 +41,7 @@ If the commissioner typed a score in, `points` is the official score and `sleepe
 | `standings` | The table part-way through a season, for years when the scores are lost. Place is within the division. |
 | `weekly_ranks` | How many teams each team outscored that week, for years when the scores themselves are lost. |
 | `lineups` | Every starter and bench player, every week. BN is the bench. A starting slot with no player was left empty. |
+| `player_teams` | The NFL team of every player in a line-up, week by week. A player whose team that week is not certain is left out. |
 | `draft` | When and how the draft was held. |
 | `draft_picks` | Every pick, credited to the manager who held it. In 2018 Sleeper credited swapped picks to the manager they first belonged to. |
 | `draft_board` | The ranking list used at the draft. |

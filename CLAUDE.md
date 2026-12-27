@@ -61,6 +61,7 @@ The table at the top has a face for the champion only; everything else in it is 
 - **Everything is as it stood at the time.** The bracket shows the gold pips each man had before that year’s final. The champion’s place and the prizes include that year’s title. `<!--pips 2015-->` in a page does this (see `tools/pips.py`).
 - A record trophy appears in each season it was set, extended or matched (`records_of()` in `tools/trophies.py`), not only with whoever has it now.
 - The belt and Keeping George Out go on the bracket, beside the medal or the cup, if they were won in the playoffs (`in_playoffs()`). If not, they go in the row under the steps.
+- A match page (`game()` in `explore.js`) is laid out like Sleeper’s: the two teams face to face, points either side of the position, the forecast smaller and paler underneath. NFL teams come from `player_teams`, the team he was on that week, never from `players`, which has only his team today.
 - On the bracket, a face or a name plate opens that game on the Data page. The playoffs of 2015 to 2017 have no games on record, so theirs do not.
 - On the bracket, awards always hang in a row under the name plate, never on top of a face. If the champion has three, the cup goes in the middle.
 

@@ -162,6 +162,22 @@ def nfl(y,players,only=None):
         for t,D in(('stats',A),('projections',B)):
             if D: store.write(t,[dict(player=p,stats=packed(d),src='sleeper-nfl') for p,d in D.items()],y,w); used|=set(D)
     return used
+def player_teams(y,only=None):
+    """Which NFL team each player in a line-up was on, week by week. Sleeper says so for anybody who was at a game. For the rest (a bye, an injury) it is worked out, and left out if it is not certain."""
+    L={(r['week'],r['player']) for r in store.read('lineups',y) if r['player']}; W=sorted({w for w,_ in L}&set(only or range(1,19))); q='&'.join('position[]='+p for p in sorted(FANTASY))
+    if not W: return
+    R=many([(f'{k}/nfl/{y}/{w}?season_type=regular&{q}','https://api.sleeper.com/') for w in W for k in('stats','projections')]); old=store.read('player_teams',y)
+    seen={(r['week'],r['player']):r['team'] for r in old if r['src']=='sleeper-nfl' and r['week'] not in W}; hint={(r['week'],r['player']):r['team'] for r in old if r['src']!='sleeper-nfl'}
+    for n,w in enumerate(W):
+        for D,X in((seen,R[2*n]),(hint,R[2*n+1])): D.update({(w,r['player_id']):r['team'] for r in X or [] if r.get('team')})
+    out=[]
+    for w,p in L:
+        t=seen.get((w,p)); src='sleeper-nfl'
+        if not t:
+            near=[next((seen[i,p] for i in I if (i,p) in seen),None) for I in(range(w-1,0,-1),range(w+1,19))]; src='nfl-teams'
+            t=near[0] if near[0]==near[1] else hint.get((w,p)) if hint.get((w,p)) in near else None
+        if t: out.append(dict(week=w,player=p,team=t,src=src))
+    store.write('player_teams',out,y)
 def player_rows(players,ids):
     out=[]
     for i in sorted(ids):
@@ -197,7 +213,8 @@ def main():
     span=range(a.nfl_from,int(L[-1]['season'])+1) if a.nfl_from else live
     for y in span:
         now=int(state['season'])==y and state.get('season_type')=='regular'; wk=state.get('week') or 18
-        ids|=nfl(y,players,None if a.nfl_from or not now else [w for w in range(max(1,wk-2),min(18,wk+1)+1)])
+        only=None if a.nfl_from or not now else [w for w in range(max(1,wk-2),min(18,wk+1)+1)]
+        ids|=nfl(y,players,only); player_teams(y,only)
         print(y,'NFL statistics')
     old={r['player']:r for r in store.read('players')}
     old.update({r['player']:r for r in player_rows(players,ids|{k for k in old if k in players})}); store.write('players',old.values())

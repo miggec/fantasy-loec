@@ -167,6 +167,11 @@ def main():
             if not b['place'] and b['a'] and b['b'] and team[b['a']]['rank']+team[b['b']]['rank']!=s['playoff_teams']+1: bad(name,'the semi-finals do not follow the seeding')
         semis={o for g in one('games',y) if g['stage']=='semi' for o in(g['a'],g['b'])}
         if semis and semis!={r['manager'] for r in TM if r['rank']<=s['playoff_teams']}: bad(name,'the semi-finalists are not the top',s['playoff_teams'])
+    # nobody was at a game that his team did not play
+    for (y,_),R in DB['player_teams'].items():
+        on={(g['week'],t) for g in one('nfl_games',y) for t in(g['home'],g['away'])}; teams={t for _,t in on}
+        for r in R:
+            if r['team'] not in teams or r['src']=='sleeper-nfl' and (r['week'],r['team']) not in on: bad(store.path('player_teams',y),'week',r['week'],'player',r['player'],'cannot have been at a game with',r['team'])
     # finished seasons are locked
     lock={r['file']:r for r in one('locks')}; final={y for y,s in Y.items() if s['status']=='final'}
     want={f for y in final for f in store.files(y)}; due={f for y in final if store.over(y,21) for f in store.files(y)}

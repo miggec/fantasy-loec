@@ -22,6 +22,7 @@ CASES={
  'words where a number should be':(edit(f'seasons/{L}/scores.csv',r'^(\d+,\w+,)[\d.]+',r'\1lots'),'is not a num'),
  'a score that does not match its game':(edit(f'seasons/{L}/scores.csv',r'^(1,Aaron,)[\d.]+,[\d.]+',r'\g<1>1,1'),'does not match scores.csv'),
  'a win that never happened':(edit(f'seasons/{L}/teams.csv',r'^(Aaron,\d+),\d+',r'\1,14'),'the games give'),
+ 'a player at a game his team did not play':(edit(f'seasons/{L}/player_teams.csv',r'^(\d+,\w+,)[A-Z]+,sleeper-nfl',r'\1XXX,sleeper-nfl'),'cannot have been at a game'),
  'an unknown manager':(edit(f'seasons/{L}/draft_picks.csv',r',Aaron,',',Nobody,'),'unknown'),
  'an unknown player':(edit(f'seasons/{L}/draft_picks.csv',r'^((?:\d+,){3}\w+,)\d+',r'\g<1>99999999'),'unknown'),
  'an unknown source':(edit(f'seasons/{L}/games.csv',r'sleeper$','a hunch'),'unknown'),

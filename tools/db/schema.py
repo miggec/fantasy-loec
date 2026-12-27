@@ -27,6 +27,7 @@ T={
  'standings':('season','week:int* manager:manager* division:str place:int wins:int losses:int ties:int points_for:num points_against:num streak:str? src:src','The table part-way through a season, for years when the scores are lost. Place is within the division.'),
  'weekly_ranks':('season','week:int* manager:manager* beaten:int src:src','How many teams each team outscored that week, for years when the scores themselves are lost.'),
  'lineups':('season','week:int* manager:manager* place:int* slot:str player:player? points:num? src:src','Every starter and bench player, every week. BN is the bench. A starting slot with no player was left empty.'),
+ 'player_teams':('season','week:int* player:player* team:str src:src','The NFL team of every player in a line-up, week by week. A player whose team that week is not certain is left out.'),
  'draft':('season','type:str? status:str? rounds:int? started:time? finished:time? pick_seconds:int? src:src key:int*','When and how the draft was held.'),
  'draft_picks':('season','round:int* slot:int* pick:int? manager:manager player:player? player_name:str keeper:bool src:src','Every pick, credited to the manager who held it. In 2018 Sleeper credited swapped picks to the manager they first belonged to.'),
  'draft_board':('season','overall:int* position_rank:int position:str player_name:str player:player? nfl_team:str bye:int? src:src','The ranking list used at the draft.'),

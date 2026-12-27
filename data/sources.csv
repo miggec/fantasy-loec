@@ -8,6 +8,7 @@ hall-of-fame,recorded,The hall of fame on the league’s old website. It gave Ph
 member,told,Told to us by a member of the league.
 member-unsure,told,"What a member of the league thinks is right, but has not been able to confirm yet."
 nfl-history,recorded,Well-known NFL history that Sleeper’s figures do not hold.
+nfl-teams,reconstructed,"The NFL team of a player who was not at a game that week, because of a bye or an injury. He was on the same team in the last game before it and the first one after it, or Sleeper’s projections for the week agree with one of the two."
 old-messages,recorded,"A message sent in the league’s chat at the time, copied out by a member."
 score-levels-2016-17,reconstructed,"What a member of the league remembers, tested against the scores. The best players of each season were given points under each possible set of rules, with 2018 and 2019, whose rules are known, as the yardstick. Standard scoring with one quarterback comes out far too low for 2016, and half PPR with one quarterback fits. In 2017 one quarterback comes out too low and two fit. The 2016 test rests on three weeks of scores."
 seeding,reconstructed,Playoff games worked out from the final table and the champion. First always plays fourth and second always plays third.
