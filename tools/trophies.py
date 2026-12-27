@@ -126,7 +126,7 @@ def story(k,y,m):
     if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
     if k=='keep-out':
         _,w,g=kept_out(y); at='in the final' if g=='final' else 'in the semi-final' if g=='semi' else f'in week {g}'; x=w if g in('final','semi') else g
-        return f'{show(m)} beat George '+(f'{at}. The score is lost.' if x==99 else f'{league.score(y,x,m):.2f}–{league.score(y,x,"George"):.2f} {at}'+('.' if g in('final','semi') else ', and George could no longer make the playoffs.' if g==w else f'. By week {w} George could no longer make the playoffs.'))
+        return f'{show(m)} beat George '+(f'by one point {at}. The scores are lost.' if y==2015 and league.note('semi-final-2015') else f'{at}. The score is lost.' if x==99 else f'{league.score(y,x,m):.2f}–{league.score(y,x,"George"):.2f} {at}'+('.' if g in('final','semi') else ', and George could no longer make the playoffs.' if g==w else f'. By week {w} George could no longer make the playoffs.'))
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
 _W={k:f() for k,_,_,f,_ in AWARDS}; _M={k:f() for k,_,_,f,_ in MEDALS}; _H={k:f() for k,_,_,f,_ in RECORDS}

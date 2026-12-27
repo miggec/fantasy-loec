@@ -87,6 +87,10 @@ If someone joins, draw a full set of trophies and a room for him (`node tools/ro
 
 The journey of the championship belt is drawn from `trophies.belt()` every time the site is built, so it needs no upkeep. Nothing on it is typed in.
 
+## One yard (`tools/p_yard.py`)
+
+How George lost the 2015 semi-final by one point, and why the league counts decimals. George told us (`semi-final-2015` and `decimals-2016` in `data/notes.csv`), and the 19-yard catch is in `data/nfl/2015`. Twenty yards would have made the game level, not won it, and nobody has said who would have gone through, so never write that it cost him the game or the title. The list of games won by less than a point keeps itself up to date.
+
 ## The picture on the home page
 
 It shows the reigning champion on stage with the rest of the league in front, and it changes by itself when a final has been decided. There is one drawing for each manager, `img/s-champion-<manager>.webp`. If someone joins, leaves or gets a new look, add them to `TEN` in `tools/scenes.js` and draw the whole set again, so that nobody is missing from the picture. The link previews use `s-stage.webp`, which has everyone and no champion.

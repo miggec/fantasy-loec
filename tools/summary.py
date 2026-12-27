@@ -10,7 +10,7 @@ T={
   say("George found Cam Newton in the {nth(draft_round(2015,'Cam Newton'))} round, in the year Newton was the NFL’s most valuable player, and Todd Gurley in the {nth(draft_round(2015,'Todd Gurley'))}.","drafted_by(2015,'Cam Newton')==drafted_by(2015,'Todd Gurley')=='George'","note('newton-mvp')"),
   say('He used his last pick on Tim Tebow, who was released before the season started.',"picks(2015,'George')[-1]=='Tim Tebow'","note('tebow-released')")],
  [say("George and Phil both went {record(2015,'George')} and George finished first.","record(2015,'George')==record(2015,'Phil')","first(2015)=='George'"),say("Aaron went {record(2015,'Aaron')}.")]],
- [say("Rosen finished {nth(rank(2015,'Rosen'))} and won the title.","champion(2015)=='Rosen'"),say('The whole draft is on the <a href="drafts.html#first">drafts page</a>.')]),
+ [say("Rosen finished {nth(rank(2015,'Rosen'))}, beat George by <a href=\"yard.html\">one point</a> in the semi-final and won the title.","champion(2015)=='Rosen' and beat(2015,'Rosen','George')","note('semi-final-2015')"),say('The whole draft is on the <a href="drafts.html#first">drafts page</a>.')]),
 2016:(say('Aaron finishes first and Rob wins it',"first(2016)=='Aaron'","champion(2016)=='Rob' and not unsure(2016)"),[
  [say('Abs and the Taco team made it {word(SEASON[2016]["teams"])}.',"set(newcomers(2016))=={'Abs','Taco'}"),
   say("Aaron went {record(2016,'Aaron')}, one win ahead of Rosen.","wins(2016,'Aaron')-wins(2016,'Rosen')==1","rank(2016,'Rosen')==2"),
