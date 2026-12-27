@@ -115,14 +115,14 @@ def near(to=END):
     return L+sorted((y,g['week'],*((g['a'],g['b']) if g['a_points']<g['b_points'] else (g['b'],g['a']))) for y in Y for g in league.games(y) if g['a_points'] and g['b_points'] and 0<round(abs(g['a_points']-g['b_points']),2)<=YARD and playing(y,g['week'],to))
 def losers(to=END): D={}; [D.setdefault(y,[]).append(m) for y,_,m,_ in near(to)]; return D
 MEDALS=[   # {year: [everyone who won one]}
- ('silver','Reached the final','Reaching the final',finalists,'Phil’s place in the 2016 final is not confirmed.'),
+ ('silver','Reached the final','Reaching the final',finalists,'The finals of 2015 to 2017 come from old messages, a screenshot and what members remember, because ESPN deleted those seasons.'),
  ('bronze','Made the playoffs','Making the playoffs',lambda to=END:{y:[t['manager'] for t in league.table(y) if t['rank']<=4] for y in Y if over(y,to)},'Everyone is in the order he finished.'),
  ('almost','The Calvin Johnson Award for Almost Winning','Losing by a yard or less',losers,'Any game with a score counts, consolation games included. George’s comes from what he remembers of 2015. Every other score from that season is lost, and so are all but two games’ from 2016.'),
 ]
 RECORDS=[
  ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,'It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. It had 13 in 2015. The points of 2016 are lost.'),
  ('belt','Championship belt','Beating whoever has it',holder,'Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
- ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Phil’s win over Aaron in 2016 is not confirmed.'),
+ ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'The playoffs of 2015 to 2017 come from old messages, a screenshot and what members remember, because ESPN deleted those seasons.'),
  ('score','Giving him the business','The highest score anybody has ever had in one week',high,'The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]

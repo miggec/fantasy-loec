@@ -27,8 +27,9 @@ T={
   say("He finished {nth(rank(2016,'Miguel'))}.")],
  [say("Abs went {record(2016,'Abs')}."),say("He had the lowest score of the week {word(lowest_weeks(2016,'Abs'))} times.")]],
  [say("Rob went {record(2016,'Rob')}, finished {nth(rank(2016,'Rob'))} and won the title.","champion(2016)=='Rob' and not unsure(2016)"),
+  say("The year before, he had lost the game for fifth place and come last.","placing(2015,5)==('Aaron','Rob') and SEASON[2015]['teams']==6"),
   say("Aaron had beaten him {score(2016,13,'Aaron'):.2f}–{score(2016,13,'Rob'):.2f} in week {13}.","against(2016,13,'Aaron')=='Rob' and won(2016,13,'Aaron')"),
-  say("Rob beat Rosen in the semi-final and probably Phil in the final, after Phil had knocked out Aaron.","beat(2016,'Rob','Rosen') and beat(2016,'Rob','Phil') and beat(2016,'Phil','Aaron')","doubt(2016)")]),
+  say("Rob beat Rosen in the semi-final and Phil in the final, after Phil had knocked out Aaron.","beat(2016,'Rob','Rosen') and beat(2016,'Rob','Phil') and beat(2016,'Phil','Aaron')","not doubt(2016)")]),
 2017:(say('First to last, the first time',"first(2016)==last(2017)","not any(first(y)==last(y+1) for y in YEARS if y<2016)"),[
  [say("Aaron went from {record(2016,'Aaron')} to {record(2017,'Aaron')} and from first to last.","first(2016)==last(2017)=='Aaron'"),
   say('He scored <<{p2(low(2017)[0])} points|2017,low(2017)[2],"Aaron">> in week {low(2017)[2]}, the lowest of the year, and <<{p2(high(2017)[0])} points|2017,high(2017)[2],"Aaron">> in week {high(2017)[2]}, the highest.',"low(2017)[1]==high(2017)[1]=='Aaron'")],
@@ -51,6 +52,7 @@ T={
  [say("Phil came last, at {record(2018,'Phil')}.","last(2018)=='Phil'"),say('Remember that.')]),
 2019:(say('Last to first, first to last','last(2018)==champion(2019)','champion(2018)==last(2019)'),[
  [say('The champion finished last and the team that had finished last became champion.','last(2018)==champion(2019)','champion(2018)==last(2019)'),
+  say("Rob had already gone from last to first in {2016}.","placing(2015,5)==('Aaron','Rob') and SEASON[2015]['teams']==6 and champion(2016)=='Rob'"),
   say("Miguel went {record(2019,'Miguel')}.","champion(2018)=='Miguel'"),
   say("Phil went {record(2019,'Phil')}, lost his final game by {round(-margin(2019,14,'Phil'))} points and was {nth(rank(2019,'Phil'))}.","not won(2019,14,'Phil')","SEASON[2019]['regular_weeks']==14")],
  [say("He then beat both of the {record(2019,'Aaron')} teams.","set(with_record(2019,record(2019,'Aaron')))=={against(2019,15,'Phil'),against(2019,16,'Phil')}","won(2019,15,'Phil') and won(2019,16,'Phil')"),

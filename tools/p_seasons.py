@@ -71,7 +71,6 @@ def bracket(y):
             return f'<li class="{k}">{face(o,"sad" if k=="lost" else "")}<span class="pl"><b>{nm(o)}</b>{hang(h,o) if h else ""}</span></li>'
         t='ESPN deleted the playoffs of this season, so the scores are lost. The semi-finals follow from the table, because first always plays fourth and second always plays third.'
         if y==2015: t+=' Who won them, and the final, comes from ESPN’s final standings, which a member had a screenshot of.'
-        if league.doubt(y): t+=f' {nm(CHN[y])} is confirmed as the champion. That Phil beat Aaron comes from old messages and is not confirmed.'
         return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip(t,'Where this comes from'),[[v(a,w,'bronze'),v(b,w,'bronze')] for a,b,w,p in semis])+col('Final',[[v(a,w,'silver'),v(b,w,'silver')] for a,b,w,p in B if p==1])+f'<!--pips {y}-->'+col('Champion',[[one(CHN[y],None,' ch','cup')]],' end')+f'</div><!--pips {y-1}-->'+(f'<div class="br3"><p>Third place</p><ul>{v(H[0],H[0],"")}{v(H[1],H[0],"")}</ul></div>' if H else '')
     w=PWK(y)
     if not any(g['stage']=='semi' for g in league.games(y,done=False)): return ''   # the playoffs are not set yet

@@ -84,6 +84,7 @@ NOWP={
   'Deshaun Wat-Da-Fuq-Son!, Wherever I Lay My Hat, Ekeler? I hardly know her, Pitchy Pitchy Woo Woo, Bundle-Rooski',say('No playoff appearance since {2020}.','max(playoffs("Aaron"))==2020'))}
 GONE={
 'Rob':(say('Left after {2017}','seasons_of("Rob")[-1]==2017'),[
+  ('He went from last to first.',say('He lost the game for fifth place in {2015}, which put him last, and won the title in {2016}. Phil did the same in {2019}.','placing(2015,5)==("Aaron","Rob") and SEASON[2015]["teams"]==6','champion(2016)=="Rob"','last(2018)=="Phil"==champion(2019)')),
   ('He had the big weeks.',say('He had the best score of the week {word(week_bests(2015,2017)[0]["Rob"])} times in {word(week_bests(2015,2017)[2])}, more than anyone else in those three years.','seasons_of("Rob")==[2015,2016,2017]','all(week_bests(2015,2017)[0]["Rob"]>n for m,n in week_bests(2015,2017)[0].items() if m!="Rob")')),
   ('He could wait for a quarterback.',say('In {2015} he got Tom Brady in the {nth(draft_round(2015,"Tom Brady"))} round, as a spare. He already had Aaron Rodgers.','drafted_by(2015,"Tom Brady")=="Rob"==drafted_by(2015,"Aaron Rodgers")','draft_round(2015,"Aaron Rodgers")<draft_round(2015,"Tom Brady")')),
   ('He went out well.',say('His last regular-season game was {score(2017,14,"Rob")} points against Abs, who had {score(2017,14,"Abs")} points.','against(2017,14,"Rob")=="Abs"','SEASON[2017]["regular_weeks"]==14'))]),
