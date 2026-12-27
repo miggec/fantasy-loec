@@ -91,7 +91,7 @@ const A = {
       + p('M108 210 H194 L202 300 H100 z', a) + p('M104 246 H198 L200 268 H102 z', t, { s: 5 }) + p('M102 204 H200 V222 H102 z', a, { s: 6 })
       + p('M60 298 H240 V350 H60 z', '#2f9a55') + p('M84 300 V348 M120 316 V332 M150 316 V332 M180 316 V332', 'none', { s: 6, c: '#fff' }) + p('M216 300 V348', 'none', { s: 9, c: Y });
   },
-  // Keeping George Out, after the Medal of Honor: a pale blue ribbon with white stars, an eagle on a bar, and a star standing on one point in a green wreath, with George in the middle
+  // Prevented George, after the Medal of Honor: a pale blue ribbon with white stars, an eagle on a bar, and a star standing on one point in a green wreath, with George in the middle
   'keep-out': ([a, b]) => {
     const pt = (r, i) => `${(150 + r * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(248 + r * Math.cos(i * Math.PI / 5)).toFixed(1)}`, star = (x, y, r) => p('M' + Array.from({ length: 10 }, (_, i) => `${(x + (i % 2 ? r * .42 : r) * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(y - (i % 2 ? r * .42 : r) * Math.cos(i * Math.PI / 5)).toFixed(1)}`).join(' L') + ' z', '#fff', n);
     const blue = '#7fc1ea', S5 = 'M' + Array.from({ length: 10 }, (_, i) => pt(i % 2 ? 56 : 106, i)).join(' L') + ' z';

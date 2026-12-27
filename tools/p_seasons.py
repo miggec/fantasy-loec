@@ -43,7 +43,7 @@ def bracket(y):
     S=[r[0] for r in D['stand'][str(y)][:4]]
     PO,_=trophies.in_playoffs(y); after={'silver':'semi','cup':'final','third':'third'}
     def hang(k,o):
-        """What he had won by then, in a row under his name: a medal or the cup, and the belt and Keeping George Out if he won them in the game that got him here."""
+        """What he had won by then, in a row under his name: a medal or the cup, and the belt and Prevented George if he won them in the game that got him here."""
         L=[('cup',o,*trophies.won('cup',y)[2:])] if k=='cup' else [] if k=='third' else [(k,o,*({'bronze':('Bronze medal','For making the playoffs.'),'silver':('Silver medal','For reaching the final.')}[k]))]
         L+=[x for x in PO.get(after.get(k),[]) if x[1]==o]
         if k=='cup' and len(L)>2: L.insert(len(L)//2,L.pop(0))   # the cup goes in the middle of three
