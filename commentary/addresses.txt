@@ -92,4 +92,6 @@ trophies.html#streak
 trophies.html#points
 trophies.html#rough
 trophies.html#season
+trophies.html#silver
+trophies.html#bronze
 belt.html

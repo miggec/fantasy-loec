@@ -3,7 +3,7 @@
     python3 tools/trophies.py                 who has what
     python3 tools/trophies.py 2026 16         what changed hands in that week
 
-Two kinds: AWARDS are won once a season and kept for good. RECORDS are one trophy each, which moves to whoever holds it now. If it is a tie, everyone level gets a copy.
+Three kinds: AWARDS are won by one manager each season and kept for good. MEDALS go to several managers each season, and are kept too. RECORDS are one trophy each, which moves to whoever holds it now. If it is a tie, everyone level gets a copy.
 To add one: draw it in tools/trophies.js, put the pictures in img/trophies/, and add a line here. The Trophy hall and the Managers page do the rest.
 """
 import os,sys
@@ -74,6 +74,17 @@ AWARDS=[
  ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'Only a medal. The scores of 2015 and 2016 are lost.'),
  ('rough','Unnecessary Roughness','The biggest win of a season',rough,'Only a medal. It is awarded once the final has been played, and any game counts, the toilet bowl included. The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
 ]
+def finalists(to=END):
+    """Who reached each final: whoever won a semi-final. In 2015 one of the two is not known."""
+    D={}
+    for y in Y:
+        W=[win for _,_,win,place in league.playoff(y) if win and not place] if y<2018 and (y,99)<=to else [m for g in league.games(y) if g['stage']=='semi' and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m)] if y>=2018 else []
+        if W: D[y]=W
+    return D
+MEDALS=[   # {year: [everyone who won one]}
+ ('silver','Reached the final','Reaching the final',finalists,'The champion gets one as well. In 2015 the losing finalist was Phil or Miguel, but nobody remembers which, so neither has it. Phil’s place in the 2016 final is not confirmed.'),
+ ('bronze','Made the playoffs','Making the playoffs',lambda to=END:{y:[t['manager'] for t in league.table(y) if t['rank']<=4] for y in Y if over(y,to)},'The top four of the table go through, and have done every year.'),
+]
 RECORDS=[
  ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,f'A highly exclusive honour, named after Rob, who had the best score of the week {_B["Rob"]} times in three seasons, more than any other former member. It has to be beaten to change hands. It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. The scores of 2015 and 2016 are lost.'),
  ('belt','Championship belt','Beating whoever has it',holder,'It works as in boxing: beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
@@ -82,7 +93,7 @@ RECORDS=[
  ('score','Giving him the business','The highest score anybody has ever had in one week',high,'It has to be beaten to change hands. The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Regular season and playoffs, and it carries on into the next season. Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]
-ORDER=['season','cup','titles','shield','playoffs','belt','streak','points','score','rough','toilet']   # on a manager's shelves
+ORDER=['season','cup','titles','shield','playoffs','belt','streak','silver','bronze','points','score','rough','toilet']   # on a manager's shelves
 LESSER=ORDER[7:]   # medals and lesser awards: always smaller, and kept apart from the winners' trophies
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
@@ -95,11 +106,17 @@ def story(k,y,m):
     if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f}.'
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
-_W={k:f() for k,_,_,f,_ in AWARDS}; _H={k:f() for k,_,_,f,_ in RECORDS}
-def now(k): return _W[k][max(_W[k])] if k in _W else _H[k][0][0]   # who has it, or won it last
+_W={k:f() for k,_,_,f,_ in AWARDS}; _M={k:f() for k,_,_,f,_ in MEDALS}; _H={k:f() for k,_,_,f,_ in RECORDS}
+def now(k): return _W[k][max(_W[k])] if k in _W else _M[k][max(_M[k])][0] if k in _M else _H[k][0][0]   # who has it, or won it last
 def of(m):
     """Everything on a manager's shelves: (key, name, plate, story)."""
-    L=[(k,n,str(y),f'{n}, {y}. {story(k,y,m)}'.strip()) for k,n,*_ in AWARDS for y in sorted(_W[k]) if _W[k][y]==m]
+    L=[]
+    for k,n,*_ in AWARDS+MEDALS:
+        V=[y for y in sorted(_W.get(k) or _M[k]) if (_W[k][y]==m if k in _W else m in _M[k][y])]
+        if k in LESSER and len(V)>1:   # the thin rail has one of each, with a count
+            S=[f'{y}: {story(k,y,m)}' if story(k,y,m) else f'{y}.' for y in V]; times='twice' if len(V)==2 else f'{len(V)} times'
+            L.append((k,n,f'×{len(V)}',f'{n} {times}: {", ".join(map(str,V))}.' if k in _M else f'{n}, {times}. {" ".join(S)}'))
+        else: L+=[(k,n,str(y),f'{n}, {y}. {story(k,y,m)}'.strip()) for y in V]
     L+=[(k,n,_H[k][1],f'{n}. {_H[k][2](m)}') for k,n,*_ in RECORDS if m in _H[k][0]]
     return sorted(L,key=lambda x:ORDER.index(x[0]))
 NEWS={'season':r'\bRampton\b','belt':r'\bbelt\b','titles':r'\b(?:titles|championships)\b','playoffs':r'\bplayoff wins\b','score':r'\b(?:highest score|giving him the business)\b','streak':r'\b(?:in a row|streak|on the trot|run)\b'}   # how a story about each record can be recognised
@@ -115,6 +132,10 @@ def changes(y,w):
     a,b=(y,w-1),(y,w); out=[]
     for k,n,_,f,_ in AWARDS:
         for s in sorted(set(f(b))-set(f(a))): out.append(f'{n}, {s}: won by {show(f(b)[s])}. {story(k,s,f(b)[s])}'.strip())
+    for k,n,_,f,_ in MEDALS:
+        for s in sorted(f(b)):
+            N=[m for m in f(b)[s] if m not in f(a).get(s,[])]
+            if N: out.append(f'{n}, {s}: {names(N)}.')
     for k,n,_,f,_ in RECORDS:
         (A,p,_),(B,q,t)=f(a),f(b)
         if A!=B: out.append(f'{n}: was with {names(A)}, now with {names(B)}. {t(B[0])}')
