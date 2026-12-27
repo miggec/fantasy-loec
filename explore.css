@@ -72,4 +72,5 @@ textarea{width:100%;font:500 16px/1.45 ui-monospace,Menlo,Consolas,monospace;min
 /* the facts at the top of a player's page: a line each */
 .pfacts{list-style:square;margin:18px 0 0;padding:0 0 0 20px;display:grid;gap:5px;font-size:17px;line-height:1.5}
 .pfacts b{font-weight:800}.pfacts span{margin-left:4px}.pfacts span a{white-space:nowrap}
+.pfacts .won1{display:inline-block;margin:0}
 .pfacts .m{gap:5px;margin-left:2px}.pfacts .m i{width:22px;height:27px}
