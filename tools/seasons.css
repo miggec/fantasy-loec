@@ -17,7 +17,7 @@
 .c1 .bx.bx{background:#ffc928;min-height:118px}.c1 .bx b{font-size:34px}.c1 .bx small{color:var(--ink)}.c3 .bx.bx{background:#7a4526;min-height:54px}.tb>i{font:400 110px/150px var(--fat);color:#fff8}
 .rec{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px;margin:0 0 34px}.tip.mm{width:128px;text-align:center;align-content:start}.tip.mm:is(:hover,:focus-visible){background:none;color:var(--ink)}.duo{position:relative;display:block}.duo .t{position:absolute;width:52px;right:-26px;bottom:-8px}.mm b{font:400 23px/1 var(--thin);margin:12px 0 2px}.mm small{font-size:15px}
 /* the bracket: what each man had won by then hangs in a row under his name */
-.br li{--h:114px}.pl{position:relative}.aw{position:absolute;top:calc(100% - 1px);right:12px;display:flex;align-items:flex-start;gap:8px;z-index:3}.aw .t{width:40px}.aw .k-belt .t{width:52px;margin-top:-6px}
+.to{position:absolute;inset:0;z-index:1}.br li:has(.to:hover) .pl,.br3 li:has(.to:hover) .pl,.pl:has(>.to:focus-visible){outline:3px solid var(--red);outline-offset:1px}.br li{--h:114px}.pl{position:relative}.aw{position:absolute;top:calc(100% - 1px);right:12px;display:flex;align-items:flex-start;gap:8px;z-index:3}.aw .t{width:40px}.aw .k-belt .t{width:52px;margin-top:-6px}
 .aw .tip.pz:is(:hover,:focus-visible){background:none}
 .br .ch .aw{top:calc(100% + 12px);right:auto;left:50%;width:max-content;translate:-50%;align-items:center;gap:12px}.ch .aw .t{width:60px}.ch .aw .k-belt .t{width:78px;margin:0}.br .end .ch{margin-bottom:64px}.br3{margin-top:14px}
 @container(max-width:700px){

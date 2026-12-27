@@ -2,6 +2,7 @@ import os,re
 from base import *
 import summary,prose,trophies
 NOTE={2015:'The points and fixtures are lost.',2016:'The points and fixtures are lost.',2017:'The points against come from fixtures worked out from the results.'}
+from urllib.parse import quote
 NEWEST=league.YEARS[::-1]   # the whole page runs from the latest season back to the first
 def disp(o): return 'The Ghost' if o=='Ghost' else 'The Spreadsheet' if o=='Spreadsheet' else nm(o)
 PWK=league.semi_week
@@ -47,10 +48,16 @@ def bracket(y):
         L+=[x for x in PO.get(after.get(k),[]) if x[1]==o]
         if k=='cup' and len(L)>2: L.insert(len(L)//2,L.pop(0))   # the cup goes in the middle of three
         return f'<span class="aw">{"".join(prize(x,"",tro(x[0],o)) for x in L)}</span>' if L else ''
-    def one(o,g=None,c='',k=''):
+    def to(o,week):
+        """Links over his face and his name plate to the game he played that week, on the Data page. None if the game is not on record, as in the first three playoffs."""
+        g=o and next((g for g in league.R('games',y) if g['week']==week and o in(g['a'],g['b'])),None)
+        if not g: return '',''
+        x=f'href="data.html#/game/{y}/{week}/{quote(o)}"'; v=g['b'] if g['a']==o else g['a']
+        return f'<a class="to" {x} tabindex="-1" aria-hidden="true"></a>',f'<a class="to" {x} aria-label="{html.escape(nm(o))} v {html.escape(nm(v))}, week {week} of {y}: the game in the data"></a>'
+    def one(o,g=None,c='',k='',at=0):
         if not o: return '<li class="tbd"><span class="face">?</span><span class="pl"><b>To be decided</b></span></li>'
         r='' if not g else 'won' if g[1]==o else 'lost'
-        return f'<li class="{r}{c}">{face(o,"sad" if r=="lost" else "win" if c else "")}<span class="pl"><b>{nm(o)}</b>'+(f'<span>{g[0][o]:.2f}</span>' if g else '')+(hang(k,o) if k else '')+'</span></li>'
+        return f'<li class="{r}{c}">{face(o,"sad" if r=="lost" else "win" if c else "")}{to(o,at)[0]}<span class="pl"><b>{nm(o)}</b>{to(o,at)[1]}'+(f'<span>{g[0][o]:.2f}</span>' if g else '')+(hang(k,o) if k else '')+'</span></li>'
     def col(h,L,c=''): return f'<div class="col{c}"><p>{h}</p><div class="run">'+''.join('<ul>'+''.join(x)+'</ul>' for x in L)+'</div></div>'
     def game(a,b,w):
         g=[x for x in D['games'] if x[0]==y and x[1]==w and {x[2],x[4]}=={a,b}] if a and b else []
@@ -72,8 +79,8 @@ def bracket(y):
     g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)
     f1,f2=(g[1] if g else None for g in (g1,g2)); t1,t2=(g[2] if g else None for g in (g1,g2)); F=game(f1,f2,w+1); H=game(t1,t2,w+1)
     assert (F and F[1])==CHN.get(y),(y,F)
-    third=f'<div class="br3"><p>Third place</p><ul>{one(t1,H,k="third")}{one(t2,H,k="third")}</ul></div>' if H else ''
-    return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals<small>Week {w}</small>',[[one(o,g,k='bronze') for o in L] for L,g in (((S[0],S[3]),g1),((S[1],S[2]),g2))])+col(f'Final<small>Week {w+1}</small>',[[one(o,F,k='silver') for o in (f1,f2)]])+f'<!--pips {y}-->'+col('Champion',[[one(CHN.get(y),None,' ch','cup')]],' end')+f'</div><!--pips {y-1}-->'+third
+    third=f'<div class="br3"><p>Third place</p><ul>{one(t1,H,k="third",at=w+1)}{one(t2,H,k="third",at=w+1)}</ul></div>' if H else ''
+    return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals<small>Week {w}</small>',[[one(o,g,k='bronze',at=w) for o in L] for L,g in (((S[0],S[3]),g1),((S[1],S[2]),g2))])+col(f'Final<small>Week {w+1}</small>',[[one(o,F,k='silver',at=w+1) for o in (f1,f2)]])+f'<!--pips {y}-->'+col('Champion',[[one(CHN.get(y),None,' ch','cup',w+1)]],' end')+f'</div><!--pips {y-1}-->'+third
 def yr(y):
     t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
     return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{dash(P(*map(para,P_)))}{f'<p class="end">{dash(para(e))}</p>' if e else ''}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
