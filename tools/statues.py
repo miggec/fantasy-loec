@@ -167,7 +167,7 @@ STATUES=[
 @lru_cache(None)
 def rows(k):
     """Everyone in the running, best first."""
-    return sorted(next(a[4] for a in STATUES if a[0]==k)(),key=lambda r:(-round(r[0],6),str(r[2])))
+    return sorted(next(a[4] for a in STATUES if a[0]==k)(),key=lambda r:(-round(r[0],6),str(r[2]),r[1]))   # the name last, so that a tie comes out the same way every time
 HALF={k:int(v) for k,v in re.findall(r'(\w+): (\d+)',re.search(r'const HALF = \{(.*?)\}',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'statues.js')).read())[1])}   # half the width of each, as drawn
 OURS={'chosen': 31, 'prime': 29, 'trader': 30, 'choose': 39}   # the league's own artwork: one picture each, whoever has it
 HALF.update(OURS)
