@@ -4,7 +4,7 @@ The season is live, so a fact that stops being true is left off the page and the
 Team names are the one thing that cannot be tested, because the database leaves them out on purpose.
 """
 from base import *
-import prose,trophies
+import prose,trophies,statues
 from urllib.parse import quote
 from prose import say,if_true
 ALL='for m in CURRENT'
@@ -15,8 +15,8 @@ def honours(m):
     return ' '.join(x for x in(f'Champion {years(T)}.' if T else '',f'Beaten finalist {years(lost)}.' if lost else '') if x)
 def who(m,role,facts,called='',extra=None):
     side[0]+=1
-    w,l=league.total(m); W=trophies.of(m); r=if_true(role,m) or ''; x=extra and if_true(extra,m)
-    T=''.join(f'<a href="trophies.html#{k}"{" class=less" if k in trophies.LESSER else " class=top" if k==trophies.ORDER[0] else ""} title="{html.escape(t)}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{html.escape(t)}">{f"<b>{c}</b>" if c[0]=="×" else ""}</a>' for k,n,c,t in W)
+    w,l=league.total(m); W=sorted(trophies.of(m),key=lambda x:x[0] in trophies.FLOOR)+[(k,n,'',statues.tooltip(k,m)) for k,n,_ in statues.of(m)]; r=if_true(role,m) or ''; x=extra and if_true(extra,m)
+    T=''.join(f'<a href="trophies.html#{k}"{" class=less" if k in trophies.LESSER or k in statues.HALF else " class=top" if k==trophies.ORDER[0] else ""} title="{html.escape(t)}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{html.escape(t)}">{f"<b>{c}</b>" if c[:1]=="×" else ""}</a>' for k,n,c,t in W)
     F=[(a,if_true(s,f'{m}, {a}')) for a,s in facts]; n=f'<p class="as"><b>Has appeared as</b> {called}</p>' if called else ''
     return f'<article class="act mgr{"" if side[0]%2 else " r"}" id="{ID[m]}"><div class="who">{med(m,"win" if m==CHN[max(CHN)] else "")}</div><div><h3>{nm(m)}</h3><p class="gt role">{r}</p><p class="d">{w}–{l} in the regular season. {honours(m)}{" "+x if x else ""}</p>{f"<div class=won>{T}</div>" if T else ""}{P(*[f"<b>{a}</b> {t}" for a,t in F if t])}{n}<p class="more"><a href="data.html#/manager/{quote(m)}">{nm(m)} in the data: seasons, games, players and moves</a></p></div></article>'
 NOWP={
