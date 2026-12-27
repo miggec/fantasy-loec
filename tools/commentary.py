@@ -140,7 +140,7 @@ def write(y,w,k,correct=None):
             stories.append(dict(id=i,size=t['size'],title=h,body=body,photo=f,**{x:one(t[x]) if t[x] else None for x in('kicker','deck','alt','caption')}))
         for g in sorted(G,key=lambda g:-max(g['a_points'],g['b_points'])):
             a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
-    if k=='back':
+    if k=='back' and not(old and (y,w)==(2026,15)):   # that paper came out before there was a belt
         # a record that was taken, matched or extended is news, and so is the belt when it changes hands
         A_=[re.sub('<[^>]+>',' ',f'{s["title"]} {s["deck"]} {s["body"]}') for s in stories]+[f'{one(t)} {one(b)}' for t,b in X['BRIEFS']]
         for r,n,_,new in trophies.news(y,w):

@@ -17,6 +17,10 @@
   {
    "date": "2026-12-26",
    "why": "New headlines."
+  },
+  {
+   "date": "2026-12-27",
+   "why": "Players are now introduced with their team and position. No facts changed."
   }
  ],
  "paper": "2026-12-22",
@@ -25,7 +29,7 @@
    "id": "okeefe-v-phil",
    "size": "main",
    "title": "Colonel Blunder",
-   "body": "<p>O’Keefe paid $20 on Friday for Raheim Sanders, a running back whom Phil had thrown out on Thursday. Two days later the two managers played each other.</p><p>There was not much of an auction. The only other bid came from George, who offered nothing.</p><p>Sanders had been with Phil for four days and never got a game. He did his best to make his point. He ran for 28 yards and a touchdown, and scored 11.2.</p><p>It was no use. On the morning he let Sanders go, Phil had spent $50 on Sean Tucker, the biggest bid of the season. Tucker scored twice, and Phil won by 34.56.</p><p>Phil goes into the playoffs. O’Keefe does not. He was not asked for comment.</p>",
+   "body": "<p>O’Keefe paid $20 on Friday for Browns running back Raheim Sanders, whom Phil had thrown out on Thursday. Two days later the two managers played each other.</p><p>There was not much of an auction. The only other bid came from George, who offered nothing.</p><p>Sanders had been with Phil for four days and never got a game. He did his best to make his point. He ran for 28 yards and a touchdown, and scored 11.2.</p><p>It was no use. On the morning he let Sanders go, Phil had spent $50 on Buccaneers running back Sean Tucker, the biggest bid of the season. Tucker scored twice, and Phil won by 34.56.</p><p>Phil goes into the playoffs. O’Keefe does not. He was not asked for comment.</p>",
    "photo": "img/news/2026-15-sanders.webp",
    "kicker": "Exclusive",
    "deck": "O’Keefe pays $20 for Sanders a day after Phil dumps him. Then Phil beats O’Keefe",
@@ -36,7 +40,7 @@
    "id": "nelms-v-tommy",
    "size": "second",
    "title": "Bench pressed",
-   "body": "<p>Tommy lost to Nelms by 3.06 on Sunday while Jordan Addison, who scored 20.1, watched from his bench.</p><p>DK Metcalf had the place in the team and made 9.7. A straight swap would have won it by 7.34.</p><p>Addison had not reached ten points in any of the four weeks before.</p><p>Nelms is in no position to gloat. He started Kirk Cousins and left out Dak Prescott, who ran for three touchdowns.</p>",
+   "body": "<p>Tommy lost to Nelms by 3.06 on Sunday while Vikings wide receiver Jordan Addison, who scored 20.1, watched from his bench.</p><p>Steelers wide receiver DK Metcalf had the place in the team and made 9.7. A straight swap would have won it by 7.34.</p><p>Addison had not reached ten points in any of the four weeks before.</p><p>Nelms is in no position to gloat. He started Vikings quarterback Kirk Cousins and left out Dak Prescott of the Cowboys, who ran for three touchdowns.</p>",
    "photo": "img/news/2026-15-addison.webp",
    "kicker": "Bench scandal",
    "deck": "Tommy loses by 3.06 with the winner sitting next to him",
@@ -47,7 +51,7 @@
    "id": "fiely-v-rosen",
    "size": "second",
    "title": "In, out, shake it all about",
-   "body": "<p>Keenan Allen is back at work with Fiely, five days after Fiely let him go. It is his third spell in the team since the start of November.</p><p>The Green Bay defence was less lucky. It scored 18.1 for Fiely on Sunday and was sacked on Tuesday, for the second time this month.</p><p>Fiely lost to Rosen by 12.6. Drake London was thrown one pass all day and did not catch it. Konata Mumpfield, unused, had 13.9, which would have covered it.</p>",
+   "body": "<p>49ers wide receiver Keenan Allen is back at work with Fiely, five days after Fiely let him go. It is his third spell in the team since the start of November.</p><p>The Green Bay defence was less lucky. It scored 18.1 for Fiely on Sunday and was sacked on Tuesday, for the second time this month.</p><p>Fiely lost to Rosen by 12.6. Falcons wide receiver Drake London was thrown one pass all day and did not catch it. Rams wide receiver Konata Mumpfield, unused, had 13.9, which would have covered it.</p>",
    "photo": "img/news/2026-15-allen.webp",
    "kicker": "Employment news",
    "deck": "Fiely hires, fires and rehires Keenan Allen. A defence is shown the door",
@@ -58,7 +62,7 @@
    "id": "aaron-v-george",
    "size": "minor",
    "title": "Milton gains",
-   "body": "<p>Joe Milton, whom George picked up for nothing in November, outscored Patrick Mahomes by 16.34 points.</p><p>Milton threw for one touchdown and ran for another. Mahomes, who was Aaron’s, did neither and made 6.46.</p><p>A week earlier Milton had scored 2.96.</p>",
+   "body": "<p>Eagles quarterback Joe Milton, whom George picked up for nothing in November, outscored Patrick Mahomes of the Chiefs by 16.34 points.</p><p>Milton threw for one touchdown and ran for another. Mahomes, who was Aaron’s, did neither and made 6.46.</p><p>A week earlier Milton had scored 2.96.</p>",
    "photo": "img/news/2026-15-milton.webp",
    "kicker": null,
    "deck": "George’s free quarterback beats Mahomes",
@@ -69,7 +73,7 @@
    "id": "ben-v-miguel",
    "size": "minor",
    "title": "Pat on the back",
-   "body": "<p>Miguel let Pat Bryant go in October. This month he paid $20 to have him back.</p><p>On Sunday Bryant caught seven passes and a touchdown, and scored more than any of Ben’s receivers.</p><p>Ben’s first-round pick, Jonathan Taylor, carried the ball 11 times and travelled 16 yards. Miguel won by 45.4.</p>",
+   "body": "<p>Miguel let Broncos wide receiver Pat Bryant go in October. This month he paid $20 to have him back.</p><p>On Sunday Bryant caught seven passes and a touchdown, and scored more than any of Ben’s receivers.</p><p>Colts running back Jonathan Taylor, Ben’s first-round pick, carried the ball 11 times and travelled 16 yards. Miguel won by 45.4.</p>",
    "photo": null,
    "kicker": null,
    "deck": "Miguel pays $20 for a man he threw away",
@@ -80,7 +84,7 @@
    "id": null,
    "size": "minor",
    "title": "No love lost",
-   "body": "<p>For the third week running Rosen put Colston Loveland in his team, and for the third week running Loveland did not play.</p><p>Khalil Shakir, who had turned up, scored 22.5 on the bench. Rosen won without either of them.</p>",
+   "body": "<p>For the third week running Rosen put Bears tight end Colston Loveland in his team, and for the third week running Loveland did not play.</p><p>Bills wide receiver Khalil Shakir, who had turned up, scored 22.5 on the bench. Rosen won without either of them.</p>",
    "photo": null,
    "kicker": null,
    "deck": "Rosen’s tight end fails to turn up again",
@@ -91,7 +95,7 @@
  "briefs": [
   {
    "title": "Rattled",
-   "body": "Spencer Rattler, playing quarterback for Tommy, caught one pass and lost two yards."
+   "body": "Saints quarterback Spencer Rattler caught one pass for Tommy and lost two yards."
   },
   {
    "title": "Foot fault",
