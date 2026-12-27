@@ -93,7 +93,7 @@ Wherever the site mentions a game, part of the mention links to the game's page 
 - In a `say()`, `{score(…)}`, `{margin(…)}` and `{pts(…)}` link by themselves. For anything else write `<<the words|season, week, "a manager who played in it">>`, as in `<<lost to Miguel|2022,15,"Phil">>`.
 - On pages that are not made of `say()`, write the same without quotes: `<<week 6, 2019|2019,6,Aaron>>`. `page()` turns it into the link.
 - Link a few words, not a whole sentence, and each game once in a paragraph or story. Headings, picture captions and tooltips are plain text. A tooltip about one game gets `data-go="data.html#/game/…"` on its button instead, which adds “See the game” to it.
-- The build stops if there is no such game on record, or if a figure in the linked words is not from it. The games of 2015, the playoffs of 2016 and 2017 and all of 2016 but one game have no page, so they get no link.
+- The build stops if there is no such game on record, or if a figure in the linked words is not from it. The games of 2015, the playoffs of 2016 and 2017 and all of 2016 but two games have no page, so they get no link.
 
 ## Links to players
 
@@ -141,6 +141,6 @@ In a sentence, every figure has its unit, every time: “scored 11.2 points”, 
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.
 - The playoffs have been the top four of the table every year since 2015, including the six-team season.
 - The champions of 2015 (Rosen), 2016 (Rob) and 2017 (Phil) are confirmed by a member. ESPN's brackets are gone, so the semi-finals come from the seeding.
-- In 2015 Rosen beat George in the semi-final. Whether Phil or Miguel won the other one and lost the final is not known, so neither gets a final or a playoff win for it.
+- 2015 comes from the spreadsheet and a screenshot of ESPN's final standings (`espn-2016-01-04`): Rosen beat Miguel in the final, after beating George and with Miguel beating Phil in the semi-finals. George beat Phil for third and Aaron beat Rob for fifth. The season's points are known and are whole numbers; the weekly scores and the fixtures are lost. Games for third and fifth never count as playoff wins.
 - In 2016 Phil beating Aaron, and so reaching the final, is not confirmed (`member-unsure`). When the user confirms or corrects it, change the rows in `data/seasons/2016/brackets.csv`, log it, and rewrite the sentences the build then rejects.
 - Toilet bowl: until 2020 the losers went through on Sleeper, and since 2021 the winners have. Whoever comes out of it gets the first pick of the next draft. There is no known toilet bowl before 2018.

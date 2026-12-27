@@ -1,4 +1,6 @@
 bracket,match,round,place,a,b,advances,other,a_from,b_from,src
+consolation,1,1,5,Aaron,Rob,Aaron,Rob,,,member
 playoffs,1,1,,George,Rosen,Rosen,George,,,seeding
-playoffs,2,1,,Phil,Miguel,,,,,seeding
-playoffs,3,2,1,Rosen,,Rosen,,through from 1,through from 2,seeding
+playoffs,2,1,,Phil,Miguel,Miguel,Phil,,,final-standings-2015
+playoffs,3,2,1,Rosen,Miguel,Rosen,Miguel,through from 1,through from 2,final-standings-2015
+playoffs,4,2,3,George,Phil,George,Phil,out of 1,out of 2,member

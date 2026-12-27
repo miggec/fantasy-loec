@@ -106,6 +106,7 @@ def main():
                 if (r['wins'],r['losses'],r['ties'])!=(W[o],L[o],D[o]): bad(name,o,'is',(r['wins'],r['losses'],r['ties']),'in the table but the games give',(W[o],L[o],D[o]))
                 for c,v in(('points_for',PF[o]),('points_against',PA[o])):
                     if r[c] is None or not near(r[c],v): bad(name,o,c,'is',r[c],'in the table but the games give',round(v,2))
+        if not one('games',y) and all(r['points_for'] is not None and r['points_against'] is not None for r in TM) and abs(sum(r['points_for']-r['points_against'] for r in TM))>.05: bad(name,'points for and against do not balance')
         if sum(r['wins'] for r in TM)!=sum(r['losses'] for r in TM): bad(name,'wins and losses do not balance')
         order=sorted(TM,key=lambda r:(-r['wins']-.5*r['ties'],-(r['points_for'] or 0),r['rank']))
         if [r['manager'] for r in order]!=[r['manager'] for r in sorted(TM,key=lambda r:r['rank'])]: bad(name,'the ranks do not follow wins and then points')
@@ -163,6 +164,8 @@ def main():
         br=[b for b in one('brackets',y) if b['bracket']=='playoffs']; f=next((b for b in br if b['place']==1),None)
         if ch and f and f['advances'] and f['advances']!=ch['champion']: bad(name,'the champion is not the one the bracket says')
         if f and f['a'] and f['b'] and {f['a'],f['b']}!={b['advances'] for b in br if not b['place']}: bad(name,'the finalists did not win their semi-finals')
+        t=next((b for b in br if b['place']==3),None)
+        if t and t['a'] and t['b'] and {t['a'],t['b']}!={b['other'] for b in br if not b['place']}: bad(name,'the game for third is not between the beaten semi-finalists')
         for b in br:
             if not b['place'] and b['a'] and b['b'] and team[b['a']]['rank']+team[b['b']]['rank']!=s['playoff_teams']+1: bad(name,'the semi-finals do not follow the seeding')
         semis={o for g in one('games',y) if g['stage']=='semi' for o in(g['a'],g['b'])}

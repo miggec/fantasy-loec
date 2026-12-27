@@ -25,7 +25,6 @@ def tally(Y=None):
         if any(g['stage']=='semi' for g in league.games(y)): continue
         B=league.playoff(y)
         for a,b,won,place in B:
-            if not won: continue   # nobody remembers who won
             A[won]['pw']+=1; l=b if won==a else a
             if l: A[l]['pl']+=1
             if not place: A[won]['fin']+=1
@@ -33,6 +32,12 @@ def tally(Y=None):
         m=sum(L.values())/len(L)
         for o,p in L.items():
             if o in A: a=A[o]; a['pf']+=p; a['rel']+=p-m; a['n']+=1
+    for y in Y-{y for y,_ in wk}:   # only the season's points are known
+        S=league.table(y)
+        if not all(t['points_for'] for t in S): continue
+        m=sum(t['points_for'] for t in S)/len(S)
+        for t in S:
+            if t['manager'] in A: a=A[t['manager']]; a['pf']+=t['points_for']; a['rel']+=t['points_for']-m; a['n']+=t['wins']+t['losses']+t['ties']
     for L in list(wk.values())+[x for y,W in D['ranks'].items() if int(y) in Y for x in W]:
         for o,p in L.items():
             if o in A: a=A[o]; a['wk']+=1; a['hi']+=p==max(L.values()); a['lo']+=p==min(L.values())
@@ -50,9 +55,9 @@ def standing_rows(Y=None):
     rows.sort(key=lambda r:(-r[1][1][0],-r[1][6][0])); return rows
 def standings():
     rows=standing_rows(); N=len(league.YEARS)
-    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won.'+''.join(f' {nm(CHN[y])}’s from {y} is not confirmed.' for y in CHN if league.unsure(y))+UNF),('Finals','Finals reached. The losing finalist of 2015 was Phil or Miguel, and is counted for neither. Phil’s place in the 2016 final is not confirmed.'),('Playoff wins','Semi-finals and finals won. Phil or Miguel won a semi-final in 2015, which is counted for neither. Phil’s semi-final win in 2016 is not confirmed.'),('Playoff appearances','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
+    H=[('Seasons',f'Every season played, including {NOW}.' if LIVE else 'Every season played.'),('Titles','Championships won.'+''.join(f' {nm(CHN[y])}’s from {y} is not confirmed.' for y in CHN if league.unsure(y))+UNF),('Finals','Finals reached. Phil’s place in the 2016 final is not confirmed.'),('Playoff wins','Semi-finals and finals won. Phil’s semi-final win in 2016 is not confirmed.'),('Playoff appearances','Seasons he made the playoffs, by finishing in the top four of the table. It has been four teams every year, even in 2015 when the league had six.'),
      ('Toilet bowls','The consolation bracket, for the first pick of the next draft. You won it by losing until 2020, and by winning since the Sleeper set-up changed in 2021. The spreadsheet won in 2020. None is known before 2018.'),
-     ('Win %','Regular-season games won.'),('Points per game','Regular-season average. The scores from before 2017 are lost. Line-ups grew in 2022, so newer managers have an advantage here.'),('PPG against average','Points per game above or below the league’s average score that same week. This is the fairest way to compare people from different years.'),('Best of the week','How often he had the highest score in the league that week.'),('Worst of the week','How often he had the lowest score in the league that week.')]
+     ('Win %','Regular-season games won.'),('Points per game','Regular-season average. The points of 2016 are lost. Scores were much lower in 2015, and line-ups grew in 2022, so newer managers have an advantage here.'),('PPG against average','Points per game above or below the league’s average score that same week, or that season for 2015, whose weekly scores are lost. This is the fairest way to compare people from different years.'),('Best of the week','How often he had the highest score in the league that week.'),('Worst of the week','How often he had the lowest score in the league that week.')]
     X=[[f([v[i][0] for o,v in rows if o in CUR and v[i][0] is not None]) for i in range(len(H))] for f in (max,min)]
     def td(i,c,o):
         k='' if i==0 or c[0] is None or o not in CUR or X[0][i]==X[1][i] else ' hi' if c[0]==X[0][i] else ' lo' if c[0]==X[1][i] else ''

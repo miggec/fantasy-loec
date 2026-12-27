@@ -1,8 +1,11 @@
 source,kind,description
 commissioner,recorded,A score the commissioner typed into Sleeper in place of the one it worked out.
 draft-board-2015,recorded,The spreadsheet used to run the 2015 draft.
+espn-2016-01-04,recorded,"A screenshot of ESPN’s final standings for 2015, taken on 4 January 2016. ESPN lists teams in the order they finished after the playoffs, with their regular-season records and points, which were whole numbers then. The records match the league’s spreadsheet, which gives the places in the regular season."
 espn-2016-09-27,recorded,"Screenshots of the ESPN table taken on 27 September 2016, the day after week 3 finished. ESPN shows points to one decimal place."
 espn-2016-09-27-part,reconstructed,"The same screenshots, for the team whose record was cut off. The points are as shown, and the wins and losses are what is left once everybody else’s are counted."
+espn-alert-2016-12-06,recorded,"A score alert from ESPN, posted in the league’s chat on 6 December 2016, the day after week 13 finished. A member told us who the other team was. The two scores fit the week 13 rankings in the spreadsheet."
+final-standings-2015,reconstructed,"The 2015 playoff results that follow from ESPN’s final standings. Rosen is first and Miguel second, so Rosen beat Miguel in the final, and by the seeding Miguel had beaten Phil in the semi-final. A message Phil sent at the time agrees."
 fixtures-2017,reconstructed,"Who played whom in 2017, worked out from the scores and the win marks in the spreadsheet, on the basis that the second half of the season mirrored the first. A member confirmed one of the fixtures, Miguel v Taco in week 2. Every fixture agrees with the win marks."
 hall-of-fame,recorded,The hall of fame on the league’s old website. It gave Phil as the champion of 2016 and Rob as the champion of 2017. A member has since confirmed that it had the two the wrong way round.
 member,told,Told to us by a member of the league.

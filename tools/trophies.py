@@ -22,6 +22,7 @@ def regular(y): return league.SEASON[y]['regular_weeks']
 def over(y,to): return league.finished_table(y) and (y,regular(y))<=to
 # ---- the records, each as it stood after a week: (holders, what the plate says, the story)
 def most(C): n=max(C.values()); return [m for m in league.MANAGER if C[m]==n],n
+def total(n): return f'{n:,.0f}' if n==int(n) else f'{n:,.2f}'   # points were whole numbers in 2015
 def shared(L,m): return f' Shared with {names([x for x in L if x!=m])}.' if len(L)>1 else ''
 @lru_cache(None)
 def belt(to=END):
@@ -37,17 +38,20 @@ def belt(to=END):
             for a,b,win,_ in league.playoff(y):
                 if h in(a,b) and win and win!=h: log.append((win,y,None,h)); h=win
     return log
-def playoff_wins(to=END):
+def playoff_count(to=END):
+    """Semi-finals and finals won by each manager."""
     C=Counter(win for y in Y if y<2018 and (y,99)<=to for _,_,win,_ in league.playoff(y) if win)
-    C.update(m for y in Y if y>2017 for g in league.games(y) if g['stage'] in('semi','final') and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m))
-    L,n=most(C); return L,f'{n} wins',lambda m:f'{n} playoff wins.{shared(L,m)}'
+    C.update(m for y in Y if y>2017 for g in league.games(y) if g['stage'] in('semi','final') and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m)); return C
+def wins_by(m,y): return playoff_count((y,99))[m]
+def playoff_wins(to=END):
+    L,n=most(playoff_count(to)); return L,f'{n} wins',lambda m:f'{n} playoff wins.{shared(L,m)}'
 def high(to=END):
     n=max(p for y in Y for p,_,w in league.season_scores(y) if p and playing(y,w,to)); H=[(m,y,w) for y in Y for p,m,w in league.season_scores(y) if p==n and playing(y,w,to)]; L=list(dict.fromkeys(m for m,_,_ in H))
     return L,f'{n:.2f}',lambda m:f'The highest score of all time: {n:.2f} points in {" and ".join(when(y,w) for o,y,w in H if o==m)}.{shared(L,m)}'
 def season(to=END):
     """The most points in a regular season. A season counts once its regular season is over, and one whose scores are lost cannot."""
     S=[(t['points_for'],t['manager'],y) for y in Y if over(y,to) for t in league.table(y) if t['points_for']]; n=max(s[0] for s in S); L=[m for p,m,_ in S if p==n]
-    return L,f'{n:,.2f}',lambda m:f'The highest-scoring season of all time: {n:,.2f} points in {" and ".join(str(y) for p,o,y in S if p==n and o==m)}.{shared(L,m)}'
+    return L,total(n),lambda m:f'The highest-scoring season of all time: {total(n)} points in {" and ".join(str(y) for p,o,y in S if p==n and o==m)}.{shared(L,m)}'
 def streak(to=END):
     B=[]
     for m in league.MANAGER:
@@ -92,11 +96,11 @@ AWARDS=[
  ('shield','The league shield','Finishing top of the regular season',lambda to=END:{y:league.first(y) for y in Y if over(y,to)},'It is awarded as soon as the regular season is over.'),
  ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'No toilet bowl is known before 2018.'),
  ('keep-out','Keeping George Out','Knocking George out of the playoffs, or keeping him from reaching them',lambda to=END:{y:kept_out(y)[0] for y in Y if kept_out(y) and (y,kept_out(y)[1])<=to},'George missed the playoffs in 2016 too, but the fixtures are lost, so nobody knows who has that one.'),
- ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'The scores of 2015 and 2016 are lost.'),
+ ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'The points of 2016 are lost.'),
  ('rough','Unnecessary Roughness','The biggest win of a season',rough,'The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
 ]
 def finalists(to=END):
-    """Who reached each final: whoever won a semi-final. In 2015 one of the two is not known."""
+    """Who reached each final: whoever won a semi-final."""
     D={}
     for y in Y:
         W=[win for _,_,win,place in league.playoff(y) if win and not place] if y<2018 and (y,99)<=to else [m for g in league.games(y) if g['stage']=='semi' and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m)] if y>=2018 else []
@@ -111,14 +115,14 @@ def near(to=END):
     return L+sorted((y,g['week'],*((g['a'],g['b']) if g['a_points']<g['b_points'] else (g['b'],g['a']))) for y in Y for g in league.games(y) if g['a_points'] and g['b_points'] and 0<round(abs(g['a_points']-g['b_points']),2)<=YARD and playing(y,g['week'],to))
 def losers(to=END): D={}; [D.setdefault(y,[]).append(m) for y,_,m,_ in near(to)]; return D
 MEDALS=[   # {year: [everyone who won one]}
- ('silver','Reached the final','Reaching the final',finalists,'In 2015 the losing finalist was Phil or Miguel, but nobody remembers which, so neither has it. Phil’s place in the 2016 final is not confirmed.'),
+ ('silver','Reached the final','Reaching the final',finalists,'Phil’s place in the 2016 final is not confirmed.'),
  ('bronze','Made the playoffs','Making the playoffs',lambda to=END:{y:[t['manager'] for t in league.table(y) if t['rank']<=4] for y in Y if over(y,to)},'Everyone is in the order he finished.'),
- ('almost','The Calvin Johnson Award for Almost Winning','Losing by a yard or less',losers,'Any game with a score counts, consolation games included. George’s comes from what he remembers of 2015. Every other score from that season is lost, and so are all but one game’s from 2016.'),
+ ('almost','The Calvin Johnson Award for Almost Winning','Losing by a yard or less',losers,'Any game with a score counts, consolation games included. George’s comes from what he remembers of 2015. Every other score from that season is lost, and so are all but two games’ from 2016.'),
 ]
 RECORDS=[
- ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,'It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. The scores of 2015 and 2016 are lost.'),
+ ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,'It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. It had 13 in 2015. The points of 2016 are lost.'),
  ('belt','Championship belt','Beating whoever has it',holder,'Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
- ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Two results are in doubt. Phil’s win over Aaron in 2016 is not confirmed. Either Phil or Miguel won the other semi-final in 2015, but nobody remembers which, so neither has it counted.'),
+ ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Phil’s win over Aaron in 2016 is not confirmed.'),
  ('score','Giving him the business','The highest score anybody has ever had in one week',high,'The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]
@@ -131,7 +135,7 @@ def story(k,y,m):
         g=league.final(y); b=g and league.beaten_finalist(y)
         return f'{show(m)} beat {show(b)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],b):.2f} in the final.' if g else 'The score of the final is lost.'
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
-    if k=='points': return f'{league.points_for(y,m):,.2f} points in the regular season.'
+    if k=='points': return f'{total(league.points_for(y,m))} points in the regular season.'
     if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
     if k=='keep-out':
         _,w,g=kept_out(y); at='in the final' if g=='final' else 'in the semi-final' if g=='semi' else f'in week {g}'; x=w if g in('final','semi') else g
@@ -192,14 +196,14 @@ def won(k,y):
     """Who won one of the AWARDS in a season."""
     m=_W[k].get(y); return m and (k,m,next(a[1] for a in AWARDS if a[0]==k),story(k,y,m))
 def records_of(y):
-    """The records that were set, beaten, matched or extended in a season. Only one score from 2016 is known, so points and streaks start in 2017."""
+    """The records that were set, beaten, matched or extended in a season. Only four scores from 2016 are known and none from 2015, so high scores and streaks start in 2017."""
     out=[]
     for k,n,_,f,_ in RECORDS:
-        first=2015 if k=='playoffs' else 2017
+        first=2015 if k in('playoffs','season') else 2017
         if k=='belt' or y<first or k=='season' and not league.finished_table(y): continue
         L,v,_=f((y,99)); P,u,_=f((y-1,99)) if y>first else ([],None,0); now_=f(END)[1]
         what=lambda m:{'season':f'{v} points in the regular season','playoffs':v.replace('wins','playoff wins')+' in all','streak':f'{v} in a row'}.get(k) or f'{v} points in {" and ".join(f"week {w}" for p,o,w in league.season_scores(y) if o==m and f"{p:.2f}"==v)}'
-        then='It is still the record.' if now_==v else 'It was the first on record.' if u is None else 'It was the record at the time.'
+        then='It is still the record.' if now_==v else 'It was the first on record.' if u is None else 'It was the highest on record at the time.' if k=='season' else 'It was the record at the time.'
         if u==v: then=f'It matched {names(P)}. '+then
         out+=[(k,m,n,f'{what(m)}. {then}') for m in L if u!=v or m not in P]
     return out
@@ -208,7 +212,7 @@ def moves(k):
     """Every time a record was set, beaten or matched, oldest first: (season, who, week or None, figure, matched, story). One run of wins is one line, and so is one manager in one season. The belt has belt()."""
     f=next(a[3] for a in RECORDS if a[0]==k); out=[]; keys=[]; had,best=[],None
     for y in Y:
-        if y<(2015 if k=='playoffs' else 2017) or k=='season' and not league.finished_table(y): continue
+        if y<(2015 if k in('playoffs','season') else 2017) or k=='season' and not league.finished_table(y): continue
         for w in ([99] if k=='season' or y<2018 and k=='playoffs' else range(1,(league.finished(y) or regular(y))+1)):
             L,v,t=f((y,w))
             if (L,v)==(had,best): continue

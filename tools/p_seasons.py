@@ -1,7 +1,7 @@
 import os,re
 from base import *
 import summary,prose,trophies
-NOTE={2015:'The points and fixtures are lost.',2016:'The points and fixtures are lost.',2017:'The points against come from fixtures worked out from the results.'}
+NOTE={2015:'ESPN only counted whole points in 2015. The fixtures and the weekly scores are lost.',2016:'The points and fixtures are lost.',2017:'The points against come from fixtures worked out from the results.'}
 from urllib.parse import quote
 NEWEST=league.YEARS[::-1]   # the whole page runs from the latest season back to the first
 def disp(o): return 'The Ghost' if o=='Ghost' else 'The Spreadsheet' if o=='Spreadsheet' else nm(o)
@@ -20,7 +20,7 @@ def by_season():
         S=D['stand'][str(y)]; L=[(p,o,w) for Y,w,a,s,b,t in D['games'] if Y==y and (PWK(y) is None or w<PWK(y)) for o,p in ((a,s),(b,t))]
         def rec(f): k=f(r[1] for r in S); T=[r for r in S if r[1]==k]; return f'<b>{T[0][1]}–{T[0][2]}</b><small>'+', '.join(who(r[0]) for r in T)+'</small>'
         sc=lambda x:(x[0],f'{x[0]:.2f}'.rstrip('0').rstrip('.') if y==2017 else f'{x[0]:.2f}',f'<small><<{who(x[1])}, week&nbsp;{x[2]}|{y},{x[2]},{x[1]}>></small>')
-        R.append((y,CHN.get(y),TOILET.get(y),rec(max),rec(min),*( [sc(max(L)),sc(min(L)),(lambda v:(v,f'{v:.1f}',''))(sum(x[0] for x in L)/len(L))] if L else [None]*3)))
+        R.append((y,CHN.get(y),TOILET.get(y),rec(max),rec(min),*( [sc(max(L)),sc(min(L)),(lambda v:(v,f'{v:.1f}',''))(sum(x[0] for x in L)/len(L))] if L else [None]*3 if not all(r[4] for r in S) else [None,None,(lambda v:(v,f'{v:.1f}',''))(sum(r[4] for r in S)/sum(r[1]+r[2]+r[3] for r in S))])))
     X=[[f(r[i][0] for r in R if r[i]) for f in (max,min)] for i in (5,6,7)]
     def num(c,x): return '<td><span>–</span></td>' if c is None else f'<td class="{"hi" if c[0]==x[0] else "lo" if c[0]==x[1] else ""}"><span>{c[1]}</span>{c[2]}</td>'
     champ=lambda y,o:f'<td><div class="cm">{face(o,"win","fc")}<b>{who(o)}</b>{tip("Not confirmed yet.","Champion") if league.unsure(y) else ""}</div></td>' if o else '<td><i>–</i></td>'
@@ -37,7 +37,7 @@ def stage(y):
     return f'<!--pips {y}--><div class="stg">{step("shield","League shield","","c2")}{step("cup","Champion","win","c1")}{step("toilet","Toilet bowl","sad","c3")}</div>'+(f'<div class="rec">{row}</div>' if row else '')
 def st(y):
     S=D['stand'][str(y)]
-    return f'<details><summary>Final table, {y}</summary>'+table(['','','Won','Lost','For','Against'],[[i+1,disp(r[0]),r[1],r[2],*(f'{v:,.1f}' if v else '–' for v in r[4:6])] for i,r in enumerate(S)],num=(2,3,4,5),win=lambda r,y=y:CHN.get(y) and r[1]==disp(CHN[y]))+(f'<p style="margin-top:10px">The champion is in bold. {tip(NOTE[y],"About this table")}</p>' if y in NOTE else '<p style="margin-top:10px">The champion is in bold.</p>' if y in CHN else f'<p style="margin-top:10px">After week {league.finished(y)}.</p>')+'</details>'
+    return f'<details><summary>Final table, {y}</summary>'+table(['','','Won','Lost','For','Against'],[[i+1,disp(r[0]),r[1],r[2],*((f'{v:,.0f}' if y==2015 else f'{v:,.1f}') if v else '–' for v in r[4:6])] for i,r in enumerate(S)],num=(2,3,4,5),win=lambda r,y=y:CHN.get(y) and r[1]==disp(CHN[y]))+(f'<p style="margin-top:10px">The champion is in bold. {tip(NOTE[y],"About this table")}</p>' if y in NOTE else '<p style="margin-top:10px">The champion is in bold.</p>' if y in CHN else f'<p style="margin-top:10px">After week {league.finished(y)}.</p>')+'</details>'
 def bracket(y):
     """A tournament bracket with everybody's picture. The top four play first v fourth and second v third, then the final and a game for third."""
     S=[r[0] for r in D['stand'][str(y)][:4]]
@@ -65,15 +65,14 @@ def bracket(y):
         x=g[0]; p={x[2]:x[3],x[4]:x[5]}; assert p[a]!=p[b]
         return p,(a if p[a]>p[b] else b),(b if p[a]>p[b] else a)
     if y<2018:   # the results are known but not the scores
-        B=league.playoff(y); semis=[x for x in B if not x[3]]; open_=[x for x in semis if not x[2]]
+        B=league.playoff(y); semis=[x for x in B if not x[3]]; H=league.placing(y,3)
         def v(o,w,h):
-            if not o: x=open_[0]; return f'<li class="tbd"><span class="face">?</span><span class="pl"><b>{nm(x[0])} or {nm(x[1])}</b></span></li>'
             k='' if not w else 'won' if o==w else 'lost'
-            return f'<li class="{k}">{face(o,"sad" if k=="lost" else "")}<span class="pl"><b>{nm(o)}</b>{hang(h,o)}</span></li>'
+            return f'<li class="{k}">{face(o,"sad" if k=="lost" else "")}<span class="pl"><b>{nm(o)}</b>{hang(h,o) if h else ""}</span></li>'
         t='ESPN deleted the playoffs of this season, so the scores are lost. The semi-finals follow from the table, because first always plays fourth and second always plays third.'
-        for a,b,_,_ in open_: t+=f' {nm(CHN[y])} is confirmed as the champion, but it is not known whether {nm(a)} or {nm(b)} reached the final.'
+        if y==2015: t+=' Who won them, and the final, comes from ESPN’s final standings, which a member had a screenshot of.'
         if league.doubt(y): t+=f' {nm(CHN[y])} is confirmed as the champion. That Phil beat Aaron comes from old messages and is not confirmed.'
-        return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip(t,'Where this comes from'),[[v(a,w,'bronze'),v(b,w,'bronze')] for a,b,w,p in semis])+col('Final',[[v(a,w,'silver'),v(b,w,'silver')] for a,b,w,p in B if p==1])+f'<!--pips {y}-->'+col('Champion',[[one(CHN[y],None,' ch','cup')]],' end')+'</div>'
+        return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col('Semi-finals '+tip(t,'Where this comes from'),[[v(a,w,'bronze'),v(b,w,'bronze')] for a,b,w,p in semis])+col('Final',[[v(a,w,'silver'),v(b,w,'silver')] for a,b,w,p in B if p==1])+f'<!--pips {y}-->'+col('Champion',[[one(CHN[y],None,' ch','cup')]],' end')+f'</div><!--pips {y-1}-->'+(f'<div class="br3"><p>Third place</p><ul>{v(H[0],H[0],"")}{v(H[1],H[0],"")}</ul></div>' if H else '')
     w=PWK(y)
     if not any(g['stage']=='semi' for g in league.games(y,done=False)): return ''   # the playoffs are not set yet
     g1=game(S[0],S[3],w); g2=game(S[1],S[2],w)

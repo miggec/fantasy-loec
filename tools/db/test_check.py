@@ -36,7 +36,9 @@ CASES={
  'a gap nobody explained':(edit('gaps.csv',r'^2016,scores.*\n',''),'is incomplete and gaps.csv does not say why'),
  'a league ID':(add('notes.csv','x,,member,1234567890123456789,,member'),'account or league ID'),
  'an email address':(add('notes.csv','x,,member,someone@example.com,,member'),'email address'),
- 'a guess filled in for an ESPN score':(edit('seasons/2015/teams.csv',r'^(George,\d+,\d+,\d+,\d+),,',r'\1,1500,1500'),'has changed since it was locked'),
+ 'old points that do not balance':(edit('seasons/2015/teams.csv','1384,1286','1394,1286'),'points for and against do not balance'),
+ 'the wrong man in the game for third':(edit('seasons/2015/brackets.csv','^playoffs,4,2,3,George,Phil,George,Phil','playoffs,4,2,3,George,Miguel,George,Miguel'),'not between the beaten semi-finalists'),
+ 'a guess filled in for an ESPN score':(edit('seasons/2016/teams.csv',r'^(George,\d+,\d+,\d+,\d+),,',r'\1,1500,1500'),'has changed since it was locked'),
 }
 def run(name):
     change,want=CASES[name]

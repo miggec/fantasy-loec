@@ -16,7 +16,8 @@ def champion(y): return (CHAMPION.get(y) or {}).get('champion')
 def toilet(y): return (CHAMPION.get(y) or {}).get('toilet_bowl')
 def unsure(y): return CHAMPION[y]['src']=='member-unsure'   # we have been told who won, but it is not confirmed
 def doubt(y): return any(b['src']=='member-unsure' for b in R('brackets',y))   # part of the bracket is not confirmed
-def playoff(y): return [(b['a'],b['b'],b['advances'],b['place']) for b in R('brackets',y) if b['bracket']=='playoffs']
+def playoff(y): return [(b['a'],b['b'],b['advances'],b['place']) for b in R('brackets',y) if b['bracket']=='playoffs' and b['place']!=3]   # the semi-finals and the final
+def placing(y,n): return next(((b['advances'],b['other']) for b in R('brackets',y) if b['place']==n and b['bracket']!='toilet bowl'),None)   # who won and lost the game for third or fifth place, for the years without scores
 def beat(y,a,b): return any(win==a and {a,b}=={x,z} for x,z,win,_ in playoff(y))
 def is_live(y): return SEASON[y]['status']=='live'
 # ---- the table
@@ -91,7 +92,7 @@ def semi_winner(y,a,b): g=next((g for g in games(y,'semi') if {g['a'],g['b']}=={
 def _semis(m,since): return [(y,won(y,g['week'],m)) for y in YEARS if y>=since for g in games(y,'semi') if m in(g['a'],g['b'])]
 def semis_won(m,since=0): return [y for y,k in _semis(m,since) if k]
 def semis_lost(m,since=0): return [y for y,k in _semis(m,since) if not k]
-def finals_since(m,y): return sum(z>=y for z in titles(m)+lost_finals(m))   # finals played. The loser of 2015's is not known, so count from 2016 or later
+def finals_since(m,y): return sum(z>=y for z in titles(m)+lost_finals(m))   # finals played
 def per_start(y,m,n,a,b): i=pid(n); L=[r['points'] or 0 for (w,o),v in _l(y).items() if o==m and a<=w<=b for r in v if r['player']==i and r['slot']!='BN']; return sum(L)/len(L)   # a player's average as a starter, week a to week b
 def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage']) for y,g in all_games() if {g['a'],g['b']}=={a,b}]   # (season, week, winner, stage), oldest first
 def series(a,b): return [m for m in meetings(a,b) if whole(m[0])]   # only the seasons whose fixtures are all known (2017 on), as on the Rivals page
