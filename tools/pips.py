@@ -4,7 +4,7 @@ Pages that write names in the browser (Data and Rivals) also get SCRIPT, which d
 import html,json,re
 import league
 N={m:len(league.titles(m)) for m in league.MANAGER if league.titles(m)}
-_tag=re.compile(r'''(<!--.*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>)''',re.S)
+_tag=re.compile(r'''(<!--.*?-->|<script\b.*?</script>|<(?:"[^"]*"|'[^']*'|[^'">])*>)''',re.S)
 SKIP={'table','script','style','title','select','option','textarea','svg','noscript'}
 INLINE={'a','b','i','em','strong','span','small','u'}   # a sentence can run on through these
 def pip(n): return f'<x-pip style="--n:{n}"></x-pip>'
@@ -20,6 +20,7 @@ def add(h):
             i+=d
         return ''
     for i,t in enumerate(L):
+        if t.startswith('<script'): continue   # a whole script, which may have a bare < in it
         g=re.match(r'<(/?)([a-zA-Z][\w-]*)',t)
         if g and g[2].lower() in SKIP:
             if not g[1]: off.append(1)
@@ -31,6 +32,7 @@ def add(h):
     return ''.join(L)
 if N.get('Miguel'):
     a=pip(N['Miguel']); same=lambda s:add(s)==s
+    assert add('<script>if(1<2)0</script><b>Miguel</b>')=='<script>if(1<2)0</script><b>Miguel'+a+'</b>'
     assert add('<h3><a title="Miguel">Miguel</a></h3><option>Miguel</option>')==f'<h3><a title="Miguel">Miguel{a}</a></h3><option>Miguel</option>'
     assert same('<table><tr><td>Miguel</td></tr></table>') and same('<p>Miguel won.</p>') and same('<p><b>Miguel</b> won.</p>') and same('<p>Ask <b>Miguel</b>.</p>') and same('<p>Beat <a>Miguel</a></p>')
 SCRIPT='<script>(()=>{const N='+json.dumps(N)+''',I=/^(A|B|I|EM|STRONG|SPAN|SMALL|U)$/,skip='table,script,style,select,option,textarea,svg';
