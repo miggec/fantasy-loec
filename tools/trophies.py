@@ -60,7 +60,7 @@ def streak(to=END):
             if not playing(y,w,to): break
             n=n+1 if k else 0; s=(s if n>1 else (y,w)); B.append((n,m,s,(y,w)))
     n=max(b[0] for b in B); T=[b for b in B if b[0]==n]; L=list(dict.fromkeys(b[1] for b in T))
-    return L,f'{n} wins',lambda m:' '.join(f'{n} in a row, from {when(*a)} to {when(*b)}.' for _,o,a,b in T if o==m)+shared(L,m)
+    return L,f'{n} wins',lambda m:'\n'.join(f'{n} in a row, from {when(*a)} to {when(*b)}.' for _,o,a,b in T if o==m)+shared(L,m)
 def holder(to=END):
     B=belt(to); m,y,w,x=B[-1]; return [m],'Holder',lambda _:(f'{show(m)} took it from {show(x)} in {when(y,w) if w else f"the {y} playoffs"}.' if x else f'{show(m)} got it as the champion.')+f' It has changed hands {len(B)-1} times.'
 # ---- (key, name, what it is for, {year: winner} after a week, what the ? beside its winners says: what is lost or in doubt)
@@ -136,11 +136,13 @@ def story(k,y,m):
         return f'{show(m)} beat {show(b)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],b):.2f} in the final.' if g else 'The score of the final is lost.'
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
     if k=='points': return f'{total(league.points_for(y,m))} points in the regular season.'
-    if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
+    if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); w=show(m); return f'{w[0].upper()+w[1:]} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
     if k=='keep-out':
         _,w,g=kept_out(y); at='in the final' if g=='final' else 'in the semi-final' if g=='semi' else f'in week {g}'; x=w if g in('final','semi') else g
         return f'{show(m)} beat George '+(f'by one point {at}. The scores are lost.' if y==2015 and league.note('semi-final-2015') else f'{at}. The score is lost.' if x==99 else f'{league.score(y,x,m):.2f}–{league.score(y,x,"George"):.2f} {at}'+('.' if g in('final','semi') else ', and George could no longer make the playoffs.' if g==w else f'. By week {w} George could no longer make the playoffs.'))
     if k=='almost': return ' '.join('He lost to Rosen by one point, one yard short of level.' if w==99 else f'He lost to {show(o)} by {abs(league.margin(z,w,m)):.2f} points in week {w}, {league.score(z,w,o):.2f}–{league.score(z,w,m):.2f}.' for z,w,l,o in near() if (z,l)==(y,m))
+    if k=='silver': b=league.beaten_finalist(y) or next((o for a,b,win,place in league.playoff(y) if place==1 and win for o in(a,b) if o!=win),None); return ('' if not b else f'He beat {show(b)} in the final.' if league.champion(y)==m else f'He lost to {show(league.champion(y))} in the final.' if league.champion(y) and b==m else '')
+    if k=='bronze': return f'{("First","Second","Third","Fourth")[league.rank(y,m)-1]} in the table at {league.record(y,m)}.'
     if k=='toilet': p=next((r for r in league.R('draft_picks',y+1) if r['pick']==1 and r['manager']==m),None) if y+1 in league.SEASON else None; return f'He took {p["player_name"].replace("'","’")} with the first pick of the {y+1} draft.' if p else ''
     return ''
 def game_of(k,y,m):
@@ -163,8 +165,8 @@ def of(m):
     for k,n,*_ in AWARDS+MEDALS:
         V=[y for y in sorted(_W.get(k) or _M[k]) for x in([_W[k][y]] if k in _W else _M[k][y]) if x==m]
         if k in LESSER and len(V)>1:   # the thin rail has one of each, with a count
-            S=[f'{y}: {story(k,y,m)}' if story(k,y,m) else f'{y}.' for y in V]; times='twice' if len(V)==2 else f'{len(V)} times'
-            L.append((k,n,f'×{len(V)}',f'{n} {times}: {", ".join(map(str,V))}.' if k in('silver','bronze') else f'{n}, {times}. {" ".join(S)}'))
+            S=dict.fromkeys(f'{y}: {story(k,y,m)}' if story(k,y,m) else f'{y}' for y in V); times='twice' if len(V)==2 else f'{len(V)} times'
+            L.append((k,n,f'×{len(V)}','\n'.join([f'{n} {times}' if k in('silver','bronze') else f'{n}, {times}',*S])))   # a line for each, which the tooltip keeps apart
         else: L+=[(k,n,str(y),f'{n}, {y}. {story(k,y,m)}'.strip()) for y in V]
     L+=[(k,n,_H[k][1],f'{n}. {_H[k][2](m)}') for k,n,*_ in RECORDS if m in _H[k][0]]
     return sorted(L,key=lambda x:ORDER.index(x[0]))

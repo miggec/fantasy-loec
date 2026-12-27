@@ -77,7 +77,7 @@ footer{padding:26px 8px 20px;font-size:16px}footer p{max-width:46em;margin:0 0 .
 .tip{font:800 14px/1 Vollkorn,Georgia,serif;width:22px;height:22px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:help;position:relative;vertical-align:.12em;margin-left:4px;flex:none}
 .tip::after{content:"";position:absolute;inset:-9px}
 .tip:hover,.tip:focus-visible{background:var(--ink);color:#fff}
-#tip{position:fixed;z-index:20;max-width:min(330px,calc(100vw - 16px));background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:11px 14px;border:2px solid #fff;pointer-events:none}#tip a{color:#ffc928;pointer-events:auto;white-space:nowrap;display:inline-block;padding:4px 0}
+#tip{position:fixed;z-index:20;max-width:min(330px,calc(100vw - 16px));background:var(--ink);color:#fff;font-size:16px;line-height:1.4;padding:11px 14px;border:2px solid #fff;pointer-events:none}#tip .ln{position:relative;margin-top:7px;padding-left:46px}#tip .ln b{position:absolute;left:0;color:#ffc928;font-variant-numeric:lining-nums}#tip a{color:#ffc928;pointer-events:auto;white-space:nowrap;display:inline-block;padding:4px 0}
 /* playoff brackets */
 .yr{padding:clamp(34px,5cqw,60px) 0;border-top:3px double var(--ink)}
 section>.yr:first-of-type{border-top:0;padding-top:0}
