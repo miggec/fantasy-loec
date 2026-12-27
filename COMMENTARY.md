@@ -152,9 +152,9 @@ These are stories, and the save is refused if a look-back leaves one out:
 
 - **The belt**, only when it changes hands. Say who took it and from whom. When the holder keeps it, or does not play, leave it out.
 - **The Rob Rampton Memorial Trophy**, for the highest-scoring regular season ever on total points, when somebody takes it. It can only change hands in the last week of the regular season. It is a highly exclusive honour (never “the most coveted”), so it is a big story. Use its full name.
-- **Highest score (the trophy is called “Giving him the business”), longest win streak, most playoff wins and most titles**, only when somebody takes, matches or extends one.
+- **Highest score (the trophy is called “Giving him the business”), longest win streak and most playoff wins**, only when somebody takes, matches or extends one.
 
-It can be a story of any size or a brief, whichever it deserves. It has to name the new holder and the belt or the record. Test it with `belt((y,w))`, `streak((y,w))`, `high_score((y,w))`, `high_season((y,w))`, `most_playoff_wins((y,w))` or `most_titles((y,w))`: `belt((2026,15))[-1][0]=='Miguel'` and `belt((2026,15))[-1][3]=='Ben'`. A look-ahead can say that the belt is at stake.
+It can be a story of any size or a brief, whichever it deserves. It has to name the new holder and the belt or the record. Test it with `belt((y,w))`, `streak((y,w))`, `high_score((y,w))`, `high_season((y,w))`, or `most_playoff_wins((y,w))`: `belt((2026,15))[-1][0]=='Miguel'` and `belt((2026,15))[-1][3]=='Ben'`. A look-ahead can say that the belt is at stake.
 
 ### The look-back is a newspaper
 

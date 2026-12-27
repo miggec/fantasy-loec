@@ -36,8 +36,6 @@ def belt(to=END):
             for a,b,win,_ in league.playoff(y):
                 if h in(a,b) and win and win!=h: log.append((win,y,None,h)); h=win
     return log
-def titles(to=END):
-    L,n=most(Counter(league.champion(y) for y in Y if league.champion(y) and (y,ended(y))<=to)); return L,f'{n} titles',lambda m:f'Champion {"twice" if n==2 else f"{n} times"}.{shared(L,m)}'
 def playoff_wins(to=END):
     C=Counter(win for y in Y if y<2018 and (y,99)<=to for _,_,win,_ in league.playoff(y) if win)
     C.update(m for y in Y if y>2017 for g in league.games(y) if g['stage'] in('semi','final') and playing(y,g['week'],to) for m in(g['a'],g['b']) if league.won(y,g['week'],m))
@@ -88,12 +86,11 @@ MEDALS=[   # {year: [everyone who won one]}
 RECORDS=[
  ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,f'A highly exclusive honour, named after Rob, who had the best score of the week {_B["Rob"]} times in three seasons, more than any other former member. It has to be beaten to change hands. It goes on total points in the regular season, which had 14 weeks until 2020 and has had 15 since. The scores of 2015 and 2016 are lost.'),
  ('belt','Championship belt','Beating whoever has it',holder,'It works as in boxing: beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
- ('titles','Most titles','Winning the most championships',titles,'If it is a tie, everyone level gets one.'),
  ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Two results are in doubt. Phil’s win over Aaron in 2016 is not confirmed. Either Phil or Miguel won the other semi-final in 2015, but nobody remembers which, so neither has it counted.'),
  ('score','Giving him the business','The highest score anybody has ever had in one week',high,'It has to be beaten to change hands. The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Regular season and playoffs, and it carries on into the next season. Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]
-ORDER=['season','cup','titles','shield','playoffs','belt','streak','silver','bronze','points','score','rough','toilet']   # on a manager's shelves
+ORDER=['season','cup','shield','playoffs','belt','streak','score','silver','bronze','points','rough','toilet']   # on a manager's shelves
 LESSER=ORDER[7:]   # medals and lesser awards: always smaller, and kept apart from the winners' trophies
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
@@ -119,7 +116,7 @@ def of(m):
         else: L+=[(k,n,str(y),f'{n}, {y}. {story(k,y,m)}'.strip()) for y in V]
     L+=[(k,n,_H[k][1],f'{n}. {_H[k][2](m)}') for k,n,*_ in RECORDS if m in _H[k][0]]
     return sorted(L,key=lambda x:ORDER.index(x[0]))
-NEWS={'season':r'\bRampton\b','belt':r'\bbelt\b','titles':r'\b(?:titles|championships)\b','playoffs':r'\bplayoff wins\b','score':r'\b(?:highest score|giving him the business)\b','streak':r'\b(?:in a row|streak|on the trot|run)\b'}   # how a story about each record can be recognised
+NEWS={'season':r'\bRampton\b','belt':r'\bbelt\b','playoffs':r'\bplayoff wins\b','score':r'\b(?:highest score|giving him the business)\b','streak':r'\b(?:in a row|streak|on the trot|run)\b'}   # how a story about each record can be recognised
 def news(y,w):
     """The records that were taken, matched or extended in one week: [(key, name, who has it now, who is new)]. The Gazette has to report each of them."""
     out=[]
