@@ -11,6 +11,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
 import league
 from collections import Counter
 from functools import lru_cache
+from itertools import combinations
 END=(9999,99); Y=league.YEARS
 show=lambda o:{'Taco':'the Taco team','Spreadsheet':'the spreadsheet','Ghost':'the ghost'}.get(o,o).replace("'",'’')
 def names(L): L=[show(x) for x in L]; return L[0] if len(L)==1 else ', '.join(L[:-1])+' and '+L[-1]
@@ -65,10 +66,32 @@ def biggest(y):
 def rough(to=END): return {y:(lambda g:g['a'] if g['a_points']>g['b_points'] else g['b'])(biggest(y)[1]) for y in Y if y>2016 and _final(y,to)}
 def _final(y,to): return league.champion(y) and (y,ended(y))<=to
 _B=league.week_bests()[0]; assert all(_B['Rob']>_B[m] for m in league.MANAGER if m!='Rob' and not league.played_in(Y[-1],m)) and len(league.seasons_of('Rob'))==3
+def out_of_it(y,w,me):
+    """Whether he could no longer finish in the top four after week w, even by winning every game he had left and every tie on wins. A choice of three others may finish above him; the rest must fit their remaining wins under his best."""
+    G=league.games(y,'regular',done=False); T=[t['manager'] for t in league.table(y) if t['manager']!=me]; past=[g for g in G if g['week']<=w]; left=[(g['a'],g['b']) for g in G if g['week']>w]
+    W=Counter(g['a'] if league.won(y,g['week'],g['a']) else g['b'] for g in past); best=W[me]+sum(me in g for g in left)
+    def fits(L): return all(sum(a in S and b in S for a,b in left)<=sum(best-W[m] for m in S) for n in range(1,len(L)+1) for S in combinations(L,n))
+    return not any(fits([m for m in T if m not in up]) for up in combinations(T,3))
+@lru_cache(None)
+def kept_out(y):
+    """Who ended George's season: (manager, week, stage). He was beaten in the playoffs, or he was beaten by the time he could no longer reach them."""
+    G='George'
+    if not league.played_in(y,G): return None
+    if y<2018:
+        for a,b,win,place in league.playoff(y):
+            if G in(a,b) and win and win!=G: return win,99,'final' if place==1 else 'semi'
+    for g in league.games(y):
+        if g['stage'] in('semi','final') and G in(g['a'],g['b']) and not league.won(y,g['week'],G): return league.against(y,g['week'],G),g['week'],g['stage']
+    if y<2017: return None   # the fixtures are lost
+    for w in league.regular_weeks(y):
+        if out_of_it(y,w,G):
+            assert not league.finished_table(y) or league.rank(y,G)>4; k=max(x for x in range(1,w+1) if not league.won(y,x,G)); return league.against(y,k,G),w,k
+    return None
 AWARDS=[
  ('cup','The championship','Winning the final',lambda to=END:{y:league.champion(y) for y in Y if _final(y,to)},'ESPN deleted the first three seasons. The champions of 2015, 2016 and 2017 are confirmed by a member.'),
  ('shield','The league shield','Finishing top of the regular season',lambda to=END:{y:league.first(y) for y in Y if over(y,to)},'Awarded as soon as the regular season is over, on wins and then on points.'),
  ('toilet','The toilet bowl','Coming out of the toilet bowl, and getting the first pick',lambda to=END:{y:league.toilet(y) for y in Y if league.toilet(y) and (y,ended(y))<=to},'Until 2020 the losers went through, so it went to whoever kept losing. Since 2021 the winners have gone through. No toilet bowl is known before 2018.'),
+ ('keep-out','Keeping George Out','Knocking George out of the playoffs, or keeping him from reaching them',lambda to=END:{y:kept_out(y)[0] for y in Y if kept_out(y) and (y,kept_out(y)[1])<=to},'Beat George in a semi-final or a final and it is yours. If he misses the playoffs, it goes to the last man to beat him by the week he could no longer reach the top four, even if everything else had gone his way. George won the title in 2025, so nobody has that one. He missed out in 2016 too, but the fixtures are lost.'),
  ('points','Most points','The most points in a regular season',lambda to=END:{y:max(league.table(y),key=lambda t:t['points_for'])['manager'] for y in Y if over(y,to) and all(t['points_for'] for t in league.table(y))},'Only a medal. The scores of 2015 and 2016 are lost.'),
  ('rough','Unnecessary Roughness','The biggest win of a season',rough,'Only a medal. It is awarded once the final has been played, and any game counts, the toilet bowl included. The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
 ]
@@ -90,7 +113,7 @@ RECORDS=[
  ('score','Giving him the business','The highest score anybody has ever had in one week',high,'It has to be beaten to change hands. The scores of 2015 and 2016 are lost.'),
  ('streak','Longest win streak','The most wins in a row',streak,'Regular season and playoffs, and it carries on into the next season. Fixtures are known from 2017, apart from that year’s playoffs.'),
 ]
-ORDER=['season','cup','shield','playoffs','belt','streak','score','silver','bronze','points','rough','toilet']   # on a manager's shelves
+ORDER=['season','cup','shield','playoffs','belt','streak','score','keep-out','silver','bronze','points','rough','toilet']   # on a manager's shelves
 LESSER=ORDER[7:]   # medals and lesser awards: always smaller, and kept apart from the winners' trophies
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
@@ -101,6 +124,9 @@ def story(k,y,m):
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
     if k=='points': return f'{league.points_for(y,m):,.2f} points in the regular season.'
     if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
+    if k=='keep-out':
+        _,w,g=kept_out(y); at='in the final' if g=='final' else 'in the semi-final' if g=='semi' else f'in week {g}'; x=w if g in('final','semi') else g
+        return f'{show(m)} beat George '+(f'{at}. The score is lost.' if x==99 else f'{league.score(y,x,m):.2f}–{league.score(y,x,"George"):.2f} {at}'+('.' if g in('final','semi') else ', and George could no longer make the playoffs.' if g==w else f'. By week {w} George could no longer make the playoffs.'))
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
 _W={k:f() for k,_,_,f,_ in AWARDS}; _M={k:f() for k,_,_,f,_ in MEDALS}; _H={k:f() for k,_,_,f,_ in RECORDS}

@@ -51,9 +51,14 @@ const A = {
       + g(p('M-46 0 Q0 -50 46 0 Q0 50 -46 0 z', '#a5552a') + p('M-31 -12 Q-25 0 -31 12 M31 -12 Q25 0 31 12', 'none', { s: 5, c: '#fff' }) + p('M-14 -7 H14 M-9 -13 v12 M0 -13 v12 M9 -13 v12', 'none', { s: 3.5, c: '#fff' }), 'translate(150 150) rotate(-20)')
       + [[80, 104, 0], [84, 152, 0], [102, 200, 0], [220, 104, 0], [216, 152, 0], [198, 200, 0], [150, 68, 0], [150, 246, 0]].map(q => small(...q)).join('');
   },
-  // the most playoff wins: a silver football on a tall stand
-  playoffs: ([a, b]) => p('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z', S) + clip('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z', p('M158 150 C156 230 166 280 180 330 H220 V150 z', M, n)) + p('M118 160 C124 220 116 270 92 322 H208 C184 270 176 220 182 160 z') + p('M114 262 H186 L192 284 H108 z', a, { s: 5 })
-    + g(p('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z', S) + clip('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z', p('M-98 0 Q0 60 98 0 V80 H-98 z', M, n)) + p('M-98 0 Q0 -108 98 0 Q0 108 -98 0 z') + p('M-66 -28 Q-52 0 -66 28 M66 -28 Q52 0 66 28', 'none', { s: 9, c: b === '#ffffff' ? a : b }) + p('M-28 -16 H28 M-18 -28 v24 M0 -28 v24 M18 -28 v24', 'none', { s: 6 }), 'translate(150 104) rotate(-28)') + p('M80 318 H220 V350 H80 z', '#26242b') + p('M92 330 h70', 'none', { s: 5, c: '#8793a4' }),
+  // the most playoff wins: a victory bell on a frame, as college football teams ring when they win. It must not look like the Lombardi Trophy
+  playoffs: ([a, b]) => {
+    const t = b === '#ffffff' ? '#fff' : b, B = 'M150 92 C112 92 104 128 100 168 C96 206 84 224 66 240 V256 H234 V240 C216 224 204 206 200 168 C196 128 188 92 150 92 z', L = '#e2a24a', K = '#b06f22';
+    return mir(p('M44 62 H70 L62 322 H20 z', a) + p('M50 80 L38 306', 'none', { s: 6, c: t })) + p('M28 34 H272 V66 H28 z', a) + p('M42 50 H258', 'none', { s: 6, c: t }) + mir(c(28, 50, 15, Y, { s: 6 }))
+      + p('M136 62 H164 V96 H136 z', D) + c(150, 268, 19, D) + p('M150 236 V262', 'none', { s: 12 })
+      + p(B, L) + clip(B, p('M168 80 C176 150 182 210 200 262 H250 V80 z', K, n) + p('M128 114 C118 140 118 176 106 212', 'none', { s: 12, c: '#ffe2a6' })) + p(B) + p('M101 160 H199 M95 194 H205', 'none', { s: 5 }) + p('M60 238 H240 V258 H60 z', L) + p('M74 247 h70', 'none', { s: 5, c: '#ffe2a6' })
+      + p('M8 318 H292 V350 H8 z', '#7a4526') + p('M22 329 h120', 'none', { s: 5, c: '#b57846' });
+  },
   // the belt: beat the man who has it and it is yours
   belt: ([a, b]) => p('M96 262 H204 L214 350 H86 z', '#5a3018') + p('M104 276 H170', 'none', { s: 5, c: '#a5663a' }) + p('M8 150 C40 112 260 112 292 150 L286 238 C250 208 50 208 14 238 z', a) + p('M20 160 C60 130 240 130 280 160 M24 220 C60 196 240 196 276 220', 'none', { s: 4, c: b, x: ' stroke-dasharray="9 9"' }) + mir(p('M30 158 L72 146 V204 L34 216 z', Y) + c(52, 180, 11, '#e0202c', { s: 4 }))
     + p('M150 78 L176 96 L212 100 L216 140 L236 176 L212 212 L200 244 L150 262 L100 244 L88 212 L64 176 L84 140 L88 100 L124 96 z', Y) + c(150, 172, 62, O) + c(150, 172, 48, a, { s: 5 }) + g(p('M-38 0 Q0 -42 38 0 Q0 42 -38 0 z', '#a5552a', { s: 5 }) + p('M-13 -6 H13 M-8 -12 v11 M0 -12 v11 M8 -12 v11', 'none', { s: 3.5, c: '#fff' }), 'translate(150 172) rotate(-20)') + p('M122 104 L116 76 L136 90 L150 66 L164 90 L184 76 L178 104 z', Y, { s: 5 }) + mir(c(94, 124, 6, '#fff', { s: 3 })) + mir(c(98, 226, 6, '#fff', { s: 3 })),
@@ -77,6 +82,19 @@ const A = {
   },
   // the longest run of wins: a flame that has not gone out
   streak: ([a, b]) => p('M150 256 C70 256 48 190 84 134 C92 158 104 164 112 158 C100 104 132 66 172 26 C166 74 204 92 214 140 C222 132 224 122 222 112 C262 176 242 256 150 256 z', '#ff7a1a') + p('M150 256 C104 252 96 208 122 176 C130 188 138 188 142 180 C140 148 156 130 172 114 C172 150 200 168 198 206 C196 238 178 254 150 256 z', '#ffd23f', { s: 5 }) + p('M150 254 C130 248 130 222 150 202 C170 222 170 248 150 254 z', '#fff6dc', n) + p('M74 244 H226 L200 292 H100 z', Y) + p('M92 258 H180', 'none', { s: 6, c: '#fff3c0' }) + stand(108, 290, a, b),
+  // Keeping George Out, after the Medal of Honor: a pale blue ribbon with white stars, an eagle on a bar, and a star standing on one point in a green wreath, with George in the middle
+  'keep-out': ([a, b]) => {
+    const pt = (r, i) => `${(150 + r * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(248 + r * Math.cos(i * Math.PI / 5)).toFixed(1)}`, star = (x, y, r) => p('M' + Array.from({ length: 10 }, (_, i) => `${(x + (i % 2 ? r * .42 : r) * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(y - (i % 2 ? r * .42 : r) * Math.cos(i * Math.PI / 5)).toFixed(1)}`).join(' L') + ' z', '#fff', n);
+    const blue = '#7fc1ea', S5 = 'M' + Array.from({ length: 10 }, (_, i) => pt(i % 2 ? 56 : 106, i)).join(' L') + ' z';
+    return mir(p('M40 -10 H84 L132 34 V66 H112 z', blue)) + p('M112 14 H188 L204 34 V66 L188 84 H112 L96 66 V34 z', blue) + [[128, 34], [172, 34], [150, 50], [128, 66], [172, 66]].map(q => star(...q, 11)).join('')
+      // the eagle on its bar
+      + mir(p('M142 104 C120 82 88 84 66 98 C78 100 82 104 84 110 C94 108 98 112 100 118 C112 116 124 122 142 126 z', Y, { s: 5 })) + p('M136 96 C136 84 164 84 164 96 L160 132 H140 z', Y, { s: 5 }) + c(151, 90, 10, Y, { s: 5 }) + p('M158 86 l11 6 l-11 4 z', O, { s: 3 }) + p('M88 126 H212 V146 H88 z', Y, { s: 6 })
+      + mir(c(108, 154, 9, 'none', { s: 13 }) + c(108, 154, 9, 'none', { s: 5, c: Y }))
+      + c(150, 248, 76, 'none', { s: 29 }) + c(150, 248, 76, 'none', { s: 17, c: '#2f9a55' }) + Array.from({ length: 20 }, (_, i) => g(p('M0 -85 L6 -76 L0 -67', 'none', { s: 3.5, c: '#1c6b39' }), `translate(150 248) rotate(${i * 18})`)).join('')
+      + p(S5, Y) + [0, 2, 4, 6, 8].map(i => c(...pt(100, i).split(' ').map(Number), 9, Y, { s: 5 })).join('') + c(150, 248, 44, a, { s: 6 })
+      // George: cap, goggles and moustache
+      + p('M124 246 H176 C178 274 166 286 150 286 C134 286 122 274 124 246 z', '#f6cba6', { s: 4.5 }) + p('M122 244 C120 212 180 212 178 244 z', '#2a50c8', { s: 4.5 }) + p('M118 244 Q150 234 182 244 Q150 256 118 244 z', '#d8303a', { s: 4 }) + mir(c(139, 230, 8, '#a9dcf0', { s: 4 })) + mir(c(140, 260, 3, INK, n)) + p('M144 267 H156 V274 H144 z', '#5b3a22', n);
+  },
   // the biggest win of a season: a medal with a jagged edge and a fist
   rough: ([a, b]) => p('M86 20 H140 L176 178 H132 z', a) + p('M214 20 H160 L124 178 H168 z', a) + p('M104 20 H122 L158 178 H146 z M196 20 H178 L142 178 H154 z', b, { s: 3 }) + c(150, 172, 13, S, { s: 6 }) + p('M150 166 L169 192 L198 179 L201 211 L233 214 L220 243 L246 262 L220 281 L233 310 L201 313 L198 345 L169 332 L150 358 L131 332 L102 345 L99 313 L67 310 L80 281 L54 262 L80 243 L67 214 L99 211 L102 179 L131 192 z', '#e0202c') + c(150, 262, 58, '#fff6dc', { s: 5 }) + p('M112 262 V236 Q112 226 122 226 Q131 226 131 234 Q131 222 141 222 Q151 222 151 232 Q151 222 161 222 Q171 222 171 234 Q171 228 180 228 Q190 228 190 240 V274 Q190 296 172 302 H132 Q112 294 112 262 z', '#ffd9b0', { s: 6 }) + p('M131 234 V254 M151 232 V254 M171 234 V254', 'none', { s: 5 }) + p('M112 262 Q112 254 122 254 H152 Q164 254 164 265 Q164 276 152 276 H138', '#ffd9b0', { s: 5 }),
   // reached the final: a silver medal with a cup on it
@@ -86,6 +104,6 @@ const A = {
   // the most points in a season: only a medal
   points: ([a, b]) => p('M86 20 H140 L176 178 H132 z', a) + p('M214 20 H160 L124 178 H168 z', a) + p('M104 20 H122 L158 178 H146 z M196 20 H178 L142 178 H154 z', b, { s: 3 }) + c(150, 182, 15, Y, { s: 6 }) + c(150, 268, 80, Y) + c(150, 268, 60, O, { s: 5 }) + tx1() + p('M96 236 C104 218 118 208 134 202', 'none', { s: 8, c: '#fff3c0' }),
 };
-(async () => { const [, , out, only] = process.argv, b = await chromium.launch(), Q = Object.keys(A).filter(k => !only || k === only).flatMap(k => Object.keys(COL).map(i => [k, i]));
+(async () => { const [, , out, only] = process.argv, b = await chromium.launch(), Q = Object.keys(A).filter(k => !only || only.split(',').includes(k)).flatMap(k => Object.keys(COL).map(i => [k, i]));
   const ps = await Promise.all([0, 1, 2, 3].map(() => b.newPage({ viewport: { width: 330, height: 400 }, deviceScaleFactor: 4 / 3 })));
   await Promise.all(ps.map(async (q, j) => { for (const [k, i] of Q.filter((_, x) => x % 4 === j)) { await q.setContent(`<style>body{margin:0}</style><svg width="330" height="400" viewBox="-15 -26 330 400" style="display:block"><filter id="wob" filterUnits="userSpaceOnUse" x="-60" y="-80" width="440" height="500"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#wob)" transform="translate(3 3)">${A[k](COL[i])}</g></svg>`); await q.screenshot({ path: path.join(out, `${k}-${i}.png`), omitBackground: true }); } })); await b.close(); })();

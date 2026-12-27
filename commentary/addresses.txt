@@ -94,4 +94,5 @@ trophies.html#rough
 trophies.html#season
 trophies.html#silver
 trophies.html#bronze
+trophies.html#keep-out
 belt.html
