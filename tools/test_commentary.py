@@ -59,6 +59,16 @@ def occasions():
         ('story behind',any('not been brought up' in x for x in o.behind(2025,17,{2025:16}))),('story up to date',not o.behind(2025,17,{2025:17})),('no playoffs yet',not o.behind(2025,12,{})),
         ('byes',[len(x[1]) for x in o.squeeze(2026,10) if x[0]=='Rosen']==[3])) if not ok]
     return 'the draft, the deadline, the byes and the story of the playoffs',not bad,', '.join(bad)
+def links():
+    """A game that is mentioned links to its page, and a link to the wrong game, or to one that is not on record, is refused."""
+    sys.path[:0]=[HERE,os.path.join(HERE,'db')]
+    import prose
+    def go(t,*a): n=len(prose.PROBLEMS); s=prose.say(t,*a); r=s.html('a test'),s.render('a test'); bad=prose.PROBLEMS[n:]; del prose.PROBLEMS[n:]; return r,bad
+    won="won(2023,2,'Tommy')"; (h,p),b=go('He won by {margin(2023,2,"Tommy")} points.'); (h2,p2),b2=go('He <<won in style|2023,2,"Tommy">>.',won); D='<a href="data.html#/game/2023/2/Tommy">'
+    n=len(prose.PROBLEMS); prose.games('<p><<half a link</p>'); half=len(prose.PROBLEMS)>n; del prose.PROBLEMS[n:]
+    bad=[n for n,ok in (('a margin',h==f'He won by {D}67.04 points</a>.' and p=='He won by 67.04 points.' and not b),('words',h2==f'He {D}won in style</a>.' and p2=='He won in style.' and not b2),
+        ('no such game',go('He <<won it|2015,16,"Rosen">>.')[1]),('he was not in it',go('He <<won it|2016,12,"Rob">>.')[1]),('another game’s figure',go('He won by <<{margin(2023,2,"Tommy")} points|2023,11,"Tommy">>.')[1]),('half a link',half)) if not ok]
+    return 'links to games',not bad,', '.join(bad)
 def chat():
     """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
     sys.path[:0]=[HERE]
@@ -68,7 +78,7 @@ def chat():
     except SystemExit: bad=False
     return 'the WhatsApp message',t.isascii() and t.startswith('*Main headline: Colonel Blunder*') and re.search(r'/archive/2026-week-15-look-back\.html\?v=[0-9a-f]{4}$',t) is not None and not bad,t
 with ThreadPoolExecutor(os.cpu_count() or 2) as p: q=p.submit(belt); R=list(p.map(run,CASES))+[q.result()]
-R+=[days(),chat(),occasions()]
+R+=[days(),chat(),occasions(),links()]
 for n,ok,o in R:
     if not ok: print('WRONG:',n,'\n   ',o)
 print(sum(r[1] for r in R),'of',len(R),'archive tests passed'); sys.exit(any(not r[1] for r in R))

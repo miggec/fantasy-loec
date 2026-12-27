@@ -5,12 +5,12 @@ from prose import say
 CATCH="stat(2015,15,'Calvin Johnson','rec_yd')==19 and stat(2015,15,'Calvin Johnson','rec')==1"
 STORY="note('semi-final-2015') and beat(2015,'Rosen','George')"
 MNF="max(g['date'] for g in R('nfl_games',2015) if g['week']==15)==next(g['date'] for g in R('nfl_games',2015) if g['week']==15 and {g['home'],g['away']}=={'NO','DET'})=='2015-12-21' and date(2015,12,21).weekday()==0"
-s=lambda *a:say(*a).render('One yard')
+s=lambda *a:say(*a).html('One yard')
 import datetime; prose.NS['date']=datetime.date
 close=sorted(((abs(g['a_points']-g['b_points']),y,g) for y,g in league.all_games() if y>2016 and 0<abs(g['a_points']-g['b_points'])<1),key=lambda x:x[0])
 def row(d,y,g):
     a,b=(g['a'],g['b']) if g['a_points']>g['b_points'] else (g['b'],g['a']); f=lambda m:f'{league.score(y,g["week"],m):.2f}'
-    return [f'{d:.2f}',f'{nm(a)} {f(a)}, <span>{nm(b)} {f(b)}</span>',f'<span>Week {g["week"]},</span> {y}'+{'semi':' (semi-final)','final':' (final)'}.get(g['stage'],'')]
+    return [f'{d:.2f}',f'<<{nm(a)} {f(a)}, <span>{nm(b)} {f(b)}</span>|{y},{g["week"]},{a}>>',f'<span>Week {g["week"]},</span> {y}'+{'semi':' (semi-final)','final':' (final)'}.get(g['stage'],'')]
 body=f'''<style>section>p{{max-width:640px;margin-inline:auto}}td span{{white-space:nowrap}}.pts{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center;margin:0 0 8px}}.pts>div{{border:4px solid var(--ink);background:#fff;padding:16px 10px 14px}}.pts h3{{margin:0 0 10px}}.pts dl{{display:grid;grid-template-columns:1fr 1fr;margin:0}}.pts dl div+div{{border-left:3px solid var(--ink)}}.pts dt{{font-size:18px}}.pts dd{{margin:0;font:400 clamp(44px,9cqw,88px)/1 var(--fat)}}.pts small{{display:block;font-size:17px}}.pts .now{{background:#ffc928}}@container(max-width:560px){{.pts{{grid-template-columns:1fr}}}}</style>
 <h1>One yard</h1><p class="lead">{s('In {2015} George lost his semi-final to Rosen by one point. Calvin Johnson had caught one pass for him, for {stat(2015,15,"Calvin Johnson","rec_yd")} yards.',STORY,CATCH)}</p>
 {scene('yard','A football one yard short of the marker, with George in tears on one side and Rosen celebrating on the other.','Twenty yards would have made it level.')}

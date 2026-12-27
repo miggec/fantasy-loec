@@ -95,6 +95,7 @@ def finals_since(m,y): return sum(z>=y for z in titles(m)+lost_finals(m))   # fi
 def per_start(y,m,n,a,b): i=pid(n); L=[r['points'] or 0 for (w,o),v in _l(y).items() if o==m and a<=w<=b for r in v if r['player']==i and r['slot']!='BN']; return sum(L)/len(L)   # a player's average as a starter, week a to week b
 def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage']) for y,g in all_games() if {g['a'],g['b']}=={a,b}]   # (season, week, winner, stage), oldest first
 def series(a,b): return [m for m in meetings(a,b) if whole(m[0])]   # only the seasons whose fixtures are all known (2017 on), as on the Rivals page
+def beat_in(y,a,b): return next(w for w in regular_weeks(y) if any(g['week']==w and {g['a'],g['b']}=={a,b} for g in games(y)) and won(y,w,a))   # the week he beat him
 def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
 def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
 def rule(y,key,section='slots'): return next((float(r['value']) for r in R('settings',y) if r['section']==section and r['key']==key),0)   # a Sleeper setting, 0 if it was not there

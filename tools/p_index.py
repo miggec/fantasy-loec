@@ -1,17 +1,17 @@
 from base import *
-import commentary as c
+import commentary as c,prose
 C={p:x for p,_,x in PAGES}
 L=[('league.html','League','The rules, the managers and the trophy hall.'),('history.html','History','Overall standings, a summary of every season since 2015, and all the data.'),('lore.html','Lore','Trades, money, drafts, records, rivals, the belt and the ghost.'),('archive.html','Archive','Every look-ahead and look-back, week by week.')]
 card=lambda p,t,d:f'<a href="{p}" style="--t:{C[p]}"><b>{t}</b><span>{d}</span></a>'
 # The picture changes by itself when a final has been decided: there is one drawing for every manager
 Y=max(CHN); W=CHN[Y]; g=next((g for g in league.games(Y,'final')),None); w=nm(W)
-beaten=f", beating {nm(league.against(Y,g['week'],W))} {league.score(Y,g['week'],W):.2f}–{league.score(Y,g['week'],league.against(Y,g['week'],W)):.2f} in the final" if g else ''
+beaten=f", beating {nm(league.against(Y,g['week'],W))} <<{league.score(Y,g['week'],W):.2f}–{league.score(Y,g['week'],league.against(Y,g['week'],W)):.2f}|{Y},{g['week']},{W}>> in the final" if g else ''
 name='champion-'+re.sub('[^a-z]','',W.lower())
 picture=scene(name if os.path.exists(os.path.join(OUT,'img',f's-{name}.webp')) else 'stage',f'{w} on a music-hall stage with both arms in the air, next to a gold cup. The rest of the league stands in the front row.',f'{w} is the champion. He won the {Y} title{beaten}.')
 # The top two stories of the newest look-ahead and the newest look-back. They change whenever an article is saved
 def fight(g):
     who=lambda m,k:f'<span class="{k}"><img src="img/box/{ID[m]}-{"red" if k=="cr" else "blue"}.webp" width="480" height="600" alt=""><b>{nm(m)}</b></span>'
-    r=g['rounds'][0] if g['rounds'] else None; t=f'<b>{r["title"]}.</b> {r["body"]}' if r else g.get('stake') or g['text']
+    r=g['rounds'][0] if g['rounds'] else None; t=prose.unlink(f'<b>{r["title"]}.</b> {r["body"]}' if r else g.get('stake') or g['text'])
     return f'<a class="hot" href="this-week.html#{c.anchor(g["a"],g["b"])}"><span class="ring2">{who(g["a"],"cr")}{who(g["b"],"cb")}</span><span class="txt"><strong>{g["name"]}</strong><span>{t}</span></span></a>'
 def clip(s): return f'<a class="cut2" href="last-week.html{"#"+s["id"] if s["id"] else ""}">'+(f'<img src="{s["photo"]}" width="1200" height="800" alt="{html.escape(s["alt"])}">' if s['photo'] else '')+f'<span class="txt">{f"<em>{s["kicker"]}</em>" if s["kicker"] else ""}<strong>{s["title"]}</strong><span>{s["deck"]}</span></span></a>'
 def top(a):

@@ -19,23 +19,27 @@ yr=lambda y,t=None:f'<a href="seasons.html#y{y}">{t or y}</a>'
 who=lambda *M:' '.join(f'<span class="wn"><img src="img/{ID[m]}.webp" width="480" height="600" loading="lazy" alt="">{nm(m)}</span>' for m in M)
 def grid(head,rows): return '<table><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join(f'<tr data-who="{" ".join(ID[m] for m in M)}">'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for M,r in rows)+'</tbody></table>'
 def tally(C): return '<ul class="tally">'+''.join(f'<li data-who="{ID[m]}"><img src="img/{ID[m]}.webp" width="480" height="600" loading="lazy" alt=""><b>{n}</b><span>{nm(m)}</span></li>' for m,n in sorted(C.items(),key=lambda x:(-x[1],trophies.order(x[0]))))+'</ul>'
+def told(k,y,m):
+    """What an award was for, with the result linked to the game."""
+    t=trophies.story(k,y,m); w=trophies.game_of(k,y,m); return re.sub(r'\d+\.\d\d–\d+\.\d\d',lambda x:f'<<{x[0]}|{y},{w},{m}>>',t,count=1) if w else t
+def ends(t,m): return re.sub(r'([Ww]eek (\d+)) of (\d{4})',lambda x:f'<<{x[1]}|{x[3]},{x[2]},{m}>> of {x[3]}',t)   # the first and last game of a run
 def winners(k):
     """Newest first. Returns (heading, the winners)."""
     f=next(a[3] for a in A if a[0]==k)
     if k=='belt':
         now=reign[-1]['m']; last={q['m']:q for q in reign}
-        return 'Who has had it',grid(['Manager','Times','Weeks','Last had it'],[([m],[who(m),BELT[m]['times'],BELT[m]['weeks'],'Has it now' if m==now else f"To week {reign[reign.index(q)+1]['w']} of {reign[reign.index(q)+1]['y']}" if reign[reign.index(q)+1]['w'] else f"To the {reign[reign.index(q)+1]['y']} playoffs"]) for m,q in sorted(last.items(),key=lambda x:-reign.index(x[1]))])
+        return 'Who has had it',grid(['Manager','Times','Weeks','Last had it'],[([m],[who(m),BELT[m]['times'],BELT[m]['weeks'],'Has it now' if m==now else f"To <<week {reign[reign.index(q)+1]['w']}|{reign[reign.index(q)+1]['y']},{reign[reign.index(q)+1]['w']},{m}>> of {reign[reign.index(q)+1]['y']}" if reign[reign.index(q)+1]['w'] else f"To the {reign[reign.index(q)+1]['y']} playoffs"]) for m,q in sorted(last.items(),key=lambda x:-reign.index(x[1]))])
     if k in[a[0] for a in trophies.RECORDS]:
-        W={'season':lambda y,w,t:yr(y),'score':lambda y,w,t:f'Week {w} of {yr(y)}','playoffs':lambda y,w,t:yr(y),'streak':lambda y,w,t:cap(t.split(', from ')[1].rstrip('.'))}[k]
+        W={'season':lambda y,w,t:yr(y),'score':lambda y,w,t:f'<<Week {w}|{y},{w},{next(m for p,m in league.week_scores(y,w))}>> of {yr(y)}','playoffs':lambda y,w,t:yr(y),'streak':lambda y,w,t:cap(t.split(', from ')[1].rstrip('.'))}[k]
         unit={'season':'Points','score':'Points','playoffs':'Wins in all','streak':'Wins'}[k]
-        return 'How the record has moved',grid(['When','Manager',unit],[([m],[W(y,w,t),who(m),v.replace(' wins','')+(' <small>level</small>' if tie else '')]) for y,m,w,v,tie,t in reversed(trophies.moves(k))])
+        return 'How the record has moved',grid(['When','Manager',unit],[([m],[ends(W(y,w,t),m) if k=='streak' else W(y,w,t),who(m),v.replace(' wins','')+(' <small>level</small>' if tie else '')]) for y,m,w,v,tie,t in reversed(trophies.moves(k))])
     D=f(); C=trophies.Counter(m for v in D.values() for m in(v if isinstance(v,list) else [v])); R=[]
     for y in sorted(D,reverse=True):
         if k=='silver':
-            c=league.champion(y); L=sorted(D[y],key=lambda m:m!=c); t=('' if league.doubt(y) else f'{nm(c)} won') if len(L)>1 else 'The other finalist is not known'; t='Not confirmed' if league.doubt(y) else t if c else 'Still to play'; R.append((L,[yr(y),who(*L),t]))
+            c=league.champion(y); L=sorted(D[y],key=lambda m:m!=c); t=('' if league.doubt(y) else f'<<{nm(c)} won|{y},{trophies.game_of("cup",y,c)},{c}>>' if trophies.game_of('cup',y,c) else f'{nm(c)} won') if len(L)>1 else 'The other finalist is not known'; t='Not confirmed' if league.doubt(y) else t if c else 'Still to play'; R.append((L,[yr(y),who(*L),t]))
         elif k=='bronze': R.append((D[y],[yr(y),who(*D[y])]))
-        elif k=='almost': R+=[([m],[yr(y),who(m),trophies.story(k,y,m)]) for m in dict.fromkeys(D[y])]
-        else: R.append(([D[y]],[yr(y),who(D[y]),cap(trophies.story(k,y,D[y]))]))
+        elif k=='almost': R+=[([m],[yr(y),who(m),told(k,y,m)]) for m in dict.fromkeys(D[y])]
+        else: R.append(([D[y]],[yr(y),who(D[y]),cap(told(k,y,D[y]))]))
     return 'Who has one' if k=='almost' else 'Winners',tally(C)+grid(['Season','Finalists','Final'] if k=='silver' else ['Season','Managers'] if k=='bronze' else ['Season','Manager','What happened'] if k=='almost' else ['Season','Winner','What he did'],R)
 def window(a):
     k,n,why,f,lost=a; how,S,link=awards.text(k); rec=a in trophies.RECORDS; m=trophies.now(k); H=f()[0] if rec else None; V=f() if not rec else None

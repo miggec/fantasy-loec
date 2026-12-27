@@ -139,6 +139,18 @@ def story(k,y,m):
     if k=='almost': return ' '.join('He lost to Rosen by one point, one yard short of level.' if w==99 else f'He lost to {show(o)} by {abs(league.margin(z,w,m)):.2f} points in week {w}, {league.score(z,w,o):.2f}–{league.score(z,w,m):.2f}.' for z,w,l,o in near() if (z,l)==(y,m))
     if k=='toilet': p=next((r for r in league.R('draft_picks',y+1) if r['pick']==1 and r['manager']==m),None) if y+1 in league.SEASON else None; return f'He took {p["player_name"].replace("'","’")} with the first pick of the {y+1} draft.' if p else ''
     return ''
+def game_of(k,y,m):
+    """The week of the game a manager won an award in, if it was one game and it is on record. For a bronze medal there is none."""
+    if y<2017 and k!='almost': return None
+    f=lambda s:next((g['week'] for g in league.games(y) if g['stage']==s and m in(g['a'],g['b'])),None)
+    if k=='cup': return f('final')
+    if k=='silver': return f('semi')
+    if k=='rough': return biggest(y)[1]['week']
+    if k=='almost': return next((w for z,w,l,_ in near() if (z,l)==(y,m) and w!=99),None)
+    if k=='keep-out': _,w,g=kept_out(y); w=w if g in('final','semi') else g; return None if w==99 else w
+    if k=='score': return max((p,w) for p,o,w in league.season_scores(y) if o==m)[1]
+    if k=='belt': return next((w for o,z,w,x in reversed(belt((y,99))) if o==m and z==y and w and x),None)
+    return None
 _W={k:f() for k,_,_,f,_ in AWARDS}; _M={k:f() for k,_,_,f,_ in MEDALS}; _H={k:f() for k,_,_,f,_ in RECORDS}
 def now(k): return _W[k][max(_W[k])] if k in _W else _M[k][max(_M[k])][0] if k in _M else _H[k][0][0]   # who has it, or won it last
 def of(m):

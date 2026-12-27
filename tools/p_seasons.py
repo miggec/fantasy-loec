@@ -11,15 +11,15 @@ def face(o,mood='',c='face'):
     i=ID[o]; m=f'{i}_{mood}' if mood and os.path.exists(os.path.join(OUT,f'img/{i}_{mood}.webp')) else i
     return f'<span class="{c}" style="--c:{COL[i]}"><img src="img/{m}.webp" width="480" height="600" loading="lazy" alt=""></span>'
 def tro(k,m): return f'<img class="t" src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="">'
-def prize(x,c,inner,said=True):
+def prize(x,c,inner,y=None):
     """A trophy you can tap for its story."""
-    k,m,n,s=x; t=html.escape(f'{n}. {s}'); return f'<button type="button" class="tip pz {c} k-{k}" data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
+    k,m,n,s=x; t=html.escape(f'{n}. {s}'); g=y and trophies.game_of(k,y,m); go=f' data-go="data.html#/game/{y}/{g}/{quote(m)}"' if g else ''; return f'<button type="button" class="tip pz {c} k-{k}"{go} data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
 def by_season():
     R=[]; who=lambda o:nm(o).replace(' ','&nbsp;')
     for y in NEWEST:
         S=D['stand'][str(y)]; L=[(p,o,w) for Y,w,a,s,b,t in D['games'] if Y==y and (PWK(y) is None or w<PWK(y)) for o,p in ((a,s),(b,t))]
         def rec(f): k=f(r[1] for r in S); T=[r for r in S if r[1]==k]; return f'<b>{T[0][1]}–{T[0][2]}</b><small>'+', '.join(who(r[0]) for r in T)+'</small>'
-        sc=lambda x:(x[0],f'{x[0]:.2f}'.rstrip('0').rstrip('.') if y==2017 else f'{x[0]:.2f}',f'<small>{who(x[1])}, week&nbsp;{x[2]}</small>')
+        sc=lambda x:(x[0],f'{x[0]:.2f}'.rstrip('0').rstrip('.') if y==2017 else f'{x[0]:.2f}',f'<small><<{who(x[1])}, week&nbsp;{x[2]}|{y},{x[2]},{x[1]}>></small>')
         R.append((y,CHN.get(y),TOILET.get(y),rec(max),rec(min),*( [sc(max(L)),sc(min(L)),(lambda v:(v,f'{v:.1f}',''))(sum(x[0] for x in L)/len(L))] if L else [None]*3)))
     X=[[f(r[i][0] for r in R if r[i]) for f in (max,min)] for i in (5,6,7)]
     def num(c,x): return '<td><span>–</span></td>' if c is None else f'<td class="{"hi" if c[0]==x[0] else "lo" if c[0]==x[1] else ""}"><span>{c[1]}</span>{c[2]}</td>'
@@ -31,9 +31,9 @@ def stage(y):
     """The prize-giving: the champion on the top step, then the shield and the toilet bowl, and everyone else who won something underneath."""
     def step(k,name,mood,c):
         x=trophies.won(k,y)
-        if x: return f'<div class="step {c}"><div class="pp">{face(x[1],mood,"fc")}{tro(k,x[1])}</div>{prize((k,x[1],x[2],x[3]) if x[3] else (k,x[1],x[2],f"{nm(x[1])} won it."),"bx",f"<b>{nm(x[1])}</b><small>{name}</small>")}</div>'
+        if x: return f'<div class="step {c}"><div class="pp">{face(x[1],mood,"fc")}{tro(k,x[1])}</div>{prize((k,x[1],x[2],x[3]) if x[3] else (k,x[1],x[2],f"{nm(x[1])} won it."),"bx",f"<b>{nm(x[1])}</b><small>{name}</small>",y)}</div>'
         return '<div class="step c1 tb"><i>?</i><div class="bx"><b>Not yet</b><small>Champion</small></div></div>' if k=='cup' else ''
-    row=''.join(prize(x,'mm',f'<span class="duo">{face(x[1],"","fc")}{tro(x[0],x[1])}</span><b>{nm(x[1])}</b><small>{x[2]}</small>') for x in trophies.others(y))
+    row=''.join(prize(x,'mm',f'<span class="duo">{face(x[1],"","fc")}{tro(x[0],x[1])}</span><b>{nm(x[1])}</b><small>{x[2]}</small>',y) for x in trophies.others(y))
     return f'<!--pips {y}--><div class="stg">{step("shield","League shield","","c2")}{step("cup","Champion","win","c1")}{step("toilet","Toilet bowl","sad","c3")}</div>'+(f'<div class="rec">{row}</div>' if row else '')
 def st(y):
     S=D['stand'][str(y)]
@@ -47,7 +47,7 @@ def bracket(y):
         L=[('cup',o,*trophies.won('cup',y)[2:])] if k=='cup' else [] if k=='third' else [(k,o,*({'bronze':('Bronze medal','For making the playoffs.'),'silver':('Silver medal','For reaching the final.')}[k]))]
         L+=[x for x in PO.get(after.get(k),[]) if x[1]==o]
         if k=='cup' and len(L)>2: L.insert(len(L)//2,L.pop(0))   # the cup goes in the middle of three
-        return f'<span class="aw">{"".join(prize(x,"",tro(x[0],o)) for x in L)}</span>' if L else ''
+        return f'<span class="aw">{"".join(prize(x,"",tro(x[0],o),y) for x in L)}</span>' if L else ''
     def to(o,week):
         """Links over his face and his name plate to the game he played that week, on the Data page. None if the game is not on record, as in the first three playoffs."""
         g=o and next((g for g in league.R('games',y) if g['week']==week and o in(g['a'],g['b'])),None)
@@ -82,8 +82,8 @@ def bracket(y):
     third=f'<div class="br3"><p>Third place</p><ul>{one(t1,H,k="third",at=w+1)}{one(t2,H,k="third",at=w+1)}</ul></div>' if H else ''
     return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals<small>Week {w}</small>',[[one(o,g,k='bronze',at=w) for o in L] for L,g in (((S[0],S[3]),g1),((S[1],S[2]),g2))])+col(f'Final<small>Week {w+1}</small>',[[one(o,F,k='silver',at=w+1) for o in (f1,f2)]])+f'<!--pips {y}-->'+col('Champion',[[one(CHN.get(y),None,' ch','cup',w+1)]],' end')+f'</div><!--pips {y-1}-->'+third
 def yr(y):
-    t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
-    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{dash(P(*map(para,P_)))}{f'<p class="end">{dash(para(e))}</p>' if e else ''}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
+    t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.html(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
+    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{prose.once(dash(P(*map(para,P_)))+(f'<p class="end">{dash(para(e))}</p>' if e else ''))}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
 SWAP=scene('swap','Phil on one plinth marked 8th to 1st, celebrating. Miguel on another marked 1st to 8th, not celebrating.','December 2018 to December 2019.')
 PICK='<nav class="pick" aria-label="Seasons"><ul>'+''.join(f'<li><a href="#y{y}">{y}</a></li>' for y in NEWEST)+'</ul></nav>'
 JS="""<script>{if(location.hash==='#standings')location.replace('history.html#standings');

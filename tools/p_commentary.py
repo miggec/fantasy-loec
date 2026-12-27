@@ -83,14 +83,28 @@ def article(a,h1,keep=True):
     o=other(a); u=c.address(a['year'],a['week'],a['kind']); fix=' '+tip('Corrected since. '+' '.join(f"{day(x['date'])}: {x['why']}" for x in a['corrected']),'Corrections') if a['corrected'] else ''
     links=([f'<a href="{u}">Permanent link</a>'] if keep else [])+([f'<a href="{c.address(*o)}">{c.KIND[o[2]]} to week {o[1]}</a>' if o[2]=='ahead' else f'<a href="{c.address(*o)}">{c.KIND[o[2]]} at week {o[1]}</a>'] if o else [])+[f'<a href="data.html#/week/{a["year"]}/{a["week"]}">Week {a["week"]} data</a>']+([] if keep else ['<a href="archive.html">Archive</a>'])
     return f'{CSS}<h1>{h1}</h1><p class="when">{wk(a) if keep else a["year"]}. Written on {day(a["written"])}.{fix}</p><p class="lead">{a["lead"]}</p>{games}{more}<p class="also">{" ".join(links)}</p>'
+# The first three articles were saved before games had links. Their words never change, so the links are put in here. From week 16's look-back on they come with the article
+LINKS={(2026,15,'ahead'):[('which he has done once this season',(2026,10,"O'Keefe")),('the 2023 semi-final',(2023,16,'Phil')),('the 2021 final',(2021,17,'Miguel')),('the 2022 semi-final',(2022,16,'Miguel')),('in week 6',(2026,6,'Miguel'))],
+ (2026,15,'back'):[('scored 2.96 points',(2026,14,'George')),('made 6.46 points',(2026,15,'Aaron')),('by 3.06 points on Sunday',(2026,15,'Nelms')),('Phil won by 34.56 points',(2026,15,'Phil')),('lost to Rosen by 12.6 points',(2026,15,'Rosen')),('Miguel won by 45.4 points',(2026,15,'Miguel')),('114.46 points',(2026,15,'Ben')),('221.14 points',(2026,12,'Ben'))],
+ (2026,16,'ahead'):[('in week 9',(2026,9,'Phil')),('the 2024 semi-final',(2024,16,'Nelms')),('the 2020 semi-final',(2020,15,'Ben')),('the 2021 final',(2021,17,'Miguel')),('the 2022 semi-final',(2022,16,'Miguel')),('played Miguel last week',(2026,15,'Miguel')),('beating O’Keefe in the final',(2025,17,'George'))]}
+def linked(a):
+    K=LINKS.get((a['year'],a['week'],a['kind']),[]); left=dict(K)
+    def go(x,k=''):
+        if isinstance(x,dict): return {q:go(v,q) for q,v in x.items()}
+        if isinstance(x,list): return [go(v,k) for v in x]
+        if isinstance(x,str) and k in('body','text','stake'):
+            for w,g in list(left.items()):
+                if w in x: x=x.replace(w,'<<'+w+'|'+','.join(map(str,g))+'>>',1); del left[w]
+        return x
+    b=go(a); assert not left,f'{a["year"]} week {a["week"]}, {a["kind"]}: {list(left)} is not in the article'; return b
 def chat(a):
     """What WhatsApp shows under a link to an article."""
     h,d=(a['stories'][0]['title'],a['stories'][0]['deck']) if a['kind']=='back' else (lambda s:(s['title'],s['text']))(c.headlines(a)[0])
     return f"Week {a['week']} look-{a['kind']}, {a['year']} | League of Extraordinary Cunts",html.unescape(re.sub('<[^>]+>','',f'{h}. {d}')),c.preview(a)
 for f,k,t,none in(('this-week.html','ahead','This week','The first look-ahead of the season comes out on the Thursday of week 1.'),('last-week.html','back','Last week','The first look-back of the season comes out on the Tuesday after week 1.')):
-    a=c.newest(k); page(f,t,a['title'] if a else none,article(a,t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a),share=chat(a) if a else None)
+    a=c.newest(k); page(f,t,a['title'] if a else none,article(linked(a),t) if a else f'<h1>{t}</h1><p class="lead">{none}</p>',cls=news(a),share=chat(a) if a else None)
 for a in A:
-    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(a,t,False),cls=news(a),share=chat(a))
+    t=f"Week {a['week']} look-{a['kind']}"; page(c.address(a['year'],a['week'],a['kind']),f"{t}, {a['year']}",a['title'],article(linked(a),t,False),cls=news(a),share=chat(a))
 C={p:x for p,_,x in PAGES}
 rows=''
 for y in sorted({a['year'] for a in A},reverse=True):

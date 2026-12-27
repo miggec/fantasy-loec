@@ -82,6 +82,15 @@ There are three kinds of trophy in `tools/trophies.py`, all worked out from the 
 
 If someone joins, draw a full set of trophies and a room for him (`node tools/rooms.js <folder>`, saved in `img/rooms/`). If someone leaves, move him to `GONE`.
 
+## Links to games
+
+Wherever the site mentions a game, part of the mention links to the game's page in the data. This goes for every page: trophies, managers, summaries, Lore, News.
+
+- In a `say()`, `{score(…)}`, `{margin(…)}` and `{pts(…)}` link by themselves. For anything else write `<<the words|season, week, "a manager who played in it">>`, as in `<<lost to Miguel|2022,15,"Phil">>`.
+- On pages that are not made of `say()`, write the same without quotes: `<<week 6, 2019|2019,6,Aaron>>`. `page()` turns it into the link.
+- Link a few words, not a whole sentence, and each game once in a paragraph or story. Headings, picture captions and tooltips are plain text. A tooltip about one game gets `data-go="data.html#/game/…"` on its button instead, which adds “See the game” to it.
+- The build stops if there is no such game on record, or if a figure in the linked words is not from it. The games of 2015, the playoffs of 2016 and 2017 and all of 2016 but one game have no page, so they get no link.
+
 ## News and the archive
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.

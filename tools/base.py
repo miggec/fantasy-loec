@@ -25,20 +25,24 @@ def tip(t,about='More about this'):
     e=html.escape(t); return f'<button type="button" class="tip" data-tip="{e}" aria-label="{html.escape(about)}. {e}">?</button>'
 SRC=f'Results run to week {league.finished(NOW)} of {NOW}. ESPN deleted the first three seasons, so nearly all the fixtures and scores of 2015 and 2016 are lost, 2017’s fixtures are worked out from the results, and the first three champions come from what members remember. Head-to-head records include playoff and consolation games. A player’s points count only when he was in the starting line-up.'
 TIPJS='''<div id="tip" role="tooltip" hidden></div><script>(()=>{const T=document.getElementById('tip');let on=null,pin=false;
-const hide=()=>{T.hidden=true;on=null;pin=false},show=b=>{on=b;(b.closest('dialog')||document.body).append(T);T.textContent=b.dataset.tip;T.hidden=false;const r=b.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight,W=document.documentElement.clientWidth;T.style.left=Math.max(8,Math.min(W-w-8,r.left+r.width/2-w/2))+'px';T.style.top=(r.bottom+h+12>innerHeight&&r.top>h+12?r.top-h-8:r.bottom+8)+'px'};
-document.querySelectorAll('.tip').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b)});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)hide()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',hide);b.addEventListener('click',e=>{if(b.dataset.award)return hide();e.stopPropagation();if(on===b&&pin)hide();else{show(b);pin=true}})});
-document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('resize',hide)})()</script>'''
+const hide=()=>{T.hidden=true;on=null;pin=false},show=b=>{on=b;(b.closest('dialog')||document.body).append(T);T.textContent=b.dataset.tip;if(b.dataset.go){const a=document.createElement('a');a.href=b.dataset.go;a.textContent='See the game';T.append(' ',a)}T.hidden=false;const r=b.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight,W=document.documentElement.clientWidth;T.style.left=Math.max(8,Math.min(W-w-8,r.left+r.width/2-w/2))+'px';T.style.top=(r.bottom+h+12>innerHeight&&r.top>h+12?r.top-h-8:r.bottom+8)+'px'};
+document.querySelectorAll('.tip').forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b)});b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)hide()});b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',hide);b.addEventListener('click',e=>{if(b.dataset.award)return hide();if(!e.detail&&b.dataset.go&&on===b)return location.href=b.dataset.go;e.stopPropagation();if(on===b&&pin)hide();else{show(b);pin=true}})});
+T.addEventListener('pointerdown',e=>{if(e.target.closest('a'))e.preventDefault()});document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('resize',hide)})()</script>'''
 def P(*a): return ''.join(f'<p>{x}</p>' for x in a)
+def paras(t):
+    """Paragraphs split by |. The links to games are made first, because they have a | in them too."""
+    import prose; return P(*prose.games(t,t[:40]).split("|"))
 def scene(n,alt,cap=''): return f'<figure class="scene"><img src="img/s-{n}.webp" width="1800" height="840" alt="{html.escape(alt)}"{"" if n=="stage" or n.startswith("champion") else " loading=lazy"}>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
 _f=[0]
 def act(who,title,text,end='',date='',deal=None,id=''):
     """who: [(name,mood),…]; text: paragraphs split by |; deal: [(name,got),(name,got)]"""
     _f[0]+=1; dl=''.join(f'<div><b>{nm(a)} got</b>{b}</div>' for a,b in deal) if deal else ''
-    return f'<article class="act{" r" if _f[0]%2==0 else ""}"{f" id={id}" if id else ""}><div class="who">{"".join(med(o,m) for o,m in who)}</div><div>{f"<p class=d>{date}</p>" if date else ""}<h3>{title}</h3>{f"<div class=deal>{dl}</div>" if dl else ""}{P(*text.split("|"))}{f"<p class=end>{end}</p>" if end else ""}</div></article>'
+    return f'<article class="act{" r" if _f[0]%2==0 else ""}"{f" id={id}" if id else ""}><div class="who">{"".join(med(o,m) for o,m in who)}</div><div>{f"<p class=d>{date}</p>" if date else ""}<h3>{title}</h3>{f"<div class=deal>{dl}</div>" if dl else ""}{paras(text)}{f"<p class=end>{end}</p>" if end else ""}</div></article>'
 def sec(t,body,sub='',id=''): _f[0]=0; return f'<section{f" id={id}" if id else ""}><h2>{t}</h2>{f"<p class=sub>{sub}</p>" if sub else ""}{body}</section>'
-def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</span>" if a else ""}<h3>{b}</h3>{P(*c.split("|"))}</div>' for a,b,c in L)+'</div>'
+def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</span>" if a else ""}<h3>{b}</h3>{paras(c)}</div>' for a,b,c in L)+'</div>'
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
 def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat shows for the link, if not the usual (title, line, picture)
+    import prose; body=prose.games(body,f); prose.finish()
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)

@@ -80,7 +80,7 @@ def write(y,w,k,correct=None):
     if not G: sys.exit(f'There are no games in week {w} of {y}.')
     if k=='back' and not played(y,w): sys.exit(f'Week {w} is not over yet.')
     X=dict(say=prose.say,story=story,rnd=rnd,bout=bout); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X)
-    at=f'{y} week {w}, {k}'; one=lambda s:s.render(at); para=lambda L:''.join(f'<p>{" ".join(one(s) for s in p)}</p>' for p in L); bad=[]
+    at=f'{y} week {w}, {k}'; one=lambda s:s.render(at); full=lambda s:s.html(at); para=lambda L:''.join(prose.once(f'<p>{" ".join(full(s) for s in p)}</p>') for p in L); bare=prose.unlink; bad=[]   # full() has the links to the games, one() does not
     stage=G[0]['stage']; reg=lambda g:g['stage']=='regular'; before=w-1; games=[]; stories=[]
     if k=='back': X['GAMES']={}
     want={anchor(g['a'],g['b']):g for g in G}; have={anchor(*p):v for p,v in X['GAMES'].items()}
@@ -103,10 +103,10 @@ def write(y,w,k,correct=None):
         if not playoff and not 1<=len(B['text'])<=(4 if main else 3): bad.append(f'{at_} needs one to {"four" if main else "three"} sentences')
         if B['stake'] and not main: bad.append(f'{at_} is not a main event, so the page would not show its stake. Put it in the text')
         if main and not B['stake']: bad.append(f'{at_} is a main event, so it needs stake=say(…): what happens if he wins and if he loses')
-        r=[dict(figure=one(say_fig(x['figure'],x)),corner='ab'[x['corner']==b],title=one(x['head']),body=one(x['text'])) for x in B['rounds']]; t=' '.join(one(x) for x in B['text']); z=one(B['stake']) if B['stake'] else None
+        r=[dict(figure=one(say_fig(x['figure'],x)),corner='ab'[x['corner']==b],title=one(x['head']),body=full(x['text'])) for x in B['rounds']]; t=prose.once(' '.join(full(x) for x in B['text'])); z=full(B['stake']) if B['stake'] else None
         for x in r:
             if x['corner']=='a' and B['rounds'][r.index(x)]['corner']!=a: bad.append(f'{at_}: a round belongs to neither of them')
-        for x in [q['body'] for q in r]+[t]+([z] if z else []):
+        for x in map(bare,[q['body'] for q in r]+[t]+([z] if z else [])):
             if re.search(DULL,x): bad.append(f'{at_}: “{x[:60]}…” is about scores or who was started. Tell the story instead')
             if len(x.split())>55: bad.append(f'{at_}: “{x[:60]}…” runs to {len(x.split())} words. All the sentences of a game together may have 55')
         games.append(dict(a=a,b=b,stage=g['stage'],name=one(B['name']),rounds=r,text=t,tape=tape(y,w,a,b,playoff),**(dict(main=main,stake=z,place=[S['now'].get(m) for m in(a,b)],ways=[S['ways'].get(m) for m in(a,b)]) if fight else {})))
@@ -116,7 +116,7 @@ def write(y,w,k,correct=None):
         circle=[(a,b,*[sum(m[2]==o for m in league.series(a,b)) for o in(a,b)]) for a,b in X.get('CIRCLE',[])]
         for a,b,p,q in circle:
             if p<=q: bad.append(f'{a} does not have the better of {b}')
-        card=dict(headline=dict(title=one(X['STORY'][0]),body=para(X['STORY'][1])),circle=dict(sides=circle,text=one(X['CIRCLE_TEXT'])) if circle else None)
+        card=dict(headline=dict(title=one(X['STORY'][0]),body=para(X['STORY'][1])),circle=dict(sides=circle,text=full(X['CIRCLE_TEXT'])) if circle else None)
         if fight: card['card']=dict(final=S['final'],swing=round(S['swing']),top=S['top'],weeks=w-1,cut=[list(r) for r in league.table_after(y,w-1)] if w>1 else [])
     if k=='back':
         # the newspaper. Each story belongs to one game, or to none; every score is listed on the page anyway
@@ -125,15 +125,15 @@ def write(y,w,k,correct=None):
         if not 2<=size.count('second')<=3: bad.append('Two or three stories must have size="second"')
         if X['STORIES'][0]['photo'] is None or sum(t['photo'] is not None for t in X['STORIES'])<2: bad.append('The main story needs a photograph, and so does at least one other')
         for t in X['STORIES']:
-            i=anchor(*t['pair']) if t['pair'] else None; h=one(t['head']); body=para(t['text']); words=len(re.sub('<[^>]+>',' ',body).split())
+            i=anchor(*t['pair']) if t['pair'] else None; h=one(t['head']); body=para(t['text']); words=len(re.sub('<[^>]+>',' ',bare(body)).split())
             if i and i not in want: bad.append(f'{i} is not a game in week {w}')
             if i in told: bad.append(f'{i} has two stories. Give the second one no pair')
             if i: told.add(i)
             if len(h)>(24 if t['size']=='main' else 32): bad.append(f'The headline “{h}” is too long. Make it short, and put the facts in the deck')
             if not t['deck']: bad.append(f'“{h}” needs a deck that says plainly what happened')
             if words>(230 if t['size']=='main' else 150): bad.append(f'“{h}” runs to {words} words. Cut it')
-            if re.search(r'(?<!\d)\d{1,2}–\d{1,2}(?!\d)',h+body): bad.append(f'“{h}” gives a team’s record. Tell the news of the week instead')
-            if m:=re.search(AFTER,re.sub('<[^>]+>',' ',f"{one(t['deck']) if t['deck'] else ''} {body}")): bad.append(f'“{h}” says “{m[0].strip()}”. Put his team and position in front of his name, in lower case: {{intro("Raheim Sanders")}} gives “Browns running back Raheim Sanders”')
+            if re.search(r'(?<!\d)\d{1,2}–\d{1,2}(?!\d)',h+bare(body)): bad.append(f'“{h}” gives a team’s record. Tell the news of the week instead')
+            if m:=re.search(AFTER,re.sub('<[^>]+>',' ',f"{one(t['deck']) if t['deck'] else ''} {bare(body)}")): bad.append(f'“{h}” says “{m[0].strip()}”. Put his team and position in front of his name, in lower case: {{intro("Raheim Sanders")}} gives “Browns running back Raheim Sanders”')
             f=f'img/news/{y}-{w}-{t["photo"]}.webp' if t['photo'] else None
             if f and not os.path.exists(os.path.join(ROOT,f)): bad.append(f'{f} has not been drawn. Run node tools/photos.js {y} {w}')
             if f and not(t['alt'] and t['caption']): bad.append(f'“{h}” needs alt and caption for its photograph')
@@ -142,7 +142,7 @@ def write(y,w,k,correct=None):
             a,b,p,o=(g['a'],g['b'],g['a_points'],g['b_points']) if g['a_points']>=g['b_points'] else (g['b'],g['a'],g['b_points'],g['a_points']); games.append(dict(a=a,b=b,stage=g['stage'],score=[p,o]))
     if k=='back' and not(old and (y,w)==(2026,15)):   # that paper came out before there was a belt
         # a record that was taken, matched or extended is news, and so is the belt when it changes hands
-        A_=[re.sub('<[^>]+>',' ',f'{s["title"]} {s["deck"]} {s["body"]}') for s in stories]+[f'{one(t)} {one(b)}' for t,b in X['BRIEFS']]
+        A_=[re.sub('<[^>]+>',' ',f'{s["title"]} {s["deck"]} {bare(s["body"])}') for s in stories]+[f'{one(t)} {one(b)}' for t,b in X['BRIEFS']]
         for r,n,_,new in trophies.news(y,w):
             for m in new:
                 if not any(re.search(trophies.NEWS[r],t,re.I) and re.search(rf'\b{re.escape(trophies.show(m))}\b',t) for t in A_): bad.append(f'{n} went to {m} this week, or he extended it, and no story or brief says so. See python3 tools/trophies.py {y} {w}')
@@ -150,7 +150,7 @@ def write(y,w,k,correct=None):
         bad+=occasions.missing(y,w,A_)+occasions.behind(y,w)
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
-    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)
+    A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=full(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)
     if k=='ahead' and dt.date.today()>min(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w): A['late']=(old or {}).get('late',not old)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
