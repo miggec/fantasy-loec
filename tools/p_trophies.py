@@ -61,7 +61,7 @@ def statuette(a):
     k,n,note,how,_,head=a; H=statues.holders(k); m=H[0]; R=statues.rows(k)[:10]
     return f'''<dialog class="award" id="about-{k}" aria-labelledby="t-{k}" data-k="{k}" style="--c:{COL[ID[m]]}"><div class="aw-in"><form method="dialog"><button aria-label="Close">×</button></form>
 <header><img src="img/trophies/{statues.picture(k,ID[m])}.webp" width="440" height="533" loading="lazy" alt=""><div><h2 id="t-{k}">{n}</h2><p class="held">Held by {html.escape(statues.names(H),quote=False)}</p></div></header>
-<div class="txt">{"".join(f'<p class="how">{x}</p>' for x in how.split("|"))}{since(statues.since(k))}{P(*[html.escape(statues.story(k,x).split(" Shared with")[0],quote=False) for x in H])}
+<div class="txt">{"".join(f'<p class="how">{x}</p>' for x in how.split("|"))}{since(statues.since(k))}{P(*[re.sub(r'draft of (\d{4})',lambda y:statues.draft(y[1],x,y[0]),html.escape(statues.story(k,x).split(' Shared with')[0],quote=False)) for x in H])}
 <h3>The standings {tip(note,'The standings')}</h3>{grid(head,[([x[1]],[who(x[1]),*x[2]]) for x in R])}</div></div></dialog>'''
 UNIQUE=[a for a in A if a in trophies.RECORDS and a[0] not in LESS]; ANNUAL=[a for a in A if a in trophies.AWARDS and a[0] not in LESS]; assert UNIQUE[0]==A[0]
 tier=lambda n,t,L,top='',k='',more='': f'<div class="tier{k}"><b>{n} {tip(t,n)}</b><div>{top}<div class="sws" style="--n:{len(L)}">{"".join(switch(*a) for a in L)}{more}</div></div></div>'
