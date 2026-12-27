@@ -48,6 +48,7 @@ def paperdate(y,w): return (max(dt.date.fromisoformat(g['date']) for g in store.
 def weekend(y,w):
     """The days a week is played over, as in 24 to 28 December."""
     D=sorted(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w); a,b=D[0],D[-1]; return f'{a.day}{"" if a.month==b.month else f" {a:%B}"} to {b.day} {b:%B %Y}'
+AFTER=r'[A-Z][\w.’-]+, an? (?:[\w’-]+ ){0,3}?(?:quarterback|running back|fullback|wide receiver|receiver|tight end|kicker)\b|\b(?:Quarterback|Running Back|Fullback|Wide Receiver|Tight End|Kicker) [A-Z]\w+'   # a player explained after his name, or a position in capitals
 def story(head,text,size='minor',kicker=None,deck=None,pair=None,photo=None,alt=None,caption=None): return dict(head=head,text=text,size=size,kicker=kicker,deck=deck,pair=pair,photo=photo,alt=alt,caption=caption)
 def rnd(figure,corner,head,text): return dict(figure=figure,corner=corner,head=head,text=text)   # a round of a playoff game: a big figure, whose corner it belongs to, and the story
 def bout(name,*x,stake=None): return dict(name=name,stake=stake,rounds=[r for r in x if isinstance(r,dict)],text=[r for r in x if not isinstance(r,dict)])   # a game in a look-ahead: a name for it, then rounds or a sentence or two
@@ -132,6 +133,7 @@ def write(y,w,k,correct=None):
             if not t['deck']: bad.append(f'“{h}” needs a deck that says plainly what happened')
             if words>(230 if t['size']=='main' else 150): bad.append(f'“{h}” runs to {words} words. Cut it')
             if re.search(r'(?<!\d)\d{1,2}–\d{1,2}(?!\d)',h+body): bad.append(f'“{h}” gives a team’s record. Tell the news of the week instead')
+            if m:=re.search(AFTER,re.sub('<[^>]+>',' ',f"{one(t['deck']) if t['deck'] else ''} {body}")): bad.append(f'“{h}” says “{m[0].strip()}”. Put his team and position in front of his name, in lower case: {{intro("Raheim Sanders")}} gives “Browns running back Raheim Sanders”')
             f=f'img/news/{y}-{w}-{t["photo"]}.webp' if t['photo'] else None
             if f and not os.path.exists(os.path.join(ROOT,f)): bad.append(f'{f} has not been drawn. Run node tools/photos.js {y} {w}')
             if f and not(t['alt'] and t['caption']): bad.append(f'“{h}” needs alt and caption for its photograph')

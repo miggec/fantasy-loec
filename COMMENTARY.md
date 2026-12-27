@@ -56,7 +56,8 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
 - Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines are puns and wordplay. Everywhere else, no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
-- First names only. Tease people about their line-ups and nothing else.
+- Where these rules say nothing, follow the *Associated Press Stylebook*, with British spelling.
+- First names only for managers. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
 
 ### The look-ahead is a fight promo
@@ -189,9 +190,20 @@ It can be a story of any size or a brief, whichever it deserves. It has to name 
   - British references are best, since the readers are British. Tease the line-up, never the person. Nothing about race, religion, looks, injuries or anyone’s private life.
   - The `deck` underneath does the opposite job. In one plain line it says who did what. Every story has one.
   - Briefs and small ads get the same kind of headline.
+- **Name players as the *Associated Press Stylebook* does**: “Browns running back Raheim Sanders”. See “Naming players” below.
 - Keep a straight face. The joke is that it is reported seriously. A dry last line is welcome.
 - Everything in it is true and tested, as everywhere else on the site. Never invent a quotation, a source, a motive or an event. Captions may joke about the drawing.
 - Few numbers: one or two in a paragraph, and only where they are the point.
+
+**Naming players**
+
+Follow the sports section of the *Associated Press Stylebook*, with British spelling. The first time in a story, that means team and position in front of the full name, in lower case with no comma. After that, the surname alone.
+
+| Not this | This |
+|---|---|
+| O’Keefe paid $20 on Friday for Raheim Sanders, a running back whom Phil had thrown out on Thursday. | O’Keefe paid $20 on Friday for Browns running back Raheim Sanders, whom Phil had thrown out on Thursday. |
+
+Write `{intro("Raheim Sanders")}`, which takes his team and position from the database. It gives the team he plays for today, so if he has moved since the game, write the old one by hand. `write` refuses “Sanders, a running back”, and a position in capitals.
 
 **The photographs**
 

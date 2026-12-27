@@ -139,6 +139,12 @@ def name(i): return PLAYER[i]['name']
 @lru_cache(None)
 def _l(y): d=defaultdict(list); [d[r['week'],r['manager']].append(r) for r in R('lineups',y)]; return d
 def lineup(y,w,m): return _l(y)[w,m]
+POSITION={'QB':'quarterback','RB':'running back','FB':'fullback','WR':'wide receiver','TE':'tight end','K':'kicker'}
+def intro(n):
+    """A player as a sports reporter first names him: Browns running back Raheim Sanders. The team is the one he is with now, so it is for this week's news only."""
+    p=PLAYER[pid(n)]; t=next((r['name'].split()[-1] for r in PLAYER.values() if r['position']=='DEF' and r['nfl_team']==p['nfl_team']),None) if p['nfl_team'] else None
+    if not t or p['position'] not in POSITION: raise KeyError(f'{n} has no NFL team or no position in the data, so write who he is by hand')
+    return f"{t} {POSITION[p['position']]} {n}"
 def _row(y,w,n): i=pid(n); return next((r for k,v in _l(y).items() if k[0]==w for r in v if r['player']==i),None)
 def pts(y,w,n): return _row(y,w,n)['points']
 def on_team(y,w,n): r=_row(y,w,n); return r and r['manager']
