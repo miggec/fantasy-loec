@@ -46,9 +46,9 @@ def high(to=END):
     n=max(p for y in Y for p,_,w in league.season_scores(y) if p and playing(y,w,to)); H=[(m,y,w) for y in Y for p,m,w in league.season_scores(y) if p==n and playing(y,w,to)]; L=list(dict.fromkeys(m for m,_,_ in H))
     return L,f'{n:.2f}',lambda m:f'The highest score of all time: {n:.2f} in {" and ".join(when(y,w) for o,y,w in H if o==m)}.{shared(L,m)}'
 def season(to=END):
-    """The highest-scoring regular season. A season counts once its regular season is over, and one whose scores are lost cannot."""
-    S=[(t['points_for'],t['manager'],y) for y in Y if over(y,to) for t in league.table(y) if t['points_for']]; n=max(s[0] for s in S); L=[m for p,m,_ in S if p==n]
-    return L,f'{n:,.2f}',lambda m:f'The highest-scoring season of all time: {n:,.2f} points in {" and ".join(str(y) for p,o,y in S if p==n and o==m)}.{shared(L,m)}'
+    """The most points per game in a regular season, so that longer seasons and playoff games make no difference. A season counts once its regular season is over, and one whose scores are lost cannot."""
+    S=[(t['points_for']/(t['wins']+t['losses']+t['ties']),t['manager'],y) for y in Y if over(y,to) for t in league.table(y) if t['points_for']]; n=max(s[0] for s in S); L=[m for p,m,_ in S if p==n]
+    return L,f'{n:.2f}',lambda m:f'The highest-scoring season of all time: {n:.2f} points per game in {" and ".join(str(y) for p,o,y in S if p==n and o==m)}.{shared(L,m)}'
 def streak(to=END):
     B=[]
     for m in league.MANAGER:
@@ -75,7 +75,7 @@ AWARDS=[
  ('rough','Unnecessary Roughness','The biggest win of a season',rough,'Only a medal. It is awarded once the final has been played, and any game counts, the toilet bowl included. The scores of 2015 and 2016 are lost, and so are those of the 2017 playoffs.'),
 ]
 RECORDS=[
- ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,f'The most coveted prize in the league. It is named after Rob, who had the best score of the week {_B["Rob"]} times in three seasons, more than any other former member. It has to be beaten to change hands. It goes on points in the regular season, which had 14 weeks until 2020 and has had 15 since. The scores of 2015 and 2016 are lost.'),
+ ('season','The Rob Rampton Memorial Trophy','The highest-scoring season ever',season,f'A highly exclusive honour, named after Rob, who had the best score of the week {_B["Rob"]} times in three seasons, more than any other former member. It has to be beaten to change hands. It goes on points per game in the regular season, so longer seasons and playoff games make no difference. The scores of 2015 and 2016 are lost.'),
  ('belt','Championship belt','Beating whoever has it',holder,'It works as in boxing: beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.'),
  ('titles','Most titles','Winning the most championships',titles,'If it is a tie, everyone level gets one.'),
  ('playoffs','Most playoff wins','Winning the most semi-finals and finals',playoff_wins,'Two results are in doubt. Phil’s win over Aaron in 2016 is not confirmed. Either Phil or Miguel won the other semi-final in 2015, but nobody remembers which, so neither has it counted.'),
