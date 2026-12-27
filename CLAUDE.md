@@ -119,7 +119,7 @@ It shows the reigning champion on stage with the rest of the league in front, an
 
 ## The timeline
 
-The timeline at the bottom of the History page is in `tools/timeline.py`. Each year reads in order: the year, what happened, then the champion, who appears by himself. Add a moment only when the league agrees that it was one, with a test that proves it, and word it so that it stays true in later years (“nobody had scored more”, not “the highest ever”). The small pictures come from `tools/props.js`. ESPN’s settings for the first three seasons are gone, so half PPR in 2016 and two quarterbacks in 2017 are marked as worked out, not recorded.
+The timeline at the bottom of the History page is in `tools/timeline.py`. Each year reads in order: the year, what happened, then the champion, who appears by himself. Add a moment only when the league agrees that it was one, with a test that proves it, and word it so that it stays true in later years (“nobody had scored more”, not “the highest ever”). The small pictures come from `tools/props.js`. ESPN’s settings for the first three seasons are gone. The scoring of 2015 is on record again because a member said it was ESPN’s standard, in whole points (`espn-standard` in `data/sources.csv`), but half PPR in 2016 and two quarterbacks in 2017 are only marked as worked out, not recorded.
 
 ## Addresses never break
 
