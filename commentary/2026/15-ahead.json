@@ -5,10 +5,15 @@
  "title": "Phil v O’Keefe for the last playoff place",
  "lead": "The regular season ends this week, and George, the champion, is playing for a place in the toilet bowl.",
  "written": "2026-12-26",
- "corrected": [],
+ "corrected": [
+  {
+   "date": "2026-12-27",
+   "why": "Every score now says points. No facts changed."
+  }
+ ],
  "headline": {
   "title": "Beating Phil is not enough",
-  "body": "<p>Nelms, Miguel and Ben are in, and Phil holds the last place in the playoffs. If O’Keefe beats him, they finish level on wins and the place goes to whoever has scored more points. O’Keefe starts 67.32 behind. He has to win by more than that, which he has done once this season, against Rosen.</p>"
+  "body": "<p>Nelms, Miguel and Ben are in, and Phil holds the last place in the playoffs. If O’Keefe beats him, they finish level on wins and the place goes to whoever has scored more points. O’Keefe starts 67.32 points behind. He has to win by more than that, which he has done once this season, against Rosen.</p>"
  },
  "circle": null,
  "card": {
@@ -414,7 +419,7 @@
  "more": [
   {
    "title": "Tommy’s way in",
-   "body": "<p>If Phil loses and Tommy beats Nelms, Tommy is level with Phil on wins too. He is 181.68 points behind. The biggest gap between any two teams in a week this season is 127.80.</p>"
+   "body": "<p>If Phil loses and Tommy beats Nelms, Tommy is level with Phil on wins too. He is 181.68 points behind. The biggest gap between any two teams in a week this season is 127.80 points.</p>"
   },
   {
    "title": "What first place is worth",

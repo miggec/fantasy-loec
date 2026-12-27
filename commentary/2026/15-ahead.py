@@ -7,7 +7,7 @@ MAIN=[('Phil',"O'Keefe"),('Miguel','Ben')]
 STORY=(say('Beating Phil is not enough',"wins_after(2026,14,\"O'Keefe\")+1==wins_after(2026,14,'Phil')","points_after(2026,14,'Phil')>points_after(2026,14,\"O'Keefe\")"),[[
   say('Nelms, Miguel and Ben are in, and Phil holds the last place in the playoffs.',"[x[0] for x in table_after(2026,14)][:4]==['Nelms','Miguel','Ben','Phil']","SEASON[2026]['playoff_teams']==4",
     "all(wins_after(2026,14,m)>wins_after(2026,14,o)+1 for m in('Nelms','Miguel','Ben') for o in managers(2026) if rank_after(2026,14,o)>4)"),
-  say('If O’Keefe beats him, they finish level on wins and the place goes to whoever has scored more points. O’Keefe starts {points_after(2026,14,"Phil")-points_after(2026,14,"O\'Keefe"):.2f} behind.',
+  say('If O’Keefe beats him, they finish level on wins and the place goes to whoever has scored more points. O’Keefe starts {points_after(2026,14,"Phil")-points_after(2026,14,"O\'Keefe"):.2f} points behind.',
     "{game(2026,15,'Phil')['a'],game(2026,15,'Phil')['b']}=={'Phil',\"O'Keefe\"}","wins_after(2026,14,\"O'Keefe\")+1==wins_after(2026,14,'Phil')","all(table(y)==sorted(table(y),key=lambda r:(-r['wins'],-r['points_for'])) for y in range(2018,2026))"),
   say('He has to win by more than that, which he has done once this season, against Rosen.',"[against(2026,w,\"O'Keefe\") for w in range(1,15) if margin(2026,w,\"O'Keefe\")>points_after(2026,14,'Phil')-points_after(2026,14,\"O'Keefe\")]==['Rosen']")]])
 GAMES={
@@ -47,7 +47,7 @@ GAMES={
 MORE=[
  (say('Tommy’s way in',"rank_after(2026,14,'Tommy')==6"),[[
    say('If Phil loses and Tommy beats Nelms, Tommy is level with Phil on wins too.',"wins_after(2026,14,'Tommy')+1==wins_after(2026,14,'Phil')","{game(2026,15,'Tommy')['a'],game(2026,15,'Tommy')['b']}=={'Tommy','Nelms'}"),
-   say('He is {points_after(2026,14,"Phil")-points_after(2026,14,"Tommy"):.2f} points behind. The biggest gap between any two teams in a week this season is {max(week_scores(2026,w)[0][0]-week_scores(2026,w)[-1][0] for w in range(1,15)):.2f}.',
+   say('He is {points_after(2026,14,"Phil")-points_after(2026,14,"Tommy"):.2f} points behind. The biggest gap between any two teams in a week this season is {max(week_scores(2026,w)[0][0]-week_scores(2026,w)[-1][0] for w in range(1,15)):.2f} points.',
      "points_after(2026,14,'Phil')-points_after(2026,14,'Tommy')>max(week_scores(2026,w)[0][0]-week_scores(2026,w)[-1][0] for w in range(1,15))","rank_after(2026,14,'Phil')==4")]]),
  (say('What first place is worth',"[y for y in range(2018,2026) if champion(y)==first(y)]==[2020,2025]"),[[
    say('First plays fourth in the semi-final.',"all(any({rank(y,g['a']),rank(y,g['b'])}=={1,4} for g in games(y,'semi')) for y in range(2018,2026))"),
