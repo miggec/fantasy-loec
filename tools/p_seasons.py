@@ -44,6 +44,7 @@ def bracket(y):
         """What he had won by then, in a row under his name: a medal or the cup, and the belt and Keeping George Out if he won them in the game that got him here."""
         L=[('cup',o,*trophies.won('cup',y)[2:])] if k=='cup' else [] if k=='third' else [(k,o,*({'bronze':('Bronze medal','For making the playoffs.'),'silver':('Silver medal','For reaching the final.')}[k]))]
         L+=[x for x in PO.get(after.get(k),[]) if x[1]==o]
+        if k=='cup' and len(L)>2: L.insert(len(L)//2,L.pop(0))   # the cup goes in the middle of three
         return f'<span class="aw">{"".join(prize(x,"",tro(x[0],o)) for x in L)}</span>' if L else ''
     def one(o,g=None,c='',k=''):
         if not o: return '<li class="tbd"><span class="face">?</span><span class="pl"><b>To be decided</b></span></li>'

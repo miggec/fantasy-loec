@@ -61,7 +61,7 @@ The table at the top has a face for the champion only; everything else in it is 
 - **Everything is as it stood at the time.** The bracket shows the gold pips each man had before that year’s final. The champion’s place and the prizes include that year’s title. `<!--pips 2015-->` in a page does this (see `tools/pips.py`).
 - A record trophy appears in each season it was set, extended or matched (`records_of()` in `tools/trophies.py`), not only with whoever has it now.
 - The belt and Keeping George Out go on the bracket, beside the medal or the cup, if they were won in the playoffs (`in_playoffs()`). If not, they go in the row under the steps.
-- On the bracket, awards always hang in a row under the name plate, never on top of a face.
+- On the bracket, awards always hang in a row under the name plate, never on top of a face. If the champion has three, the cup goes in the middle.
 
 ## The Managers page (`tools/p_managers.py`)
 
