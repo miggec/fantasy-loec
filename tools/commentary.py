@@ -146,6 +146,8 @@ def write(y,w,k,correct=None):
         for r,n,_,new in trophies.news(y,w):
             for m in new:
                 if not any(re.search(trophies.NEWS[r],t,re.I) and re.search(rf'\b{re.escape(trophies.show(m))}\b',t) for t in A_): bad.append(f'{n} went to {m} this week, or he extended it, and no story or brief says so. See python3 tools/trophies.py {y} {w}')
+        import occasions
+        bad+=occasions.missing(y,w,A_)
     if k=='back' and stage=='regular':
         more.append(dict(title=f'The table after week {w}',body=table(['','','Won','Lost'],[[i+1,nm(m),a,b] for i,(m,a,b) in enumerate(league.table_after(y,w))],num=(2,3))))
     A=dict(year=y,week=w,kind=k,title=one(X['TITLE']),lead=' '.join(one(s) for s in X['LEAD']) if k=='ahead' else stories[0]['deck'],written=old['written'] if old else dt.date.today().isoformat(),corrected=(old or {}).get('corrected',[])+([dict(date=dt.date.today().isoformat(),why=correct)] if old else []),**(dict(paper=paperdate(y,w),stories=stories,briefs=[dict(title=one(t),body=one(b)) for t,b in X['BRIEFS']],ads=[dict(title=one(t),body=one(b)) for t,b in X['ADS']]) if k=='back' else card),games=games,more=more)

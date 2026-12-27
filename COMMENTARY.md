@@ -35,7 +35,11 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
    ```bash
    python3 tools/trophies.py <year> <week>
    ```
-   The Trophy hall moves them by itself when the data is refreshed. Tell the user in the chat who won or lost what. If the hall disagrees with this list, find out why before you publish anything.
+   and what the time of year brings (see “The draft, the deadline and the byes”):
+   ```bash
+   python3 tools/occasions.py <year> <week>
+   ```
+   The Trophy hall moves the trophies by itself when the data is refreshed. Tell the user in the chat who won or lost what. If the hall disagrees with this list, find out why before you publish anything.
 4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead is a fight promo: see “The look-ahead is a fight promo”.
 5. Check it and save it:
    ```bash
@@ -156,7 +160,17 @@ These are stories, and the save is refused if a look-back leaves one out:
 - **The Rob Rampton Memorial Trophy**, for the highest-scoring regular season ever on total points, when somebody takes it. It can only change hands in the last week of the regular season. It is a highly exclusive honour (never “the most coveted”), so it is a big story. Use its full name.
 - **Highest score (the trophy is called “Giving him the business”), longest win streak and most playoff wins**, only when somebody takes, matches or extends one.
 
+- **The Calvin Johnson Award for Almost Winning**, a consolation prize for losing by a yard or less, whenever somebody gets one. Call it “the Calvin Johnson Award” at least once, and name the loser.
+
 It can be a story of any size or a brief, whichever it deserves. It has to name the new holder and the belt or the record. Test it with `belt((y,w))`, `streak((y,w))`, `high_score((y,w))`, `high_season((y,w))`, or `most_playoff_wins((y,w))`: `belt((2026,15))[-1][0]=='Miguel'` and `belt((2026,15))[-1][3]=='Ben'`. A look-ahead can say that the belt is at stake.
+
+### The draft, the deadline and the byes
+
+Some weeks bring a story of their own. `python3 tools/occasions.py <year> <week>` says which, and gives the facts.
+
+- **The draft**, in the first paper of the season (week 1). Report what came of it: a first pick who failed, a late one who won a game, a player gone before he had played, a keeper who was worth it or was not. One good story, not a list of picks. The save is refused if the draft is not in the paper.
+- **The trade deadline**, in the paper for the week it falls (week 10, after the last game). Report the deals done at the last minute, or that nobody did one, and who needed one and sat still. The save is refused if the word “deadline” is not in the paper.
+- **The byes**, from about week 5 to week 14, only when they caused somebody a real problem: he started a player who had no game, left a place empty, lost his best players all at once, or had to use somebody nobody has heard of. In week 10 of 2026 Rosen started three players on a bye and lost by 120.14 points. That is a story. Two teams being off is not. Test it with `bye(y,w,'Bo Nix')`, `idle`, `started` and `swap`.
 
 ### The look-back is a newspaper
 
@@ -178,7 +192,7 @@ It can be a story of any size or a brief, whichever it deserves. It has to name 
 
 - **It happened this week, or in the last two or three.** A story may look back a few weeks to explain itself. It is never a recap of the season, a run of results, a team’s record or the order in which games were won and lost. The program refuses a story that gives a team’s record.
 - News is something somebody did: a man sold and faced three days later, a winner left on the bench, a player hired and fired in a fortnight, a silly bid, an empty place in a line-up, a backup who beat a star, a kicker who missed.
-- To find it, look at each game’s benches and what a swap would have done, every signing, sacking and failed bid since the last issue with its day, players who faced a team that had dropped them, starters who did not play, and the NFL’s own figures for odd things. `swap`, `idle`, `losing_bids`, `failed`, `held`, `dropped`, `got`, `on_day`, `weekday` and `stat` in `tools/db/league.py` are there for this.
+- To find it, look at each game’s benches and what a swap would have done, every signing, sacking and failed bid since the last issue with its day, players who faced a team that had dropped them, starters who did not play, and the NFL’s own figures for odd things. `swap`, `idle`, `losing_bids`, `failed`, `bye`, `held`, `dropped`, `got`, `on_day`, `weekday` and `stat` in `tools/db/league.py` are there for this.
 - Lead with the funniest thing that is also easy to explain, not the biggest game. If you cannot explain it in one short deck, it is not the lead.
 - Read the last two issues. Do not run the same joke or the same victim on the front page twice in a row.
 

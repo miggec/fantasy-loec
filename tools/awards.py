@@ -1,0 +1,71 @@
+"""What the window for each award in the Trophy hall says: how it is won, and the stories about it. The winners below that come from trophies.py by themselves.
+
+Every sentence is a say(), as on the Managers page: if one stops being true it is left out and the build says so. Word a story so that it stays true: "was the first to", not "is the only one".
+ABOUT[award] = (how it is won, [stories], (link, what it says) or None). Each story is a list of sentences.
+"""
+import prose,trophies
+from prose import say
+prose.NS.update(T=trophies,NOW=trophies.Y[-1],champs=[y for y in trophies.Y if trophies.league.champion(y)])
+TOP="SEASON[NOW]['playoff_teams']==4"
+ABOUT={
+'season':([say('It goes to the manager with the most total points ever scored in a regular season. It is a highly exclusive honour, and it has to be beaten to change hands.','T.season()[0]')],[
+ [say('It is named after Rob, who played in the first three seasons and won the title in {titles("Rob")[0]}.','seasons_of("Rob")==YEARS[:3]'),
+  say('He had the best score of the week {word(week_bests()[0]["Rob"])} times, more than any other former member.','all(week_bests()[0]["Rob"]>week_bests()[0][m] for m in MANAGER if m!="Rob" and m not in CURRENT)')],
+ [say('None of the first {word(4)} seasons to set the record ended with the title. Rosen did it in {2017} and {2018}, Ben in {2022} and Tommy in {2023}.','[(y,m) for y,m,*_ in T.moves("season")][:4]==[(2017,"Rosen"),(2018,"Rosen"),(2022,"Ben"),(2023,"Tommy")]','champion(2017)!="Rosen" and champion(2018)!="Rosen" and champion(2022)!="Ben" and champion(2023)!="Tommy"'),
+  say('Tommy came closest. He lost the final to O’Keefe by {margin(2023,17,"O\'Keefe"):.2f} points.','beaten_finalist(2023)=="Tommy" and champion(2023)=="O\'Keefe" and final_week(2023)==17','rank(2017,"Rosen")<=4 and 2017 not in lost_finals("Rosen") and 2018 in semis_lost("Rosen") and 2022 in semis_lost("Ben")')]],None),
+'cup':([say('Finish in the top {word(4)}, win a semi-final and win the final.',TOP)],[
+ [say('Phil was the first to win it twice, in {2017} and {2019}. Miguel was next, in {2018} and {2021}.','titles("Phil")[:2]==[2017,2019] and titles("Miguel")[:2]==[2018,2021]','all(len([z for z in titles(m) if z<=2021])<2 for m in MANAGER if m not in ("Phil","Miguel"))')],
+ [say('George lost {word(3)} finals before he won one. The last of them, against Nelms in {2024}, was the closest on record, by {margin(2024,17,"Nelms"):.2f} points.','lost_finals("George")[:3]==[2017,2020,2024] and titles("George")[0]==2025','beaten_finalist(2024)=="George" and champion(2024)=="Nelms" and final_week(2024)==17','min((winning(f)-losing(f),f["week"]) for f in finals())[0]==winning(final(2024))-losing(final(2024))'),
+  say('A year later he beat O’Keefe by {margin(2025,17,"George"):.2f} points, the most one-sided.','champion(2025)=="George" and beaten_finalist(2025)=="O\'Keefe" and final_week(2025)==17','max(winning(f)-losing(f) for f in finals())==winning(final(2025))-losing(final(2025))')],
+ [say('Rosen won the first one from fourth place in a league of {word(SEASON[2015]["teams"])}. Phil did it from fourth in {2019}.','champion(2015)=="Rosen" and rank(2015,"Rosen")==4 and YEARS[0]==2015','champion(2019)=="Phil" and rank(2019,"Phil")==4')]],('seasons.html','Every final, on the Summaries page')),
+'playoffs':([say('It goes to whoever has won the most semi-finals and finals in all. If it is a tie, everyone level gets a bell.','T.playoff_wins()[0]')],[
+ [say('Phil took it by himself in {2017}, on the way to his first title, and had {word(5)} wins by the end of {2019}.','T.playoff_wins((2017,99))[0]==["Phil"] and titles("Phil")[0]==2017','T.playoff_wins((2019,99))[1]=="5 wins"')],
+ [say('Miguel drew level in the {2022} semi-final, then lost the final to Tommy.','T.playoff_wins((2022,99))[0]==["Miguel","Phil"] and "Phil" in T.playoff_wins((2021,99))[0] and "Miguel" not in T.playoff_wins((2021,99))[0]','beaten_finalist(2022)=="Miguel" and champion(2022)=="Tommy" and won(2022,semi_week(2022),"Miguel")'),
+  say('George joined them by winning the {2025} final.','set(T.playoff_wins((2025,17))[0])=={"George","Miguel","Phil"} and "George" not in T.playoff_wins((2025,16))[0] and champion(2025)=="George"')]],None),
+'belt':([say('It works as in boxing. Beat the man with the belt, in any game, and it is yours.','T.belt()')],[
+ [say('Rob had it going into {2017} as the champion, and lost it to Phil in the first week.','T.belt()[0][:2]==("Rob",2016) and T.belt()[1]==("Phil",2017,1,"Rob") and champion(2016)=="Rob"')],
+ [say('The {2024} final was for the belt as well as the title. Nelms took both from George, then lost the belt to Rosen {word(2)} weeks into the next season.','("Nelms",2024,17,"George") in T.belt() and ("Rosen",2025,2,"Nelms") in T.belt()','champion(2024)=="Nelms" and beaten_finalist(2024)=="George" and final_week(2024)==17')],
+ [say('Fiely ended the longest winning streak on record by beating Miguel in week {4} of {2022}, and got the belt for it. He had it for a week.','("Fiely",2022,4,"Miguel") in T.belt() and ("Rosen",2022,5,"Fiely") in T.belt()','run("Miguel",2022,3)==max(longest_run(m) for m in MANAGER) and not won(2022,4,"Miguel")')]],('belt.html','Its whole journey, week by week')),
+'streak':([say('It goes to whoever has won the most games in a row. Playoff games count, and a streak carries on into the next season.','T.streak()[0]')],[
+ [say('Miguel’s {word(12)} began in week {9} of {2021}, went through that year’s final and ended in week {4} of {2022}, when Fiely beat him.','run("Miguel",2022,3)==12 and run("Miguel",2021,9)==1 and champion(2021)=="Miguel"','against(2022,4,"Miguel")=="Fiely" and not won(2022,4,"Miguel")')],
+ [say('George had won {word(8)} in a row when he reached the {2020} final. Ben beat him, and Ben’s own streak got to {word(9)} the next season.','run("George",2020,15)==8 and champion(2020)=="Ben" and beaten_finalist(2020)=="George" and final_week(2020)==16','run("Ben",2021,3)==9 and run("Ben",2020,16)<9')],
+ [say('The Taco team won {word(8)} in a row in {2019}, finished first and lost the semi-final to Phil by {margin(2019,15,"Phil"):.2f} points.','longest_run("Taco",2019)==8 and first(2019)=="Taco" and semi_winner(2019,"Phil","Taco")=="Phil" and semi_week(2019)==15')]],None),
+'score':([say('It goes to whoever has the highest score in any one week. It has to be beaten to change hands.','T.high()[0]')],[
+ [say('Tommy scored {score(2023,2,"Tommy"):.2f} points in week {2} of {2023}. His opponent was Miguel, who lost by {margin(2023,2,"Tommy"):.2f} points.','T.high((2023,2))[0]==["Tommy"] and against(2023,2,"Tommy")=="Miguel" and won(2023,2,"Tommy")')],
+ [say('The record before that was George’s, and Miguel was on the wrong end of that one too. George went on to finish {2021} at {record(2021,"George")}.','T.high((2023,1))[0]==["George"] and T.high((2021,5))[0]==["George"] and against(2021,5,"George")=="Miguel" and won(2021,5,"George")')],
+ [say('In {2017} a different manager held it after each of the first {word(4)} weeks: Rosen, Miguel, Abs and Aaron.','[T.high((2017,w))[0] for w in (1,2,3,4)]==[["Rosen"],["Miguel"],["Abs"],["Aaron"]]')]],None),
+'almost':([say('Lose by a yard or less. A yard rushing or receiving is worth {T.YARD} points, so a defeat by {T.YARD} points or under gets one.','T.near()')],[
+ [say('It is named after Calvin Johnson. His {stat(2015,15,"Calvin Johnson","rec_yd")} yards in {2015} left George one yard short of level with Rosen in the semi-final. The whole story is on <a href="yard.html">One yard</a>.','note("semi-final-2015") and beat(2015,"Rosen","George") and drafted_by(2015,"Calvin Johnson")=="George"')],
+ [say('Miguel lost to Phil by {-margin(2016,12,"Miguel"):.2f} points in week {12} of {2016}. Phil finished {nth(rank(2016,"Phil"))} and got the last playoff place.','(2016,12,"Miguel","Phil") in T.near() and rank(2016,"Phil")==SEASON[2016]["playoff_teams"]'),
+  say('Had Miguel won, the two of them and the Taco team would have been level on wins for it.','wins(2016,"Miguel")+1==wins(2016,"Phil")-1==wins(2016,"Taco")','sum(wins(2016,m)>wins(2016,"Taco") for m in managers(2016) if m!="Phil")==SEASON[2016]["playoff_teams"]-1')],
+ [say('Nobody has had one since. Phil came closest, losing to Aaron by {margin(2019,6,"Aaron"):.2f} points in week {6} of {2019}.','T.near()[-1][:2]==(2016,12) and against(2019,6,"Aaron")=="Phil" and won(2019,6,"Aaron")','min((abs(g["a_points"]-g["b_points"]),y,g["week"]) for y,g in all_games() if y>2016 and g["a_points"] and g["b_points"])[1:]==(2019,6)')]],None),
+'shield':([say('Finish top of the regular season, on wins and then on points.','first(NOW)')],[
+ [say('Rosen finished first in {2017}, {2018} and {2023}, and did not reach the final in any of them.','all(first(y)=="Rosen" and champion(y)!="Rosen" and y not in lost_finals("Rosen") for y in (2017,2018,2023))')],
+ [say('Ben was the first to win the shield and the title in the same season, in {2020}. George did it in {2025}.','[y for y in champs if first(y)==champion(y)][:2]==[2020,2025] and champion(2020)=="Ben" and champion(2025)=="George"')],
+ [say('Aaron won it in {2016} at {record(2016,"Aaron")}. The next year he finished last.','first(2016)=="Aaron" and last(2017)=="Aaron"')]],None),
+'keep-out':([say('Knock George out of the playoffs and it is yours.','T.kept_out(2024)[2]=="final" and beaten_finalist(2024)=="George"'),
+  say('If he misses them, it goes to the last man to beat him by the week he could no longer finish in the top {word(4)}, even if everything else had gone his way.',TOP)],[
+ [say('Nobody won it in {2025}. George won the title.','T.kept_out(2025) is None and champion(2025)=="George"')],
+ [say('The first went to Rosen, who beat George by a single point in the {2015} semi-final.','note("semi-final-2015") and T.kept_out(2015)[0]=="Rosen" and beat(2015,"Rosen","George")')],
+ [say('In {2021} George broke the record for the highest score in week {5}, and was out of the running by week {13}. O’Keefe got the medal.','T.high((2021,5))[0]==["George"] and T.high((2021,4))[0]!=["George"] and T.kept_out(2021)[:2]==("O\'Keefe",13)')]],('yard.html','The 2015 semi-final: One yard')),
+'silver':([say('Win a semi-final. The champion gets one as well as the cup.','T.finalists()')],[
+ [say('George’s first {word(3)} were all for finals he lost.','lost_finals("George")[:3]==[2017,2020,2024] and titles("George")==[2025]')],
+ [say('O’Keefe lost the final in his first season, to Miguel. He won it in {2023} and lost it again in {2025}.','seasons_of("O\'Keefe")[0]==2018 and beaten_finalist(2018)=="O\'Keefe" and champion(2018)=="Miguel" and champion(2023)=="O\'Keefe" and beaten_finalist(2025)=="O\'Keefe"')]],None),
+'bronze':([say('Finish in the top {word(4)} and make the playoffs.',TOP)],[
+ [say('Miguel got in with {word(wins(2020,"Miguel"))} wins and {word(losses(2020,"Miguel"))} defeats in {2020}, ahead of Tommy on points.','rank(2020,"Miguel")==4 and rank(2020,"Tommy")==5 and wins(2020,"Miguel")==wins(2020,"Tommy") and points_for(2020,"Miguel")>points_for(2020,"Tommy")')],
+ [say('Fiely’s first was in {2022}, when he finished {nth(rank(2022,"Fiely"))}. Tommy beat him in the semi-final and won the title.','playoffs("Fiely")[0]==2022 and semi_winner(2022,"Tommy","Fiely")=="Tommy" and champion(2022)=="Tommy"')]],None),
+'points':([say('Score the most points in the regular season.','T.season()[0]')],[
+ [say('It went {word(8)} seasons without going to the champion. George was the first to win both, in {2025}, a year after he had the most points and lost the final.','[y for y in champs if T.won("points",y) and T.won("points",y)[1]==champion(y)][0]==2025 and champion(2025)=="George"','len([y for y in range(2017,2025) if T.won("points",y)])==8','T.won("points",2024)[1]=="George" and 2024 in lost_finals("George")')]],None),
+'rough':([say('Win by the most points in any game of the season, playoffs and toilet bowl included. It is awarded once the final has been played.','T.rough()')],[
+ [say('Miguel won it in {2018}, {2020}, {2022} and {2024}, and in none of the years between.','[y for y,m in T.rough().items() if m=="Miguel" and y<2026]==[2018,2020,2022,2024]')],
+ [say('Rosen has been on the end of the two biggest. Miguel beat him by {margin(2024,14,"Miguel"):.2f} points in {2024} and Phil by {margin(2025,12,"Phil"):.2f} points in {2025}.','against(2024,14,"Miguel")=="Rosen" and against(2025,12,"Phil")=="Rosen"','sorted((T.biggest(y)[0] for y in YEARS if y>2016),reverse=True)[:2]==[T.biggest(2024)[0],T.biggest(2025)[0]] and T.biggest(2024)[1]["week"]==14 and T.biggest(2025)[1]["week"]==12')]],None),
+'toilet':([say('Miss the playoffs, finish fifth to eighth and win the toilet bowl. The prize is the first pick of the next draft.',TOP,'all(5<=rank(2025,m)<=8 for g in games(2025) if "toilet" in g["stage"] for m in (g["a"],g["b"]))'),
+  say('Until {2020} the losers went through instead, so it went to whoever kept losing.','toilet(2020)=="Spreadsheet" and toilet(2021)=="Rosen"')],[
+ [say('Phil finished last in {2018}, took Alvin Kamara with the first pick and won the {2019} title.','toilet(2018)=="Phil" and last(2018)=="Phil" and pick(2019,"Alvin Kamara")["pick"]==1 and drafted_by(2019,"Alvin Kamara")=="Phil" and champion(2019)=="Phil"'),
+  say('None of the next {word(5)} winners to get the pick managed it.','[toilet(y) for y in (2019,2021,2022,2023,2024)]==["O\'Keefe","Rosen","Rosen","Miguel","Fiely"] and all(toilet(y)!=champion(y+1) for y in (2019,2021,2022,2023,2024))')],
+ [say('Josh Allen is the usual choice. Rosen took him first in {2022} and {2023}, Miguel in {2024} and Fiely in {2026}.','all(pick(y,"Josh Allen")["pick"]==1 and drafted_by(y,"Josh Allen")==m for y,m in ((2022,"Rosen"),(2023,"Rosen"),(2024,"Miguel"),(2026,"Fiely")))')],
+ [say('In {2020} it went to the spreadsheet, which finished last.','toilet(2020)=="Spreadsheet" and last(2020)=="Spreadsheet"')]],('ghost.html','The spreadsheet and the ghost')),
+}
+def text(k):
+    """(how it is won, [stories], link) as plain sentences, without any that have stopped being true."""
+    f=lambda L:' '.join(t for s in L if (t:=prose.if_true(s,f'Trophy hall, {k}'))); how,S,link=ABOUT[k]; return f(how),[t for s in S if (t:=f(s))],link

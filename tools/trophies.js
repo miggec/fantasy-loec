@@ -82,6 +82,15 @@ const A = {
   },
   // the longest run of wins: a flame that has not gone out
   streak: ([a, b]) => p('M150 256 C70 256 48 190 84 134 C92 158 104 164 112 158 C100 104 132 66 172 26 C166 74 204 92 214 140 C222 132 224 122 222 112 C262 176 242 256 150 256 z', '#ff7a1a') + p('M150 256 C104 252 96 208 122 176 C130 188 138 188 142 180 C140 148 156 130 172 114 C172 150 200 168 198 206 C196 238 178 254 150 256 z', '#ffd23f', { s: 5 }) + p('M150 254 C130 248 130 222 150 202 C170 222 170 248 150 254 z', '#fff6dc', n) + p('M74 244 H226 L200 292 H100 z', Y) + p('M92 258 H180', 'none', { s: 6, c: '#fff3c0' }) + stand(108, 290, a, b),
+  // the Calvin Johnson Award for Almost Winning: a silver hand at full stretch, and a ball just out of reach. The board marks the last yard
+  almost: ([a, b]) => {
+    const t = b === '#ffffff' ? '#fff' : b, H = 'M116 214 C108 190 104 178 92 164 C82 150 98 138 110 150 L124 166 L116 106 C114 90 134 88 137 104 L144 146 L147 92 C148 76 168 76 168 92 L167 146 L180 102 C184 88 202 94 199 108 L188 156 L206 130 C215 118 231 129 223 142 C208 168 196 190 186 214 z';
+    return g(p('M-46 0 Q0 -54 46 0 Q0 54 -46 0 z', '#a5552a') + p('M-31 -13 Q-25 0 -31 13 M31 -13 Q25 0 31 13', 'none', { s: 5, c: '#fff' }) + p('M-14 -7 H14 M-9 -13 v12 M0 -13 v12 M9 -13 v12', 'none', { s: 3.5, c: '#fff' }), 'translate(166 22) rotate(-18)')
+      + p('M88 20 L104 28 M92 52 L106 48 M244 22 L228 26 M236 54 L222 46', 'none', { s: 6 })
+      + p(H, S) + clip(H, p('M172 80 C176 150 176 190 168 220 H240 V80 z', M, n) + p('M126 104 L134 158 M157 92 L156 150', 'none', { s: 5, c: '#fff' })) + p(H) + p('M124 188 Q148 172 174 184', 'none', { s: 5 })
+      + p('M108 210 H194 L202 300 H100 z', a) + p('M104 246 H198 L200 268 H102 z', t, { s: 5 }) + p('M102 204 H200 V222 H102 z', a, { s: 6 })
+      + p('M60 298 H240 V350 H60 z', '#2f9a55') + p('M84 300 V348 M120 316 V332 M150 316 V332 M180 316 V332', 'none', { s: 6, c: '#fff' }) + p('M216 300 V348', 'none', { s: 9, c: Y });
+  },
   // Keeping George Out, after the Medal of Honor: a pale blue ribbon with white stars, an eagle on a bar, and a star standing on one point in a green wreath, with George in the middle
   'keep-out': ([a, b]) => {
     const pt = (r, i) => `${(150 + r * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(248 + r * Math.cos(i * Math.PI / 5)).toFixed(1)}`, star = (x, y, r) => p('M' + Array.from({ length: 10 }, (_, i) => `${(x + (i % 2 ? r * .42 : r) * Math.sin(i * Math.PI / 5)).toFixed(1)} ${(y - (i % 2 ? r * .42 : r) * Math.cos(i * Math.PI / 5)).toFixed(1)}`).join(' L') + ' z', '#fff', n);

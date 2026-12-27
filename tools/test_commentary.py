@@ -51,6 +51,13 @@ def days():
             if got!=([w] if w else []): out.append(f'{s}: {got}, not {w}')
     finally: c.file=real; store.read=read
     return 'the day a look-ahead is due',not out,'; '.join(out)
+def occasions():
+    """The first paper has to mention the draft, and the one after the trade deadline the deadline. Byes are only ever a suggestion. In week 10 of 2026 Rosen started three players who had no game."""
+    sys.path[:0]=[HERE,os.path.join(HERE,'db')]
+    import occasions as o
+    bad=[n for n,ok in (('draft left out',o.missing(2026,1,['A quiet week'])),('draft in',not o.missing(2026,1,['He drafted him first'])),('deadline left out',o.missing(2026,10,['A quiet week'])),('deadline in',not o.missing(2026,10,['Nothing','The trade deadline came and went'])),('no occasion',not o.missing(2026,9,['A quiet week'])),
+        ('byes',[len(x[1]) for x in o.squeeze(2026,10) if x[0]=='Rosen']==[3])) if not ok]
+    return 'the draft, the deadline and the byes',not bad,', '.join(bad)
 def chat():
     """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
     sys.path[:0]=[HERE]
@@ -60,7 +67,7 @@ def chat():
     except SystemExit: bad=False
     return 'the WhatsApp message',t.isascii() and t.startswith('*Main headline: Colonel Blunder*') and re.search(r'/archive/2026-week-15-look-back\.html\?v=[0-9a-f]{4}$',t) is not None and not bad,t
 with ThreadPoolExecutor(os.cpu_count() or 2) as p: q=p.submit(belt); R=list(p.map(run,CASES))+[q.result()]
-R+=[days(),chat()]
+R+=[days(),chat(),occasions()]
 for n,ok,o in R:
     if not ok: print('WRONG:',n,'\n   ',o)
 print(sum(r[1] for r in R),'of',len(R),'archive tests passed'); sys.exit(any(not r[1] for r in R))

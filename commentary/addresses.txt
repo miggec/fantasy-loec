@@ -97,3 +97,4 @@ trophies.html#bronze
 trophies.html#keep-out
 belt.html
 yard.html
+trophies.html#almost
