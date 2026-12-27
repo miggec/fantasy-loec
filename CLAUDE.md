@@ -69,6 +69,10 @@ The table at the top has a face for the champion only; everything else in it is 
 
 Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page.
 
+## Player pages on the Data page (`player()` in `explore.js`)
+
+Each starts with two boxes, worked out in the browser from the line-ups, so they need no upkeep. **Closest bond** is the manager who has started him most often (level: more points for him; still level: all of them). **Championships** are the finals won by a team he was on that week, on the bench too. Both begin in 2018, the first season with line-ups.
+
 ## The Trophy hall (`tools/p_trophies.py`)
 
 The hall is a house cut open. Every manager has a room, drawn in `tools/rooms.js`, with everything he has won on the shelves. Rooms go in order of titles, then finals, then playoff appearances, and anyone who has left is in the cellar. The champion celebrates in his room and has the flag on the roof. Tapping an award, at the top or on a shelf, opens its window, which works as that award’s own page: how it is won, stories, and who has won it when. The address changes with it (`trophies.html#belt`), so it can be shared, and Back closes it. The awards are listed at the top in three rows: unique trophies, annual trophies, and medals and consolation prizes. The “?” above the house explains the order of the rooms. All of it changes by itself.
