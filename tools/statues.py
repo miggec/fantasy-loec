@@ -2,7 +2,7 @@
 
     python3 tools/statues.py                  who has what, and who is closest
 
-They go on the modern era, since 2020, when the league went to ten teams, with two exceptions. The two trades go back to 2018, the first season with line-ups on record, and the worst draft counts only the seasons with today's line-up. The spreadsheet and the ghost cannot win one.
+They go on the modern era, since 2020, when the league went to ten teams, except that the two trades go back to 2018, the first season with line-ups on record. The worst draft puts every season's teams into today's line-up, superflex included. The spreadsheet and the ghost cannot win one.
 The statuettes are drawn in tools/statues.js, one for everybody, so when one changes hands it moves to the other room by itself.
 The Calvin Johnson Award for Almost Winning stands on the floor with them, but it is kept for good, so it is worked out in trophies.py (FLOOR).
 Each award is (key, name, what the ? says, how it is won, its table). A row is (figure to compare, manager, what the table says, what the tooltip says). The first row is the winner's.
@@ -92,14 +92,14 @@ def inches():
             if 0<abs(d)<1: m=g['b'] if d>0 else g['a']; D[m].append((y,g['week'],abs(d)))
     return [(len(v),m,[str(len(v)),', '.join(f'{game(y,w,m,f"by {d:.2f} points")} in {y}' for y,w,d in v)],f'{show(m)} has lost {word(len(v))} games by less than a point.',word(len(v))) for m,v in D.items() if m not in NOBODY]
 @lru_cache(None)
-def drafts():
-    """The best line-up each drafted team could have put out in every week of the regular season, with nobody added, dropped or traded: [(points per game, season, manager, points in all)]. A slot is left empty if everyone who could fill it scored less than nothing."""
+def drafts(today=False):
+    """The best line-up each drafted team could have put out in every week of the regular season, with nobody added, dropped or traded: [(points per game, season, manager, points in all)]. A slot is left empty if everyone who could fill it scored less than nothing. The slots are that season's, or today's for every season."""
     out=[]
     for y in E:   # the fewer the teams, the better each one is, so the smaller leagues before 2020 do not count
         if not over(y): continue
         T=defaultdict(list)
         for r in league.R('draft_picks',y): T[r['manager']].append(r['player'])
-        n=lambda k:int(league.rule(y,'slots_'+k,'draft'))
+        n=lambda k:int(league.rule(league.YEARS[-1] if today else y,'slots_'+k,'draft'))
         for m,L in T.items():
             if m in NOBODY: continue
             t=0
@@ -123,9 +123,8 @@ def dealer(sign):
                 for m in who(y): D[m][y]=C[m]
         return [(sign*sum(v.values())/len(v),m,[f'{sum(v.values())/len(v):.2f}',str(sum(v.values())),str(len(v))],f'{show(m)} has not made a trade in {word(len(v))} seasons.' if not sum(v.values()) else f'{show(m)} has made {word(sum(v.values()))} trade{"s"*(sum(v.values())!=1)} in {word(len(v))} seasons, an average of {sum(v.values())/len(v):.2f} a season.',f'{sum(v.values())/len(v):.2f} a season') for m,v in D.items()]
     return f
-def slots(y): return {r['key']:r['value'] for r in league.R('settings',y) if r['section']=='slots' and r['key']!='BN'}
-def drafted(sign,same=False):
-    def f(): return [(sign*g,m,[str(y),f'{g:.1f}',f'{t:,.2f}',league.record(y,m)],f'{show(m)}’s draft of {y} would have scored {g:.1f} points per game in the regular season with the best line-up every week.',f'{g:.1f} points per game in {y}') for g,y,m,t in drafts() if not same or slots(y)==slots(league.YEARS[-1])]
+def drafted(sign,today=False):
+    def f(): return [(sign*g,m,[str(y),f'{g:.1f}',f'{t:,.2f}',league.record(y,m)],f'{show(m)}’s draft of {y} would have scored {g:.1f} points per game in the regular season with the best line-up every week.',f'{g:.1f} points per game in {y}') for g,y,m,t in drafts(today)]
     return f
 @lru_cache(None)
 def trades():
@@ -160,13 +159,13 @@ SINCE={   # the first season each one counts, and why. It is in the window, afte
  'flake':(2020,', the first season with ten teams. In a smaller league everyone has better players to start, so the averages would not compare.'),
  'sucks':(2020,', the first season with ten teams. In a smaller league everyone has better players to start.'),
  'chosen':(2020,', the first season with ten teams. In a smaller league everyone gets more of the good players, so every draft looks better.'),
- 'adult':(2025,', when the superflex came in. Before that the line-up was different, so the points would not compare.'),
+ 'adult':(2020,', the first season with ten teams. In a smaller league everyone gets more of the good players, so a bad draft is harder to spot.'),
  'deal':(2018,', the league’s first season on Sleeper. ESPN deleted the seasons before that, so their trades are lost.'),
  'refund':(2018,', the league’s first season on Sleeper. ESPN deleted the seasons before that, so their trades are lost.'),
  'prime':(2020,', the first season with ten teams. In a smaller league there are fewer people to trade with.'),
  'trader':(2020,', the first season with ten teams. In a smaller league there are fewer people to trade with.'),
 }
-assert all(y=={'adult':next(y for y in ALL if slots(y)==slots(league.YEARS[-1])),'deal':ALL[0],'refund':ALL[0]}.get(k,E[0]) for k,(y,_) in SINCE.items()),'SINCE gives the wrong first season'
+assert all(y=={'deal':ALL[0],'refund':ALL[0]}.get(k,E[0]) for k,(y,_) in SINCE.items()),'SINCE gives the wrong first season'
 def since(k): return f'It counts from {SINCE[k][0]}{SINCE[k][1]}'
 STATUES=[
  ('avp','AVP','A season counts once its regular season is over.','Average Valuable Player. It goes to the manager who has finished outside the top four and the bottom four the most times. He is never good enough for the playoffs and never bad enough to be remembered.',middle,['Manager','Fifth or sixth','Seasons']),
@@ -177,7 +176,7 @@ STATUES=[
  ('flake','Cadbury’s Flake Award','Sleeper’s forecasts, with the league’s own scoring. A starter with no forecast is left out.','It goes to the manager whose starters have done the worst, on average, against what they were forecast to score.',flaky,['Manager','Points per game against forecast','Games']),
  ('sucks','This Guy Sucks!','Finished games only. Defences count.','It goes to whoever started the lowest-scoring starter of all.',dud,['Manager','Starter','Points','When']),
  ('chosen','The Chosen One','Players who were kept are included. The points of a player who was in nobody’s team are worked out from his NFL statistics.','It goes to the best draft.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season. Then work out the points per game.',drafted(1),['Manager','Season','Points per game','In all','Record']),
- ('adult','Ask an adult to help you','Players who were kept are included. The points of a player who was in nobody’s team are worked out from his NFL statistics.','It goes to the worst draft. Neil Buchanan said it on Art Attack whenever the scissors came out, and this manager should not be left alone with a draft either.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season. Then work out the points per game.',drafted(-1,True),['Manager','Season','Points per game','In all','Record']),
+ ('adult','Ask an adult to help you','Every team is put into today’s line-up. Before 2025 there were two quarterbacks and no superflex, and in 2020 and 2021 there was also one receiver and one flex fewer. Players who were kept are included. The points of a player who was in nobody’s team are worked out from his NFL statistics.','It goes to the worst draft. Neil Buchanan said it on Art Attack whenever the scissors came out, and this manager should not be left alone with a draft either.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season, by today’s rules, superflex included. Then work out the points per game.',drafted(-1,True),['Manager','Season','Points per game','In all','Record']),
  ('deal','Art of the Deal','Trades with a player on both sides only. Points are what each man scored as a starter for his new manager in the rest of that season. Keeping him for the next one does not count.','It goes to the best trade ever: the one where the players who came in outscored the players who went out by the most.',dealt(1),['Manager','Trade','Better off by']),
  ('refund','I demand a refund!','Trades with a player on both sides only. Points are what each man scored as a starter for his new manager in the rest of that season. Keeping him for the next one does not count.','It goes to the worst trade ever: the one where the players who went out outscored the players who came in by the most.',dealt(-1),['Manager','Trade','Worse off by']),
  ('prime','Prime Directive','Accepted trades, whether for players, picks or FAAB. A season counts once its regular season is over.','It goes to the manager who has made the fewest trades per season. The Prime Directive forbids Starfleet from interfering with less advanced species.',dealer(-1),['Manager','Per season','Trades','Seasons']),
