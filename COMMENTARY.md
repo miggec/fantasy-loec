@@ -40,6 +40,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
    python3 tools/occasions.py <year> <week>
    ```
    The Trophy hall moves the trophies by itself when the data is refreshed. Tell the user in the chat who won or lost what. If the hall disagrees with this list, find out why before you publish anything.
+   In the playoffs, bring the season’s story on the Summaries page up to date first (see “The season’s story in the playoffs”).
 4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead is a fight promo: see “The look-ahead is a fight promo”.
 5. Check it and save it:
    ```bash
@@ -171,6 +172,18 @@ Some weeks bring a story of their own. `python3 tools/occasions.py <year> <week>
 - **The draft**, in the first paper of the season (week 1). Report what came of it: a first pick who failed, a late one who won a game, a player gone before he had played, a keeper who was worth it or was not. One good story, not a list of picks. The save is refused if the draft is not in the paper.
 - **The trade deadline**, in the paper for the week it falls (week 10, after the last game). Report the deals done at the last minute, or that nobody did one, and who needed one and sat still. The save is refused if the word “deadline” is not in the paper.
 - **The byes**, from about week 5 to week 14, only when they caused somebody a real problem: he started a player who had no game, left a place empty, lost his best players all at once, or had to use somebody nobody has heard of. In week 10 of 2026 Rosen started three players on a bye and lost by 120.14 points. That is a story. Two teams being off is not. Test it with `bye(y,w,'Bo Nix')`, `idle`, `started` and `swap`.
+
+### The season’s story in the playoffs
+
+In every playoff week, the final included, the story of the season on the Summaries page is brought up to date with the Gazette. The bracket, the prizes and the final table there change by themselves; the words do not. The save is refused until this is done.
+
+1. Rewrite the entry for the season in `tools/summary.py` so that it reads as the story so far: what happened in the semi-finals or the final, and what it means. Do not only add a line at the end. Keep it as short as the other seasons, and cut what no longer matters.
+2. Everybody who played in that week’s semi-finals or final has to be in it. The toilet bowl goes in if there is something to say. Name a winner only with a test that he won (`won(2026,16,'…')`).
+3. After the final, give it a proper title in place of “So far”, like the other seasons, and an ending.
+4. Set `TOLD` at the top of the file to the week.
+5. Show it to the user with the draft of the paper, as a screenshot of that season on the page. Both are approved and published together. When they are live, send its link too: `seasons.html#y<year>`.
+
+The rules on writing it are in `CLAUDE.md`, under “Writing on the Summaries page”.
 
 ### The look-back is a newspaper
 

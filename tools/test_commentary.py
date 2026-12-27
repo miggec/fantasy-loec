@@ -52,12 +52,13 @@ def days():
     finally: c.file=real; store.read=read
     return 'the day a look-ahead is due',not out,'; '.join(out)
 def occasions():
-    """The first paper has to mention the draft, and the one after the trade deadline the deadline. Byes are only ever a suggestion. In week 10 of 2026 Rosen started three players who had no game."""
+    """The first paper has to mention the draft, and the one after the trade deadline the deadline. Byes are only ever a suggestion. In the playoffs the Summaries page has to keep up. In week 10 of 2026 Rosen started three players who had no game."""
     sys.path[:0]=[HERE,os.path.join(HERE,'db')]
     import occasions as o
     bad=[n for n,ok in (('draft left out',o.missing(2026,1,['A quiet week'])),('draft in',not o.missing(2026,1,['He drafted him first'])),('deadline left out',o.missing(2026,10,['A quiet week'])),('deadline in',not o.missing(2026,10,['Nothing','The trade deadline came and went'])),('no occasion',not o.missing(2026,9,['A quiet week'])),
+        ('story behind',any('not been brought up' in x for x in o.behind(2025,17,{2025:16}))),('story up to date',not o.behind(2025,17,{2025:17})),('no playoffs yet',not o.behind(2025,12,{})),
         ('byes',[len(x[1]) for x in o.squeeze(2026,10) if x[0]=='Rosen']==[3])) if not ok]
-    return 'the draft, the deadline and the byes',not bad,', '.join(bad)
+    return 'the draft, the deadline, the byes and the story of the playoffs',not bad,', '.join(bad)
 def chat():
     """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
     sys.path[:0]=[HERE]

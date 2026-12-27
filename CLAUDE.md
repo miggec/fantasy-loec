@@ -24,7 +24,7 @@ Every sentence is `say('text with {calculations}', 'test', 'test')`, as explaine
 
 If a sentence stops being true, rewrite the sentence. Never change the data or loosen the test. A fact that Sleeper cannot know, such as an NFL award, goes in `data/notes.csv` with a source and is tested with `note('…')`.
 
-A season that is not in `tools/summary.py` yet still gets its title, bracket and table. Offer to write it up when there is something to say.
+A season that is not in `tools/summary.py` yet still gets its title, bracket and table. Offer to write it up when there is something to say. In the playoffs the current season’s story is updated every week with the Gazette, which cannot be saved without it (`TOLD`, and “The season’s story in the playoffs” in `COMMENTARY.md`).
 
 The `.html` files are generated. Edit `tools/p_*.py` and run `python3 tools/build.py`. See `README.md` for what each file does.
 
@@ -56,7 +56,7 @@ A manager’s name that stands alone (a heading, a name plate, a caption) is fol
 
 ## The look of the Summaries page (`tools/p_seasons.py`, `tools/seasons.css`)
 
-The table at the top has a face for the champion only; everything else in it is text. Each season then has a prize-giving (champion, league shield and toilet bowl on the steps, everyone else who won something in a row underneath), the bracket, the story and the final table. All seasons are on one long page, with a row of years that stays on the screen.
+The table at the top has a face for the champion only; everything else in it is text. Each season then has a prize-giving (champion, league shield and toilet bowl on the steps, everyone else who won something in a row underneath), the bracket, the story and the final table. All seasons are on one long page, the latest first (the table and the row of years too), with a row of years that stays on the screen.
 
 - **Everything is as it stood at the time.** The bracket shows the gold pips each man had before that year’s final. The champion’s place and the prizes include that year’s title. `<!--pips 2015-->` in a page does this (see `tools/pips.py`).
 - A record trophy appears in each season it was set, extended or matched (`records_of()` in `tools/trophies.py`), not only with whoever has it now.

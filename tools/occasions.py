@@ -3,6 +3,7 @@
     python3 tools/occasions.py 2026 10        what week 10's paper should mention, with the facts
 
 The first paper of the season reports the draft, and the one after the trade deadline reports the deadline. `commentary.py write` refuses a paper that leaves them out.
+In the playoffs it also refuses one until the season's story on the Summaries page has been brought up to date.
 The byes are a judgement: this shows who was short of players, and it is a story only if somebody had a real problem.
 """
 import os,re,sys
@@ -16,6 +17,16 @@ WORDS={'draft':(r'\bdraft(?:ed|s|ing)?\b|\bfirst pick\b','This is the first pape
 def missing(y,w,texts):
     """What a paper has left out, given the text of each of its stories and briefs."""
     return [WORDS[k][1]+f'. See python3 tools/occasions.py {y} {w}' for k in due(y,w) if not any(re.search(WORDS[k][0],t,re.I) for t in texts)]
+def behind(y,w,told=None):
+    """What is wrong with the season's story on the Summaries page, which has to keep up with the Gazette in the playoffs. A list, empty if it is up to date."""
+    import summary
+    G=[g for g in l.R('games',y) if g['week']==w and g['stage'] in('semi','final')]
+    if not G: return []
+    how=f'Update the story of {y} in tools/summary.py. See “The season’s story in the playoffs” in COMMENTARY.md'; t=summary.T.get(y); out=[]
+    if (summary.TOLD if told is None else told).get(y,0)<w: out.append(f'The Summaries page has not been brought up to week {w}. {how}, and set TOLD to {w}')
+    words=' '.join(s.text for p in [*t[1],t[2]] for s in p) if t else ''
+    out+=[f'The Summaries page says nothing about {m}, who was in the {g["stage"]}{"-final" if g["stage"]=="semi" else ""} in week {w}. {how}' for g in G for m in(g['a'],g['b']) if m.replace("'",'’') not in words and m not in words]
+    return out
 def squeeze(y,w):
     """What the byes did to each manager, the worst off first: (manager, regular starters on a bye with their average, starters who had a bye or did not play, empty places, stand-ins with their points)."""
     out=[]
@@ -48,5 +59,6 @@ def brief(y,w):
         print(f'BYES in week {w}: {", ".join(sorted(B))}. Worth a story only if somebody was in real trouble: a star missed, an empty place, a starter who had no game, or a stand-in who won or lost it.')
         for m,out,idle,empty,inn in squeeze(y,w):
             if out or idle or empty: print(f'  {m} ({res(m)}): '+'; '.join(x for x in(f'without {", ".join(f"{n} ({a:.1f} a start)" for a,n in out)}' if out else '',f'started {", ".join(f"{n}{" (bye)" if l.bye(y,w,n) else ""}" for n in idle)}, who did not play' if idle else '',f'{empty} empty' if empty else '',f'stand-ins: {", ".join(f"{n} {p} ({k} starts before)" for n,p,k in inn)}' if inn else '') if x))
+    for x in behind(y,w): print(x+'.')
     if not K and not B: print(f'Nothing special about week {w}. No byes, no deadline.')
 if __name__=='__main__': brief(int(sys.argv[1]),int(sys.argv[2]))

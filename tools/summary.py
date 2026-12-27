@@ -4,6 +4,7 @@ Every sentence is checked against the database each time the site is built. How 
 YEAR: (title, [paragraph, paragraph, ...], ending), where a paragraph is a list of sentences.
 """
 from prose import say
+TOLD={2026:15}   # the week each season's story has been told up to. In the playoffs it is brought up to date with every Gazette, and tools/commentary.py refuses the paper until it is
 T={
 2015:(say('Six people and Tim Tebow',"SEASON[2015]['teams']==6","drafted_by(2015,'Tim Tebow')"),[
  [say('Miguel had the first pick of the first draft and took Adrian Peterson.',"pick(2015,'Adrian Peterson')['pick']==1","drafted_by(2015,'Adrian Peterson')=='Miguel'"),

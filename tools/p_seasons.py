@@ -2,6 +2,7 @@ import os,re
 from base import *
 import summary,prose,trophies
 NOTE={2015:'The points and fixtures are lost.',2016:'The points and fixtures are lost.',2017:'The points against come from fixtures worked out from the results.'}
+NEWEST=league.YEARS[::-1]   # the whole page runs from the latest season back to the first
 def disp(o): return 'The Ghost' if o=='Ghost' else 'The Spreadsheet' if o=='Spreadsheet' else nm(o)
 PWK=league.semi_week
 UNF=f' {NOW} is not finished.' if LIVE else ''
@@ -14,7 +15,7 @@ def prize(x,c,inner,said=True):
     k,m,n,s=x; t=html.escape(f'{n}. {s}'); return f'<button type="button" class="tip pz {c} k-{k}" data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
 def by_season():
     R=[]; who=lambda o:nm(o).replace(' ','&nbsp;')
-    for y in league.YEARS:
+    for y in NEWEST:
         S=D['stand'][str(y)]; L=[(p,o,w) for Y,w,a,s,b,t in D['games'] if Y==y and (PWK(y) is None or w<PWK(y)) for o,p in ((a,s),(b,t))]
         def rec(f): k=f(r[1] for r in S); T=[r for r in S if r[1]==k]; return f'<b>{T[0][1]}–{T[0][2]}</b><small>'+', '.join(who(r[0]) for r in T)+'</small>'
         sc=lambda x:(x[0],f'{x[0]:.2f}'.rstrip('0').rstrip('.') if y==2017 else f'{x[0]:.2f}',f'<small>{who(x[1])}, week&nbsp;{x[2]}</small>')
@@ -24,7 +25,7 @@ def by_season():
     champ=lambda y,o:f'<td><div class="cm">{face(o,"win","fc")}<b>{who(o)}</b>{tip("Not confirmed yet.","Champion") if league.unsure(y) else ""}</div></td>' if o else '<td><i>–</i></td>'
     H=[('Champion',UNF.strip()),('Toilet bowl','The winner of the consolation bracket, who gets the first pick of the next draft. None is known before 2018.'),('Best record','Regular season.'),('Worst record','Regular season.'),('High score','Highest score by one team in one week. The scores from 2015 and 2016 are lost.'),('Low score','Lowest score by one team in one week. The scores from 2015 and 2016 are lost.'),('Average PPG','Average points per game across the whole league, regular season only.')]
     return ('<p class="key"><b class="hi">Highest</b> <b class="lo">Lowest</b></p><div class="scroll" tabindex="0" role="region" aria-label="Season by season"><table class="ys"><thead><tr><th>Season</th>'+''.join(f'<th>{h}{tip(t,h) if t else ""}</th>' for h,t in H)+'</tr></thead>'
-     +''.join(f'<tbody class="{c}"><tr class="era"><th colspan="8" scope="rowgroup"><span>{h}</span></th></tr>'+''.join(f'<tr><th scope="row"><a href="#y{r[0]}">{r[0]}</a></th>{champ(r[0],r[1])}<td><i>{who(r[2]) if r[2] else "–"}</i></td><td>{r[3]}</td><td>{r[4]}</td>'+''.join(num(c,x) for c,x in zip(r[5:],X))+'</tr>' for r in R if (r[0]<2018)==(c=='es'))+'</tbody>' for c,h in (('es','ESPN'),('sl','Sleeper')))+'</table></div>')
+     +''.join(f'<tbody class="{c}"><tr class="era"><th colspan="8" scope="rowgroup"><span>{h}</span></th></tr>'+''.join(f'<tr><th scope="row"><a href="#y{r[0]}">{r[0]}</a></th>{champ(r[0],r[1])}<td><i>{who(r[2]) if r[2] else "–"}</i></td><td>{r[3]}</td><td>{r[4]}</td>'+''.join(num(c,x) for c,x in zip(r[5:],X))+'</tr>' for r in R if (r[0]<2018)==(c=='es'))+'</tbody>' for c,h in (('sl','Sleeper'),('es','ESPN')))+'</table></div>')
 def stage(y):
     """The prize-giving: the champion on the top step, then the shield and the toilet bowl, and everyone else who won something underneath."""
     def step(k,name,mood,c):
@@ -77,7 +78,7 @@ def yr(y):
     t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.render(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
     return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{dash(P(*map(para,P_)))}{f'<p class="end">{dash(para(e))}</p>' if e else ''}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
 SWAP=scene('swap','Phil on one plinth marked 8th to 1st, celebrating. Miguel on another marked 1st to 8th, not celebrating.','December 2018 to December 2019.')
-PICK='<nav class="pick" aria-label="Seasons"><ul>'+''.join(f'<li><a href="#y{y}">{y}</a></li>' for y in league.YEARS)+'</ul></nav>'
+PICK='<nav class="pick" aria-label="Seasons"><ul>'+''.join(f'<li><a href="#y{y}">{y}</a></li>' for y in NEWEST)+'</ul></nav>'
 JS="""<script>{if(location.hash==='#standings')location.replace('history.html#standings');
 // the row of years: light up the season on the screen
 const Y=[...document.querySelectorAll('.yr')],A=[...document.querySelectorAll('.pick a')],P=document.querySelector('.pick'),U=P.firstChild;let was;
@@ -86,6 +87,6 @@ addEventListener('scroll',go,{passive:true});go()}</script>"""
 CSS=open(os.path.join(HERE,'seasons.css')).read()
 body=f"""<style>{CSS}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Summaries</h1>
 {sec('Season by season',by_season(),id='by-season')}
-<section>{PICK}{''.join(yr(y)+(SWAP if y==2018 else '') for y in league.YEARS)}</section>"""
+<section>{PICK}{''.join(yr(y)+(SWAP if y==2019 else '') for y in NEWEST)}</section>"""
 prose.finish()
 page('seasons.html','Summaries',f'Every season of the redraft league from {league.YEARS[0]} to {NOW}, with playoff brackets, trophies and final tables.',body,JS)
