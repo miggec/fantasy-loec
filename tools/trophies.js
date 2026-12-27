@@ -18,6 +18,24 @@ const A = {
       + p('M106 76 L98 24 L122 48 L134 14 L150 42 L166 14 L178 48 L202 24 L194 76 z', Y) + p('M106 62 H194 V78 H106 z', O) + [122, 150, 178].map(x => c(x, 70, 4, '#d81e2a', { s: 2.5 })).join('') + [[98, 22], [134, 12], [166, 12], [202, 22]].map(([x, y]) => c(x, y, 6, Y, { s: 4 })).join('')
       + mir(lion + rib) + p('M94 300 H206 L212 350 H88 z', '#12734a') + p('M98 318 H203', 'none', { s: 5, c: '#e3e8ee' }) + p('M108 330 q12 8 22 0 t24 4', 'none', { s: 4, c: '#3fae7c' });
   },
+  // the Rob Rampton Memorial Trophy, for the highest-scoring season ever: a little grander than the championship cup, but not much.
+  // Rob in gold, far too tall as usual, with a bottle in one hand and a diamond in the other, in front of a plain disc
+  season: ([a, b]) => {
+    const ray = Array.from({ length: 10 }, (_, i) => g(p('M-9 -92 H9 L0 -122 z', Y, { s: 4 }), `translate(150 134) rotate(${i * 36 + 18})`)).join('');
+    const limb = d => p(d, 'none', { s: 29 }) + p(d, 'none', { s: 18, c: Y }), gem = (x, y, r, f) => c(x, y, r, f, { s: 4 }) + c(x - r * .3, y - r * .3, r * .28, '#fff', n);
+    const D = 'M-74 -20 L-46 -52 H46 L74 -20 L0 54 z', spark = (x, y, k) => g(p('M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 z', '#fff', { s: 3 }), `translate(${x} ${y}) scale(${k})`);
+    return ray + c(150, 134, 90, a) + c(150, 134, 90, 'none', { s: 13 }) + c(150, 134, 90, 'none', { s: 6, c: '#fff' })
+      // the statue
+      + limb('M126 172 Q92 160 104 108') + limb('M174 172 Q214 186 218 146')
+      + g(p('M-8 24 V-14 Q-8 -24 -4 -28 V-46 H4 V-28 Q8 -24 8 -14 V24 z', '#2fae62', { s: 4 }) + p('M-8 -4 H8 V12 H-8 z', '#fff', { s: 2.5 }), 'translate(220 132) rotate(12)')
+      + p('M122 158 Q150 148 178 158 L184 268 H116 z', Y) + clip('M122 158 Q150 148 178 158 L184 268 H116 z', p('M160 140 L168 280 H200 V140 z', O, n)) + p('M136 156 L150 200 L164 156 z', '#fff3c0', { s: 4 }) + p('M150 166 l6 8 l-3 22 l-3 6 l-3 -6 l-3 -22 z', '#e0202c', { s: 2.5 }) + p('M150 204 V268', 'none', { s: 4 })
+      + p('M128 118 C128 98 138 92 150 92 C162 92 172 98 172 118 C172 142 164 154 150 154 C136 154 128 142 128 118 z', Y) + p('M126 114 C124 92 136 84 152 86 C170 84 178 96 173 114 C168 104 160 102 150 102 C140 102 132 104 126 114 z', O, { s: 4 }) + p('M131 118 h16 v12 h-16 z M153 118 h16 v12 h-16 z M147 122 h6', '#fff', { s: 4 }) + p('M142 142 q8 6 16 0', 'none', { s: 4 })
+      // the diamond, held over his head
+      + g(p(D, '#8be9ff') + clip(D, p('M-74 -20 L-46 -52 L-24 -20 z M24 -20 L46 -52 L74 -20 z', '#c9f7ff', n) + p('M-24 -20 L0 -52 L24 -20 z', '#fff', n) + p('M-74 -20 H-24 L0 54 z', '#5cc9f5', n) + p('M24 -20 H74 L0 54 z', '#f3a6ff', n)) + p('M-74 -20 H74 M-46 -52 L-24 -20 L0 -52 L24 -20 L46 -52 M-24 -20 L0 54 L24 -20', 'none', { s: 3.5 }) + p(D, 'none'), 'translate(110 74) rotate(-9) scale(.62)')
+      // a stepped plinth in the holder's colours, set with jewels
+      + p('M92 262 H208 V284 H92 z', Y) + p('M102 269 h64', 'none', { s: 4, c: '#fff3c0' }) + p('M72 284 H228 V320 H72 z', b === '#ffffff' ? a : b) + p('M50 320 H250 V350 H50 z', Y) + p('M62 329 h110', 'none', { s: 5, c: '#fff3c0' }) + gem(150, 302, 11, '#8be9ff')
+      + spark(168, 40, .7);
+  },
   // a gold and porcelain toilet with a crown, on a wooden plinth
   toilet: ([a, b]) => p('M100 60 H200 V152 H100 z', '#fff') + p('M172 62 H198 V150 H172 z', '#d8e6ea', n) + p('M100 60 H200 V152 H100 z') + p('M90 44 H210 V66 H90 z', '#eef6f8') + p('M114 84 h24', 'none', { s: 16 }) + p('M114 84 h24', 'none', { s: 7, c: Y })
     + p('M72 160 H228 C232 214 204 236 188 242 L194 292 H106 L112 242 C96 236 68 214 72 160 z', '#fff') + clip('M72 160 H228 C232 214 204 236 188 242 L194 292 H106 L112 242 C96 236 68 214 72 160 z', p('M190 150 C196 220 160 230 170 300 H240 V150 z', '#d8e6ea', n)) + p('M72 160 H228 C232 214 204 236 188 242 L194 292 H106 L112 242 C96 236 68 214 72 160 z')

@@ -71,7 +71,7 @@ def write(y,w,k,correct=None):
     import prose
     say_fig=lambda f,x:prose.say(f,*x['text'].tests)
     import trophies
-    prose.NS.update(belt=trophies.belt,holder=trophies.holder,streak=trophies.streak,high_score=trophies.high,most_playoff_wins=trophies.playoff_wins,most_titles=trophies.titles)
+    prose.NS.update(belt=trophies.belt,holder=trophies.holder,streak=trophies.streak,high_score=trophies.high,high_season=trophies.season,most_playoff_wins=trophies.playoff_wins,most_titles=trophies.titles)
     from base import med,table,nm
     src,dst=file(y,w,k,'py'),file(y,w,k); old=json.load(open(dst,encoding='utf-8')) if os.path.exists(dst) else None
     if old and not correct: sys.exit('That article is already saved. To correct a mistake in it, use --correct "why".')

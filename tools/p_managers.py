@@ -15,7 +15,7 @@ def honours(m):
 def who(m,role,facts,called='',extra=None):
     side[0]+=1
     w,l=league.total(m); W=trophies.of(m); r=if_true(role,m) or ''; x=extra and if_true(extra,m)
-    T=''.join(f'<a href="trophies.html#{k}"{" class=less" if k in trophies.LESSER else ""} title="{html.escape(t)}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{html.escape(t)}"></a>' for k,n,_,t in W)
+    T=''.join(f'<a href="trophies.html#{k}"{" class=less" if k in trophies.LESSER else " class=top" if k==trophies.ORDER[0] else ""} title="{html.escape(t)}"><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="{html.escape(t)}"></a>' for k,n,_,t in W)
     F=[(a,if_true(s,f'{m}, {a}')) for a,s in facts]; n=f'<p class="as"><b>Has appeared as</b> {called}</p>' if called else ''
     return f'<article class="act mgr{"" if side[0]%2 else " r"}" id="{ID[m]}"><div class="who">{med(m,"win" if m==CHN[max(CHN)] else "")}</div><div><h3>{nm(m)}</h3><p class="gt role">{r}</p><p class="d">{w}–{l} in the regular season. {honours(m)}{" "+x if x else ""}</p>{f"<div class=won>{T}</div>" if T else ""}{P(*[f"<b>{a}</b> {t}" for a,t in F if t])}{n}</div></article>'
 NOWP={
@@ -99,7 +99,7 @@ GONE={
 def span(m): Y=league.seasons_of(m); return f'{Y[0]} to {Y[-1]}.' if len(Y)>1 else f'{Y[0]}.'
 assert set(NOWP)==set(CUR),'the Managers page needs an entry for every current manager'
 gone=''.join(who(m,v[0],v[1],v[2] if len(v)>2 else '',say(span(m).replace(str(league.seasons_of(m)[0]),'{%d}'%league.seasons_of(m)[0]).replace(str(league.seasons_of(m)[-1]),'{%d}'%league.seasons_of(m)[-1]) if len(league.seasons_of(m))>1 else '{%d}.'%league.seasons_of(m)[0])) for m,v in GONE.items())
-body=f'''<style>h1{{font-size:clamp(28px,10.5cqw,118px)}}.role{{color:var(--red);margin-bottom:.15em;font-size:clamp(25px,3.6cqw,34px)}}.as b{{font:400 22px/1 var(--thin)}}.act .who{{--s:clamp(130px,19cqw,200px)}}.mgr{{scroll-margin-top:8px}}.won{{display:flex;flex-wrap:wrap;gap:4px 8px;margin:10px 0 14px}}.won a{{display:block}}.won img{{height:69px;width:auto}}.won{{align-items:flex-end}}.won .less img{{height:42px}}.won a:not(.less)+.less{{border-left:3px solid var(--ink);padding-left:10px;margin-left:4px}}.won a:hover{{outline:3px solid var(--ink)}}@container(max-width:760px){{.act .who{{--s:150px}}}}</style>
+body=f'''<style>h1{{font-size:clamp(28px,10.5cqw,118px)}}.role{{color:var(--red);margin-bottom:.15em;font-size:clamp(25px,3.6cqw,34px)}}.as b{{font:400 22px/1 var(--thin)}}.act .who{{--s:clamp(130px,19cqw,200px)}}.mgr{{scroll-margin-top:8px}}.won{{display:flex;flex-wrap:wrap;gap:4px 8px;margin:10px 0 14px}}.won a{{display:block}}.won img{{height:69px;width:auto}}.won{{align-items:flex-end}}.won .less img{{height:42px}}.won .top img{{height:88px}}.won a:not(.less)+.less{{border-left:3px solid var(--ink);padding-left:10px;margin-left:4px}}.won a:hover{{outline:3px solid var(--ink)}}@container(max-width:760px){{.act .who{{--s:150px}}}}</style>
 <h1>Managers</h1><p class="lead">{prose.cap(prose.word(len(CUR)))} managers, in order of titles, then finals, then playoff appearances, followed by {prose.word(len(GONE))} who are no longer with us.</p>
 <section>{''.join(who(m,*NOWP[m]) for m in sorted(CUR,key=trophies.order))}</section>
 {sec('No longer with us',gone)}'''

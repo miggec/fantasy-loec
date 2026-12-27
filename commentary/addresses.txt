@@ -91,4 +91,5 @@ trophies.html#score
 trophies.html#streak
 trophies.html#points
 trophies.html#rough
+trophies.html#season
 belt.html
