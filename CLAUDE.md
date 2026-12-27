@@ -98,6 +98,8 @@ People share links to these pages, and the Data pages link to the archive. These
 
 ## Figures
 
+In a sentence, every figure has its unit, every time: “scored 11.2 points”, never “scored 11.2”. Only a result (159.86–114.46) and a figure on its own, as in a table, go without. `say` refuses a score with no unit, but pages with plain text (Trades, Drafts, Records, The money, The ghost, Rivals) are not checked, so take care there.
+
 - On History and Summaries, every figure and claim is worked out or tested against the database. See below.
 - The Lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.

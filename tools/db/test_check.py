@@ -49,9 +49,9 @@ def run(name):
     return name,o.returncode!=0 and want in o.stdout,(o.stdout+o.stderr)[:300]
 def words():
     import prose; out=[]
-    for name,s,want in(('a false claim',prose.say('Phil won it.',"champion(2024)=='Phil'"),'is not true'),('a figure typed in by hand',prose.say('He scored 40.5 points.'),'typed in by hand'),('a claim with no test',prose.say('Nobody has ever done it.'),'with no test'),('a name with no test',prose.say('Phil was unlucky.'),'no test mentions'),('a calculation that fails',prose.say("{pts(2024,1,'Nobody At All')}"),'cannot work out')):
+    for name,s,want in(('a false claim',prose.say('Phil won it.',"champion(2024)=='Phil'"),'is not true'),('a score with no unit',prose.say("Nelms won it with {score(2024,17,'Nelms')}.","champion(2024)=='Nelms'"),'with no unit'),('a figure typed in by hand',prose.say('He scored 40.5 points.'),'typed in by hand'),('a claim with no test',prose.say('Nobody has ever done it.'),'with no test'),('a name with no test',prose.say('Phil was unlucky.'),'no test mentions'),('a calculation that fails',prose.say("{pts(2024,1,'Nobody At All')}"),'cannot work out')):
         prose.PROBLEMS.clear(); s.render('test'); out.append((name,any(want in p for p in prose.PROBLEMS),str(prose.PROBLEMS)))
-    prose.PROBLEMS.clear(); prose.say("Nelms won it with {score(2024,17,'Nelms')}.","champion(2024)=='Nelms'").render('test'); out.append(('a true claim is accepted',not prose.PROBLEMS,str(prose.PROBLEMS))); return out
+    prose.PROBLEMS.clear(); prose.say("Nelms won it with {score(2024,17,'Nelms')} points.","champion(2024)=='Nelms'").render('test'); out.append(('a true claim is accepted',not prose.PROBLEMS,str(prose.PROBLEMS))); return out
 if __name__=='__main__':
     with ThreadPoolExecutor(os.cpu_count() or 2) as p: R=list(p.map(run,CASES))+words()
     for n,ok,o in R:

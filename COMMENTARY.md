@@ -57,6 +57,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines are puns and wordplay. Everywhere else, no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - Where these rules say nothing, follow the *Associated Press Stylebook*, with British spelling.
+- **Every figure has its unit, every time**: “scored 11.2 points”, “won by 34.56 points”, never “scored 11.2”. The same goes for yards, catches, dollars and the rest. Only a result (159.86–114.46) and a figure on its own, as in a table, go without. `say` refuses a score with no unit.
 - First names only for managers. Tease people about their line-ups and nothing else.
 - A stat correction or a late waiver after the article is saved does not need a rewrite, unless it makes something in it untrue.
 

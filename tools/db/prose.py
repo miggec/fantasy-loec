@@ -7,6 +7,7 @@ A sentence is refused if, outside the brackets, it
  - has a digit in it,
  - names a manager or an NFL player who appears in none of its tests or calculations,
  - has a number word, or a word such as "most", "only", "never" or "first", and has no test.
+It is also refused if a score has no unit after it: "scored 11.2 points", never "scored 11.2".
 """
 import re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +36,12 @@ def _names():
     return m,full
 MAN,PLAY=_names()
 COMMON={'Christmas','Day','New','Love','Rice','Brown','White','Green','Smith','Best','Will','Sleeper','November','December','October','September','The','Taco','Sunday','Bell','London','Washington','May','March','Young','Champion','Chase','Rush','Gold','Bills','Bears'}
+def bare(t):
+    """The scores in a sentence with no unit after them. A result, such as 138.80 to 138.76 or 159.86–114.46, needs none, and neither does a figure that stands alone."""
+    t=re.sub(r'<[^>]+>','',t).replace('\u2060',''); n=r'\d[\d,]*\.\d+'
+    if re.fullmatch(rf'\W*{n}\W*',t): return []
+    t=re.sub(rf'{n}(?: to |–)\d[\d.,]*\d','',t)
+    return re.findall(rf'(?<![\d.$]){n}(?![\d%]| (?:points?|per cent|yards|dollars)\b)',t)
 class Say:
     def __init__(s,text,*tests): s.text=text; s.tests=tests
     def render(s,where=''):
@@ -57,7 +64,9 @@ class Say:
             try: v=format(eval(e_,NS),fmt) if fmt else eval(m.group(1),NS)
             except Exception as e: PROBLEMS.append(f'{at} cannot work out {m.group(1)}: {type(e).__name__}: {e}'); return '???'
             return p2(v) if isinstance(v,float) else str(v)
-        return re.sub(r'\{(.+?)\}',calc,s.text)
+        t=re.sub(r'\{(.+?)\}',calc,s.text)
+        for x in bare(t): PROBLEMS.append(f'{at} says {x} with no unit. Write “{x} points”')
+        return t
 def say(text,*tests): return Say(text,*tests)
 def if_true(s,where=''):
     """The sentence, or nothing if it has stopped being true. For pages that must survive a live season: a mistake in a test still stops the build."""

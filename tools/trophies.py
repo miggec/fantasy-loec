@@ -42,7 +42,7 @@ def playoff_wins(to=END):
     L,n=most(C); return L,f'{n} wins',lambda m:f'{n} playoff wins.{shared(L,m)}'
 def high(to=END):
     n=max(p for y in Y for p,_,w in league.season_scores(y) if p and playing(y,w,to)); H=[(m,y,w) for y in Y for p,m,w in league.season_scores(y) if p==n and playing(y,w,to)]; L=list(dict.fromkeys(m for m,_,_ in H))
-    return L,f'{n:.2f}',lambda m:f'The highest score of all time: {n:.2f} in {" and ".join(when(y,w) for o,y,w in H if o==m)}.{shared(L,m)}'
+    return L,f'{n:.2f}',lambda m:f'The highest score of all time: {n:.2f} points in {" and ".join(when(y,w) for o,y,w in H if o==m)}.{shared(L,m)}'
 def season(to=END):
     """The most points in a regular season. A season counts once its regular season is over, and one whose scores are lost cannot."""
     S=[(t['points_for'],t['manager'],y) for y in Y if over(y,to) for t in league.table(y) if t['points_for']]; n=max(s[0] for s in S); L=[m for p,m,_ in S if p==n]
@@ -100,7 +100,7 @@ def story(k,y,m):
         return f'{show(m)} beat {show(b)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],b):.2f} in the final.' if g else 'The score of the final is lost.'
     if k=='shield': return f'Top of the table at {league.record(y,m)}.'
     if k=='points': return f'{league.points_for(y,m):,.2f} points in the regular season.'
-    if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f}.'
+    if k=='rough': d,g=biggest(y); o=league.against(y,g['week'],m); return f'{show(m)} beat {show(o)} {league.score(y,g["week"],m):.2f}–{league.score(y,g["week"],o):.2f} in week {g["week"]}, a win by {d:.2f} points.'
     if k=='toilet': return 'It came with the first pick of the next draft.' if y+1 in league.SEASON and any(r['pick']==1 and r['manager']==m for r in league.R('draft_picks',y+1)) else ''
     return ''
 _W={k:f() for k,_,_,f,_ in AWARDS}; _M={k:f() for k,_,_,f,_ in MEDALS}; _H={k:f() for k,_,_,f,_ in RECORDS}
