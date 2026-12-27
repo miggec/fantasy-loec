@@ -394,6 +394,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 12848,Josh Kelly,WR,WR,HOU,85,Active,2001-07-01,2025,1,Texas Tech,San Joaquin Memorial (CA),73,192,,,sleeper-nfl
 12860,Theo Wease Jr.,WR,WR,LAC,82,Active,2001-06-25,2025,1,Missouri,Allen (TX),74,210,,,sleeper-nfl
 12863,Andrew Armstrong,WR,WR,KC,85,Active,2000-10-31,2025,1,Arkansas,Bishop Dunne (TX),76,210,,,sleeper-nfl
+12865,AJ Henning,WR,WR,MIA,82,Active,2001-09-09,2025,1,Northwestern,Lincoln-Way East (IL),70,190,,,sleeper-nfl
 1287,Kai Forbath,K,K,,2,Inactive,1987-09-02,,11,UCLA,Notre Dame (CA),71,197,00-0028787,14816,sleeper-nfl
 12888,Dalen Cambre,WR,WR,NYG,83,Active,2001-04-10,2025,1,Louisiana,St. Thomas More (LA),72,192,,,sleeper-nfl
 12889,Beaux Collins,WR,WR,,88,Active,2002-12-16,2025,1,Notre Dame,St. John Bosco (CA),75,206,,,sleeper-nfl
@@ -458,6 +459,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 13286,Jadarian Price,RB,RB,SEA,8,Inactive,2003-10-09,2026,,Notre Dame,Denison (TX),71,209,,,sleeper-nfl
 13287,Jeremiyah Love,RB,RB,ARI,4,Active,2005-05-31,2026,,Notre Dame,Christian Brothers (MO),72,212,,,sleeper-nfl
 13288,Nicholas Singleton,RB,RB,TEN,32,Active,2004-01-06,2026,,Penn State,Governor Mifflin (PA),72,219,,,sleeper-nfl
+13289,Drew Allar,QB,QB,PIT,16,Active,2004-03-08,2026,,Penn State,Medina (OH),77,228,,,sleeper-nfl
 1329,Chris Hogan,WR,WR,,,Injured Reserve,1987-10-24,,11,Monmouth,Ramapo (NJ),73,210,00-0028237,14402,sleeper-nfl
 13292,Lake McRee,TE,TE,ARI,45,Active,2002-09-04,2026,,USC,Lake Travis (TX),76,250,,,sleeper-nfl
 13293,Ja'Kobi Lane,WR,WR,BAL,6,Active,2004-05-05,2026,,USC,Red Mountain (AZ),76,205,,,sleeper-nfl
@@ -539,6 +541,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1358,Caleb Sturgis,K,K,,6,Inactive,1989-08-09,,9,Florida,St. Augustine (FL),69,192,00-0030390,15918,sleeper-nfl
 13580,Carsen Ryan,TE,TE,CLE,48,Active,2003-08-21,2026,,BYU,American Fork (UT),75,255,,,sleeper-nfl
 13597,Matthew Caldwell,QB,QB,LAR,2,Inactive,2003-05-23,2026,,Texas,Auburn (AL),76,209,,,sleeper-nfl
+13600,Tyren Montgomery,WR,WR,TEN,19,Active,2001-07-03,2026,,John Carroll,The Woodlands College Park (TX),71,204,,,sleeper-nfl
 13602,Jack Strand,QB,QB,ATL,18,Active,2004-06-23,2026,,Minnesota State Moorhead,Bloomer (WI),77,240,,,sleeper-nfl
 13603,Gregory Desrosiers,RB,RB,LAC,39,Active,2001-03-27,2026,,Memphis,Belmont (MA),71,200,,,sleeper-nfl
 13621,Dillon Bell,WR,WR,CLE,89,Active,2003-11-06,2026,,Georgia,The Kinkaid (TX),72,209,,,sleeper-nfl

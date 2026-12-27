@@ -223,8 +223,8 @@ week,home,away,date,status,src
 15,TB,NO,2026-12-20,complete,sleeper-nfl
 15,TEN,IND,2026-12-20,complete,sleeper-nfl
 15,WAS,ATL,2026-12-20,complete,sleeper-nfl
-16,ATL,TB,2026-12-27,pre_game,sleeper-nfl
-16,BAL,CLE,2026-12-27,pre_game,sleeper-nfl
+16,ATL,TB,2026-12-27,in_game,sleeper-nfl
+16,BAL,CLE,2026-12-27,in_game,sleeper-nfl
 16,CHI,GB,2026-12-25,complete,sleeper-nfl
 16,DAL,JAX,2026-12-27,pre_game,sleeper-nfl
 16,DEN,BUF,2026-12-25,complete,sleeper-nfl
@@ -232,12 +232,12 @@ week,home,away,date,status,src
 16,IND,CIN,2026-12-26,complete,sleeper-nfl
 16,KC,SF,2026-12-27,pre_game,sleeper-nfl
 16,LV,TEN,2026-12-27,pre_game,sleeper-nfl
-16,MIA,LAC,2026-12-27,pre_game,sleeper-nfl
+16,MIA,LAC,2026-12-27,in_game,sleeper-nfl
 16,MIN,WAS,2026-12-26,complete,sleeper-nfl
-16,NO,ARI,2026-12-27,pre_game,sleeper-nfl
-16,NYJ,NE,2026-12-27,pre_game,sleeper-nfl
+16,NO,ARI,2026-12-27,in_game,sleeper-nfl
+16,NYJ,NE,2026-12-27,in_game,sleeper-nfl
 16,PHI,HOU,2026-12-24,complete,sleeper-nfl
-16,PIT,CAR,2026-12-27,pre_game,sleeper-nfl
+16,PIT,CAR,2026-12-27,in_game,sleeper-nfl
 16,SEA,LAR,2026-12-25,complete,sleeper-nfl
 17,ARI,LV,2027-01-03,pre_game,sleeper-nfl
 17,ATL,NO,2027-01-03,pre_game,sleeper-nfl
