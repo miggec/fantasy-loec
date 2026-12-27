@@ -113,6 +113,7 @@ const A = {
   // the most points in a season: only a medal
   points: ([a, b]) => p('M86 20 H140 L176 178 H132 z', a) + p('M214 20 H160 L124 178 H168 z', a) + p('M104 20 H122 L158 178 H146 z M196 20 H178 L142 178 H154 z', b, { s: 3 }) + c(150, 182, 15, Y, { s: 6 }) + c(150, 268, 80, Y) + c(150, 268, 60, O, { s: 5 }) + tx1() + p('M96 236 C104 218 118 208 134 202', 'none', { s: 8, c: '#fff3c0' }),
 };
-(async () => { const [, , out, only] = process.argv, b = await chromium.launch(), Q = Object.keys(A).filter(k => !only || only.split(',').includes(k)).flatMap(k => Object.keys(COL).map(i => [k, i]));
+module.exports = { A, COL };
+if (require.main === module) (async () => { const [, , out, only] = process.argv, b = await chromium.launch(), Q = Object.keys(A).filter(k => !only || only.split(',').includes(k)).flatMap(k => Object.keys(COL).map(i => [k, i]));
   const ps = await Promise.all([0, 1, 2, 3].map(() => b.newPage({ viewport: { width: 330, height: 400 }, deviceScaleFactor: 4 / 3 })));
   await Promise.all(ps.map(async (q, j) => { for (const [k, i] of Q.filter((_, x) => x % 4 === j)) { await q.setContent(`<style>body{margin:0}</style><svg width="330" height="400" viewBox="-15 -26 330 400" style="display:block"><filter id="wob" filterUnits="userSpaceOnUse" x="-60" y="-80" width="440" height="500"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#wob)" transform="translate(3 3)">${A[k](COL[i])}</g></svg>`); await q.screenshot({ path: path.join(out, `${k}-${i}.png`), omitBackground: true }); } })); await b.close(); })();

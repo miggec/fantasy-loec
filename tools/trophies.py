@@ -128,6 +128,7 @@ RECORDS=[
 ]
 ORDER=['season','cup','shield','playoffs','belt','streak','score','keep-out','silver','bronze','points','rough','almost','toilet']   # on a manager's shelves
 LESSER=ORDER[ORDER.index('keep-out'):]   # medals and lesser awards: always smaller, and kept apart from the winners' trophies
+FLOOR={'almost'}   # consolation prizes that stand on the floor with the statuettes in statues.py, not on the rail
 def order(m): return (-len(league.titles(m)),-len([y for y in league.lost_finals(m) if not league.doubt(y)]),-len(league.playoffs(m)),list(league.MANAGER).index(m))   # titles, then finals, then playoffs
 def story(k,y,m):
     """What a season's award was for, in a line."""

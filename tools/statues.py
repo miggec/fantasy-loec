@@ -2,8 +2,9 @@
 
     python3 tools/statues.py                  who has what, and who is closest
 
-They go on the modern era, since 2020, when the league went to ten teams, with three exceptions. The best draft and the two trades go back to 2018, the first season with line-ups on record, and the worst draft counts only the seasons with today's line-up. The spreadsheet and the ghost cannot win one.
+They go on the modern era, since 2020, when the league went to ten teams, with two exceptions. The two trades go back to 2018, the first season with line-ups on record, and the worst draft counts only the seasons with today's line-up. The spreadsheet and the ghost cannot win one.
 The statuettes are drawn in tools/statues.js, one for everybody, so when one changes hands it moves to the other room by itself.
+The Calvin Johnson Award for Almost Winning stands on the floor with them, but it is kept for good, so it is worked out in trophies.py (FLOOR).
 Each award is (key, name, what the ? says, how it is won, its table). A row is (figure to compare, manager, what the table says, what the tooltip says). The first row is the winner's.
 """
 import os,re,sys
@@ -11,8 +12,9 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'db'))
 import league
 from collections import Counter,defaultdict
 from functools import lru_cache
-from trophies import names,show
+from trophies import names,show,FLOOR
 MODERN=2020; NOBODY={'Spreadsheet','Ghost'}
+assert MODERN==next(y for y in league.YEARS if len(league.table(y))==10)
 E=[y for y in league.YEARS if y>=MODERN]; ALL=[y for y in league.YEARS if y>=2018]
 who=lambda y:[t['manager'] for t in league.table(y) if t['manager'] not in NOBODY]
 over=lambda y:league.finished_table(y)
@@ -93,7 +95,7 @@ def inches():
 def drafts():
     """The best line-up each drafted team could have put out in every week of the regular season, with nobody added, dropped or traded: [(points per game, season, manager, points in all)]. A slot is left empty if everyone who could fill it scored less than nothing."""
     out=[]
-    for y in ALL:
+    for y in E:   # the fewer the teams, the better each one is, so the smaller leagues before 2020 do not count
         if not over(y): continue
         T=defaultdict(list)
         for r in league.R('draft_picks',y): T[r['manager']].append(r['player'])
@@ -157,7 +159,7 @@ STATUES=[
  ('center','Everyone but the center','Since 2020, playoffs and consolation games included. A starter who was left out late counts too, because the records do not say when it was announced.','It goes to the manager who has fielded the most illegal line-ups in one season. The Cuntstitution calls a line-up illegal if it has an empty slot or an inactive player in it, and three in a season can get a man thrown out. This one is an outlaw.',outlaws,['Manager','Season','Illegal','Weeks']),
  ('flake','Cadbury’s Flake Award','Sleeper’s forecasts since 2020, with the league’s own scoring. A starter with no forecast is left out.','It goes to the manager whose starters have done the worst, on average, against what they were forecast to score.',flaky,['Manager','Points per game against forecast','Games']),
  ('sucks','This Guy Sucks!','Starters in finished games since 2020. Defences count.','It goes to whoever started the lowest-scoring starter of all.',dud,['Manager','Starter','Points','When']),
- ('chosen','The Chosen One','Every draft since 2018, players who were kept included. The points of a player who was in nobody’s team are worked out from his NFL statistics. The scoring and line-up of 2015 are lost, but with ESPN’s standard ones no draft of that year comes close. The drafts of 2016 and 2017 are lost altogether.','It goes to the best draft ever.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season. Then work out the points per game.',drafted(1),['Manager','Season','Points per game','In all','Record']),
+ ('chosen','The Chosen One','Players who were kept are included. Drafts before 2020 do not count, because good players go further round a smaller league. The points of a player who was in nobody’s team are worked out from his NFL statistics.','It goes to the best draft since 2020, the first season with ten teams.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season. Then work out the points per game.',drafted(1),['Manager','Season','Points per game','In all','Record']),
  ('adult','Ask an adult to help you','Only seasons with today’s line-up count, so it starts in 2025, when the superflex came in. Players who were kept are included. The points of a player who was in nobody’s team are worked out from his NFL statistics.','It goes to the worst draft ever. Neil Buchanan said it on Art Attack whenever the scissors came out, and this manager should not be left alone with a draft either.|Take the team as it was drafted, with nobody added, dropped or traded, and put out the highest-scoring line-up it could have had in every week of the regular season. Then work out the points per game.',drafted(-1,True),['Manager','Season','Points per game','In all','Record']),
  ('deal','Art of the Deal','Trades since 2018 with a player on both sides. Points are what each man scored as a starter for his new manager in the rest of that season. Keeping him for the next one does not count.','It goes to the best trade ever: the one where the players who came in outscored the players who went out by the most.',dealt(1),['Manager','Trade','Better off by']),
  ('refund','I demand a refund!','Trades since 2018 with a player on both sides. Points are what each man scored as a starter for his new manager in the rest of that season. Keeping him for the next one does not count.','It goes to the worst trade ever: the one where the players who went out outscored the players who came in by the most.',dealt(-1),['Manager','Trade','Worse off by']),
@@ -170,7 +172,7 @@ def rows(k):
     return sorted(next(a[4] for a in STATUES if a[0]==k)(),key=lambda r:(-round(r[0],6),str(r[2]),r[1]))   # the name last, so that a tie comes out the same way every time
 HALF={k:int(v) for k,v in re.findall(r'(\w+): (\d+)',re.search(r'const HALF = \{(.*?)\}',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'statues.js')).read())[1])}   # half the width of each, as drawn
 def picture(k,i): return f'{k}-{i}'
-assert set(HALF)=={a[0] for a in STATUES},'tools/statues.js and STATUES do not have the same statuettes'
+assert set(HALF)=={a[0] for a in STATUES}|FLOOR,'tools/statues.js and STATUES do not have the same statuettes'
 def holders(k): R=rows(k); return list(dict.fromkeys(r[1] for r in R if round(r[0],6)==round(R[0][0],6)))
 def closest(k):
     """The next best manager who does not have it, and anyone level with him."""
