@@ -60,7 +60,7 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 ## The Trophy hall (`tools/p_trophies.py`)
 
-The hall is a house cut open. Every manager has a room, drawn in `tools/rooms.js`, with everything he has won on the shelves. Rooms go in order of titles, then finals, then playoffs, and anyone who has left is in the cellar. The champion celebrates in his room and has the flag on the roof. The switches light up one kind of trophy. All of it changes by itself.
+The hall is a house cut open. Every manager has a room, drawn in `tools/rooms.js`, with everything he has won on the shelves. Rooms go in order of titles, then finals, then playoff appearances, and anyone who has left is in the cellar. The champion celebrates in his room and has the flag on the roof. The switches light up one kind of trophy. All of it changes by itself.
 
 There are two kinds of trophy in `tools/trophies.py`, all worked out from the database. `AWARDS` are won once a season and kept: the championship, the league shield, the toilet bowl and two medals, for most points and for the biggest win of the season (Unnecessary Roughness). `RECORDS` move to whoever holds them now, with a copy for everyone if it is a tie: the championship belt (beat the holder in any game and it is yours), most titles, most playoff wins, highest score (called “Giving him the business”) and longest win streak. `python3 tools/trophies.py <year> <week>` lists what changed hands, and the Gazette has to report changes to the records (see `COMMENTARY.md`). `LESSER` lists the medals and lesser awards. They are always smaller than the trophies and kept apart from them: on a thin rail under the shelves, after a line on the Managers page, and in their own row of switches. Only the championship cup is gold with handles, so keep new trophies unlike it. Each trophy has one drawing in `tools/trophies.js` in each manager’s colours. To add an award:
 
@@ -101,6 +101,7 @@ People share links to these pages, and the Data pages link to the archive. These
 - On History and Summaries, every figure and claim is worked out or tested against the database. See below.
 - The Lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
+- Count “playoff appearances”, never “playoffs” (“eight playoff appearances”, not “eight playoffs”). “Made the playoffs” is fine.
 - Write “points per game”, not “points a game”.
 - In a comparison table, highlight both the highest and the lowest figure in each column. Past league members are hidden, and left out of the highest and lowest, unless the reader turns on “Show past league members”.
 - The playoffs have been the top four of the table every year since 2015, including the six-team season.
