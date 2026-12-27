@@ -2,7 +2,8 @@
 
  - A full name links by itself. So does a surname once the full name has been used on the page, and a defence (“the Green Bay defence”).
  - A surname that comes without the full name is written <<Lamb|"CeeDee Lamb">> (or <<Lamb|CeeDee Lamb>> on a page that is not made of say()).
- - Each player is linked once in a paragraph, a table cell or a list item. Newspaper headlines, captions, buttons and tooltips stay plain.
+ - In an article in the Gazette or a look-ahead, each player is linked once, at the first mention of his full name. Surnames after that are plain.
+ - On the other pages each player is linked once in a paragraph, a table cell or a list item. Newspaper headlines, captions, buttons and tooltips stay plain.
 """
 import csv,glob,os,re,html
 from urllib.parse import quote
@@ -55,7 +56,7 @@ def unplaced(t,year):
     x=re.sub(r'<a [^>]*>.*?</a>|<[^>]+>',' ',links(t),flags=re.S); k=ahead(t)
     return sorted({m['last'] for m in ANY.finditer(norm(x)) if m['last'] and m['last'] in S and m['last'] not in k})
 def links(t,news=False):
-    """A page with every player linked."""
+    """A page with every player linked. In an article (news) only the first full name is, not the surname afterwards."""
     skip=SKIP|({'h1','h2','h3','h4'} if news else {'h1','h2'}); known=ahead(t); seen=set(); st=[]; out=[]
     for x in re.split(r'(<!--.*?-->|<[^>]+>)',t,flags=re.S):
         if x.startswith('<'):
@@ -66,7 +67,7 @@ def links(t,news=False):
                     if g in st:
                         while st.pop()!=g: pass
                 elif g not in VOID and not x.endswith('/>'): st.append(g)
-                if g not in INLINE: seen=set()
+                if g not in INLINE and not news: seen=set()
                 if (h:=re.match(r'<a href="data\.html#/player/([^"]+)"',x)): seen.add(h[1])
             out.append(x); continue
         if not x.strip() or st and st[-1] in('script','style'): out.append(x); continue
@@ -75,7 +76,7 @@ def links(t,news=False):
             if m['full']:
                 p=NAMES[m[0]]; known[surname(m[0])]=p
             elif m['team']: p=DEFENCES[m[0]]
-            else: p=known.get(m[0])
+            else: p=None if news else known.get(m[0])
             if not p or quote(p) in seen or skip&set(st): return m[0]
             seen.add(quote(p)); return a(p,m[0])
         z=ANY.sub(f,y); out.append(z if z!=y else x)

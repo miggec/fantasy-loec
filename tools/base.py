@@ -42,7 +42,7 @@ def sec(t,body,sub='',id=''): _f[0]=0; return f'<section{f" id={id}" if id else 
 def two(L): return '<div class="two">'+''.join(f'<div>{f"<span class=fig>{a}</span>" if a else ""}<h3>{b}</h3>{paras(c)}</div>' for a,b,c in L)+'</div>'
 def table(head,rows,num=(),win=None): return '<div class="scroll"><table><thead><tr>'+''.join(f'<th{" class=n" if i in num else ""}>{h}</th>' for i,h in enumerate(head))+'</tr></thead><tbody>'+''.join(f'<tr{" class=w" if win and win(r) else ""}>'+''.join(f'<td{" class=n" if i in num else ""}>{c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>'
 def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat shows for the link, if not the usual (title, line, picture)
-    import prose,players; body=players.links(prose.games(body,f),'news' in cls.split()); prose.finish()
+    import prose,players; body=players.links(prose.games(body,f),bool({'news','tape'}&set(cls.split()))); prose.finish()
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
