@@ -546,7 +546,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 13670,Harrison Wallace III,WR,WR,ARI,83,Active,2003-04-23,2026,,Ole Miss,Pike Road (AL),72,192,,,sleeper-nfl
 1369,Tommy Bohanon,FB,RB,,48,Inactive,1990-09-10,,9,Wake Forest,North Fort Myers (FL),73,246,00-0030112,15973,sleeper-nfl
 13712,Hayden Large,TE,TE,CHI,43,Active,2002-03-27,2026,,Iowa,Unity Christian (MI),76,250,,,sleeper-nfl
-13726,Camden Brown,WR,WR,DAL,80,Active,2004-05-06,2026,,Georgia Southern,St. Thomas Aquinas (FL),74,204,,,sleeper-nfl
+13726,Camden Brown,WR,WR,DAL,80,Inactive,2004-05-06,2026,,Georgia Southern,St. Thomas Aquinas (FL),74,204,,,sleeper-nfl
 1373,Geno Smith,QB,QB,NYJ,7,Active,1990-10-10,2013,13,West Virginia,Miramar (FL),74,221,00-0030565,15864,sleeper-nfl
 13760,Jaden Bradley,WR,WR,WAS,86,Active,2003-03-25,2026,,UNLV,DeMatha Catholic (MD),76,195,,,sleeper-nfl
 13770,J. Michael Sturdivant,WR,WR,GB,87,Active,2002-09-06,2026,,Florida,Edward S. Marcus (TX),75,207,,,sleeper-nfl
@@ -2099,7 +2099,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 8204,Bo Melton,WR,WR,GB,16,Active,1999-05-18,2022,4,Rutgers,Cedar Creek (NJ),71,189,,,sleeper-nfl
 8205,Isiah Pacheco,RB,RB,DET,10,Active,1999-03-02,2022,4,Rutgers,Vineland South (NJ),70,210,,,sleeper-nfl
 8206,Skylar Thompson,QB,QB,BAL,11,Inactive,1997-06-04,2022,4,Kansas State,Fort Osage (MO),74,220,,,sleeper-nfl
-8207,Tyler Goodson,RB,RB,DAL,32,Inactive,2000-11-10,2022,4,Iowa,North Gwinnett (GA),69,197,,,sleeper-nfl
+8207,Tyler Goodson,RB,RB,DAL,32,Active,2000-11-10,2022,4,Iowa,North Gwinnett (GA),69,197,,,sleeper-nfl
 8208,Tyler Badie,RB,RB,DEN,28,Active,2000-02-07,2022,4,Missouri,Briarcrest Christian (TN),68,197,,,sleeper-nfl
 8210,Chig Okonkwo,TE,TE,WAS,85,Active,1999-09-08,2022,4,Maryland,Hillgrove (GA),75,238,,,sleeper-nfl
 8211,Tyrion Davis-Price,RB,RB,,44,Active,2000-10-23,2022,3,LSU,Southern University Laboratory School (LA),72,211,,,sleeper-nfl
