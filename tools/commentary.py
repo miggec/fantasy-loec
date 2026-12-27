@@ -154,6 +154,9 @@ def write(y,w,k,correct=None):
     if k=='ahead' and dt.date.today()>min(dt.date.fromisoformat(g['date']) for g in store.read('nfl_games',y) if g['week']==w): A['late']=(old or {}).get('late',not old)
     if bad: sys.exit('\n'.join(bad))
     prose.finish(); save(A)
+    import players
+    text=lambda x:' '.join(map(text,x.values() if isinstance(x,dict) else x)) if isinstance(x,(dict,list)) else x if isinstance(x,str) else ''
+    if n:=players.unplaced(text(A),y): print('These may be players who have no link:',', '.join(n)+'. Use the full name once, or write <<Lamb|"CeeDee Lamb">>')
 def chat(y,w):
     """What the group chat is told about a look-ahead. It is not part of the article, so it can be written again."""
     import league; league.COUNT_PLAYED=set()

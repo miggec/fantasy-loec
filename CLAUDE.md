@@ -71,7 +71,7 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 ## Player pages on the Data page (`player()` in `explore.js`)
 
-Each starts with a compact list of facts, one line each (two columns when there is room), worked out in the browser by `facts()`, so they need no upkeep: closest bond (who has started him most), championships (finals won by a team he was on that week, on the bench too), best game, best benched (his best score on the bench), favourite victim (highest average against, at least four games) and his teams’ record when he started. The user found cards with faces too big, so keep new facts to a line. A fact with nothing to show is left out. All begin in 2018, the first season with line-ups, and the last four count finished games only. The “?” beside each says what counts.
+Each starts with a bulleted list of facts, a line each, with a small portrait beside every manager’s name, worked out in the browser by `facts()`, so they need no upkeep: closest bond (who has started him most), championships (finals won by a team he was on that week, on the bench too), best game, best benched (his best score on the bench), favourite victim (highest average against, at least four games) and his teams’ record when he started. The user found cards with faces too big, so keep new facts to a line. A fact with nothing to show is left out. All begin in 2018, the first season with line-ups, and the last four count finished games only. The “?” beside each says what counts.
 
 ## The Trophy hall (`tools/p_trophies.py`)
 
@@ -94,6 +94,10 @@ Wherever the site mentions a game, part of the mention links to the game's page 
 - On pages that are not made of `say()`, write the same without quotes: `<<week 6, 2019|2019,6,Aaron>>`. `page()` turns it into the link.
 - Link a few words, not a whole sentence, and each game once in a paragraph or story. Headings, picture captions and tooltips are plain text. A tooltip about one game gets `data-go="data.html#/game/…"` on its button instead, which adds “See the game” to it.
 - The build stops if there is no such game on record, or if a figure in the linked words is not from it. The games of 2015, the playoffs of 2016 and 2017 and all of 2016 but one game have no page, so they get no link.
+
+## Links to players
+
+Every mention of an NFL player links to his page in the data, once in a paragraph, list item or table cell. `page()` does it (`tools/db/players.py`), so nothing is typed: a full name, a surname if the full name is anywhere on the page, and a defence (“the Green Bay defence”). Two receivers called only “Lamb and St. Brown” need `<<Lamb|"CeeDee Lamb">>` in a `say()`, or `<<Lamb|CeeDee Lamb>>` elsewhere, and the build stops if there is no such player. Page titles, newspaper headlines, captions, buttons and tooltips stay plain, and so does the Calvin Johnson Award.
 
 ## News and the archive
 

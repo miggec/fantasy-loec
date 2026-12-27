@@ -68,7 +68,13 @@ def links():
     n=len(prose.PROBLEMS); prose.games('<p><<half a link</p>'); half=len(prose.PROBLEMS)>n; del prose.PROBLEMS[n:]
     bad=[n for n,ok in (('a margin',h==f'He won by {D}67.04 points</a>.' and p=='He won by 67.04 points.' and not b),('words',h2==f'He {D}won in style</a>.' and p2=='He won in style.' and not b2),
         ('no such game',go('He <<won it|2015,16,"Rosen">>.')[1]),('he was not in it',go('He <<won it|2016,12,"Rob">>.')[1]),('another game’s figure',go('He won by <<{margin(2023,2,"Tommy")} points|2023,11,"Tommy">>.')[1]),('half a link',half)) if not ok]
-    return 'links to games',not bad,', '.join(bad)
+    import players as P
+    J='<a href="data.html#/player/4984">'; L=P.links
+    bad+=[n for n,ok in (('a full name',L('<p>Josh Allen ran. Allen ran.</p><p>Allen’s day.</p>')==f'<p>{J}Josh Allen</a> ran. Allen ran.</p><p>{J}Allen</a>’s day.</p>'),('a surname first',L('<p>Allen ran.</p><p>Josh Allen</p>').startswith(f'<p>{J}Allen')),
+        ('a surname alone',L('<p>Allen ran.</p>')=='<p>Allen ran.</p>'),('two of them',L('<p>Josh Allen and Keenan Allen.</p><p>Tyreek Hill</p>').count('<a ')==3),('a link inside a link',L('<a href="x">Josh Allen</a>').count('<a ')==1),('the award',L('<p>The Calvin Johnson Award</p>').count('<a ')==0),
+        ('a defence',L('<p>The Green Bay defence. The Green Bay weather.</p>').count('#/player/GB"')==1),('a headline',L('<h2>Josh Allen</h2>',True).count('<a ')==0),
+        ('in a sentence',go('He <<caught it|"CeeDee Lamb">>.')==(('He <a href="data.html#/player/6786">caught it</a>.','He caught it.'),[])),('nobody',go('He <<caught it|"Nobody Here">>.')[1]),('not placed',P.unplaced('<p>Lamb ran. Josh Allen ran. Allen ran.</p>',2026)==['Lamb'])) if not ok]
+    return 'links to games and players',not bad,', '.join(bad)
 def chat():
     """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
     sys.path[:0]=[HERE]

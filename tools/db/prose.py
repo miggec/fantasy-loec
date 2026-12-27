@@ -9,6 +9,7 @@ A sentence is refused if, outside the brackets, it
  - has a number word, or a word such as "most", "only", "never" or "first", and has no test.
 
 A game that is mentioned links to its page in the data. A score, a margin or a player's points link by themselves: {score(…)}, {margin(…)}, {pts(…)}.
+A player links by himself too (players.py), and a surname that comes without the full name is written <<Lamb|"CeeDee Lamb">>.
 Anything else is written <<the words|season, week, a manager who played in it>>, as in <<lost to Miguel|2022,15,"Phil">>. Pages that are not made of say() write the same, without quotes.
 A link is refused if there was no such game, or if a figure in its words is not from that game. .html() gives the sentence with its links, .render() without, for headings, tooltips and messages.
 It is also refused if a score has no unit after it: "scored 11.2 points", never "scored 11.2".
@@ -16,7 +17,7 @@ It is also refused if a score has no unit after it: "scored 11.2 points", never 
 import re,sys,os
 from urllib.parse import quote,unquote
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import league
+import league,players
 W='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 O='zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split()
 TENS='twenty thirty forty fifty sixty seventy eighty ninety'.split()
@@ -52,8 +53,11 @@ def _game(y,w,m): return next((g for g in league.R('games',y) if g['week']==w an
 def _figures(y,w,g):
     """Every figure that belongs to a game: both scores, the margin, and what every player in it scored."""
     F={g['a_points'],g['b_points'],abs(g['a_points']-g['b_points'])}|{abs(r['points'] or 0) for m in(g['a'],g['b']) for r in league.lineup(y,w,m)}; return {round(f,2) for f in F}
-def link(words,y,w,m,where=''):
-    """The words, linked to a game's page in the data."""
+def link(words,y,w=None,m=None,where=''):
+    """The words, linked to a game's page in the data, or to a player's if there is only his name."""
+    if w is None:
+        if p:=players.find(y): return players.a(p,words)
+        PROBLEMS.append(f'{where}: “{words}” links to {y}, who is not in the database'); return words
     y,w=int(y),int(w); g=_game(y,w,m); plain=re.sub(r'<[^>]+>','',words)
     if not g: PROBLEMS.append(f'{where}: “{plain}” links to a game that is not on record: {m}, week {w} of {y}'); return words
     for n in re.findall(r'\d[\d,]*\.\d+',plain):
@@ -71,7 +75,7 @@ def once(t):
 def unlink(t): return re.sub(r'</?a\b[^>]*>','',t)
 def games(t,where=''):
     """Turn <<words|2023,2,Tommy>> into links, on a page that is not made of say()."""
-    t=MARK.sub(lambda m:link(m[1],*[x.strip().strip('"') for x in m[2].split(',')],where),t)
+    t=MARK.sub(lambda m:link(m[1],*[x.strip().strip('"') for x in m[2].split(',')],where=where),t)
     if re.search(r'<<|>>',re.sub(r'<(script|style)\b.*?</\1>','',t,flags=re.S)): PROBLEMS.append(f'{where}: a link to a game is not finished. It is written <<words|season, week, manager>>')
     return t
 class Say:
@@ -106,9 +110,9 @@ class Say:
         CALC=r'\{(.+?)\}( points?\b)?'; out=''; i=0
         for m in MARK.finditer(s.text):
             out+=re.sub(CALC,lambda k:calc(k,links),s.text[i:m.start()]); w_=re.sub(CALC,calc,m[1]); i=m.end()
-            try: a=eval('('+m[2]+')',NS)
+            try: a=eval('('+m[2]+')',NS); a=(a,) if isinstance(a,str) else a
             except Exception as e: PROBLEMS.append(f'{at} cannot work out which game {m[2]} is: {type(e).__name__}: {e}'); a=None
-            z=link(w_,*a,at) if a else w_; out+=z if links else w_
+            z=link(w_,*a,where=at) if a else w_; out+=z if links else w_
         t=out+re.sub(CALC,lambda k:calc(k,links),s.text[i:])
         for x in bare(t): PROBLEMS.append(f'{at} says {x} with no unit. Write “{x} points”')
         return once(t) if links else t

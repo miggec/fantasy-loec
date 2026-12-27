@@ -69,9 +69,7 @@ textarea{width:100%;font:500 16px/1.45 ui-monospace,Menlo,Consolas,monospace;min
 .nm{font-size:17px}.nm .full{display:none}.nm .brief{display:inline}.pt,.pt .pts{font-size:18px}.fc,.meta,.opp,.did{font-size:15px}.meta .nfl{white-space:nowrap}.chip{width:38px;height:36px;border-width:2px;font-size:17px}.chip .ps{font-size:17px}.chip.four .ps{font-size:14px}}
 @container(max-width:480px){.mu{grid-template-areas:"ln ln c rn rn" "lm lm c rm rm" "lo lp . rp ro" "lo lf . rf ro" "ld ld . rd rd"}}
 @container(max-width:360px){.mu{grid-template-columns:minmax(0,1fr) 43px 32px 43px minmax(0,1fr);column-gap:3px}.nm{font-size:16px}.pt,.pt .pts{font-size:17px}.chip{width:32px}.opp{white-space:nowrap;font-size:14px;word-spacing:-1px}.did{font-size:14px}.did span{white-space:normal}.nm{overflow-wrap:anywhere}.mht b{font-size:clamp(17px,5.9cqw,20px)}.mh .mhf{grid-column:1/-1;justify-self:start}.mh.r .mhf{justify-self:end;order:0}.mh .mhn{grid-column:1/-1}}
-/* the facts at the top of a player's page */
-.pfacts{display:grid;gap:0 32px;margin:18px 0 0;font-size:17px;line-height:1.35}
-.pfacts div{border-top:1px solid var(--ink);padding:5px 0}
-.pfacts dd a{white-space:nowrap}.pfacts dt,.pfacts dd{display:inline;margin:0}.pfacts dt{font-weight:800;margin-right:6px}
-@container (min-width:560px){.pfacts div{display:grid;grid-template-columns:170px 1fr;align-items:baseline}}
-@container (min-width:980px){.pfacts{grid-template-columns:1fr 1fr}.pfacts div{grid-template-columns:170px 1fr}}
+/* the facts at the top of a player's page: a line each */
+.pfacts{list-style:square;margin:18px 0 0;padding:0 0 0 20px;display:grid;gap:5px;font-size:17px;line-height:1.5}
+.pfacts b{font-weight:800}.pfacts span{margin-left:4px}.pfacts span a{white-space:nowrap}
+.pfacts .m{gap:5px;margin-left:2px}.pfacts .m i{width:22px;height:27px}
