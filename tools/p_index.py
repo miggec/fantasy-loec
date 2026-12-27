@@ -29,6 +29,5 @@ body=f'''<style>.playbill{{text-align:center}}.playbill .band{{margin:26px 0 0;t
 <div class="playbill"><h1><small>The League of Extraordinary</small>C——s</h1>
 {stories}
 {picture}
-<p class="lead">The redraft league, since 2015. Ten teams, superflex, half PPR and one keeper each.</p>
 <div class="go">{''.join(card(*x) for x in L)}</div></div>'''
 page('index.html','','The redraft league since 2015: this week, the full history and the rules.',body)
