@@ -164,20 +164,21 @@ STATUES=[
  ('prime','Prime Directive','Accepted trades since 2020, whether for players, picks or FAAB. A season counts once its regular season is over.','It goes to the manager who has made the fewest trades per season. The Prime Directive forbids Starfleet from interfering with less advanced species.',dealer(-1),['Manager','Per season','Trades','Seasons']),
  ('trader','Rule of Acquisition no. 21','Accepted trades since 2020, whether for players, picks or FAAB. A season counts once its regular season is over.','It goes to the manager who has made the most trades per season. The Ferengi live by the Rules of Acquisition. The 21st is “Never place friendship above profit.”',dealer(1),['Manager','Per season','Trades','Seasons']),
 ]
-WAITING={'choose','chosen','prime','trader'}   # worked out, but not shown until their designs are settled. Take one out of here, and save its pictures, to put it in the hall
-EVERY=STATUES; STATUES=[a for a in EVERY if a[0] not in WAITING]
 @lru_cache(None)
 def rows(k):
     """Everyone in the running, best first."""
-    return sorted(next(a[4] for a in EVERY if a[0]==k)(),key=lambda r:(-round(r[0],6),str(r[2])))
+    return sorted(next(a[4] for a in STATUES if a[0]==k)(),key=lambda r:(-round(r[0],6),str(r[2])))
 HALF={k:int(v) for k,v in re.findall(r'(\w+): (\d+)',re.search(r'const HALF = \{(.*?)\}',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'statues.js')).read())[1])}   # half the width of each, as drawn
-assert set(HALF)=={a[0] for a in EVERY},'tools/statues.js and STATUES do not have the same statuettes'
+OURS={'chosen': 31, 'prime': 29, 'trader': 30, 'choose': 39}   # the league's own artwork: one picture each, whoever has it
+HALF.update(OURS)
+def picture(k,i): return k if k in OURS else f'{k}-{i}'
+assert set(HALF)=={a[0] for a in STATUES},'tools/statues.js and STATUES do not have the same statuettes'
 def holders(k): R=rows(k); return list(dict.fromkeys(r[1] for r in R if round(r[0],6)==round(R[0][0],6)))
 def closest(k):
     """The next best manager who does not have it, and anyone level with him."""
     H=holders(k); R=[r for r in rows(k) if r[1] not in H]; T=list({r[1]:r for r in R if round(r[0],6)==round(R[0][0],6)}.values()); return f'Closest: {names([r[1] for r in T])}{" " if T[0][4].startswith("with ") else ", "}{T[0][4]}{" each" if len(T)>1 else ""}.'
 def story(k,m): r=next(r for r in rows(k) if r[1]==m); o=[x for x in holders(k) if x!=m]; s=r[3]+(f' Shared with {names(o)}.' if o else ''); return s[:1].upper()+s[1:]
 def of(m): return [(k,n,story(k,m)) for k,n,*_ in STATUES if m in holders(k)]
-def tooltip(k,m): n=next(a[1] for a in EVERY if a[0]==k); return f'{n}{"" if n[-1] in "!." else "."} {story(k,m)}\n{closest(k)}'
+def tooltip(k,m): n=next(a[1] for a in STATUES if a[0]==k); return f'{n}{"" if n[-1] in "!." else "."} {story(k,m)}\n{closest(k)}'
 if __name__=='__main__':
-    for k,n,*_ in EVERY: print(f'\n{n}: {names(holders(k))}'); [print('  ',story(k,m)) for m in holders(k)]; print('  ',closest(k))
+    for k,n,*_ in STATUES: print(f'\n{n}: {names(holders(k))}'); [print('  ',story(k,m)) for m in holders(k)]; print('  ',closest(k))

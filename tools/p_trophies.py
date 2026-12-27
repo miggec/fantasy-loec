@@ -11,12 +11,12 @@ def shelves(m):
 def floor(m):
     """His statuettes, on the floor of the room."""
     B=[(k,html.escape(statues.tooltip(k,m))) for k,*_ in statues.of(m)]
-    return '<div class="fl">'+''.join(f'<button type="button" class="tip stat" style="--w:{2*statues.HALF[k]}" data-award="{k}" data-who="{ID[m]}" data-tip="{t}" aria-label="{t}"><img src="img/statues/{k}-{ID[m]}.webp" width="{5*statues.HALF[k]}" height="350" loading="lazy" alt=""></button>' for k,t in B)+'</div>' if B else ''
+    return '<div class="fl">'+''.join(f'<button type="button" class="tip stat" style="--w:{2*statues.HALF[k]}" data-award="{k}" data-who="{ID[m]}" data-tip="{t}" aria-label="{t}"><img src="img/statues/{statues.picture(k,ID[m])}.webp" width="{5*statues.HALF[k]}" height="350" loading="lazy" alt=""></button>' for k,t in B)+'</div>' if B else ''
 def room(m): i=ID[m]; return f'<section class="room{" st" if statues.of(m) else ""}" id="room-{i}" aria-label="{nm(m)}"><img class="bg" src="img/rooms/{i}{"_win" if m==TOP else ""}.webp" width="1120" height="735" alt="">{shelves(m)}{floor(m)}<h2><a href="managers.html#{i}">{nm(m)}</a></h2></section>'
 def cell(m): i=ID[m]; return f'<section class="cell" id="room-{i}" aria-label="{nm(m)}"><img class="who2" src="img/{i}.webp" width="480" height="600" loading="lazy" alt="">{shelves(m) if trophies.of(m) else ""}{floor(m)}<h2><a href="managers.html#{i}">{nm(m)}</a></h2></section>'
 ORDERED='The best rooms are at the top. They go in order of titles. If managers are level on titles, whoever has reached more finals is higher, and after that whoever has more playoff appearances. Other trophies do not count. Anyone who has left the league is in the cellar.'
 GONE=['Rob','Taco','Abs','Spreadsheet','Ghost']
-ssw=lambda a:f'<button type="button" class="sw" id="{a[0]}" data-award="{a[0]}" aria-haspopup="dialog"><img src="img/trophies/{a[0]}-{ID[statues.holders(a[0])[0]]}.webp" width="440" height="533" loading="lazy" alt=""><span>{a[1]}</span></button>'
+ssw=lambda a:f'<button type="button" class="sw" id="{a[0]}" data-award="{a[0]}" aria-haspopup="dialog"><img src="img/trophies/{statues.picture(a[0],ID[statues.holders(a[0])[0]])}.webp" width="440" height="533" loading="lazy" alt=""><span>{a[1]}</span></button>'
 switch=lambda k,n,*_:f'<button type="button" class="sw" id="{k}" data-award="{k}" aria-haspopup="dialog"><img src="img/trophies/{k}-{ID[trophies.now(k)]}.webp" width="440" height="533" alt=""><span>{n}</span></button>'
 # ---- the window for each award: what it is for, its stories, and who has won it. The words are in awards.py
 cap=lambda t:t[:1].upper()+t[1:]
@@ -59,7 +59,7 @@ def statuette(a):
     """The window for a statuette: how it is won, who has it, and the ten best in the running."""
     k,n,note,how,_,head=a; H=statues.holders(k); m=H[0]; R=statues.rows(k)[:10]
     return f'''<dialog class="award" id="about-{k}" aria-labelledby="t-{k}" data-k="{k}" style="--c:{COL[ID[m]]}"><div class="aw-in"><form method="dialog"><button aria-label="Close">×</button></form>
-<header><img src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt=""><div><h2 id="t-{k}">{n}</h2><p class="held">Held by {html.escape(statues.names(H),quote=False)}</p></div></header>
+<header><img src="img/trophies/{statues.picture(k,ID[m])}.webp" width="440" height="533" loading="lazy" alt=""><div><h2 id="t-{k}">{n}</h2><p class="held">Held by {html.escape(statues.names(H),quote=False)}</p></div></header>
 <div class="txt">{"".join(f'<p class="how">{x}</p>' for x in how.split("|"))}{P(*[html.escape(statues.story(k,x).split(" Shared with")[0],quote=False) for x in H])}
 <h3>The standings {tip(note,'The standings')}</h3>{grid(head,[([x[1]],[who(x[1]),*x[2]]) for x in R])}</div></div></dialog>'''
 UNIQUE=[a for a in A if a in trophies.RECORDS and a[0] not in LESS]; ANNUAL=[a for a in A if a in trophies.AWARDS and a[0] not in LESS]; assert UNIQUE[0]==A[0]
