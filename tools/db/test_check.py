@@ -25,6 +25,7 @@ CASES={
  'a player at a game his team did not play':(edit(f'seasons/{L}/player_teams.csv',r'^(\d+,\w+,)[A-Z]+,sleeper-nfl',r'\1XXX,sleeper-nfl'),'cannot have been at a game'),
  'an unknown manager':(edit(f'seasons/{L}/draft_picks.csv',r',Aaron,',',Nobody,'),'unknown'),
  'an unknown player':(edit(f'seasons/{L}/draft_picks.csv',r'^((?:\d+,){3}\w+,)\d+',r'\g<1>99999999'),'unknown'),
+ 'a swapped pick credited to the wrong manager':(edit('seasons/2024/draft_picks.csv',r'^(17,3,168,)George',r'\1Rosen'),'held the pick'),
  'an unknown source':(edit(f'seasons/{L}/games.csv',r'sleeper$','a hunch'),'unknown'),
  'a repeated row':(lambda D:(lambda p:open(p,'a').write(open(p).read().splitlines()[1]+'\n'))(os.path.join(D,f'seasons/{L}/teams.csv')),'repeats'),
  'a line-up that does not add up':(edit(f'seasons/{L}/lineups.csv',r'^(\d+,\w+,1,QB,\w+,)[\d.-]+',r'\g<1>500'),'starters add up to'),

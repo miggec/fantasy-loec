@@ -34,3 +34,21 @@ date,file,key,column,old,new,reason,source,approved_by
 2026-12-27,seasons/2016/brackets.csv,match 3 (confirmed),src,member-unsure,member,A member has confirmed that Phil beat Aaron in the semi-final.,member,Miguel
 2026-12-27,seasons/2016/games.csv,week 13 Aaron v Rob,all,,"145.4, 131.48",A score alert from the time was found in the league’s old messages.,espn-alert-2016-12-06,Miguel
 2026-12-27,seasons/2016/scores.csv,week 13 Aaron and Rob,all,,"145.4, 131.48",A score alert from the time was found in the league’s old messages.,espn-alert-2016-12-06,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 18 pick 171 Tyler Bass,manager,Rosen,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 18 pick 175 DJ Chark,manager,Tommy,Fiely,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 18 pick 176 Jake Elliott,manager,Fiely,Tommy,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 18 pick 180 Jason Sanders,manager,George,Rosen,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 19 pick 181 Nico Collins,manager,George,Rosen,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 19 pick 185 Dallas Cowboys,manager,Fiely,Tommy,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 19 pick 186 Gardner Minshew,manager,Tommy,Fiely,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2023/draft_picks.csv,round 19 pick 190 Ezekiel Elliott,manager,Rosen,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2024/draft_picks.csv,round 17 pick 168 Rico Dowdle,manager,Rosen,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2024/draft_picks.csv,round 17 pick 169 Ja'Lynn Polk,manager,George,Rosen,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2024/draft_picks.csv,round 18 pick 172 Evan McPherson,manager,George,Rosen,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2024/draft_picks.csv,round 18 pick 173 Jake Elliott,manager,Rosen,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 10 pick 92 Deebo Samuel,manager,Miguel,Tommy,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 10 pick 95 Jakobi Meyers,manager,Tommy,Miguel,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 15 pick 144 Jake Bates,manager,George,Fiely,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 15 pick 150 Minnesota Vikings,manager,Fiely,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 9 pick 86 Jordan Love,manager,Tommy,Miguel,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-28,seasons/2025/draft_picks.csv,round 9 pick 89 D'Andre Swift,manager,Miguel,Tommy,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel

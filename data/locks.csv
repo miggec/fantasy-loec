@@ -432,7 +432,7 @@ seasons/2022/transaction_picks.csv,a044a825c44a8fbf09999c2c1f0beb6181be9ab70db17
 seasons/2022/transactions.csv,11b4458fab1f1d77d732a4e26383052f9957f95d123652d573ef5cbfaa566777,2026-12-26,Season finished.
 seasons/2023/brackets.csv,5bd83f493c570384f8b01da07672ba6c2e0f7ac5581c024f4523f0572e0fddde,2026-12-26,Season finished.
 seasons/2023/draft.csv,9631aab81a37a2165edb48894de5971a96389496b3c76bac112d73110eabf32f,2026-12-26,Season finished.
-seasons/2023/draft_picks.csv,f3ff3b7b1e453287312a18cdeb87979e1cc08c81dc8701fd875fc745c67e0552,2026-12-26,Season finished.
+seasons/2023/draft_picks.csv,337bc64f260c9f691f275a09808faff35aff63272de150b5efb364a2aff2fd6f,2026-12-28,Swapped picks credited to the managers who held them.
 seasons/2023/games.csv,b9496a4131d3848af355d7925b145b036182aa4487319a054de85234a2f2b633,2026-12-26,Season finished.
 seasons/2023/lineups.csv,38fcd0cedc7d8a5df474212ab5203a7edb0b27663c00a74d96732d117e3fa9b3,2026-12-26,Season finished.
 seasons/2023/player_teams.csv,e07b263576b89121bf0159ec4ede9c0f75f8302c5b7a317d1dc473b7405071b9,2026-12-27,Season finished.
@@ -446,7 +446,7 @@ seasons/2023/transaction_picks.csv,e0689d330a4f899f6d1b5806744f89c8385213fdf7640
 seasons/2023/transactions.csv,0d935d0d3a90f9513a3911a43c218d865cd5b45d0b74cf43e9f36aa7174ac467,2026-12-26,Season finished.
 seasons/2024/brackets.csv,cc99383cf1c650b5f8a32860160c6307e242c8f3d5e3bc66969905f5ec5f14a1,2026-12-26,Season finished.
 seasons/2024/draft.csv,22ffc4ed9a4dd92a927b58dd132d7ff144d8c99be52f009751511b46779391b3,2026-12-26,Season finished.
-seasons/2024/draft_picks.csv,6ba20597865a9de0505b1a3931cf6fb30822401b8d3014b760bc708b0bb4d63e,2026-12-26,Season finished.
+seasons/2024/draft_picks.csv,95c36b737fc0beaa1ca42c28cef8eca61cc8eedee2a6488bfa076b48af63ed3c,2026-12-28,Swapped picks credited to the managers who held them.
 seasons/2024/games.csv,0083bfa32121f98969787456e5b171559e62433c88ab13e33dfe5fd6a43ef34d,2026-12-26,Season finished.
 seasons/2024/lineups.csv,c3272dea9118a47bfc76d52ea535dfaac265bdfa7aa884bdfa3c3136d207ff2a,2026-12-26,Season finished.
 seasons/2024/player_teams.csv,924a8c4cc00561815fe3b0ca1a6634e832b22a7c9837fd54abca5a4fa3094751,2026-12-27,Season finished.
@@ -460,7 +460,7 @@ seasons/2024/transaction_picks.csv,22c6e1114bd3cab847d558a0282069aeed9055b12920f
 seasons/2024/transactions.csv,2b5c0d8933c77ef5d3d9a08fa3d1d447979a47b1a36ffacca5f52572de7679a5,2026-12-26,Season finished.
 seasons/2025/brackets.csv,bbb3a02e46461bccc182c3071fe672e83596f4d0eb773b85608596b611d2a0ae,2026-12-26,Season finished.
 seasons/2025/draft.csv,f365cf81e1fd3acda2ae8e804daa192acfd7bb39bce72c8aa500b5674c96d906,2026-12-26,Season finished.
-seasons/2025/draft_picks.csv,91791545395ce06f684af94b0af68fc31c2c9a022a73bfe0bec6900986f0702b,2026-12-26,Season finished.
+seasons/2025/draft_picks.csv,0c87b8c548b47c5bb2cdf2862edc1a899923684aed70ba923f54b181d9326049,2026-12-28,Swapped picks credited to the managers who held them.
 seasons/2025/games.csv,b38c7308e4eee8aefd7f69fa8cc7a401c0f0fcbb3694b46d2aaa62121c98743f,2026-12-26,Season finished.
 seasons/2025/lineups.csv,6ba87450801b9747f178372c1e78c23f396efd2950c256d27ab7ac0a0d371ce0,2026-12-26,Season finished.
 seasons/2025/player_teams.csv,779c8289203393c210047732f4aa31957687dc8b7ccce2bab9f31d18bc7b20d6,2026-12-27,Season finished.

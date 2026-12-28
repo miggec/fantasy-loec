@@ -145,6 +145,8 @@ def main():
             pl=[r['player'] for r in dp if r['player']]
             if len(pl)!=len(set(pl)): bad(name,'a player was drafted twice')
             if len(dp)!=s['teams']*max(r['round'] for r in dp): bad(name,'the draft has',len(dp),'picks')
+            for r,o in zip(dp,store.holders([(r['round'],r['slot'],r['manager']) for r in dp],{(t['round'],t['original']):t['owner'] for t in one('traded_picks',y) if t['season']==y})):
+                if r['manager']!=o: bad(name,'round',r['round'],r['player_name'],'is credited to',r['manager'],'but',o,'held the pick')
         # transactions
         tx={r['tx'] for r in one('transactions',y)}
         for t in('transaction_moves','transaction_picks','transaction_budget'):

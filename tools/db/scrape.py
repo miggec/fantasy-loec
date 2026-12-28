@@ -117,9 +117,9 @@ class Season:
         O['draft'],O['draft_picks']=[],[]; held={(p['round'],p['roster_id']):p['owner_id'] for p in s.traded or [] if int(p['season'])==s.y}
         for n,d in enumerate(s.drafts or [],1):
             O['draft'].append(dict(key=n,type=d['type'],status=d['status'],rounds=d['settings'].get('rounds'),started=stamp(d.get('start_time')),finished=stamp(d.get('last_picked')),pick_seconds=d['settings'].get('pick_timer'),src=SRC))
-            home=d.get('slot_to_roster_id') or {}
-            for p in s.picks[d['draft_id']] or []:
-                first=home.get(str(p['draft_slot']),p['roster_id']); p['roster_id']=held.get((p['round'],first),p['roster_id'])   # Sleeper ignored swapped picks in 2018
+            P=s.picks[d['draft_id']] or []
+            for p,o in zip(P,store.holders([(p['round'],p['draft_slot'],p['roster_id']) for p in P],held)):
+                p['roster_id']=o
                 m=p.get('metadata') or {}; O['draft_picks'].append(dict(pick=p['pick_no'],round=p['round'],slot=p['draft_slot'],manager=R[p['roster_id']],player=s.P(p['player_id']),player_name=f"{m.get('first_name','')} {m.get('last_name','')}".strip(),keeper=bool(p.get('is_keeper')),src=SRC))
         # transactions
         for k in('transactions','transaction_moves','transaction_picks','transaction_budget'): O[k]=[]

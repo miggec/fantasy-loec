@@ -38,6 +38,12 @@ def sha(rel): return hashlib.sha256(open(os.path.join(DATA,rel),'rb').read()).he
 def files(season=None):
     L=[os.path.relpath(p,DATA).replace(os.sep,'/') for p in glob.glob(os.path.join(DATA,'**','*.csv'),recursive=True)]
     return sorted(x for x in L if season is None or f'/{season}/' in x)
+def holders(picks,held):
+    """Who held each pick: [(round, slot, team it is credited to)] and {(round, first owner): last owner}. A slot belongs to the team with most of its picks. So it does not matter whether Sleeper has already applied the swaps, as it does now, or ignored them, as it did in 2018."""
+    n={}
+    for r,s,t in picks: n.setdefault(s,{}); n[s][t]=n[s].get(t,0)+1
+    home={s:max(c,key=c.get) for s,c in n.items()}
+    return [held.get((r,home[s]),home[s]) for r,s,t in picks]
 def over(season,days):
     """Has the whole NFL season been over for this many days? The NFL corrects its statistics for about a week."""
     d=[g['date'] for g in read('nfl_games',season) if g['date']]
