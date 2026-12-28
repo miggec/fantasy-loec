@@ -71,12 +71,12 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 ## The star ratings (`tools/ratings.py`)
 
-Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The user chose how each is worked out, so ask before changing one:
+Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The words on these pages say “the manager” and not “he” where that is natural. The user chose how each is worked out, so ask before changing one:
 
 - **Preseason** starts from the squad in Week 1, not the draft, because some managers sign a kicker or a defence afterwards. Keepers count.
 - **Gameday** is his share of the points his best line-up would have scored, against that season’s average.
 - **Waivers** is a rate, not a count: every start by a pick-up, for as long as he is kept, against the median of the other starters at the same position that week. Whoever was signed before Week 1 belongs to Preseason and does not count.
-- **Trading** counts good and bad trades per season, never points in all, because one trade would decide it. Points are those scored as starters. A traded draft pick counts as the player it became (`pick()`), unlike in Art of the Deal.
+- **Trading** counts good and bad trades per season, never points in all, because one trade would decide it. Each side of a trade is judged alone, by replaying the line-ups he really set as if it had never happened (`without()`): three points a week either way is good or bad. Comparing the two sides’ points, or hits as in Waivers, was tried and dropped, because neither knows what a position is worth to his own team. A traded draft pick counts as the player it became (`pick()`). Games won are shown and do not count. `#/rating/trading/<manager>/<trade>` has one side week by week.
 - **The curve** goes by place, so that not everyone is average. Anyone level gets the same stars. Nobody is rated on trading until he has made three trades.
 
 A season counts once its regular season is over.

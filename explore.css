@@ -17,8 +17,8 @@ textarea{width:100%;font:500 16px/1.45 ui-monospace,Menlo,Consolas,monospace;min
 .dt th{white-space:nowrap}
 .dt th:last-child,.dt td:last-child{padding-right:4px}
 .dt td.w{min-width:220px}
-.dt button{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.dt [aria-sort=descending] button::after{content:" ▼";font-size:.6em}.dt [aria-sort=ascending] button::after{content:" ▲";font-size:.6em}
+.dt button:where(:not(.tip)){font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.dt [aria-sort=descending] button[data-s]::after{content:" ▼";font-size:.6em}.dt [aria-sort=ascending] button[data-s]::after{content:" ▲";font-size:.6em}
 .dt tr.b td{font-weight:800}
 .dt tr.lastin td{border-bottom:3px double var(--ink)}
 .dt .off{opacity:.62}
@@ -81,3 +81,4 @@ textarea{width:100%;font:500 16px/1.45 ui-monospace,Menlo,Consolas,monospace;min
 .lad td{padding:7px 14px 7px 0;vertical-align:middle;--h:20px}.lad .go{display:inline-block;padding:6px 0;margin:-6px 0;text-decoration:none}.lad .me td{background:#ffd84d}.lad .no{font:400 28px/1 var(--fat);font-variant-numeric:lining-nums;text-align:right;width:52px}.lad .fg{text-align:right;font-weight:700;white-space:nowrap;padding-right:6px;font-variant-numeric:lining-nums tabular-nums}
 .lad .ba{width:52%;position:relative;padding:0}.ba::before{content:"";position:absolute;left:var(--z);top:0;bottom:0;border-left:1px solid var(--ink)}.ba i{position:absolute;top:calc(50% - 9px);height:18px;min-width:2px}.ba .up{background:var(--ink);border-radius:0 4px 4px 0}.ba .dn{background:var(--red);border-radius:4px 0 0 4px}.lad .fg{padding-left:14px}
 @container(max-width:760px){.four{gap:4px 14px}.four a{font-size:23px}.lad,.lad tbody{display:block}.lad tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--ink)}.lad tr.me{background:#ffd84d}.lad td{padding:0;border:0;--h:18px}.lad .no{width:auto}.lad .ba{width:auto;grid-column:2;height:14px}.ba i{top:1px;height:12px}.lad .fg{padding:0}.lad tr:has(.long) .ba{grid-column:2/-1}.lad .fg.long{grid-column:2/-1;text-align:left}}
+.dt th .tip{margin-left:5px}
