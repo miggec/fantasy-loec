@@ -1808,7 +1808,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 7039,Cody White,WR,WR,MIN,14,Active,1998-11-28,2020,6,Michigan State,Walled Lake Western (MI),75,215,,4241983,sleeper-nfl
 7042,Tyler Bass,K,K,BUF,16,Active,1997-02-14,2020,6,Georgia Southern,Dutch Fork (SC),70,183,,3917232,sleeper-nfl
 7045,Joshua Kelley,RB,RB,,25,Active,1997-11-20,2020,5,UCLA,Eastside (CA),71,212,,3910544,sleeper-nfl
-7049,Jauan Jennings,WR,WR,,14,Active,1997-07-10,2020,6,Tennessee,Blackman (TN),75,212,,3886598,sleeper-nfl
+7049,Jauan Jennings,WR,WR,WAS,14,Active,1997-07-10,2020,6,Tennessee,Blackman (TN),75,212,,3886598,sleeper-nfl
 7050,Josiah Deguara,TE,TE,SF,83,Active,1997-02-14,2020,6,Cincinnati,Folsom (CA),74,240,,3914151,sleeper-nfl
 7055,Sewo Olonilua,FB,RB,,33,Active,1997-11-27,,2,TCU,Kingwood (TX),75,240,,4038539,sleeper-nfl
 7062,Rodrigo Blankenship,K,K,,15,Active,1997-01-29,,3,Georgia,Sprayberry (GA),73,184,,3915165,sleeper-nfl
@@ -2001,7 +2001,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 7938,Hunter Kampmoyer,TE,TE,,84,Active,1998-02-06,2021,3,Oregon,Bishop Union (CA),76,243,,,sleeper-nfl
 794,Kamar Aiken,WR,WR,,81,Inactive,1989-05-30,,11,Central Florida,Chaminade-Madonna (FL),74,216,00-0028497,14583,sleeper-nfl
 7941,Nick Ralston,RB,RB,,46,Active,1996-11-10,,1,Louisiana,Argyle (TX),72,237,,,sleeper-nfl
-7943,Zach Davidson,TE,TE,,39,Active,1998-07-15,2021,5,Central Missouri,Webb City (MO),79,245,,,sleeper-nfl
+7943,Zach Davidson,TE,TE,BUF,48,Active,1998-07-15,2021,5,Central Missouri,Webb City (MO),79,245,,,sleeper-nfl
 7944,Michael Strachan,WR,WR,,84,Active,1997-08-13,2021,4,Charleston,Liberty Christian (VA),77,225,,,sleeper-nfl
 7946,Jack Stoll,TE,TE,LAR,43,Active,1998-01-28,2021,5,Nebraska,Regis Jesuit (CO),76,245,,,sleeper-nfl
 7956,Cade Johnson,WR,WR,,88,Active,1998-04-10,2021,3,South Dakota State,Bellevue West (NE),70,184,,,sleeper-nfl
@@ -2072,7 +2072,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 8157,Bailey Zappe,QB,QB,,11,Active,1999-04-26,2022,4,Western Kentucky,Victoria East (TX),73,220,,,sleeper-nfl
 8159,Desmond Ridder,QB,QB,,18,Active,1999-08-31,2022,4,Cincinnati,St. Xavier (KY),75,211,,,sleeper-nfl
 8160,Kenny Pickett,QB,QB,CAR,12,Active,1998-06-06,2022,4,Pittsburgh,Ocean Township (NJ),75,218,,,sleeper-nfl
-8161,Malik Willis,QB,QB,MIA,2,Active,1999-05-25,2022,4,Liberty,Roswell (GA),73,225,,,sleeper-nfl
+8161,Malik Willis,QB,QB,MIA,2,Inactive,1999-05-25,2022,4,Liberty,Roswell (GA),73,225,,,sleeper-nfl
 8162,Sam Howell,QB,QB,DAL,16,Active,2000-09-16,2022,4,North Carolina,Sun Valley (NC),73,225,,,sleeper-nfl
 8167,Christian Watson,WR,WR,GB,9,Active,1999-05-12,2022,4,North Dakota State,Henry B. Plant (FL),76,215,,,sleeper-nfl
 8168,Skyy Moore,WR,WR,GB,23,Active,2000-09-10,2022,4,Western Michigan,Shady Side Academy (PA),70,195,,,sleeper-nfl
