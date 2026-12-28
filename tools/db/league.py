@@ -197,7 +197,7 @@ def lost_finals(m): return [y for y in YEARS if any(place==1 and win and win!=m 
 def seasons_of(m): return [y for y in YEARS if played_in(y,m)]
 def newcomers(y): return [m for m in managers(y) if not any(played_in(z,m) for z in YEARS if z<y)]
 def leavers(y): return [m for m in managers(y) if y+1 in SEASON and not played_in(y+1,m)]
-# ---- a manager's habits, for the Managers page. Line-ups and moves are on record since 2018
+# ---- a manager's habits, for the Manager profiles page. Line-ups and moves are on record since 2018
 SLEEPER=[y for y in YEARS if y>=2018]
 def total(m): return sum(wins(y,m) for y in seasons_of(m)),sum(losses(y,m) for y in seasons_of(m))
 def playoffs(m): return [y for y in seasons_of(m) if rank(y,m)<=4 and finished_table(y)]   # the top four every year since 2015

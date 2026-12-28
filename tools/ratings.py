@@ -1,4 +1,4 @@
-"""The four star ratings on the Managers page, and the figures behind them on the Ratings page under History (#/rating/<which>/<manager>).
+"""The four star ratings on the Manager profiles page, and the figures behind them on the Ratings page under History (#/rating/<which>/<manager>).
 
     python3 tools/ratings.py                  everyone's figures and stars
 

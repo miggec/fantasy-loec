@@ -1,4 +1,4 @@
-"""The timeline on the History page. To add a moment, add a line to EVENTS, with a test that proves it, as on the Seasons page.
+"""The timeline on the History page. To add a moment, add a line to EVENTS, with a test that proves it, as on the Season summaries page.
 Pictures are either managers, [(name, mood)…], or one of the drawings from tools/props.js."""
 from base import *
 from prose import say,finish

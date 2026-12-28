@@ -8,8 +8,8 @@ CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','Ge
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
 MAIN=[('index.html','News','#f9d648'),('league.html','League','#a9d8b8'),('history.html','History','#a8cfe8'),('lore.html','Lore','#e3d3b4')]
-LEAGUE=[('standings.html','Overall standings','#f3dc8c'),('seasons.html','Seasons','#c3dff0'),('managers.html','Managers','#f7b56c'),('trophies.html','Trophy hall','#bfe3ef'),('rules.html','Rules','#fff3d6')]
-LORE=[('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7'),('belt.html','Championship belt','#f0c869'),('yard.html','One yard','#a9dcae'),('ghost.html','The ghost','#c9b8e8')]
+LEAGUE=[('standings.html','Overall standings','#f3dc8c'),('seasons.html','Season summaries','#c3dff0'),('managers.html','Manager profiles','#f7b56c'),('trophies.html','Trophy hall','#bfe3ef'),('rules.html','Rules','#fff3d6')]
+LORE=[('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Draft stories','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7'),('belt.html','Championship belt','#f0c869'),('yard.html','One yard','#a9dcae'),('ghost.html','The ghost','#c9b8e8')]
 RECORDS=[('history-seasons.html','Seasons','#b8dccb'),('history-drafts.html','Drafts','#e2cdeb'),('history-moves.html','Moves','#f6d2a2'),('history-managers.html','Managers','#f3c6b8'),('history-players.html','Players','#c6d5f4'),('history-ratings.html','Ratings','#f0e092')]   # explore.js draws these and Data
 HIST=RECORDS+[('data.html','Data','#cfe0a4')]
 COMM=[('this-week.html','This week','#fbe489'),('last-week.html','Last week','#ffcf8a'),('archive.html','Archive','#e8dcae')]
@@ -59,7 +59,7 @@ def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat show
     t='The redraft league' if f=='index.html' else f'{title} | The redraft league'
     deep='/' in f; home=f.split('/')[0]+'.html' if deep else f   # archive/x.html belongs to archive.html
     up=next((m for m,L in SUB.items() if home==m or home in [p for p,_,_ in L]),None)
-    link=lambda p,n,c:f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " aria-current=true" if p==home else ""}><span>{'Drafts' if p=='drafts.html' else n}</span></a>'
+    link=lambda p,n,c:f'<a href="{"./" if p=="index.html" else p}" style="--t:{c}"{" aria-current=page" if p==f else " aria-current=true" if p==home else ""}><span>{n}</span></a>'
     # Wide screens show every page down the side. Phones show the four main pages as tabs, with the current one's pages in a row underneath.
     tab=lambda p,n,c:f'<li>{link(p,n,c)}</li>'
     nav=f'''<nav class="index" aria-label="Pages"><ul>{''.join(f'<li>{link(p,n,c)}'+('<ul>'+''.join(tab(*x) for x in SUB[p])+'</ul>' if p in SUB else '')+'</li>' for p,n,c in MAIN)}</ul></nav>

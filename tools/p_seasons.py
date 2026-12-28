@@ -90,8 +90,8 @@ const Y=[...document.querySelectorAll('.yr')],A=[...document.querySelectorAll('.
 const go=()=>{const b=P.getBoundingClientRect().bottom+90,e=Y.findLast(e=>e.getBoundingClientRect().top<b),y=e&&e.id;if(y===was)return;was=y;for(const a of A){const on=a.hash==='#'+y;if(on){a.setAttribute('aria-current','true');U.scrollLeft=a.parentNode.offsetLeft-U.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')}};
 addEventListener('scroll',go,{passive:true});go()}</script>"""
 CSS=open(os.path.join(HERE,'seasons.css')).read()
-body=f"""<style>{CSS}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Seasons</h1>
+body=f"""<style>{CSS}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Season summaries</h1>
 {sec('Season by season',by_season(),id='by-season')}
 <section>{PICK}{''.join(yr(y)+(SWAP if y==2019 else '') for y in NEWEST)}</section>"""
 prose.finish()
-page('seasons.html','Seasons',f'Every season of the redraft league from {league.YEARS[0]} to {NOW}, with playoff brackets, trophies and final tables.',body,JS)
+page('seasons.html','Season summaries',f'Every season of the redraft league from {league.YEARS[0]} to {NOW}, with playoff brackets, trophies and final tables.',body,JS)

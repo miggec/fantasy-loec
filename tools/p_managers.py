@@ -1,4 +1,4 @@
-"""The Managers page. Every sentence is tested against the database, as described at the top of tools/db/prose.py.
+"""The Manager profiles page. Every sentence is tested against the database, as described at the top of tools/db/prose.py.
 
 The season is live, so a fact that stops being true is left off the page and the build says so. Rewrite it when that happens.
 Team names are the one thing that cannot be tested, because the database leaves them out on purpose.
@@ -99,12 +99,12 @@ GONE={
 'Ghost':(say('Never here','note("ghost-2021")'),[
   ('Top of the league in week 12.',say('<a href="ghost.html">It gets its own page</a>.','rank_after(2021,12,"Ghost")==1'))])}
 def span(m): Y=league.seasons_of(m); return f'{Y[0]} to {Y[-1]}.' if len(Y)>1 else f'{Y[0]}.'
-assert set(NOWP)==set(CUR),'the Managers page needs an entry for every current manager'
+assert set(NOWP)==set(CUR),'the Manager profiles page needs an entry for every current manager'
 gone=''.join(who(m,v[0],v[1],v[2] if len(v)>2 else '',say(span(m).replace(str(league.seasons_of(m)[0]),'{%d}'%league.seasons_of(m)[0]).replace(str(league.seasons_of(m)[-1]),'{%d}'%league.seasons_of(m)[-1]) if len(league.seasons_of(m))>1 else '{%d}.'%league.seasons_of(m)[0])) for m,v in GONE.items())
 body=f'''{ratings.DEFS}<style>.rate{{display:grid;max-width:440px;margin:2px 0 18px}}.rate a{{display:flex;align-items:center;gap:10px;min-height:36px;color:inherit;text-decoration:none}}.rate span:first-child{{font:400 25px/1 var(--thin)}}.rate i{{flex:1;border-bottom:3px dotted var(--ink);opacity:.5;margin-top:10px}}.rate a:hover span:first-child{{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}.mgr h3:has(+.rate){{margin-bottom:.3em}}h1{{font-size:clamp(28px,10.5cqw,118px)}}.role{{color:var(--red);margin-bottom:.15em;font-size:clamp(25px,3.6cqw,34px)}}.as b{{font:400 22px/1 var(--thin)}}.act .who{{--s:clamp(130px,19cqw,200px)}}.mgr{{scroll-margin-top:8px}}.mgr h3 .cp{{vertical-align:.06em;margin-left:2px}}.mgr h3 .cp svg{{width:20px;height:20px}}.won{{display:flex;flex-wrap:wrap;gap:4px 5px;margin:10px 0 14px}}.won a{{display:block}}.won img{{height:69px;width:auto}}.won{{align-items:flex-end}}.won .less img{{height:40px}}.won a{{color:inherit;text-decoration:none}}.won .less{{display:flex;align-items:flex-end;gap:1px}}.won b{{font:400 20px/1 var(--thin)}}.won .top img{{height:88px}}.won a:not(.less)+.less{{border-left:3px solid var(--ink);padding-left:10px;margin-left:4px}}.won a:hover{{outline:3px solid var(--ink)}}@container(max-width:760px){{.act .who{{--s:150px}}}}</style>
-<h1>Managers</h1><p class="lead">{prose.cap(prose.word(len(CUR)))} managers, in order of titles, then finals, then playoff appearances, followed by {prose.word(len(GONE))} who are no longer with us.</p>
+<h1>Manager profiles</h1><p class="lead">{prose.cap(prose.word(len(CUR)))} managers, in order of titles, then finals, then playoff appearances, followed by {prose.word(len(GONE))} who are no longer with us.</p>
 <section>{''.join(who(m,*NOWP[m]) for m in sorted(CUR,key=trophies.order))}</section>
 {sec('No longer with us',gone)}'''
 prose.finish()
-page('managers.html','Managers','The ten managers of the redraft league and five who have gone.',body,COPYJS)
+page('managers.html','Manager profiles','The ten managers of the redraft league and five who have gone.',body,COPYJS)
 moved('cast.html','managers.html')

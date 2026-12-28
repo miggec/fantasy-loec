@@ -40,7 +40,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
    python3 tools/occasions.py <year> <week>
    ```
    The Trophy hall moves the trophies by itself when the data is refreshed. Tell the user in the chat who won or lost what. If the hall disagrees with this list, find out why before you publish anything.
-   In the playoffs, bring the season’s story on the Seasons page up to date first (see “The season’s story in the playoffs”).
+   In the playoffs, bring the season’s story on the Season summaries page up to date first (see “The season’s story in the playoffs”).
 4. Write `commentary/<year>/<week>-back.py` or `-ahead.py`. A look-back is a newspaper front page: see “The look-back is a newspaper” below, and draw its photographs before step 5. A look-ahead is a fight promo: see “The look-ahead is a fight promo”.
 5. Check it and save it:
    ```bash
@@ -58,7 +58,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
 
 ## What to write
 
-- Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Seasons page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
+- Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Season summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - Link every game you mention, this week's and old ones, to its page in the data. Scores, margins and players' points do it by themselves. For the rest write `<<the words|season, week, "a manager">>`, as “Links to games” in `CLAUDE.md` explains. Headlines, decks and captions have no links to games.
 - NFL players link to their pages by themselves, once each, at the first mention of the full name. If only the surname is used, write `<<Lamb|"CeeDee Lamb">>`. Writing the article lists any surname it could not place.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
@@ -177,7 +177,7 @@ Some weeks bring a story of their own. `python3 tools/occasions.py <year> <week>
 
 ### The season’s story in the playoffs
 
-In every playoff week, the final included, the story of the season on the Seasons page is brought up to date with the Gazette. The bracket, the prizes and the final table there change by themselves; the words do not. The save is refused until this is done.
+In every playoff week, the final included, the story of the season on the Season summaries page is brought up to date with the Gazette. The bracket, the prizes and the final table there change by themselves; the words do not. The save is refused until this is done.
 
 1. Rewrite the entry for the season in `tools/summary.py` so that it reads as the story so far: what happened in the semi-finals or the final, and what it means. Do not only add a line at the end. Keep it as short as the other seasons, and cut what no longer matters.
 2. Everybody who played in that week’s semi-finals or final has to be in it. The toilet bowl goes in if there is something to say. Name a winner only with a test that he won (`won(2026,16,'…')`).
@@ -185,7 +185,7 @@ In every playoff week, the final included, the story of the season on the Season
 4. Set `TOLD` at the top of the file to the week.
 5. Show it to the user with the draft of the paper, as a screenshot of that season on the page. Both are approved and published together. When they are live, send its link too: `seasons.html#y<year>`.
 
-The rules on writing it are in `CLAUDE.md`, under “Writing on the Seasons page”.
+The rules on writing it are in `CLAUDE.md`, under “Writing on the Season summaries page”.
 
 ### The look-back is a newspaper
 
