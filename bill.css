@@ -238,3 +238,6 @@ section>.yr:first-of-type{border-top:0;padding-top:0}
 
 /* a gold pip for every championship. It is inline padding, so it never breaks away from the name */
 x-pip{--s:min(.42em,17px);min-height:1em;flex:none;margin:0 .06em 0 .12em;padding-left:calc(var(--n)*var(--s));background:radial-gradient(circle closest-side,#ffcb2e 62%,#4a3000 70% 82%,#0000 90%) 0 45%/var(--s) var(--s) repeat-x}
+/* the copy icon beside a clause or a manager */
+.cp{position:relative;flex:none;width:26px;height:26px;display:inline-grid;place-items:center;color:var(--ink);opacity:.6}.cp::after{content:"";position:absolute;inset:-7px -6px}.cp:hover,.cp:focus-visible,.cp.ok{opacity:1}.cp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}.cp .t{display:none;stroke-width:3.4}.cp.ok .t{display:block}.cp.ok .c{display:none}
+#said{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#fff;border:2px solid #fff;padding:10px 16px;font-size:17px;white-space:nowrap}#said:empty{display:none}
