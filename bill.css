@@ -245,3 +245,4 @@ x-pip{--s:min(.42em,17px);min-height:1em;flex:none;margin:0 .06em 0 .12em;paddin
 .st{display:inline-block;vertical-align:middle;line-height:0;flex:none}.st>svg{display:block;width:calc(var(--h,22px)*5.4);height:var(--h,22px)}.st use{stroke-width:1.5;stroke-linejoin:round}.st .e{fill:none;stroke:var(--ink)}.st .f{fill:var(--red);stroke:var(--red)}
 /* a player's position, after his name in a table */
 .pos{font-size:.78em;letter-spacing:.03em;opacity:.8;white-space:nowrap}
+.wk{display:block}
