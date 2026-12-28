@@ -71,7 +71,7 @@ Every sentence is a `say()`, as on the Summaries page. The page talks about the 
 
 ## The star ratings (`tools/ratings.py`)
 
-Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The user chose how each is worked out, so ask before changing one:
+Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The user chose how each is worked out, so ask before changing one:
 
 - **Preseason** starts from the squad in Week 1, not the draft, because some managers sign a kicker or a defence afterwards. Keepers count.
 - **Gameday** is his share of the points his best line-up would have scored, against that season’s average.
