@@ -67,7 +67,19 @@ The table at the top has a face for the champion only; everything else in it is 
 
 ## The Managers page (`tools/p_managers.py`)
 
-Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page.
+Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page. The copy icon beside each name is `link()` from `tools/base.py`, the same one as in the Cuntstitution.
+
+## The star ratings (`tools/ratings.py`)
+
+Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The user chose how each is worked out, so ask before changing one:
+
+- **Preseason** starts from the squad in Week 1, not the draft, because some managers sign a kicker or a defence afterwards. Keepers count.
+- **Gameday** is his share of the points his best line-up would have scored, against that season’s average.
+- **Waivers** is a rate, not a count: every start by a pick-up, for as long as he is kept, against the median of the other starters at the same position that week. Whoever was signed before Week 1 belongs to Preseason and does not count.
+- **Trading** counts good and bad trades per season, never points in all, because one trade would decide it. Points are those scored as starters.
+- **The curve** goes by place, so that not everyone is average. Anyone level gets the same stars. Whoever has never made a trade has no rating for it.
+
+A season counts once its regular season is over.
 
 ## Player pages on the Data page (`player()` in `explore.js`)
 
@@ -128,7 +140,7 @@ People share links to these pages, and the Data pages link to the archive. These
 1. **An address that has been published keeps working for good.** Every one is listed in `commentary/addresses.txt`. Lines are only ever added to it, and the build fails if a listed address, or the place after its `#`, stops working.
 2. **If a page has to move, leave a redirect** at the old address with `moved('old.html','new.html')` from `tools/base.py`, keep every place after the `#` working at the new one, and add the new address to the list. Never delete a redirect.
 3. **When you add a page, add its address to the list** in the same commit.
-4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/draft`, `#/week`, `#/game`, `#/manager` and `#/player` addresses on the Data page.
+4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/draft`, `#/week`, `#/game`, `#/manager`, `#/player` and `#/rating` addresses on the Data page.
 5. The Data pages find the commentary on a week by themselves. Never type a link to an archived article: use `address()` and `anchor()` in `tools/commentary.py`.
 
 ## Figures

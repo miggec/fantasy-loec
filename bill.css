@@ -241,3 +241,5 @@ x-pip{--s:min(.42em,17px);min-height:1em;flex:none;margin:0 .06em 0 .12em;paddin
 /* the copy icon beside a clause or a manager */
 .cp{position:relative;flex:none;width:26px;height:26px;display:inline-grid;place-items:center;color:var(--ink);opacity:.6}.cp::after{content:"";position:absolute;inset:-7px -6px}.cp:hover,.cp:focus-visible,.cp.ok{opacity:1}.cp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}.cp .t{display:none;stroke-width:3.4}.cp.ok .t{display:block}.cp.ok .c{display:none}
 #said{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#fff;border:2px solid #fff;padding:10px 16px;font-size:17px;white-space:nowrap}#said:empty{display:none}
+/* star ratings, on the Managers page and the Data page */
+.st{display:inline-block;vertical-align:middle;line-height:0;flex:none}.st>svg{display:block;width:calc(var(--h,22px)*5.4);height:var(--h,22px)}.st use{stroke-width:1.5;stroke-linejoin:round}.st .e{fill:none;stroke:var(--ink)}.st .f{fill:var(--red);stroke:var(--red)}
