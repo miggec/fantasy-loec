@@ -226,12 +226,12 @@ week,home,away,date,status,src
 16,ATL,TB,2026-12-27,complete,sleeper-nfl
 16,BAL,CLE,2026-12-27,complete,sleeper-nfl
 16,CHI,GB,2026-12-25,complete,sleeper-nfl
-16,DAL,JAX,2026-12-27,pre_game,sleeper-nfl
+16,DAL,JAX,2026-12-27,in_game,sleeper-nfl
 16,DEN,BUF,2026-12-25,complete,sleeper-nfl
 16,DET,NYG,2026-12-28,pre_game,sleeper-nfl
 16,IND,CIN,2026-12-26,complete,sleeper-nfl
-16,KC,SF,2026-12-27,in_game,sleeper-nfl
-16,LV,TEN,2026-12-27,in_game,sleeper-nfl
+16,KC,SF,2026-12-27,complete,sleeper-nfl
+16,LV,TEN,2026-12-27,complete,sleeper-nfl
 16,MIA,LAC,2026-12-27,complete,sleeper-nfl
 16,MIN,WAS,2026-12-26,complete,sleeper-nfl
 16,NO,ARI,2026-12-27,complete,sleeper-nfl
