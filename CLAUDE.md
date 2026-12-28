@@ -76,8 +76,8 @@ Under each current manager’s name are four ratings out of five: Preseason, Gam
 - **Preseason** starts from the squad in Week 1, not the draft, because some managers sign a kicker or a defence afterwards. Keepers count.
 - **Gameday** is his share of the points his best line-up would have scored, against that season’s average.
 - **Waivers** is a rate, not a count: every start by a pick-up, for as long as he is kept, against the median of the other starters at the same position that week. Whoever was signed before Week 1 belongs to Preseason and does not count.
-- **Trading** counts good and bad trades per season, never points in all, because one trade would decide it. Points are those scored as starters.
-- **The curve** goes by place, so that not everyone is average. Anyone level gets the same stars. Whoever has never made a trade has no rating for it.
+- **Trading** counts good and bad trades per season, never points in all, because one trade would decide it. Points are those scored as starters. A traded draft pick counts as the player it became (`pick()`), unlike in Art of the Deal.
+- **The curve** goes by place, so that not everyone is average. Anyone level gets the same stars. Nobody is rated on trading until he has made three trades.
 
 A season counts once its regular season is over.
 
