@@ -36,7 +36,7 @@ alt=lambda L:'|'.join(sorted(map(re.escape,L),key=len,reverse=True))
 FULL=re.compile(rf'(?<![\w’-])(?:(?P<full>{alt(NAMES)})(?! Award)|(?P<team>{alt(DEFENCES)})(?= defences?\b))(?![\w-])')
 SURNAMES={surname(n) for n in NAMES}-NOT
 ANY=re.compile(rf'(?<![\w’-])(?:(?P<full>{alt(NAMES)})(?! Award)|(?P<team>{alt(DEFENCES)})(?= defences?\b)|(?P<last>{alt(SURNAMES)})(?! Award))(?![\w-])')
-def url(p): return f'data.html#/player/{quote(p)}'
+def url(p): return f'history-players.html#/player/{quote(p)}'
 def find(name):
     """The player with this name, or None."""
     n=norm(name); return NAMES.get(n) or DEFENCES.get(n)

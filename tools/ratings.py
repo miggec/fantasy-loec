@@ -1,4 +1,4 @@
-"""The four star ratings on the Managers page, and the figures behind them on the Data page (#/rating/<which>/<manager>).
+"""The four star ratings on the Managers page, and the figures behind them on the Ratings page under History (#/rating/<which>/<manager>).
 
     python3 tools/ratings.py                  everyone's figures and stars
 
@@ -169,10 +169,10 @@ def stars(n):
 def card(m):
     """The four lines under a manager's name."""
     out=''
-    for k,n,*_,X,_,none,_ in ratings(): out+=f'<a href="data.html#/rating/{k}/{quote(m)}"><span>{n}</span><i></i>{stars(curve(X)[m][2]) if m in X else f"<em>{none(m)}</em>"}</a>'
+    for k,n,*_,X,_,none,_ in ratings(): out+=f'<a href="history-ratings.html#/rating/{k}/{quote(m)}"><span>{n}</span><i></i>{stars(curve(X)[m][2]) if m in X else f"<em>{none(m)}</em>"}</a>'
     return f'<div class="rate">{out}</div>'
 def script():
-    """ratings.js, for the Data page."""
+    """ratings.js, for the Ratings page."""
     R=[]
     for k,n,q,unit,tip,X,say,_,none in ratings():
         C=curve(X); R.append(dict(key=k,name=n,ask=q,unit=unit,tip=tip+CURVED,none=none,rows=[dict(m=m,v=X[m],say=say(m,X[m]),place=C[m][0],stars=stars(C[m][2])) for m in sorted(X,key=lambda m:(-X[m],m))],out=sorted(set(league.CURRENT)-set(X))))

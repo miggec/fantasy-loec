@@ -8,11 +8,13 @@ CUR=['Phil','Nelms','Ben','Tommy','Rosen','Fiely',"O'Keefe",'Aaron','Miguel','Ge
 ID={'Phil':'phil','Nelms':'nelms','Ben':'ben','Tommy':'tommy','Rosen':'rosen','Fiely':'fiely',"O'Keefe":'okeefe','Aaron':'aaron','Miguel':'miguel','George':'george','Taco':'tpower','Abs':'abdulla','Rob':'rob','Spreadsheet':'sheet','Ghost':'ghost'}
 COL=dict(phil='#ffd23f',nelms='#f58f7f',ben='#ffb75e',tommy='#c5cbd6',rosen='#8bb0f5',fiely='#7ccbf4',okeefe='#f7a06f',aaron='#f4b8a0',miguel='#7fd6c4',george='#a9b9ff',tpower='#e3c9f7',abdulla='#a5e0d6',rob='#f0b0a0',sheet='#f3d9a4',ghost='#8d7bb8')
 MAIN=[('index.html','News','#f9d648'),('league.html','League','#a9d8b8'),('history.html','History','#a8cfe8'),('lore.html','Lore','#e3d3b4')]
-LEAGUE=[('rules.html','Rules','#fff3d6'),('managers.html','Managers','#f7b56c'),('trophies.html','Trophy hall','#bfe3ef')]
+LEAGUE=[('standings.html','Overall standings','#f3dc8c'),('seasons.html','Seasons','#c3dff0'),('managers.html','Managers','#f7b56c'),('trophies.html','Trophy hall','#bfe3ef'),('rules.html','Rules','#fff3d6')]
 LORE=[('trades.html','Trades','#8fd8cf'),('money.html','The money','#bfe08a'),('drafts.html','Drafts and keepers','#f4c0e0'),('records.html','Records','#ffcf8a'),('rivals.html','Rivals','#b8d4f7'),('belt.html','Championship belt','#f0c869'),('yard.html','One yard','#a9dcae'),('ghost.html','The ghost','#c9b8e8')]
-HIST=[('seasons.html','Summaries','#c3dff0'),('data.html','Data','#cfe0a4')]
+RECORDS=[('history-seasons.html','Seasons','#b8dccb'),('history-drafts.html','Drafts','#e2cdeb'),('history-moves.html','Moves','#f6d2a2'),('history-managers.html','Managers','#f3c6b8'),('history-players.html','Players','#c6d5f4'),('history-ratings.html','Ratings','#f0e092')]   # explore.js draws these and Data
+HIST=RECORDS+[('data.html','Data','#cfe0a4')]
 COMM=[('this-week.html','This week','#fbe489'),('last-week.html','Last week','#ffcf8a'),('archive.html','Archive','#e8dcae')]
 SUB={'index.html':COMM,'league.html':LEAGUE,'history.html':HIST,'lore.html':LORE}  # the pages under each main page
+BROWSER=[p for p,_,_ in HIST]+['rivals.html']   # pages that write names in the browser
 PAGES=MAIN+COMM+LEAGUE+HIST+LORE
 CSSV=hashlib.sha1(open(os.path.join(OUT,'bill.css'),'rb').read()).hexdigest()[:8]  # a new address for every new stylesheet, so nobody gets a new page with an old one
 PAPER={p:c for p,_,c in PAGES}
@@ -98,7 +100,7 @@ def page(f,title,desc,body,js='',cls='',share=None):   # share: what a chat show
 '''
     if f in('data.html','rivals.html'): h=h.replace('</body>',pips.SCRIPT+'\n</body>')
     if cls!='news': h=pips.add(h)
-    if '<x-pip' not in h.split('<footer>')[0] and f not in('data.html','rivals.html'): h=re.sub(r'<p>(<x-pip[^>]*></x-pip>) One for every.*?</p>','',h,count=1)
+    if '<x-pip' not in h.split('<footer>')[0] and f not in BROWSER: h=re.sub(r'<p>(<x-pip[^>]*></x-pip>) One for every.*?</p>','',h,count=1)
     if f=='seasons.html': h=h.replace(' One for every championship a manager has won.',' One for every championship a manager had won at the time.')
     if deep: h=re.sub(r'((?:href|src)=")(?![a-z]+:|#|/)(?:\./)?',r'\1../',h); os.makedirs(os.path.dirname(os.path.join(OUT,f)),exist_ok=True)
     open(os.path.join(OUT,f),'w').write(h); print(f'{f:14}{len(h)//1024:4} KB')

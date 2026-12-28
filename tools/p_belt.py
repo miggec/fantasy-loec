@@ -31,14 +31,14 @@ svg=f'<svg viewBox="0 0 {n} {END:g}" preserveAspectRatio="none" aria-hidden="tru
 px=lambda m:f'{100*X(m)/n:.3f}%'
 studs=''.join(f'<i class="stud" style="left:{px(q["m"])};top:calc({ROW[s]:g}*var(--r))"></i>' for q in reign for s in q['D'])
 face=lambda m:f'<img src="img/{ID[m]}.webp" width="480" height="600" alt="">'
-go=lambda q:f' data-go="data.html#/game/{q["y"]}/{q["w"]}/{quote(q["m"])}"' if q['w'] and q['x'] else ''
+go=lambda q:f' data-go="history-seasons.html#/game/{q["y"]}/{q["w"]}/{quote(q["m"])}"' if q['w'] and q['x'] else ''
 nodes=''.join(f'<button type="button" class="tip stop"{go(q)} style="left:{px(q["m"])};top:calc({q["a"]:g}*var(--r));--c:{COL[ID[q["m"]]]}" data-tip="{html.escape(story(q))}" aria-label="{html.escape(story(q))}">{face(q["m"])}</button>' for q in reign)
 bands=''.join(f'<div class="yr" style="top:calc({a:g}*var(--r));height:calc({h:g}*var(--r))"><b>{y}</b></div>' for y,a,h in band)
 head=''.join(f'<span style="--c:{COL[ID[m]]}">{face(m)}<b>{nm(m)}</b></span>' for m in C)
 q=reign[-1]; y,w=q['y'],q['w']; nxt=next((g for g in league.R('games',NOW) if g['status']!='final' and H in(g['a'],g['b']) and g['week']==(league.finished(NOW) or 0)+1),None)
 foe=nxt and (nxt['b'] if nxt['a']==H else nxt['a'])
 best=max(reign,key=lambda q:q['weeks']); same=[q for q in reign if q['weeks']==best['weeks']]
-now=f'''<div class="holder"><div class="pic">{med(H,'win')}<img src="img/trophies/belt-{ID[H]}.webp" width="440" height="533" alt="The championship belt"></div><div><p class="gt big">{nm(H)} has it</p><p>{f"He took it from {nm(q['x'])} in {at(q)}{seen(q)}." if q["x"] else "He got it as the champion."}</p>{f'<p class="gt">Next: {nm(foe)}</p><p>In <a href="data.html#/game/{NOW}/{nxt["week"]}/{quote(H)}">week {nxt["week"]} of {NOW}</a>. If {nm(foe)} wins, it is his.</p>' if foe else ''}</div></div>'''
+now=f'''<div class="holder"><div class="pic">{med(H,'win')}<img src="img/trophies/belt-{ID[H]}.webp" width="440" height="533" alt="The championship belt"></div><div><p class="gt big">{nm(H)} has it</p><p>{f"He took it from {nm(q['x'])} in {at(q)}{seen(q)}." if q["x"] else "He got it as the champion."}</p>{f'<p class="gt">Next: {nm(foe)}</p><p>In <a href="history-seasons.html#/game/{NOW}/{nxt["week"]}/{quote(H)}">week {nxt["week"]} of {NOW}</a>. If {nm(foe)} wins, it is his.</p>' if foe else ''}</div></div>'''
 facts=f'''<div class="nums"><div><b>{len(B)-1}</b><span>times it has changed hands</span></div><div><b>{n}</b><span>men have had it</span></div><div><b>{best["weeks"]}</b><span>weeks is the longest anyone has kept it: {" and ".join(f"{nm(z['m'])}, from {f'<<{at(z)}|{z[chr(121)]},{z[chr(119)]},{z[chr(109)]}>>' if z['w'] else at(z)}" for z in same)}</span></div></div>'''
 how=tip('It works as in boxing. Beat the man with the belt, in any game, and it is yours. Rob had it going into 2017 as the champion. That was the first season whose fixtures are all known.','How the belt works')
 key=tip('Read it from the top down. Every row is a week. The strap changes lane when the belt changes hands, and each gold stud is a game its holder won. Tap a face for the result. Managers are in order of how many weeks they have had it.','How to read this')

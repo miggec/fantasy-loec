@@ -194,7 +194,7 @@ def changes(y,w):
         if A!=B: out.append(f'{n}: was with {names(A)}, now with {names(B)}. {t(B[0])}')
         elif p!=q: out.append(f'{n}: {names(B)} kept it and raised it from {p} to {q}.')
     return out
-# ---- a season as it stood when it ended, for the Summaries page. Each one is (key, who, name, story)
+# ---- a season as it stood when it ended, for the Seasons page. Each one is (key, who, name, story)
 def won(k,y):
     """Who won one of the AWARDS in a season."""
     m=_W[k].get(y); return m and (k,m,next(a[1] for a in AWARDS if a[0]==k),story(k,y,m))

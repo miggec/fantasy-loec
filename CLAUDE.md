@@ -18,7 +18,7 @@ Before every commit, all of these must pass. GitHub runs them again and publishe
 python3 tools/db/check.py && python3 tools/db/test_check.py && python3 tools/build.py && python3 tools/test_commentary.py
 ```
 
-## Writing on the Summaries page (`tools/summary.py`)
+## Writing on the Seasons page (`tools/summary.py`)
 
 Every sentence is `say('text with {calculations}', 'test', 'test')`, as explained at the top of `tools/db/prose.py`. A figure goes in curly brackets. Every other claim (who, what, first, only, most, never) needs a test that would fail if it were untrue. A test must check the claim itself, not something near it. A joke or an opinion can stand alone if it claims nothing.
 
@@ -48,13 +48,13 @@ Never put a paragraph on a page to explain how something is counted, what a colu
 
 ## Pages
 
-The main pages are News, League, History and Lore. News is the home page (`index.html`; `commentary.html` sends people there) and leads to This week, Last week and Archive. League (`league.html`) leads to Rules, Managers (`managers.html`, once `cast.html`) and the Trophy hall (`trophies.html`). History has the overall standings and leads to Summaries (`seasons.html`) and Data (`data.html`). Everything else goes under Lore, with the ghost always last. The lists are `MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. Below 900px that list gives way to `.tabs4`, four tabs that stay at the top while the page scrolls, and `.strip`, a row of the pages under the current one, which slides sideways if it is too long. The tabs cover the top 50px, so anything else that sticks or scrolls into view on a phone must allow for `--top`. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
+The main pages are News, League, History and Lore. News is the home page (`index.html`; `commentary.html` sends people there) and leads to This week, Last week and Archive. League (`league.html`) leads to Overall standings (`standings.html`), Seasons (`seasons.html`, once called Summaries), Managers (`managers.html`, once `cast.html`), the Trophy hall (`trophies.html`) and Rules, in that order. History (`history.html`) is the timeline, and leads to six pages of records, Seasons, Drafts, Moves, Managers, Players and Ratings (`history-seasons.html` and so on), and to Data (`data.html`), which has Tables, Ask and Sources. All seven are drawn by `explore.js`; `OF` in it says which addresses belong to which page. League’s Seasons and Managers tell the story, and History’s have the records. “The Data page” in these notes means any of the seven. Everything else goes under Lore, with the ghost always last. The lists are `MAIN`, `COMM`, `LEAGUE`, `HIST` and `LORE` in `tools/base.py`. Every page shows all of them as index tabs on the left side of a manila folder, with the open page’s tab joined to its sheet. Below 900px that list gives way to `.tabs4`, four tabs that stay at the top while the page scrolls, and `.strip`, a row of the pages under the current one, which slides sideways if it is too long. The tabs cover the top 50px, so anything else that sticks or scrolls into view on a phone must allow for `--top`. The sheet is a CSS container: size things inside it with `cqw` and `@container`, never `vw` and `@media`, because the folder takes up part of the window. The home page shows the top two stories from This week and from Last week, above the picture of the champion. They come from the newest saved articles and change by themselves.
 
 ## The gold pips
 
-A manager’s name that stands alone (a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence or a table never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. They show today’s titles everywhere except on Summaries, which shows how many he had at the time. Data and Rivals write names in the browser, and a small script does the same there.
+A manager’s name that stands alone (a heading, a name plate, a caption) is followed by one gold pip for each championship. A name in a sentence or a table never is, and the newspaper has none at all. `page()` adds them (`tools/pips.py`), so never type them. They show today’s titles everywhere except on the Seasons page, which shows how many he had at the time. The records, Data and Rivals write names in the browser, and a small script does the same there.
 
-## The look of the Summaries page (`tools/p_seasons.py`, `tools/seasons.css`)
+## The look of the Seasons page (`tools/p_seasons.py`, `tools/seasons.css`)
 
 The table at the top has a face for the champion only; everything else in it is text. Each season then has a prize-giving (champion, league shield and toilet bowl on the steps, everyone else who won something in a row underneath), the bracket, the story and the final table. All seasons are on one long page, the latest first (the table and the row of years too), with a row of years that stays on the screen.
 
@@ -67,11 +67,11 @@ The table at the top has a face for the champion only; everything else in it is 
 
 ## The Managers page (`tools/p_managers.py`)
 
-Every sentence is a `say()`, as on the Summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page. The copy icon beside each name is `link()` from `tools/base.py`, the same one as in the Cuntstitution.
+Every sentence is a `say()`, as on the Seasons page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page. The copy icon beside each name is `link()` from `tools/base.py`, the same one as in the Cuntstitution.
 
 ## The star ratings (`tools/ratings.py`)
 
-Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `data.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The words on these pages say “the manager” and not “he” where that is natural. The user chose how each is worked out, so ask before changing one:
+Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `history-ratings.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The words on these pages say “the manager” and not “he” where that is natural. The user chose how each is worked out, so ask before changing one:
 
 - **Preseason** starts from the squad in Week 1, not the draft, because some managers sign a kicker or a defence afterwards. Keepers count.
 - **Gameday** is his share of the points his best line-up would have scored, against that season’s average.
@@ -106,7 +106,7 @@ Wherever the site mentions a game, part of the mention links to the game's page 
 
 - In a `say()`, `{score(…)}`, `{margin(…)}` and `{pts(…)}` link by themselves. For anything else write `<<the words|season, week, "a manager who played in it">>`, as in `<<lost to Miguel|2022,15,"Phil">>`.
 - On pages that are not made of `say()`, write the same without quotes: `<<week 6, 2019|2019,6,Aaron>>`. `page()` turns it into the link.
-- Link a few words, not a whole sentence, and each game once in a paragraph or story. Headings, picture captions and tooltips are plain text. A tooltip about one game gets `data-go="data.html#/game/…"` on its button instead, which adds “See the game” to it.
+- Link a few words, not a whole sentence, and each game once in a paragraph or story. Headings, picture captions and tooltips are plain text. A tooltip about one game gets `data-go="history-seasons.html#/game/…"` on its button instead, which adds “See the game” to it.
 - The build stops if there is no such game on record, or if a figure in the linked words is not from it. The games of 2015, the playoffs of 2016 and 2017 and all of 2016 but two games have no page, so they get no link.
 
 ## Links to players
@@ -133,7 +133,7 @@ It shows the reigning champion on stage with the rest of the league in front, an
 
 ## The timeline
 
-The timeline at the bottom of the History page is in `tools/timeline.py`. Each year reads in order: the year, what happened, then the champion, who appears by himself. Add a moment only when the league agrees that it was one, with a test that proves it, and word it so that it stays true in later years (“nobody had scored more”, not “the highest ever”). The small pictures come from `tools/props.js`. ESPN’s settings for the first three seasons are gone. The scoring of 2015 is on record again because a member said it was ESPN’s standard, in whole points (`espn-standard` in `data/sources.csv`), but half PPR in 2016 and two quarterbacks in 2017 are only marked as worked out, not recorded.
+The timeline is the History page. It is in `tools/timeline.py`. Each year reads in order: the year, what happened, then the champion, who appears by himself. Add a moment only when the league agrees that it was one, with a test that proves it, and word it so that it stays true in later years (“nobody had scored more”, not “the highest ever”). The small pictures come from `tools/props.js`. ESPN’s settings for the first three seasons are gone. The scoring of 2015 is on record again because a member said it was ESPN’s standard, in whole points (`espn-standard` in `data/sources.csv`), but half PPR in 2016 and two quarterbacks in 2017 are only marked as worked out, not recorded.
 
 ## Addresses never break
 
@@ -142,14 +142,14 @@ People share links to these pages, and the Data pages link to the archive. These
 1. **An address that has been published keeps working for good.** Every one is listed in `commentary/addresses.txt`. Lines are only ever added to it, and the build fails if a listed address, or the place after its `#`, stops working.
 2. **If a page has to move, leave a redirect** at the old address with `moved('old.html','new.html')` from `tools/base.py`, keep every place after the `#` working at the new one, and add the new address to the list. Never delete a redirect.
 3. **When you add a page, add its address to the list** in the same commit.
-4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/drafts`, `#/draft`, `#/moves`, `#/week`, `#/game`, `#/manager`, `#/player` and `#/rating` addresses on the Data page.
+4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/drafts`, `#/draft`, `#/moves`, `#/week`, `#/game`, `#/manager`, `#/player` and `#/rating` addresses. They were all on `data.html` until December 2026, so it still sends each one to the page that has it now.
 5. The Data pages find the commentary on a week by themselves. Never type a link to an archived article: use `address()` and `anchor()` in `tools/commentary.py`.
 
 ## Figures
 
 In a sentence, every figure has its unit, every time: “scored 11.2 points”, never “scored 11.2”. Only a result (159.86–114.46) and a figure on its own, as in a table, go without. `say` refuses a score with no unit, but pages with plain text (Trades, Drafts, Records, The money, The ghost, Rivals) are not checked, so take care there.
 
-- On History and Summaries, every figure and claim is worked out or tested against the database. See below.
+- On History, Overall standings and Seasons, every figure and claim is worked out or tested against the database. See below.
 - The Lore pages still have figures typed in by hand. Check each one with `tools/db/league.py` before you change it, and use `say()` for anything new.
 - Use totals for things that are won: titles, finals, playoff wins, playoffs reached, toilet bowls. Use rates for everything week to week (win %, points per game, best and worst weeks), because managers joined in different years.
 - Count “playoff appearances”, never “playoffs” (“eight playoff appearances”, not “eight playoffs”). “Made the playoffs” is fine.

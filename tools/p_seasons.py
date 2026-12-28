@@ -13,7 +13,7 @@ def face(o,mood='',c='face'):
 def tro(k,m): return f'<img class="t" src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="">'
 def prize(x,c,inner,y=None):
     """A trophy you can tap for its story."""
-    k,m,n,s=x; t=html.escape(f'{n}. {s}'); g=y and trophies.game_of(k,y,m); go=f' data-go="data.html#/game/{y}/{g}/{quote(m)}"' if g else ''; return f'<button type="button" class="tip pz {c} k-{k}"{go} data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
+    k,m,n,s=x; t=html.escape(f'{n}. {s}'); g=y and trophies.game_of(k,y,m); go=f' data-go="history-seasons.html#/game/{y}/{g}/{quote(m)}"' if g else ''; return f'<button type="button" class="tip pz {c} k-{k}"{go} data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
 def by_season():
     R=[]; who=lambda o:nm(o).replace(' ','&nbsp;')
     for y in NEWEST:
@@ -49,10 +49,10 @@ def bracket(y):
         if k=='cup' and len(L)>2: L.insert(len(L)//2,L.pop(0))   # the cup goes in the middle of three
         return f'<span class="aw">{"".join(prize(x,"",tro(x[0],o),y) for x in L)}</span>' if L else ''
     def to(o,week):
-        """Links over his face and his name plate to the game he played that week, on the Data page. None if the game is not on record, as in the first three playoffs."""
+        """Links over his face and his name plate to the game he played that week, under History. None if the game is not on record, as in the first three playoffs."""
         g=o and next((g for g in league.R('games',y) if g['week']==week and o in(g['a'],g['b'])),None)
         if not g: return '',''
-        x=f'href="data.html#/game/{y}/{week}/{quote(o)}"'; v=g['b'] if g['a']==o else g['a']
+        x=f'href="history-seasons.html#/game/{y}/{week}/{quote(o)}"'; v=g['b'] if g['a']==o else g['a']
         return f'<a class="to" {x} tabindex="-1" aria-hidden="true"></a>',f'<a class="to" {x} aria-label="{html.escape(nm(o))} v {html.escape(nm(v))}, week {week} of {y}: the game in the data"></a>'
     def one(o,g=None,c='',k='',at=0):
         if not o: return '<li class="tbd"><span class="face">?</span><span class="pl"><b>To be decided</b></span></li>'
@@ -81,17 +81,17 @@ def bracket(y):
     return f'<!--pips {y-1}--><div class="br" role="group" aria-label="Playoff bracket, {y}">'+col(f'Semi-finals<small>Week {w}</small>',[[one(o,g,k='bronze',at=w) for o in L] for L,g in (((S[0],S[3]),g1),((S[1],S[2]),g2))])+col(f'Final<small>Week {w+1}</small>',[[one(o,F,k='silver',at=w+1) for o in (f1,f2)]])+f'<!--pips {y}-->'+col('Champion',[[one(CHN.get(y),None,' ch','cup',w+1)]],' end')+f'</div><!--pips {y-1}-->'+third
 def yr(y):
     t,P_,e=summary.T.get(y) or (summary.say("{'So far' if is_live(%d) else show(champion(%d))+' wins it'}"%(y,y)),[],[]); w=str(y); para=lambda L:' '.join(x.html(w) for x in L); dash=lambda x:re.sub(r"(?<=[0-9])–(?=[0-9])","\u2060–\u2060",x)
-    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{prose.once(dash(P(*map(para,P_)))+(f'<p class="end">{dash(para(e))}</p>' if e else ''))}</div>{st(y)}<p class="more"><a href="data.html#/season/{y}">All the data from {y}</a></p></article>'
+    return f'<article class="yr" id="y{y}"><p class="d">{y}</p><h3>{t.render(w)}</h3>{stage(y)}{bracket(y)}<!--pips--><div class="txt">{prose.once(dash(P(*map(para,P_)))+(f'<p class="end">{dash(para(e))}</p>' if e else ''))}</div>{st(y)}<p class="more"><a href="history-seasons.html#/season/{y}">All the data from {y}</a></p></article>'
 SWAP=scene('swap','Phil on one plinth marked 8th to 1st, celebrating. Miguel on another marked 1st to 8th, not celebrating.','December 2018 to December 2019.')
 PICK='<nav class="pick" aria-label="Seasons"><ul>'+''.join(f'<li><a href="#y{y}">{y}</a></li>' for y in NEWEST)+'</ul></nav>'
-JS="""<script>{if(location.hash==='#standings')location.replace('history.html#standings');
+JS="""<script>{if(location.hash==='#standings')location.replace('standings.html');
 // the row of years: light up the season on the screen
 const Y=[...document.querySelectorAll('.yr')],A=[...document.querySelectorAll('.pick a')],P=document.querySelector('.pick'),U=P.firstChild;let was;
 const go=()=>{const b=P.getBoundingClientRect().bottom+90,e=Y.findLast(e=>e.getBoundingClientRect().top<b),y=e&&e.id;if(y===was)return;was=y;for(const a of A){const on=a.hash==='#'+y;if(on){a.setAttribute('aria-current','true');U.scrollLeft=a.parentNode.offsetLeft-U.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')}};
 addEventListener('scroll',go,{passive:true});go()}</script>"""
 CSS=open(os.path.join(HERE,'seasons.css')).read()
-body=f"""<style>{CSS}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Summaries</h1>
+body=f"""<style>{CSS}</style><h1 style="font-size:clamp(28px,9.2cqw,106px)">Seasons</h1>
 {sec('Season by season',by_season(),id='by-season')}
 <section>{PICK}{''.join(yr(y)+(SWAP if y==2019 else '') for y in NEWEST)}</section>"""
 prose.finish()
-page('seasons.html','Summaries',f'Every season of the redraft league from {league.YEARS[0]} to {NOW}, with playoff brackets, trophies and final tables.',body,JS)
+page('seasons.html','Seasons',f'Every season of the redraft league from {league.YEARS[0]} to {NOW}, with playoff brackets, trophies and final tables.',body,JS)

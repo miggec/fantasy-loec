@@ -4,7 +4,7 @@ from urllib.parse import quote
 def worth(date,m,text):
     """A link to what a trade did for one side of it, from the ratings. Nothing if he is not a current manager, or the trade is not rated."""
     t=next((t for t in ratings.trades() if t['date'][:10]==date and t['m']==m and m in ratings.league.CURRENT),None)
-    return t and f'<a href="data.html#/rating/trading/{quote(m)}/{t["tx"]}">{text.format(ratings.plus(t["v"]))}</a>'
+    return t and f'<a href="history-ratings.html#/rating/trading/{quote(m)}/{t["tx"]}">{text.format(ratings.plus(t["v"]))}</a>'
 def act(who,*a,rated=(),**k):
     """A story, and what each of its trades was worth to both sides. rated: the days they were agreed"""
     L=[]

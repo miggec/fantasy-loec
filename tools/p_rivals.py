@@ -26,6 +26,6 @@ const $=i=>document.getElementById(i),A=$('a'),B=$('b');$('pick').hidden=false;
 function go(e){let a=+A.value,b=+B.value;if(a===b){b=(a+1)%10;if(e&&e.target===B){a=b;b=+B.value;A.value=a}else B.value=b}
 const g=G.filter(x=>x[2]===a&&x[4]===b||x[2]===b&&x[4]===a).map(x=>x[2]===a?[x[0],x[1],x[3],x[5]]:[x[0],x[1],x[5],x[3]]),w=g.filter(x=>x[2]>x[3]).length,l=g.length-w,m=w>l?['_win','_sad']:l>w?['_sad','_win']:['',''];
 [['ia',a,m[0]],['ib',b,m[1]]].forEach(([i,k,s])=>{$(i).src=`img/${I[k]}${s}.webp`;$(i).parentNode.style.setProperty('--c',C[k])});$('sc').textContent=w+'–'+l;
-$('hist').innerHTML='<table><thead><tr><th>When</th><th class="n">'+N[a]+'</th><th class="n">'+N[b]+'</th><th>Won by</th></tr></thead><tbody>'+g.reverse().map(x=>`<tr><td><a href="data.html#/game/${x[0]}/${x[1]}/${K[a]}">Week ${x[1]}, ${x[0]}</a></td><td class="n">${x[2].toFixed(2)}</td><td class="n">${x[3].toFixed(2)}</td><td>${x[2]>x[3]?N[a]:N[b]}</td></tr>`).join('')+'</tbody></table>'}
+$('hist').innerHTML='<table><thead><tr><th>When</th><th class="n">'+N[a]+'</th><th class="n">'+N[b]+'</th><th>Won by</th></tr></thead><tbody>'+g.reverse().map(x=>`<tr><td><a href="history-seasons.html#/game/${x[0]}/${x[1]}/${K[a]}">Week ${x[1]}, ${x[0]}</a></td><td class="n">${x[2].toFixed(2)}</td><td class="n">${x[3].toFixed(2)}</td><td>${x[2]>x[3]?N[a]:N[b]}</td></tr>`).join('')+'</tbody></table>'}
 A.onchange=B.onchange=go;go()</script>'''
 page('rivals.html','Rivals','Every head-to-head record in the redraft league, with a picker.',body,js)

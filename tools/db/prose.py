@@ -62,7 +62,7 @@ def link(words,y,w=None,m=None,where=''):
     if not g: PROBLEMS.append(f'{where}: “{plain}” links to a game that is not on record: {m}, week {w} of {y}'); return words
     for n in re.findall(r'\d[\d,]*\.\d+',plain):
         if float(n.replace(',','')) not in {round(x,len(n.split('.')[1])) for x in _figures(y,w,g)}: PROBLEMS.append(f'{where}: “{plain}” links to {g["a"]} v {g["b"]}, week {w} of {y}, but {n} is not from that game')
-    return f'<a href="data.html#/game/{y}/{w}/{quote(m)}">{words}</a>'
+    return f'<a href="history-seasons.html#/game/{y}/{w}/{quote(m)}">{words}</a>'
 A_=re.compile(r'<a href="data\.html#/game/(\d+)/(\d+)/([^"]+)">(.*?)</a>',re.S)
 def once(t):
     """Text with each game linked the first time only, and a result such as 138.80 to 138.76 as one link."""

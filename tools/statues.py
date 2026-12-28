@@ -126,7 +126,7 @@ def dealer(sign):
     return f
 def rounds(y): return max(r['round'] for r in league.R('draft_picks',y))
 LONG=[y for y in E if rounds(y)==rounds(league.YEARS[-1])]   # the seasons whose draft was as long as today's
-def draft(y,m,words): return f'<a href="data.html#/draft/{y}/{quote(m)}">{words}</a>'   # his picks that season, on the Data page
+def draft(y,m,words): return f'<a href="history-drafts.html#/draft/{y}/{quote(m)}">{words}</a>'   # his picks that season, under History
 def drafted(sign,today=False):
     def f(): return [(sign*g,m,[draft(y,m,y),f'{g:.1f}',f'{t:,.2f}',league.record(y,m)],f'{show(m)}’s draft of {y} would have scored {g:.1f} points per game in the regular season with the best line-up every week.',f'{g:.1f} points per game in {y}') for g,y,m,t in drafts(today) if not today or y in LONG]
     return f

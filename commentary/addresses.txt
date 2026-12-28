@@ -98,3 +98,10 @@ trophies.html#keep-out
 belt.html
 yard.html
 trophies.html#almost
+standings.html
+history-seasons.html
+history-drafts.html
+history-moves.html
+history-managers.html
+history-players.html
+history-ratings.html

@@ -3,7 +3,7 @@
     python3 tools/occasions.py 2026 10        what week 10's paper should mention, with the facts
 
 The first paper of the season reports the draft, and the one after the trade deadline reports the deadline. `commentary.py write` refuses a paper that leaves them out.
-In the playoffs it also refuses one until the season's story on the Summaries page has been brought up to date.
+In the playoffs it also refuses one until the season's story on the Seasons page has been brought up to date.
 The byes are a judgement: this shows who was short of players, and it is a story only if somebody had a real problem.
 """
 import os,re,sys
@@ -18,14 +18,14 @@ def missing(y,w,texts):
     """What a paper has left out, given the text of each of its stories and briefs."""
     return [WORDS[k][1]+f'. See python3 tools/occasions.py {y} {w}' for k in due(y,w) if not any(re.search(WORDS[k][0],t,re.I) for t in texts)]
 def behind(y,w,told=None):
-    """What is wrong with the season's story on the Summaries page, which has to keep up with the Gazette in the playoffs. A list, empty if it is up to date."""
+    """What is wrong with the season's story on the Seasons page, which has to keep up with the Gazette in the playoffs. A list, empty if it is up to date."""
     import summary
     G=[g for g in l.R('games',y) if g['week']==w and g['stage'] in('semi','final')]
     if not G: return []
     how=f'Update the story of {y} in tools/summary.py. See “The season’s story in the playoffs” in COMMENTARY.md'; t=summary.T.get(y); out=[]
-    if (summary.TOLD if told is None else told).get(y,0)<w: out.append(f'The Summaries page has not been brought up to week {w}. {how}, and set TOLD to {w}')
+    if (summary.TOLD if told is None else told).get(y,0)<w: out.append(f'The Seasons page has not been brought up to week {w}. {how}, and set TOLD to {w}')
     words=' '.join(s.text for p in [*t[1],t[2]] for s in p) if t else ''
-    out+=[f'The Summaries page says nothing about {m}, who was in the {g["stage"]}{"-final" if g["stage"]=="semi" else ""} in week {w}. {how}' for g in G for m in(g['a'],g['b']) if m.replace("'",'’') not in words and m not in words]
+    out+=[f'The Seasons page says nothing about {m}, who was in the {g["stage"]}{"-final" if g["stage"]=="semi" else ""} in week {w}. {how}' for g in G for m in(g['a'],g['b']) if m.replace("'",'’') not in words and m not in words]
     return out
 def squeeze(y,w):
     """What the byes did to each manager, the worst off first: (manager, regular starters on a bye with their average, starters who had a bye or did not play, empty places, stand-ins with their points)."""

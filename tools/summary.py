@@ -1,4 +1,4 @@
-"""The write-up of each season on the Summaries page.
+"""The write-up of each season on the Seasons page.
 
 Every sentence is checked against the database each time the site is built. How to write one is explained in tools/db/prose.py.
 YEAR: (title, [paragraph, paragraph, ...], ending), where a paragraph is a list of sentences.
