@@ -142,7 +142,7 @@ People share links to these pages, and the Data pages link to the archive. These
 1. **An address that has been published keeps working for good.** Every one is listed in `commentary/addresses.txt`. Lines are only ever added to it, and the build fails if a listed address, or the place after its `#`, stops working.
 2. **If a page has to move, leave a redirect** at the old address with `moved('old.html','new.html')` from `tools/base.py`, keep every place after the `#` working at the new one, and add the new address to the list. Never delete a redirect.
 3. **When you add a page, add its address to the list** in the same commit.
-4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/draft`, `#/week`, `#/game`, `#/manager`, `#/player` and `#/rating` addresses on the Data page.
+4. Archive addresses are `archive/<year>-week-<week>-look-ahead.html` and `…-look-back.html`, and each game's place on the page is the two managers in alphabetical order, as in `#ben-v-miguel`. `tools/commentary.py` makes both. Never change that pattern, the manager keys it uses, or the `#/season`, `#/drafts`, `#/draft`, `#/moves`, `#/week`, `#/game`, `#/manager`, `#/player` and `#/rating` addresses on the Data page.
 5. The Data pages find the commentary on a week by themselves. Never type a link to an archived article: use `address()` and `anchor()` in `tools/commentary.py`.
 
 ## Figures
