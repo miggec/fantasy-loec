@@ -6,7 +6,7 @@
  - On the other pages each player is linked once in a paragraph, a table cell or a list item. Newspaper headlines, captions, buttons and tooltips stay plain.
 """
 import csv,glob,os,re,html
-from urllib.parse import quote
+from urllib.parse import quote,unquote
 import league
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','data')
 norm=lambda s:html.unescape(s).replace("'",'’')
@@ -81,3 +81,17 @@ def links(t,news=False):
             seen.add(quote(p)); return a(p,m[0])
         z=ANY.sub(f,y); out.append(z if z!=y else x)
     return ''.join(out)
+def positions(h):
+    """A player's position after his name, wherever a table lists him. Not in a cell that is a sentence, or where the heading or the name says it already."""
+    def one(t):
+        heads=[re.sub('<[^>]+>','',x) for x in re.findall(r'<th\b[^>]*>(.*?)</th>',t.split('</thead>')[0],re.S)] if '</thead>' in t else []
+        def row(m):
+            n=iter(range(99))
+            def cell(c):
+                i=next(n); text=re.sub('<[^>]+>','',re.sub('<a .*?</a>','',c[2])).strip()   # without the links, because Odell Beckham Jr. is not a sentence
+                if c[1].startswith('<td') and not text.endswith('.') and not(i<len(heads) and heads[i]=='Quarterback'):
+                    return c[1]+re.sub(r'(<a href="[^"]*#/player/([^"]+)">)[^<]*</a>(?! defences?\b)',lambda a:f'{a[0]} <small class="pos">{league.PLAYER[unquote(a[2])]['position']}</small>',c[2])+c[3]
+                return c[0]
+            return re.sub(r'(<t[dh]\b[^>]*>)(.*?)(</t[dh]>)',cell,m[0],flags=re.S)
+        return re.sub(r'<tr\b.*?</tr>',row,t,flags=re.S)
+    return re.sub(r'<table\b.*?</table>',lambda m:one(m[0]),h,flags=re.S)

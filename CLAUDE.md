@@ -113,6 +113,8 @@ Wherever the site mentions a game, part of the mention links to the game's page 
 
 Every mention of an NFL player links to his page in the data, once in a paragraph, list item or table cell. `page()` does it (`tools/db/players.py`), so nothing is typed: a full name, a surname if the full name is anywhere on the page, and a defence (“the Green Bay defence”). Two receivers called only “Lamb and St. Brown” need `<<Lamb|"CeeDee Lamb">>` in a `say()`, or `<<Lamb|CeeDee Lamb>>` elsewhere, and the build stops if there is no such player. In an article (look-ahead or look-back) each player links only once, at the first mention of his full name, and surnames after that stay plain. Page titles, newspaper headlines, captions, buttons and tooltips stay plain, and so does the Calvin Johnson Award.
 
+**Every table that lists players gives their positions.** On the Data page that is a Position column beside the name, or `plp()` where one cell holds several players. On every other page `positions()` in `tools/db/players.py` adds it after each linked player in a table, except in a cell that is a sentence, so nothing is typed.
+
 ## News and the archive
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.

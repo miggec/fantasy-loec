@@ -73,6 +73,7 @@ def links():
     bad+=[n for n,ok in (('a full name',L('<p>Josh Allen ran. Allen ran.</p><p>Allen’s day.</p>')==f'<p>{J}Josh Allen</a> ran. Allen ran.</p><p>{J}Allen</a>’s day.</p>'),('a surname first',L('<p>Allen ran.</p><p>Josh Allen</p>').startswith(f'<p>{J}Allen')),
         ('a surname alone',L('<p>Allen ran.</p>')=='<p>Allen ran.</p>'),('two of them',L('<p>Josh Allen and Keenan Allen.</p><p>Tyreek Hill</p>').count('<a ')==3),('a link inside a link',L('<a href="x">Josh Allen</a>').count('<a ')==1),('the award',L('<p>The Calvin Johnson Award</p>').count('<a ')==0),
         ('a defence',L('<p>The Green Bay defence. The Green Bay weather.</p>').count('#/player/GB"')==1),('an article',L('<p>Josh Allen ran.</p><p>Allen ran. Josh Allen sat.</p>',True)==f'<p>{J}Josh Allen</a> ran.</p><p>Allen ran. Josh Allen sat.</p>'),('a headline',L('<h2>Josh Allen</h2>',True).count('<a ')==0),
+        ('his position',P.positions(L('<table><tr><td>Josh Allen</td><td>He took Josh Allen.</td></tr></table><p>Josh Allen</p>')).count('</a> <small class="pos">QB</small></td>')==1==P.positions(L('<table><tr><td>Josh Allen</td><td>He took Josh Allen.</td></tr></table><p>Josh Allen</p>')).count('pos')),
         ('in a sentence',go('He <<caught it|"CeeDee Lamb">>.')==(('He <a href="data.html#/player/6786">caught it</a>.','He caught it.'),[])),('nobody',go('He <<caught it|"Nobody Here">>.')[1]),('not placed',P.unplaced('<p>Lamb ran. Josh Allen ran. Allen ran.</p>',2026)==['Lamb'])) if not ok]
     return 'links to games and players',not bad,', '.join(bad)
 def chat():
