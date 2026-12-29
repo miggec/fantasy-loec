@@ -41,7 +41,7 @@ def winners(k):
     D=f(); C=trophies.Counter(m for v in D.values() for m in(v if isinstance(v,list) else [v])); R=[]
     for y in sorted(D,reverse=True):
         if k=='silver':
-            c=league.champion(y); L=sorted(D[y],key=lambda m:m!=c); t=('' if league.doubt(y) else f'<<{nm(c)} won|{y},{trophies.game_of("cup",y,c)},{c}>>' if trophies.game_of('cup',y,c) else f'{nm(c)} won') if len(L)>1 else 'The other finalist is not known'; t='Not confirmed' if league.doubt(y) else t if c else 'Still to play'; R.append((L,[yr(y),who(*L),t]))
+            c=league.champion(y); L=sorted(D[y],key=lambda m:m!=c); t=('Not confirmed' if league.doubt(y) else 'Still to play' if not c else 'The other finalist is not known' if len(L)<2 else f'<<{nm(c)} won|{y},{trophies.game_of("cup",y,c)},{c}>>' if trophies.game_of('cup',y,c) else f'{nm(c)} won'); R.append((L,[yr(y),who(*L),t]))
         elif k=='bronze': R.append((D[y],[yr(y),who(*D[y])]))
         elif k=='almost': R+=[([m],[yr(y),who(m),told(k,y,m)]) for m in dict.fromkeys(D[y])]
         else: R.append(([D[y]],[yr(y),who(D[y]),cap(told(k,y,D[y]))]))
