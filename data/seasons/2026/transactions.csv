@@ -299,6 +299,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-e1fbf32d14,waiver,complete,6,2026-10-20T12:28:46Z,2026-10-22T07:09:09Z,Fiely,30,1,,sleeper
 2026-e2c2a70401,waiver,complete,14,2026-12-16T08:25:33Z,2026-12-17T08:08:35Z,Miguel,0,4,,sleeper
 2026-e3eb4e87cd,waiver,complete,15,2026-12-23T12:20:37Z,2026-12-24T08:08:45Z,Nelms,0,1,,sleeper
+2026-e652c751e4,free agent,complete,16,2026-12-29T20:46:50Z,2026-12-29T20:46:50Z,Fiely,,,,sleeper
 2026-e6fd0f9274,free agent,complete,2,2026-09-17T10:46:06Z,2026-09-17T10:46:06Z,George,,,,sleeper
 2026-e76633fad7,free agent,complete,2,2026-09-20T12:18:32Z,2026-09-20T12:18:32Z,Nelms,,,,sleeper
 2026-e826c3fa4c,waiver,complete,11,2026-11-20T18:16:02Z,2026-11-26T08:18:36Z,Phil,0,7,,sleeper
