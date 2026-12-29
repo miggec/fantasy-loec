@@ -105,3 +105,8 @@ history-moves.html
 history-managers.html
 history-players.html
 history-ratings.html
+archive/2026-week-16-look-back.html
+archive/2026-week-16-look-back.html#fiely-v-tommy
+archive/2026-week-16-look-back.html#nelms-v-phil
+archive/2026-week-16-look-back.html#ben-v-miguel
+archive/2026-week-16-look-back.html#george-v-okeefe

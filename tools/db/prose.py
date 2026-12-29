@@ -10,6 +10,7 @@ A sentence is refused if, outside the brackets, it
 
 A game that is mentioned links to its page in the data. A score, a margin or a player's points link by themselves: {score(…)}, {margin(…)}, {pts(…)}.
 A player links by himself too (players.py), and a surname that comes without the full name is written <<Lamb|"CeeDee Lamb">>.
+So does an award (honours.py). Other words for one are written <<seven playoff wins|"Most playoff wins">>.
 Anything else is written <<the words|season, week, a manager who played in it>>, as in <<lost to Miguel|2022,15,"Phil">>. Pages that are not made of say() write the same, without quotes.
 A link is refused if there was no such game, or if a figure in its words is not from that game. .html() gives the sentence with its links, .render() without, for headings, tooltips and messages.
 It is also refused if a score has no unit after it: "scored 11.2 points", never "scored 11.2".
@@ -57,16 +58,18 @@ def link(words,y,w=None,m=None,where=''):
     """The words, linked to a game's page in the data, or to a player's if there is only his name."""
     if w is None:
         if p:=players.find(y): return players.a(p,words)
+        import honours
+        if k:=honours.find(y): return honours.a(k,words)
         PROBLEMS.append(f'{where}: “{words}” links to {y}, who is not in the database'); return words
     y,w=int(y),int(w); g=_game(y,w,m); plain=re.sub(r'<[^>]+>','',words)
     if not g: PROBLEMS.append(f'{where}: “{plain}” links to a game that is not on record: {m}, week {w} of {y}'); return words
     for n in re.findall(r'\d[\d,]*\.\d+',plain):
         if float(n.replace(',','')) not in {round(x,len(n.split('.')[1])) for x in _figures(y,w,g)}: PROBLEMS.append(f'{where}: “{plain}” links to {g["a"]} v {g["b"]}, week {w} of {y}, but {n} is not from that game')
     return f'<a href="history-seasons.html#/game/{y}/{w}/{quote(m)}">{words}</a>'
-A_=re.compile(r'<a href="data\.html#/game/(\d+)/(\d+)/([^"]+)">(.*?)</a>',re.S)
+A_=re.compile(r'<a href="(?:data|history-seasons)\.html#/game/(\d+)/(\d+)/([^"]+)">(.*?)</a>',re.S)
 def once(t):
     """Text with each game linked the first time only, and a result such as 138.80 to 138.76 as one link."""
-    t=re.sub(r'(<a href="data\.html#/game/(\d+/\d+/)[^"]+">)([\d.]+)</a>( to |–)<a href="data\.html#/game/\2[^"]+">([\d.]+)</a>',r'\1\3\4\5</a>',t); seen=set()
+    t=re.sub(r'(<a href="(?:data|history-seasons)\.html#/game/(\d+/\d+/)[^"]+">)([\d.]+)</a>( to |–)<a href="(?:data|history-seasons)\.html#/game/\2[^"]+">([\d.]+)</a>',r'\1\3\4\5</a>',t); seen=set()
     def f(m):
         g=_game(int(m[1]),int(m[2]),unquote(m[3])); k=(m[1],m[2],g and g['a'])
         if k in seen: return m[4]

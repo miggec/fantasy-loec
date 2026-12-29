@@ -115,6 +115,10 @@ Every mention of an NFL player links to his page in the data, once in a paragrap
 
 **Every table that lists players gives their positions.** On the Data page that is a Position column beside the name, or `plp()` where one cell holds several players. On every other page `positions()` in `tools/db/players.py` adds it after each linked player in a table, except in a cell that is a sentence, so nothing is typed.
 
+## Links to awards
+
+Every mention of an award by name links to its window in the Trophy hall, once in a paragraph, list item or table cell, and once in an article. `page()` does it (`tools/db/honours.py`), so nothing is typed, and a new award links as soon as it is in `tools/trophies.py` or `tools/statues.py`. Names that are ordinary words too (“the championship”, “the toilet bowl”) do not link by themselves. For those, and for other words, write `<<seven playoff wins|"Most playoff wins">>`. The prizes on the Season summaries page have “About the award” in their tooltip (`data-about`).
+
 ## News and the archive
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.

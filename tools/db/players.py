@@ -68,7 +68,7 @@ def links(t,news=False):
                         while st.pop()!=g: pass
                 elif g not in VOID and not x.endswith('/>'): st.append(g)
                 if g not in INLINE and not news: seen=set()
-                if (h:=re.match(r'<a href="data\.html#/player/([^"]+)"',x)): seen.add(h[1])
+                if (h:=re.match(r'<a href="(?:data|history-players)\.html#/player/([^"]+)"',x)): seen.add(h[1])
             out.append(x); continue
         if not x.strip() or st and st[-1] in('script','style'): out.append(x); continue
         y=x.replace('&#x27;','’').replace('&#39;','’').replace("'",'’')

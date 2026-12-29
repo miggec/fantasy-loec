@@ -75,7 +75,14 @@ def links():
         ('a defence',L('<p>The Green Bay defence. The Green Bay weather.</p>').count('#/player/GB"')==1),('an article',L('<p>Josh Allen ran.</p><p>Allen ran. Josh Allen sat.</p>',True)==f'<p>{J}Josh Allen</a> ran.</p><p>Allen ran. Josh Allen sat.</p>'),('a headline',L('<h2>Josh Allen</h2>',True).count('<a ')==0),
         ('his position',P.positions(L('<table><tr><td>Josh Allen</td><td>He took Josh Allen.</td></tr></table><p>Josh Allen</p>')).count('</a> <small class="pos">QB</small></td>')==1==P.positions(L('<table><tr><td>Josh Allen</td><td>He took Josh Allen.</td></tr></table><p>Josh Allen</p>')).count('pos')),
         ('in a sentence',go('He <<caught it|"CeeDee Lamb">>.')==(('He <a href="history-players.html#/player/6786">caught it</a>.','He caught it.'),[])),('nobody',go('He <<caught it|"Nobody Here">>.')[1]),('not placed',P.unplaced('<p>Lamb ran. Josh Allen ran. Allen ran.</p>',2026)==['Lamb'])) if not ok]
-    return 'links to games and players',not bad,', '.join(bad)
+    import honours as H
+    A='<a href="trophies.html#almost">'
+    bad+=[n for n,ok in (('an award',H.links('<p>The Calvin Johnson Award. The Calvin Johnson Award.</p><p>The Calvin Johnson Award for Almost Winning</p>')==f'<p>The {A}Calvin Johnson Award</a>. The Calvin Johnson Award.</p><p>The {A}Calvin Johnson Award for Almost Winning</a></p>'),
+        ('an award in an article',H.links('<h2>Calvin Johnson Award</h2><p>Calvin Johnson Award</p><p>Calvin Johnson Award</p>','',True)==f'<h2>Calvin Johnson Award</h2><p>{A}Calvin Johnson Award</a></p><p>Calvin Johnson Award</p>'),
+        ('an ordinary word',H.links('<p>He won the toilet bowl and the championship.</p>').count('<a ')==0),('an award in a button',H.links('<button>League shield</button>').count('<a ')==0),
+        ('other words for an award',go('His <<shelf|"Most playoff wins">>.')==(('His <a href="trophies.html#playoffs">shelf</a>.','His shelf.'),[])),
+        ('the same game twice',prose.once(f'{D}67.04 points</a> and {D}67.04 points</a>').count('<a ')==1)) if not ok]
+    return 'links to games, players and awards',not bad,', '.join(bad)
 def chat():
     """The WhatsApp message has plain characters only and refuses a story that is not in the article."""
     sys.path[:0]=[HERE]

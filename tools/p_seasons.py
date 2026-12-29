@@ -13,7 +13,7 @@ def face(o,mood='',c='face'):
 def tro(k,m): return f'<img class="t" src="img/trophies/{k}-{ID[m]}.webp" width="440" height="533" loading="lazy" alt="">'
 def prize(x,c,inner,y=None):
     """A trophy you can tap for its story."""
-    k,m,n,s=x; t=html.escape(f'{n}. {s}'); g=y and trophies.game_of(k,y,m); go=f' data-go="history-seasons.html#/game/{y}/{g}/{quote(m)}"' if g else ''; return f'<button type="button" class="tip pz {c} k-{k}"{go} data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
+    k,m,n,s=x; t=html.escape(f'{n}. {s}'); g=y and trophies.game_of(k,y,m); go=f' data-go="history-seasons.html#/game/{y}/{g}/{quote(m)}"' if g else ''; return f'<button type="button" class="tip pz {c} k-{k}"{go} data-about="trophies.html#{k}" data-tip="{t}" aria-label="{html.escape(nm(m))}: {t}">{inner}</button>'
 def by_season():
     R=[]; who=lambda o:nm(o).replace(' ','&nbsp;')
     for y in NEWEST:

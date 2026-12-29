@@ -61,6 +61,7 @@ Run this on Tuesdays and Thursdays from September to January. It is safe to run 
 - Every sentence is `say('text with {calculations}', 'test')`, exactly as on the Season summaries page. The helpers are in `tools/db/league.py`. If you need a new one, add it there.
 - Link every game you mention, this week's and old ones, to its page in the data. Scores, margins and players' points do it by themselves. For the rest write `<<the words|season, week, "a manager">>`, as “Links to games” in `CLAUDE.md` explains. Headlines, decks and captions have no links to games.
 - NFL players link to their pages by themselves, once each, at the first mention of the full name. If only the surname is used, write `<<Lamb|"CeeDee Lamb">>`. Writing the article lists any surname it could not place.
+- Awards link to the Trophy hall by themselves, once each, at the first mention of the name. For other words write `<<seven playoff wins|"Most playoff wins">>`.
 - **Test the claim itself.** Before you write that a game decided something, work out what would have happened if it had gone the other way, tie-breaks included.
 - Plain, factual British English. Say what happened and let it be funny by itself. A look-back’s headlines are puns and wordplay. Everywhere else, no puns, slogans, hype, rhetorical questions or “not just X but Y”. No sentence that could be about any game.
 - Where these rules say nothing, follow the *Associated Press Stylebook*, with British spelling.

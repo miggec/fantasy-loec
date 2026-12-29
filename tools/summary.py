@@ -4,7 +4,7 @@ Every sentence is checked against the database each time the site is built. How 
 YEAR: (title, [paragraph, paragraph, ...], ending), where a paragraph is a list of sentences.
 """
 from prose import say
-TOLD={2026:15}   # the week each season's story has been told up to. In the playoffs it is brought up to date with every Gazette, and tools/commentary.py refuses the paper until it is
+TOLD={2026:16}   # the week each season's story has been told up to. In the playoffs it is brought up to date with every Gazette, and tools/commentary.py refuses the paper until it is
 T={
 2015:(say('Six people and Tim Tebow',"SEASON[2015]['teams']==6","drafted_by(2015,'Tim Tebow')"),[
  [say('Miguel had the first pick of the first draft and took Adrian Peterson.',"pick(2015,'Adrian Peterson')['pick']==1","drafted_by(2015,'Adrian Peterson')=='Miguel'"),
@@ -118,8 +118,10 @@ T={
  [say('There is a film about George trying to reach the playoffs in the dynasty league.',"champion(2025)=='George'"),say('Nobody has made one about this.',"champion(2025)=='George'")]),
 2026:(say("{'So far' if is_live(2026) else show(champion(2026))+' wins it'}"),[
  [say("Nelms and Miguel both finished {record(2026,'Nelms')}.","record(2026,'Nelms')==record(2026,'Miguel')"),say("Nobody had won more than {word(max(t['wins'] for y in YEARS if y<2026 for t in table(y)))} before.","wins(2026,'Nelms')>max(t['wins'] for y in YEARS if y<2026 for t in table(y))")],
- [say('Nobody has made a trade, for the first time since {max(y for y in YEARS if 2018<=y<2026 and not trades(y))}.','trades(2026)==[]'),say('Rosen has not made a move of any kind.',"moves(2026,'Rosen')==[]"),
-  say("George, the champion, started {record_after(2026,11,'George')} and finished {nth(rank(2026,'George'))}.","champion(2025)=='George'")],
- [say("Aaron let Patrick Mahomes back into the draft after keeping him for {word(sum(kept(y,'Patrick Mahomes') and drafted_by(y,'Patrick Mahomes')=='Aaron' for y in range(2018,2026)))} years, got him again in the {nth(draft_round(2026,'Patrick Mahomes'))} round, and went {record(2026,'Aaron')}.","not kept(2026,'Patrick Mahomes') and drafted_by(2026,'Patrick Mahomes')=='Aaron'")]],
+ [say("Both semi-finals were settled by about a point. Phil beat Nelms by {margin(2026,16,'Phil')} points.","against(2026,16,'Phil')=='Nelms' and won(2026,16,'Phil') and all(g['stage']=='semi' for _,g in all_games() if _==2026 and g['week']==16 and 'Phil' in(g['a'],g['b']))","abs(margin(2026,16,'Phil'))<1.5 and abs(margin(2026,16,'Miguel'))<1.5"),
+  say("Miguel beat Ben by {margin(2026,16,'Miguel')} points, with an automatic substitute in for a man who did not play.","against(2026,16,'Miguel')=='Ben' and won(2026,16,'Miguel')","note('auto-sub-2026')"),
+  say("Miguel and Phil have {word(len(titles('Miguel')))} titles each, and nobody has {'three'}.","len(titles('Miguel'))==len(titles('Phil'))==2 and max(len(titles(m)) for y in YEARS for m in managers(y))==2")],
+ [say("George, the champion, started {record_after(2026,11,'George')}, finished {nth(rank(2026,'George'))} and lost in the first round of the toilet bowl.","champion(2025)=='George'","won(2026,16,\"O'Keefe\") and against(2026,16,\"O'Keefe\")=='George'")],
+ [say('Nobody has made a trade, for the first time since {max(y for y in YEARS if 2018<=y<2026 and not trades(y))}.','trades(2026)==[]'),say('Rosen has not made a move of any kind.',"moves(2026,'Rosen')==[]")]],
  [say('All {word(SEASON[2026]["playoff_teams"])} teams in the playoffs had won the title before.',"all(any(champion(y)==m for y in YEARS if y<2026) for m in managers(2026)[:SEASON[2026]['playoff_teams']])")]),
 }
