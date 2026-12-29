@@ -91,7 +91,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1114,Justin Blackmon,WR,WR,,14,Inactive,1990-01-09,,10,Oklahoma State,Plainview (OK),73,210,00-0029707,14907,sleeper-nfl
 11157,Brycen Tremayne,WR,WR,CAR,87,Active,1999-11-18,2023,3,Stanford,Venice (CA),76,212,,,sleeper-nfl
 11168,Xavier Smith,WR,WR,LAR,14,Active,1997-09-21,2023,3,Florida A&M,Ridge (FL),69,180,,,sleeper-nfl
-11186,Carlos Washington Jr.,RB,RB,MIA,26,Active,1998-12-26,2023,3,Southeastern Louisiana,Riverdale Baptist (MD),71,210,,,sleeper-nfl
+11186,Carlos Washington Jr.,RB,RB,,26,Active,1998-12-26,2023,3,Southeastern Louisiana,Riverdale Baptist (MD),71,210,,,sleeper-nfl
 11199,Emari Demercado,RB,RB,HOU,21,Active,1999-01-20,2023,3,TCU,Downey (CA),69,215,,,sleeper-nfl
 11201,Blake Whiteheart,TE,TE,CLE,86,Active,2000-03-22,2023,3,Wake Forest,Mount Tabor (NC),76,250,,,sleeper-nfl
 11209,Henry Pearson,FB,RB,,44,Active,1999-11-23,2023,1,Appalachian State,Paramus Catholic (NJ),74,249,,,sleeper-nfl
@@ -503,7 +503,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1339,Zach Ertz,TE,TE,PHI,86,Active,1990-11-10,2013,13,Stanford,Monte Vista (CA),77,250,00-0030061,15835,sleeper-nfl
 13392,Jeff Caldwell,WR,WR,KC,8,Inactive,2003-03-02,2026,,Cincinnati,Butler Traditional (KY),77,215,,,sleeper-nfl
 13394,Josh Cameron,WR,WR,JAX,19,Active,2003-03-18,2026,,Baylor,Cedar Park (TX),73,224,,,sleeper-nfl
-13400,Justin Joly,TE,TE,MIA,80,Active,2004-07-09,2026,,NC State,Iona Prep (NY),75,241,,,sleeper-nfl
+13400,Justin Joly,TE,TE,,80,Active,2004-07-09,2026,,NC State,Iona Prep (NY),75,241,,,sleeper-nfl
 13402,Skyler Bell,WR,WR,BUF,13,Active,2002-07-05,2026,,UConn,Taft (CT),71,192,,,sleeper-nfl
 13403,Jam Miller,RB,RB,ATL,38,Active,2004-04-29,2026,,Alabama,Tyler Legacy (TX),70,209,,,sleeper-nfl
 13405,Kaytron Allen,RB,RB,MIA,30,Active,2003-01-08,2026,,Penn State,IMG Academy (FL),71,217,,,sleeper-nfl
@@ -562,7 +562,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1387,Rex Burkhead,RB,RB,,28,Active,1990-07-02,,10,Nebraska,Plano (TX),70,215,00-0030288,15971,sleeper-nfl
 1388,Tyler Eifert,TE,TE,,88,Inactive,1990-09-08,,9,Notre Dame,Bishop Dwenger (IN),78,255,00-0030549,15788,sleeper-nfl
 1390,Cobi Hamilton,WR,WR,,1,Inactive,1990-11-13,,9,Arkansas,Texas (TX),74,201,00-0030290,15983,sleeper-nfl
-13904,Jacob De Jesus,WR,WR,SEA,30,Active,2002-03-13,2026,,California,Manteca (CA),67,174,,,sleeper-nfl
+13904,Jacob De Jesus,WR,WR,,30,Active,2002-03-13,2026,,California,Manteca (CA),67,174,,,sleeper-nfl
 13963,Nick DeGennaro,WR,WR,WAS,88,Active,2000-12-29,2026,,James Madison,The Hun School (NJ),73,196,,,sleeper-nfl
 13968,Drew Stevens,K,K,WAS,19,Inactive,2003-12-09,2026,,Iowa,North Augusta (SC),73,213,,,sleeper-nfl
 13981,Kolbe Katsis,WR,WR,DEN,81,Active,2001-12-28,2026,,Northern Arizona,Lincoln Christian (OK),73,185,,,sleeper-nfl
