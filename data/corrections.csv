@@ -52,3 +52,4 @@ date,file,key,column,old,new,reason,source,approved_by
 2026-12-28,seasons/2025/draft_picks.csv,round 15 pick 150 Minnesota Vikings,manager,Fiely,George,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
 2026-12-28,seasons/2025/draft_picks.csv,round 9 pick 86 Jordan Love,manager,Tommy,Miguel,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
 2026-12-28,seasons/2025/draft_picks.csv,round 9 pick 89 D'Andre Swift,manager,Miguel,Tommy,The two managers had swapped this pick during the draft. The import swapped it back by mistake.,sleeper,Miguel
+2026-12-29,seasons/2026/scores.csv,week 16 Miguel,points,130.24,143.14,Sleeper changed the score after the week had finished.,sleeper,automatic

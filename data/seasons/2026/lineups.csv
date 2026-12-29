@@ -3053,7 +3053,7 @@ week,manager,place,slot,player,points,src
 16,George,19,BN,8205,0,sleeper
 16,George,20,BN,9509,0,sleeper
 16,Miguel,1,QB,12522,7.5,sleeper
-16,Miguel,2,RB,9224,0,sleeper
+16,Miguel,2,RB,11435,12.9,sleeper
 16,Miguel,3,RB,8151,15.6,sleeper
 16,Miguel,4,WR,11635,7.7,sleeper
 16,Miguel,5,WR,12492,22.1,sleeper
@@ -3065,10 +3065,10 @@ week,manager,place,slot,player,points,src
 16,Miguel,11,K,3451,4.2,sleeper
 16,Miguel,12,DEF,PIT,19,sleeper
 16,Miguel,13,BN,10218,2,sleeper
-16,Miguel,14,BN,11435,12.9,sleeper
-16,Miguel,15,BN,13337,4.3,sleeper
-16,Miguel,16,BN,421,5.64,sleeper
-16,Miguel,17,BN,8161,7.32,sleeper
+16,Miguel,14,BN,13337,4.3,sleeper
+16,Miguel,15,BN,421,5.64,sleeper
+16,Miguel,16,BN,8161,7.32,sleeper
+16,Miguel,17,BN,9224,0,sleeper
 16,Miguel,18,BN,9225,12.7,sleeper
 16,Miguel,19,BN,DEN,8.4,sleeper
 16,Nelms,1,QB,1166,14.34,sleeper
