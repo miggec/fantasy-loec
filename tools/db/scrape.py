@@ -7,7 +7,7 @@
 The league ID is a secret. Never write it, or any Sleeper account ID, to a file in this repository.
 Any season's ID will do: the script walks back through the older seasons and looks for a newer one.
 """
-import argparse,datetime as dt,hashlib,hmac,json,os,sys,time,urllib.request,urllib.error
+import argparse,datetime as dt,hashlib,hmac,json,os,re,sys,time,urllib.request,urllib.error
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import store
@@ -42,6 +42,19 @@ def chain(start):
         if not found: break
         L.insert(0,get(f'league/{found["league_id"]}'))
     return L[::-1]
+USED={'matchups':{'points','custom_points','players','players_points','starters','starters_points','roster_id','matchup_id'},'rosters':{'roster_id','owner_id','players','starters','settings'},'settings':{'wins','losses','ties','fpts','fpts_decimal','fpts_against','fpts_against_decimal','ppts','ppts_decimal','waiver_position','waiver_budget_used'}}
+def unused(s):
+    """The names of the fields Sleeper sends with the teams and the games that nothing here reads, to see whether it ever says who has an automatic substitute. Names only, with any number in them taken out: a value could be private."""
+    out={}
+    def look(where,d,known=()):
+        for k,v in (d or {}).items():
+            if k in known: continue
+            n=where+' '+re.sub(r'\d+','#',k); out[n]=out.get(n,False) or v not in(None,'',0,[],{})
+            if k=="metadata" and isinstance(v,dict): look(n+' >',v)
+    for M in s.match.values():
+        for r in M or []: look('matchups',r,USED['matchups'])
+    for r in s.rosters: look('rosters',r,USED['rosters']); look('rosters settings',r.get('settings'),USED['settings'])
+    return [n+('' if full else ' (empty)') for n,full in sorted(out.items())]
 def packed(d): return ' '.join(f'{k}:{store.text(float(v)) if isinstance(v,(int,float)) else v}' for k,v in sorted(d.items()) if v is not None and ' ' not in str(v))
 class Season:
     def __init__(s,league,key,owners):
@@ -194,7 +207,7 @@ def main():
     todo=[l for l in L if a.all or str(l['season']) not in locked]
     players=get('players/nfl'); state=get('state/nfl'); ids=set(); diff=[]; logged=[]
     for l in todo:
-        s=Season(l,key,owners); s.fetch(); s.build(); lock=str(s.y) in locked
+        s=Season(l,key,owners); s.fetch(); s.build(); print(s.y,'fields not used:',', '.join(unused(s)) or 'none'); lock=str(s.y) in locked
         for t,rows in s.out.items():
             if lock:
                 C=[c[0] for c in store.cols(t)]; f=lambda R:sorted(tuple(store.text(r.get(c)) for c in C) for r in R); x,y=f(store.read(t,s.y)),f(rows)

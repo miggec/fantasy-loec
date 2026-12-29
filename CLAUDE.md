@@ -119,6 +119,10 @@ Every mention of an NFL player links to his page in the data, once in a paragrap
 
 Every mention of an award by name links to its window in the Trophy hall, once in a paragraph, list item or table cell, and once in an article. `page()` does it (`tools/db/honours.py`), so nothing is typed, and a new award links as soon as it is in `tools/trophies.py` or `tools/statues.py`. Names that are ordinary words too (“the championship”, “the toilet bowl”) do not link by themselves. For those, and for other words, write `<<seven playoff wins|"Most playoff wins">>`. The prizes on the Season summaries page have “About the award” in their tooltip (`data-about`).
 
+## Automatic substitutes
+
+Sleeper does not say who has a substitute until the week is settled, usually on Tuesday morning. Until then its line-up and its total both leave his points out, so comparing them shows nothing (checked at every refresh of week 16, 2026). While a game is in progress, `subs()` in `explore.js` says under the score which starters did not play and the most a substitute could add. The refresh prints “fields not used”: the names, never the values, of whatever Sleeper sends that `scrape.py` does not read. If one ever looks like substitutes, read it and make the live score exact.
+
 ## News and the archive
 
 [`COMMENTARY.md`](COMMENTARY.md) says how the weekly look-ahead and look-back are written and published. Read it before touching anything in `commentary/` or `archive/`.
