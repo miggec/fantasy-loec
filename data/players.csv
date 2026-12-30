@@ -91,11 +91,11 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1114,Justin Blackmon,WR,WR,,14,Inactive,1990-01-09,,10,Oklahoma State,Plainview (OK),73,210,00-0029707,14907,sleeper-nfl
 11157,Brycen Tremayne,WR,WR,CAR,87,Active,1999-11-18,2023,3,Stanford,Venice (CA),76,212,,,sleeper-nfl
 11168,Xavier Smith,WR,WR,LAR,14,Active,1997-09-21,2023,3,Florida A&M,Ridge (FL),69,180,,,sleeper-nfl
-11186,Carlos Washington Jr.,RB,RB,,26,Active,1998-12-26,2023,3,Southeastern Louisiana,Riverdale Baptist (MD),71,210,,,sleeper-nfl
+11186,Carlos Washington Jr.,RB,RB,MIA,26,Active,1998-12-26,2023,3,Southeastern Louisiana,Riverdale Baptist (MD),71,210,,,sleeper-nfl
 11199,Emari Demercado,RB,RB,HOU,21,Active,1999-01-20,2023,3,TCU,Downey (CA),69,215,,,sleeper-nfl
 11201,Blake Whiteheart,TE,TE,CLE,86,Active,2000-03-22,2023,3,Wake Forest,Mount Tabor (NC),76,250,,,sleeper-nfl
 11209,Henry Pearson,FB,RB,,44,Active,1999-11-23,2023,1,Appalachian State,Paramus Catholic (NJ),74,249,,,sleeper-nfl
-11210,Malik Heath,WR,WR,WAS,84,Active,2000-03-31,2023,3,Ole Miss,Callaway (MS),74,213,,,sleeper-nfl
+11210,Malik Heath,WR,WR,,84,Active,2000-03-31,2023,3,Ole Miss,Callaway (MS),74,213,,,sleeper-nfl
 1123,Ronnie Hillman,RB,RB,,34,Inactive,1991-09-14,,8,San Diego State,La Habra (CA),"5'10""",195,00-0029683,14895,sleeper-nfl
 11237,Jacob Saylors,RB,RB,DET,25,Active,2001-03-08,2023,3,East Tennessee State,Marion County (IN),71,195,,,sleeper-nfl
 11256,Tyson Bagent,QB,QB,CHI,17,Active,2000-06-08,2023,3,Shepherd (WV),Martinsburg (WV),75,212,,,sleeper-nfl
@@ -1447,7 +1447,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 5209,Mike Boone,RB,RB,,16,Active,1995-06-30,2018,7,Cincinnati,Baker County (FL),70,206,00-0034208,3139033,sleeper-nfl
 521,Jeff Cumberland,TE,TE,,87,Inactive,1987-05-02,,10,Illinois,Brookhaven (OH),"6'4""",260,,13555,sleeper-nfl
 5220,Godwin Igwebuike,RB,RB,,48,Active,1994-09-10,2018,6,Northwestern,Pickerington North (OH),72,213,00-0034614,3045238,sleeper-nfl
-5230,Michael Badgley,K,K,PIT,91,Active,1995-07-28,2018,8,Miami (FL),Summit (NJ),70,183,00-0034084,3123052,sleeper-nfl
+5230,Michael Badgley,K,K,,91,Active,1995-07-28,2018,8,Miami (FL),Summit (NJ),70,183,00-0034084,3123052,sleeper-nfl
 5233,Marcus Baugh,TE,TE,,,Active,1994-12-09,,4,Ohio State,John W. North (CA),76,245,00-0034169,3051387,sleeper-nfl
 5235,David Wells,TE,TE,,89,Active,1995-05-02,2018,6,San Diego State,Clovis North (CA),78,260,00-0034575,3047536,sleeper-nfl
 5241,Christian Blake,WR,WR,,39,Active,1996-06-08,,4,Northern Illinois,Cardinal Gibbons (FL),73,182,00-0034132,3126002,sleeper-nfl
@@ -2058,7 +2058,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 814,Shane Vereen,RB,RB,,35,Injured Reserve,1989-03-02,,9,California,Valencia (CA),"5'10""",205,00-0027994,14017,sleeper-nfl
 8140,Justyn Ross,WR,WR,,82,Active,1999-12-15,2022,3,Clemson,Central (AL),76,210,,,sleeper-nfl
 8142,Alec Pierce,WR,WR,IND,14,Inactive,2000-05-02,2022,4,Cincinnati,Glenbard West (IL),75,211,,,sleeper-nfl
-8143,Jerome Ford,RB,RB,ARI,34,Active,1999-09-12,2022,4,Cincinnati,Armwood (FL),70,210,,,sleeper-nfl
+8143,Jerome Ford,RB,RB,,34,Active,1999-09-12,2022,4,Cincinnati,Armwood (FL),70,210,,,sleeper-nfl
 8144,Chris Olave,WR,WR,NO,12,Active,2000-06-27,2022,4,Ohio State,Mission Hills (CA),72,187,,,sleeper-nfl
 8145,Jeremy Ruckert,TE,TE,NYJ,89,Active,2000-08-11,2022,4,Ohio State,Lindenhurst (NY),77,250,,,sleeper-nfl
 8146,Garrett Wilson,WR,WR,NYJ,5,Active,2000-07-22,2022,4,Ohio State,Lake Travis (TX),72,183,,,sleeper-nfl
