@@ -1687,7 +1687,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 650,Nick Folk,K,K,,6,Active,1984-11-05,2007,19,Arizona,Notre Dame (CA),73,225,00-0025565,10621,sleeper-nfl
 6519,Darrius Shepherd,WR,WR,,20,Active,1995-11-01,,4,North Dakota State,Blue Springs (MO),71,186,00-0035181,3120588,sleeper-nfl
 6528,Joey Slye,K,K,TEN,6,Active,1996-04-10,2019,7,Virginia Tech,North Stafford (VA),71,228,00-0035192,3124084,sleeper-nfl
-6529,Chris Myarick,TE,TE,,41,Active,1995-10-06,2019,7,Temple,Cheltenham (PA),77,261,00-0035345,3138744,sleeper-nfl
+6529,Chris Myarick,TE,TE,LV,41,Active,1995-10-06,2019,7,Temple,Cheltenham (PA),77,261,00-0035345,3138744,sleeper-nfl
 6535,Nate Becker,TE,TE,,82,Inactive,1996-03-24,,3,Miami (OH),Carmel (IN),77,258,00-0035322,3125999,sleeper-nfl
 6549,Damion Willis,WR,WR,,,Active,1997-06-20,,3,Troy,Southeast Lauderdale (MS),75,204,00-0035401,4241723,sleeper-nfl
 655,Anquan Boldin,WR,WR,,81,Inactive,1980-10-03,,17,Florida State,Pahokee (FL),"6'1""",220,00-0022084,4512,sleeper-nfl
@@ -1808,7 +1808,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 7039,Cody White,WR,WR,MIN,14,Active,1998-11-28,2020,6,Michigan State,Walled Lake Western (MI),75,215,,4241983,sleeper-nfl
 7042,Tyler Bass,K,K,BUF,16,Active,1997-02-14,2020,6,Georgia Southern,Dutch Fork (SC),70,183,,3917232,sleeper-nfl
 7045,Joshua Kelley,RB,RB,,25,Active,1997-11-20,2020,5,UCLA,Eastside (CA),71,212,,3910544,sleeper-nfl
-7049,Jauan Jennings,WR,WR,WAS,14,Active,1997-07-10,2020,6,Tennessee,Blackman (TN),75,212,,3886598,sleeper-nfl
+7049,Jauan Jennings,WR,WR,WAS,89,Active,1997-07-10,2020,6,Tennessee,Blackman (TN),75,212,,3886598,sleeper-nfl
 7050,Josiah Deguara,TE,TE,SF,83,Active,1997-02-14,2020,6,Cincinnati,Folsom (CA),74,240,,3914151,sleeper-nfl
 7055,Sewo Olonilua,FB,RB,,33,Active,1997-11-27,,2,TCU,Kingwood (TX),75,240,,4038539,sleeper-nfl
 7062,Rodrigo Blankenship,K,K,,15,Active,1997-01-29,,3,Georgia,Sprayberry (GA),73,184,,3915165,sleeper-nfl
@@ -2108,7 +2108,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 8211,Tyrion Davis-Price,RB,RB,,44,Active,2000-10-23,2022,3,LSU,Southern University Laboratory School (LA),72,211,,,sleeper-nfl
 8214,Cole Turner,TE,TE,MIA,87,Inactive,2000-03-16,2022,4,Nevada,Clackamas (OR),78,261,,,sleeper-nfl
 8219,Jelani Woods,TE,TE,NYJ,86,Active,1998-10-09,2022,4,Virginia,Cedar Grove (GA),79,253,,,sleeper-nfl
-8220,Sincere McCormick,RB,RB,SEA,48,Active,2000-09-10,2022,4,UTSA,Judson (TX),68,204,,,sleeper-nfl
+8220,Sincere McCormick,RB,RB,SEA,30,Active,2000-09-10,2022,4,UTSA,Judson (TX),68,204,,,sleeper-nfl
 8221,Keaontay Ingram,RB,RB,,38,Active,1999-10-26,2022,4,USC,Carthage (TX),72,220,,,sleeper-nfl
 8223,Velus Jones Jr.,WR,RB,SEA,33,Active,1997-05-11,2022,4,Tennessee,Saraland (AL),72,204,,,sleeper-nfl
 8225,Daniel Bellinger,TE,TE,TEN,82,Active,2000-09-22,2022,4,San Diego State,Palo Verde (NV),78,255,,,sleeper-nfl
@@ -2223,7 +2223,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 9479,Darnell Washington,TE,TE,PIT,80,Active,2001-08-17,2023,3,Georgia,Desert Pines (NV),79,264,,,sleeper-nfl
 9480,Brenton Strange,TE,TE,JAX,85,Active,2000-12-27,2023,3,Penn State,Parkersburg (WV),76,253,,,sleeper-nfl
 9481,Luke Musgrave,TE,TE,GB,88,Active,2000-09-02,2023,3,Oregon State,Bend Senior (OR),78,253,,,sleeper-nfl
-9482,Michael Mayer,TE,TE,LV,87,Active,2001-07-06,2023,3,Notre Dame,Covington Catholic (KY),76,256,,,sleeper-nfl
+9482,Michael Mayer,TE,TE,LV,87,Inactive,2001-07-06,2023,3,Notre Dame,Covington Catholic (KY),76,256,,,sleeper-nfl
 9483,Zack Kuntz,TE,TE,,47,Active,1999-06-06,2023,3,Old Dominion,Camp Hill (PA),80,251,,,sleeper-nfl
 9484,Tucker Kraft,TE,TE,GB,85,Inactive,2000-11-03,2023,3,South Dakota State,Timber Lake (SD),77,259,,,sleeper-nfl
 9486,Dontayvion Wicks,WR,WR,PHI,13,Inactive,2001-06-16,2023,3,Virginia,Plaquemine (LA),73,206,,,sleeper-nfl

@@ -203,7 +203,7 @@ player,stats,src
 13350,gms_active:1 gp:1 off_snp:1 tm_def_snp:67 tm_off_snp:80 tm_st_snp:37,sleeper-nfl
 1339,gms_active:1 gp:1 off_snp:4 tm_def_snp:68 tm_off_snp:59 tm_st_snp:32,sleeper-nfl
 13394,gms_active:1 gp:1 kr:4 kr_lng:39 kr_yd:116 kr_ypa:29 off_snp:7 st_snp:10 tm_def_snp:69 tm_off_snp:63 tm_st_snp:26,sleeper-nfl
-13400,gms_active:1 gp:1,sleeper-nfl
+13400,gms_active:1 gp:1 st_snp:9 tm_def_snp:71 tm_off_snp:63 tm_st_snp:27,sleeper-nfl
 13403,gms_active:1 gp:1 h1_rush_yd:-4 off_snp:3 pass_rush_yd:4 pts_half_ppr:0.4 pts_ppr:0.4 pts_std:0.4 rush_att:2 rush_lng:8 rush_rec_yd:4 rush_tkl_loss:1 rush_tkl_loss_yd:-4 rush_yac:2 rush_yd:4 rush_ypa:2 st_snp:8 tm_def_snp:72 tm_off_snp:49 tm_st_snp:29,sleeper-nfl
 13405,anytime_tds:1 bonus_fd_rb:1 gms_active:1 gp:1 h1_rush_yd:-1 kr:3 kr_lng:27 kr_yd:75 kr_ypa:25 off_snp:10 pass_rush_yd:25 pts_half_ppr:8.5 pts_ppr:8.5 pts_std:8.5 rush_att:7 rush_fd:1 rush_lng:11 rush_rec_yd:25 rush_rz_att:2 rush_td:1 rush_td_lng:8 rush_tkl_loss:1 rush_tkl_loss_yd:-3 rush_yac:6 rush_yd:25 rush_ypa:3.57 st_snp:16 tm_def_snp:71 tm_off_snp:63 tm_st_snp:27,sleeper-nfl
 13408,gms_active:1 gp:1 off_snp:9 tm_def_snp:69 tm_off_snp:63 tm_st_snp:26,sleeper-nfl
