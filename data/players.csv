@@ -18,7 +18,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 10222,Jayden Reed,WR,WR,GB,11,Inactive,2000-04-28,2023,3,Michigan State,Naperville Central (IL),71,187,,,sleeper-nfl
 10223,Eric Gray,RB,RB,,31,Active,1999-11-04,2023,3,Oklahoma,Lausanne Collegiate School (TN),70,211,,,sleeper-nfl
 10224,Brayden Willis,TE,TE,SF,9,Active,1999-11-11,2023,3,Oklahoma,Martin (TX),76,240,,,sleeper-nfl
-10225,Jonathan Mingo,WR,WR,DAL,18,Active,2001-04-20,2023,3,Ole Miss,Brandon (MS),74,225,,,sleeper-nfl
+10225,Jonathan Mingo,WR,WR,DAL,18,Inactive,2001-04-20,2023,3,Ole Miss,Brandon (MS),74,225,,,sleeper-nfl
 10226,Andrei Iosivas,WR,WR,CIN,80,Active,1999-10-15,2023,3,Princeton,Punahou School (HI),75,210,,,sleeper-nfl
 10227,Payne Durham,TE,TE,TB,87,Active,2000-06-15,2023,3,Purdue,Peachtree Ridge (GA),77,255,,,sleeper-nfl
 10228,Charlie Jones,WR,WR,NYG,89,Active,1998-10-29,2023,3,Purdue,Deerfield (IL),72,188,,,sleeper-nfl
@@ -77,7 +77,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 11058,Blake Grupe,K,K,LAR,19,Inactive,1998-11-05,2023,3,Notre Dame,Smith-Cotton (MO),67,156,,,sleeper-nfl
 1106,Vick Ballard,RB,RB,,26,Inactive,1990-07-16,,8,Mississippi State,Pascagoula (MS),"5'10""",224,,14898,sleeper-nfl
 11065,Adrian Martinez,QB,QB,PHI,,Active,2000-01-07,2023,3,Kansas State,Clovis West (CA),74,220,,,sleeper-nfl
-11068,Mitch Tinsley,WR,WR,,82,Active,1999-09-15,2023,3,Penn State,Lee's Summit (MO),73,205,,,sleeper-nfl
+11068,Mitch Tinsley,WR,WR,CIN,82,Active,1999-09-15,2023,3,Penn State,Lee's Summit (MO),73,205,,,sleeper-nfl
 1107,Coby Fleener,TE,TE,,82,Inactive,1988-09-20,,8,Stanford,Joliet Catholic Academy (IL),"6'6""",251,00-0029697,14900,sleeper-nfl
 11082,Ben Sims,TE,TE,SEA,49,Active,2000-05-16,2023,3,Baylor,Clark (TX),77,250,,,sleeper-nfl
 11099,Kearis Jackson,WR,WR,,5,Active,1999-12-09,2023,2,Georgia,Peach County (GA),71,196,,,sleeper-nfl
@@ -2224,7 +2224,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 9480,Brenton Strange,TE,TE,JAX,85,Active,2000-12-27,2023,3,Penn State,Parkersburg (WV),76,253,,,sleeper-nfl
 9481,Luke Musgrave,TE,TE,GB,88,Active,2000-09-02,2023,3,Oregon State,Bend Senior (OR),78,253,,,sleeper-nfl
 9482,Michael Mayer,TE,TE,LV,87,Inactive,2001-07-06,2023,3,Notre Dame,Covington Catholic (KY),76,256,,,sleeper-nfl
-9483,Zack Kuntz,TE,TE,,47,Active,1999-06-06,2023,3,Old Dominion,Camp Hill (PA),80,251,,,sleeper-nfl
+9483,Zack Kuntz,TE,TE,DAL,47,Active,1999-06-06,2023,3,Old Dominion,Camp Hill (PA),80,251,,,sleeper-nfl
 9484,Tucker Kraft,TE,TE,GB,85,Inactive,2000-11-03,2023,3,South Dakota State,Timber Lake (SD),77,259,,,sleeper-nfl
 9486,Dontayvion Wicks,WR,WR,PHI,13,Inactive,2001-06-16,2023,3,Virginia,Plaquemine (LA),73,206,,,sleeper-nfl
 9487,Parker Washington,WR,WR,JAX,11,Active,2002-03-21,2023,3,Penn State,Travis (TX),70,204,,,sleeper-nfl
