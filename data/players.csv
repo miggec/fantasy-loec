@@ -76,7 +76,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 11056,Jared Wayne,WR,WR,,86,Active,2000-10-07,2023,3,Pittsburgh,Clearwater Academy International (FL),75,210,,,sleeper-nfl
 11058,Blake Grupe,K,K,LAR,19,Inactive,1998-11-05,2023,3,Notre Dame,Smith-Cotton (MO),67,156,,,sleeper-nfl
 1106,Vick Ballard,RB,RB,,26,Inactive,1990-07-16,,8,Mississippi State,Pascagoula (MS),"5'10""",224,,14898,sleeper-nfl
-11065,Adrian Martinez,QB,QB,PHI,9,Active,2000-01-07,2023,3,Kansas State,Clovis West (CA),74,220,,,sleeper-nfl
+11065,Adrian Martinez,QB,QB,PHI,,Active,2000-01-07,2023,3,Kansas State,Clovis West (CA),74,220,,,sleeper-nfl
 11068,Mitch Tinsley,WR,WR,CIN,82,Active,1999-09-15,2023,3,Penn State,Lee's Summit (MO),73,205,,,sleeper-nfl
 1107,Coby Fleener,TE,TE,,82,Inactive,1988-09-20,,8,Stanford,Joliet Catholic Academy (IL),"6'6""",251,00-0029697,14900,sleeper-nfl
 11082,Ben Sims,TE,TE,SEA,49,Active,2000-05-16,2023,3,Baylor,Clark (TX),77,250,,,sleeper-nfl
@@ -397,7 +397,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 12865,AJ Henning,WR,WR,MIA,82,Active,2001-09-09,2025,1,Northwestern,Lincoln-Way East (IL),70,190,,,sleeper-nfl
 1287,Kai Forbath,K,K,,2,Inactive,1987-09-02,,11,UCLA,Notre Dame (CA),71,197,00-0028787,14816,sleeper-nfl
 12888,Dalen Cambre,WR,WR,NYG,83,Active,2001-04-10,2025,1,Louisiana,St. Thomas More (LA),72,192,,,sleeper-nfl
-12889,Beaux Collins,WR,WR,PHI,88,Active,2002-12-16,2025,1,Notre Dame,St. John Bosco (CA),75,206,,,sleeper-nfl
+12889,Beaux Collins,WR,WR,PHI,39,Active,2002-12-16,2025,1,Notre Dame,St. John Bosco (CA),75,206,,,sleeper-nfl
 12897,Nate Carter,RB,RB,KC,35,Active,2002-05-22,2025,1,Michigan State,Bishop Kearney (NY),70,202,,,sleeper-nfl
 1290,Jermaine Kearse,WR,WR,,,Injured Reserve,1990-02-06,,10,Washington,Lakes (WA),73,209,00-0029159,15428,sleeper-nfl
 12901,Patrick Herbert,TE,TE,LAC,81,Active,2000-10-18,2025,1,Oregon,Sheldon (OR),77,255,,,sleeper-nfl
@@ -503,7 +503,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1339,Zach Ertz,TE,TE,PHI,86,Active,1990-11-10,2013,13,Stanford,Monte Vista (CA),77,250,00-0030061,15835,sleeper-nfl
 13392,Jeff Caldwell,WR,WR,KC,8,Inactive,2003-03-02,2026,,Cincinnati,Butler Traditional (KY),77,215,,,sleeper-nfl
 13394,Josh Cameron,WR,WR,JAX,19,Active,2003-03-18,2026,,Baylor,Cedar Park (TX),73,224,,,sleeper-nfl
-13400,Justin Joly,TE,TE,TEN,80,Active,2004-07-09,2026,,NC State,Iona Prep (NY),75,241,,,sleeper-nfl
+13400,Justin Joly,TE,TE,TEN,44,Active,2004-07-09,2026,,NC State,Iona Prep (NY),75,241,,,sleeper-nfl
 13402,Skyler Bell,WR,WR,BUF,13,Active,2002-07-05,2026,,UConn,Taft (CT),71,192,,,sleeper-nfl
 13403,Jam Miller,RB,RB,ATL,38,Active,2004-04-29,2026,,Alabama,Tyler Legacy (TX),70,209,,,sleeper-nfl
 13405,Kaytron Allen,RB,RB,MIA,30,Active,2003-01-08,2026,,Penn State,IMG Academy (FL),71,217,,,sleeper-nfl
@@ -562,7 +562,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1387,Rex Burkhead,RB,RB,,28,Active,1990-07-02,,10,Nebraska,Plano (TX),70,215,00-0030288,15971,sleeper-nfl
 1388,Tyler Eifert,TE,TE,,88,Inactive,1990-09-08,,9,Notre Dame,Bishop Dwenger (IN),78,255,00-0030549,15788,sleeper-nfl
 1390,Cobi Hamilton,WR,WR,,1,Inactive,1990-11-13,,9,Arkansas,Texas (TX),74,201,00-0030290,15983,sleeper-nfl
-13904,Jacob De Jesus,WR,WR,,30,Active,2002-03-13,2026,,California,Manteca (CA),67,174,,,sleeper-nfl
+13904,Jacob De Jesus,WR,WR,SEA,30,Active,2002-03-13,2026,,California,Manteca (CA),67,174,,,sleeper-nfl
 13963,Nick DeGennaro,WR,WR,WAS,88,Active,2000-12-29,2026,,James Madison,The Hun School (NJ),73,196,,,sleeper-nfl
 13968,Drew Stevens,K,K,WAS,19,Inactive,2003-12-09,2026,,Iowa,North Augusta (SC),73,213,,,sleeper-nfl
 13981,Kolbe Katsis,WR,WR,DEN,81,Active,2001-12-28,2026,,Northern Arizona,Lincoln Christian (OK),73,185,,,sleeper-nfl
@@ -1687,7 +1687,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 650,Nick Folk,K,K,,6,Active,1984-11-05,2007,19,Arizona,Notre Dame (CA),73,225,00-0025565,10621,sleeper-nfl
 6519,Darrius Shepherd,WR,WR,,20,Active,1995-11-01,,4,North Dakota State,Blue Springs (MO),71,186,00-0035181,3120588,sleeper-nfl
 6528,Joey Slye,K,K,TEN,6,Active,1996-04-10,2019,7,Virginia Tech,North Stafford (VA),71,228,00-0035192,3124084,sleeper-nfl
-6529,Chris Myarick,TE,TE,LV,41,Active,1995-10-06,2019,7,Temple,Cheltenham (PA),77,261,00-0035345,3138744,sleeper-nfl
+6529,Chris Myarick,TE,TE,LV,85,Active,1995-10-06,2019,7,Temple,Cheltenham (PA),77,261,00-0035345,3138744,sleeper-nfl
 6535,Nate Becker,TE,TE,,82,Inactive,1996-03-24,,3,Miami (OH),Carmel (IN),77,258,00-0035322,3125999,sleeper-nfl
 6549,Damion Willis,WR,WR,,,Active,1997-06-20,,3,Troy,Southeast Lauderdale (MS),75,204,00-0035401,4241723,sleeper-nfl
 655,Anquan Boldin,WR,WR,,81,Inactive,1980-10-03,,17,Florida State,Pahokee (FL),"6'1""",220,00-0022084,4512,sleeper-nfl
