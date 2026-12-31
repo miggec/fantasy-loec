@@ -29,6 +29,8 @@ tx,action,player,manager,src
 2026-09e44c86e9,drop,KC,Phil,sleeper
 2026-0a67ee4ef3,add,GB,Fiely,sleeper
 2026-0a67ee4ef3,drop,LV,Fiely,sleeper
+2026-0aadb1fc74,add,LV,Tommy,sleeper
+2026-0aadb1fc74,drop,TB,Tommy,sleeper
 2026-0b461de4c6,add,11783,Fiely,sleeper
 2026-0ba240873b,add,5854,O'Keefe,sleeper
 2026-0ba240873b,drop,11435,O'Keefe,sleeper
@@ -51,6 +53,7 @@ tx,action,player,manager,src
 2026-14f0927e5c,add,96,Aaron,sleeper
 2026-1538a4a078,add,8136,Nelms,sleeper
 2026-1538a4a078,drop,13305,Nelms,sleeper
+2026-1614f43ef2,add,2747,Miguel,sleeper
 2026-162b72b5a1,add,7600,Tommy,sleeper
 2026-162b72b5a1,drop,9484,Tommy,sleeper
 2026-1697991d7f,add,13418,George,sleeper

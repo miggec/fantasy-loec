@@ -16,6 +16,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-09b8370808,waiver,complete,11,2026-11-25T00:02:58Z,2026-11-26T08:18:36Z,Tommy,0,6,,sleeper
 2026-09e44c86e9,waiver,complete,15,2026-12-24T07:45:46Z,2026-12-24T08:08:45Z,Phil,5,0,,sleeper
 2026-0a67ee4ef3,waiver,complete,14,2026-12-15T12:08:17Z,2026-12-17T08:08:35Z,Fiely,0,8,,sleeper
+2026-0aadb1fc74,free agent,complete,17,2026-12-31T09:34:33Z,2026-12-31T09:34:33Z,Tommy,,,,sleeper
 2026-0b461de4c6,free agent,complete,8,2026-11-01T14:47:45Z,2026-11-01T14:47:45Z,Fiely,,,,sleeper
 2026-0ba240873b,free agent,complete,9,2026-11-05T13:56:33Z,2026-11-05T13:56:33Z,O'Keefe,,,,sleeper
 2026-0c953a89df,waiver,complete,6,2026-10-20T11:45:57Z,2026-10-22T07:09:09Z,Nelms,0,9,,sleeper
@@ -31,6 +32,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-1437c6bed6,waiver,failed,4,2026-10-06T05:10:14Z,2026-10-08T07:08:48Z,Nelms,0,8,This player was claimed by another owner.,sleeper
 2026-14f0927e5c,free agent,complete,5,2026-10-08T21:21:04Z,2026-10-08T21:21:04Z,Aaron,,,,sleeper
 2026-1538a4a078,free agent,complete,6,2026-10-18T12:13:32Z,2026-10-18T12:13:32Z,Nelms,,,,sleeper
+2026-1614f43ef2,free agent,complete,17,2026-12-31T08:36:34Z,2026-12-31T08:36:34Z,Miguel,,,,sleeper
 2026-162b72b5a1,free agent,complete,15,2026-12-17T08:10:17Z,2026-12-17T08:10:17Z,Tommy,,,,sleeper
 2026-1697991d7f,waiver,complete,4,2026-10-06T12:57:43Z,2026-10-08T07:08:48Z,George,1,5,,sleeper
 2026-18c97a30fa,free agent,complete,5,2026-10-13T10:18:24Z,2026-10-13T10:18:24Z,Fiely,,,,sleeper
