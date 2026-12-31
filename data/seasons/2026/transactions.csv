@@ -2,6 +2,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-005a08892b,free agent,complete,12,2026-11-29T17:13:14Z,2026-11-29T17:13:14Z,Tommy,,,,sleeper
 2026-0062d70834,commissioner,complete,6,2026-10-18T13:14:27Z,2026-10-18T13:14:27Z,Miguel,,,,sleeper
 2026-016cc4396e,free agent,complete,10,2026-11-14T10:13:22Z,2026-11-14T10:13:22Z,Fiely,,,,sleeper
+2026-01895abaa1,waiver,failed,16,2026-12-29T18:27:52Z,2026-12-31T08:08:18Z,Phil,2,3,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-02972dddb9,waiver,failed,12,2026-12-01T19:25:02Z,2026-12-03T08:09:13Z,Tommy,0,9,This player was claimed by another owner.,sleeper
 2026-02d5f9586c,waiver,failed,9,2026-11-11T15:08:34Z,2026-11-12T08:08:52Z,Tommy,0,9,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-0428c80bc5,free agent,complete,16,2026-12-25T16:36:54Z,2026-12-25T16:36:54Z,Tommy,,,,sleeper
@@ -44,6 +45,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-207146173b,waiver,complete,1,2026-09-15T06:16:24Z,2026-09-17T07:08:29Z,George,6,4,,sleeper
 2026-2164563dd8,waiver,complete,6,2026-10-20T12:27:17Z,2026-10-22T07:09:09Z,Fiely,2,8,,sleeper
 2026-21c948a1ba,free agent,complete,7,2026-10-28T11:23:07Z,2026-10-28T11:23:07Z,Phil,,,,sleeper
+2026-22cb6758c2,waiver,complete,16,2026-12-29T18:16:28Z,2026-12-31T08:08:18Z,George,0,4,,sleeper
 2026-24773c6e95,free agent,complete,13,2026-12-06T11:44:20Z,2026-12-06T11:44:20Z,Nelms,,,,sleeper
 2026-264a0e10eb,free agent,complete,2,2026-09-17T09:12:15Z,2026-09-17T09:12:15Z,Phil,,,,sleeper
 2026-267cf6dc10,free agent,complete,1,2026-08-17T21:40:54Z,2026-08-17T21:40:54Z,George,,,,sleeper
@@ -67,6 +69,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-32278ec0a2,waiver,complete,6,2026-10-19T20:57:42Z,2026-10-22T07:09:09Z,Tommy,6,6,,sleeper
 2026-32633636c3,waiver,complete,12,2026-12-02T11:26:57Z,2026-12-03T08:09:13Z,George,1,4,,sleeper
 2026-328970fab6,waiver,failed,2,2026-09-22T18:49:47Z,2026-09-24T07:08:39Z,Tommy,0,16,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2026-32e89fa99a,waiver,complete,16,2026-12-29T11:16:25Z,2026-12-31T08:08:18Z,Fiely,0,13,,sleeper
 2026-334c570756,free agent,complete,6,2026-10-20T12:29:07Z,2026-10-20T12:29:07Z,Fiely,,,,sleeper
 2026-343323296a,waiver,failed,6,2026-10-19T14:50:50Z,2026-10-22T07:09:09Z,O'Keefe,22,2,This player was claimed by another owner.,sleeper
 2026-34ac159486,waiver,failed,6,2026-10-19T20:57:32Z,2026-10-22T07:09:09Z,Tommy,5,7,This player was claimed by another owner.,sleeper
@@ -100,14 +103,18 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-42de4c4ba3,free agent,complete,7,2026-10-22T18:38:38Z,2026-10-22T18:38:38Z,Ben,,,,sleeper
 2026-43438a4a10,free agent,complete,1,2026-08-17T21:44:15Z,2026-08-17T21:44:15Z,Ben,,,,sleeper
 2026-437b766e06,free agent,complete,12,2026-11-26T10:57:08Z,2026-11-26T10:57:08Z,Miguel,,,,sleeper
+2026-43bcfc797c,waiver,complete,16,2026-12-29T14:21:07Z,2026-12-31T08:08:18Z,Miguel,0,11,,sleeper
 2026-43d34d6101,free agent,complete,10,2026-11-18T08:19:42Z,2026-11-18T08:19:42Z,Miguel,,,,sleeper
 2026-43dd595c8e,waiver,failed,2,2026-09-22T12:32:03Z,2026-09-24T07:08:39Z,Nelms,1,8,This player was claimed by another owner.,sleeper
+2026-44b1fe8300,waiver,complete,16,2026-12-29T13:50:17Z,2026-12-31T08:08:18Z,Miguel,0,6,,sleeper
 2026-44e3498bc2,waiver,complete,4,2026-10-05T11:21:05Z,2026-10-08T07:08:48Z,Fiely,5,1,,sleeper
 2026-456f20fa9e,waiver,failed,13,2026-12-08T11:41:04Z,2026-12-10T08:08:49Z,Fiely,0,11,This player was claimed by another owner.,sleeper
 2026-45cc44787b,free agent,complete,10,2026-11-18T19:24:00Z,2026-11-18T19:24:00Z,Fiely,,,,sleeper
 2026-4694f3dbd9,waiver,failed,5,2026-10-13T09:08:54Z,2026-10-15T07:08:24Z,Nelms,0,7,This player was claimed by another owner.,sleeper
+2026-4728a785b4,waiver,complete,16,2026-12-29T18:26:29Z,2026-12-31T08:08:18Z,Phil,10,1,,sleeper
 2026-4787ad5c43,free agent,complete,14,2026-12-10T12:16:15Z,2026-12-10T12:16:15Z,Nelms,,,,sleeper
 2026-478e6bb86a,waiver,failed,1,2026-09-15T22:24:01Z,2026-09-17T07:08:29Z,Phil,0,13,This player was claimed by another owner.,sleeper
+2026-47cfa291d3,waiver,failed,16,2026-12-31T07:00:04Z,2026-12-31T08:08:18Z,Phil,0,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-491a4cff7b,waiver,complete,14,2026-12-10T12:10:28Z,2026-12-12T07:09:16Z,Fiely,0,0,,sleeper
 2026-49418ace0c,waiver,complete,2,2026-09-23T23:23:28Z,2026-09-24T07:08:39Z,Fiely,8,2,,sleeper
 2026-4997124914,waiver,failed,9,2026-11-11T15:09:31Z,2026-11-12T08:08:52Z,Tommy,0,10,"Unfortunately, your roster will have too many players after this transaction.",sleeper
@@ -120,6 +127,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-4f7c1f2e58,free agent,complete,3,2026-09-24T07:37:21Z,2026-09-24T07:37:21Z,Tommy,,,,sleeper
 2026-509cdfe128,free agent,complete,11,2026-11-20T18:09:47Z,2026-11-20T18:09:47Z,Aaron,,,,sleeper
 2026-50b23ae134,free agent,complete,10,2026-11-12T09:15:56Z,2026-11-12T09:15:56Z,Fiely,,,,sleeper
+2026-50dd411c33,waiver,complete,16,2026-12-29T11:13:12Z,2026-12-31T08:08:18Z,Fiely,7,2,,sleeper
 2026-510daeb575,waiver,complete,5,2026-10-13T04:46:34Z,2026-10-15T07:08:24Z,Miguel,7,1,,sleeper
 2026-513de26666,waiver,failed,9,2026-11-11T11:34:18Z,2026-11-12T08:08:52Z,Miguel,0,7,This player was claimed by another owner.,sleeper
 2026-52b26cbb3f,free agent,complete,6,2026-10-15T19:08:33Z,2026-10-15T19:08:33Z,Phil,,,,sleeper
@@ -127,6 +135,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-53f8feed47,free agent,complete,13,2026-12-06T11:44:03Z,2026-12-06T11:44:03Z,Nelms,,,,sleeper
 2026-55b1860292,waiver,complete,1,2026-09-15T19:48:10Z,2026-09-17T07:08:29Z,Miguel,0,16,,sleeper
 2026-55b40cf0b0,free agent,complete,6,2026-10-15T08:36:11Z,2026-10-15T08:36:11Z,O'Keefe,,,,sleeper
+2026-5910c7355d,waiver,failed,16,2026-12-29T13:49:06Z,2026-12-31T08:08:18Z,Miguel,0,5,This player was claimed by another owner.,sleeper
 2026-5a68602218,free agent,complete,14,2026-12-10T12:03:43Z,2026-12-10T12:03:43Z,Fiely,,,,sleeper
 2026-5b8ec20600,free agent,complete,1,2026-08-30T23:27:03Z,2026-08-30T23:27:03Z,Fiely,,,,sleeper
 2026-5c91452019,free agent,complete,2,2026-09-23T07:27:54Z,2026-09-23T07:27:54Z,Miguel,,,,sleeper
@@ -147,6 +156,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-67bab533a2,waiver,failed,3,2026-09-28T21:16:53Z,2026-10-01T07:08:40Z,Tommy,3,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-682c45a5e3,waiver,failed,7,2026-10-28T15:25:07Z,2026-10-29T07:08:43Z,O'Keefe,1,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-6840932d3c,commissioner,complete,6,2026-10-18T13:14:14Z,2026-10-18T13:14:14Z,Miguel,,,,sleeper
+2026-6881ec4f22,waiver,failed,16,2026-12-29T13:50:52Z,2026-12-31T08:08:18Z,Miguel,0,10,This player was claimed by another owner.,sleeper
 2026-697248e337,waiver,complete,2,2026-09-23T08:35:37Z,2026-09-24T07:08:39Z,Phil,0,10,,sleeper
 2026-6b44e782b7,waiver,complete,15,2026-12-22T13:44:07Z,2026-12-24T08:08:45Z,Miguel,0,2,,sleeper
 2026-6b45b93382,waiver,complete,1,2026-08-19T22:50:09Z,2026-08-20T07:06:00Z,Fiely,0,0,,sleeper
@@ -251,6 +261,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-b6d9e97b84,free agent,complete,1,2026-08-15T16:45:21Z,2026-08-15T16:45:21Z,Phil,,,,sleeper
 2026-b6fd7db9c7,free agent,complete,8,2026-11-01T16:55:49Z,2026-11-01T16:55:49Z,Aaron,,,,sleeper
 2026-b70aa22ac3,commissioner,complete,6,2026-10-15T19:10:19Z,2026-10-15T19:10:19Z,Phil,,,,sleeper
+2026-b7b15c23cd,waiver,complete,16,2026-12-29T18:27:25Z,2026-12-31T08:08:18Z,Phil,22,0,,sleeper
 2026-bb45ad4cbe,free agent,complete,3,2026-09-24T17:41:27Z,2026-09-24T17:41:27Z,George,,,,sleeper
 2026-bcec424867,waiver,complete,1,2026-09-14T20:11:15Z,2026-09-17T07:08:29Z,Tommy,1,7,,sleeper
 2026-bf8461989e,waiver,complete,10,2026-11-17T21:17:49Z,2026-11-19T08:08:21Z,Tommy,0,3,,sleeper
@@ -271,6 +282,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-ccf70cf24a,waiver,complete,9,2026-11-05T20:33:09Z,2026-11-07T19:28:29Z,Tommy,3,0,,sleeper
 2026-cd816cd958,waiver,failed,8,2026-11-04T09:18:49Z,2026-11-05T08:08:20Z,Phil,0,7,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-cdbf653c9f,free agent,complete,6,2026-10-18T12:01:17Z,2026-10-18T12:01:17Z,Nelms,,,,sleeper
+2026-ce3740f85c,waiver,failed,16,2026-12-29T11:15:06Z,2026-12-31T08:08:18Z,Fiely,0,12,This player was claimed by another owner.,sleeper
 2026-cefd222d61,waiver,failed,6,2026-10-20T17:19:28Z,2026-10-22T07:09:09Z,George,15,4,This player was claimed by another owner.,sleeper
 2026-d025a61b97,waiver,complete,15,2026-12-22T11:23:42Z,2026-12-24T08:08:45Z,Fiely,0,3,,sleeper
 2026-d081481a87,waiver,complete,4,2026-10-08T05:51:32Z,2026-10-08T07:08:48Z,Phil,0,6,,sleeper
@@ -318,6 +330,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-ef04c02878,free agent,complete,10,2026-11-15T08:16:11Z,2026-11-15T08:16:11Z,Phil,,,,sleeper
 2026-efaef5e38d,free agent,complete,9,2026-11-05T20:26:16Z,2026-11-05T20:26:16Z,Fiely,,,,sleeper
 2026-efeb5965e9,waiver,failed,11,2026-11-25T18:32:44Z,2026-11-26T08:18:36Z,Miguel,3,1,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2026-f1234f8f05,waiver,complete,16,2026-12-29T11:14:11Z,2026-12-31T08:08:18Z,Fiely,0,9,,sleeper
 2026-f1ac09c6e0,waiver,complete,11,2026-11-24T09:57:06Z,2026-11-26T08:18:36Z,Fiely,0,8,,sleeper
 2026-f26134ed11,waiver,complete,4,2026-10-07T12:39:51Z,2026-10-10T07:08:10Z,George,1,0,,sleeper
 2026-f2d91811ad,free agent,complete,12,2026-11-26T17:02:39Z,2026-11-26T17:02:39Z,Ben,,,,sleeper
@@ -325,6 +338,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-f4d0c53657,waiver,complete,11,2026-11-24T19:48:30Z,2026-11-26T08:18:36Z,Miguel,3,0,,sleeper
 2026-f6a36b9bbc,waiver,complete,14,2026-12-17T07:04:33Z,2026-12-17T08:08:35Z,Phil,2,2,,sleeper
 2026-f6dd8928f6,free agent,complete,4,2026-10-01T07:09:58Z,2026-10-01T07:09:58Z,Miguel,,,,sleeper
+2026-f785dc03bb,waiver,failed,16,2026-12-29T18:30:09Z,2026-12-31T08:08:18Z,Phil,0,7,This player was claimed by another owner.,sleeper
 2026-f79ea2b236,waiver,complete,7,2026-10-23T17:08:29Z,2026-10-24T07:09:06Z,Phil,0,0,,sleeper
 2026-f817502d4e,free agent,complete,7,2026-10-24T14:39:07Z,2026-10-24T14:39:07Z,George,,,,sleeper
 2026-f8614721d7,free agent,complete,7,2026-10-28T22:05:17Z,2026-10-28T22:05:17Z,Fiely,,,,sleeper
