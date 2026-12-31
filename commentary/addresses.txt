@@ -110,3 +110,8 @@ archive/2026-week-16-look-back.html#fiely-v-tommy
 archive/2026-week-16-look-back.html#nelms-v-phil
 archive/2026-week-16-look-back.html#ben-v-miguel
 archive/2026-week-16-look-back.html#george-v-okeefe
+archive/2026-week-17-look-ahead.html
+archive/2026-week-17-look-ahead.html#miguel-v-phil
+archive/2026-week-17-look-ahead.html#ben-v-nelms
+archive/2026-week-17-look-ahead.html#fiely-v-okeefe
+archive/2026-week-17-look-ahead.html#george-v-tommy

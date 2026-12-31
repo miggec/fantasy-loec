@@ -161,6 +161,7 @@ def chat(y,w):
     """What the group chat is told about a look-ahead. It is not part of the article, so it can be written again."""
     import league; league.COUNT_PLAYED=set()
     import prose
+    import trophies; prose.NS.update(belt=trophies.belt,holder=trophies.holder,streak=trophies.streak,high_score=trophies.high,high_season=trophies.season,most_playoff_wins=trophies.playoff_wins)
     src=file(y,w,'chat','py'); X=dict(say=prose.say); exec(compile(open(src,encoding='utf-8').read(),src,'exec'),X); at=f'{y} week {w}, chat'
     L=[dict(title=h.render(at),text=t.render(at)) for h,t in X['CHAT']]; bad=[]
     if not 2<=len(L)<=3: bad.append('CHAT needs two or three stories')

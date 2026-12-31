@@ -45,7 +45,7 @@ def tapes(a,keep):
     return f'''<header><h1>Tale of the tape</h1><p>Week {a["week"]}, {days}. {a["lead"]}{late}{fix}</p></header>
 <section class="belt"><h2>{a["headline"]["title"]}</h2>{a["headline"]["body"]}</section>
 {''.join(ring(g) for g in big)}
-<div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{f'<section><h2>The toilet bowl</h2><div class="bouts">{"".join(strip(g) for g in small)}</div></section>' if small else ''}<p class="also">{" ".join(links)}</p></div>'''
+<div class="rest">{rps}<div class="more">{''.join(f'<section><h3>{m["title"]}</h3>{m["body"]}</section>' for m in a['more'])}</div>{''.join(f'<section><h2>{t}</h2><div class="bouts">{"".join(strip(g) for g in L)}</div></section>' for t,L in (('Third place',[g for g in small if g['stage']=='third']),('The toilet bowl',[g for g in small if g['stage']!='third'])) if L)}<p class="also">{" ".join(links)}</p></div>'''
 def fightcard(a,keep):
     """A regular-season look-ahead: a fight card. One or two main events, then the rest, then the table as a line of who is in and who is out."""
     G=a['games']; K=a['card']; days=c.weekend(a['year'],a['week']); o=other(a); from_=fights.nth; top=K['top']; n=len(G)*2; old=not K['weeks']

@@ -98,6 +98,7 @@ def meetings(a,b): return [(y,g['week'],a if won(y,g['week'],a) else b,g['stage'
 def series(a,b): return [m for m in meetings(a,b) if whole(m[0])]   # only the seasons whose fixtures are all known (2017 on), as on the Rivals page
 def beat_in(y,a,b): return next(w for w in regular_weeks(y) if any(g['week']==w and {g['a'],g['b']}=={a,b} for g in games(y)) and won(y,w,a))   # the week he beat him
 def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
+def run_over(a,b): W=[m[2] for m in meetings(a,b)][::-1]; return next((i for i,x in enumerate(W) if x!=a),len(W))   # how many of their games in a row a has won, up to the last one
 def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
 def rule(y,key,section='slots'): return next((float(r['value']) for r in R('settings',y) if r['section']==section and r['key']==key),0)   # a Sleeper setting, 0 if it was not there
 def keepers(y): return [r['player_name'] for r in R('draft_picks',y) if r['keeper']]
