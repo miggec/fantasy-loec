@@ -77,7 +77,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 11058,Blake Grupe,K,K,LAR,19,Inactive,1998-11-05,2023,3,Notre Dame,Smith-Cotton (MO),67,156,,,sleeper-nfl
 1106,Vick Ballard,RB,RB,,26,Inactive,1990-07-16,,8,Mississippi State,Pascagoula (MS),"5'10""",224,,14898,sleeper-nfl
 11065,Adrian Martinez,QB,QB,PHI,,Active,2000-01-07,2023,3,Kansas State,Clovis West (CA),74,220,,,sleeper-nfl
-11068,Mitch Tinsley,WR,WR,CIN,82,Active,1999-09-15,2023,3,Penn State,Lee's Summit (MO),73,205,,,sleeper-nfl
+11068,Mitch Tinsley,WR,WR,,82,Active,1999-09-15,2023,3,Penn State,Lee's Summit (MO),73,205,,,sleeper-nfl
 1107,Coby Fleener,TE,TE,,82,Inactive,1988-09-20,,8,Stanford,Joliet Catholic Academy (IL),"6'6""",251,00-0029697,14900,sleeper-nfl
 11082,Ben Sims,TE,TE,SEA,49,Active,2000-05-16,2023,3,Baylor,Clark (TX),77,250,,,sleeper-nfl
 11099,Kearis Jackson,WR,WR,,5,Active,1999-12-09,2023,2,Georgia,Peach County (GA),71,196,,,sleeper-nfl
@@ -2166,7 +2166,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 8747,Roger Carter,TE,TE,,49,Active,1999-03-31,,1,Georgia State,Blythewood (SC),74,250,,,sleeper-nfl
 8749,Tyreik McAllister,RB,RB,,13,Active,1998-04-07,2022,3,Charleston (WV),Latta (SC),70,185,,,sleeper-nfl
 8755,Kaden Davis,WR,WR,CHI,81,Active,1998-09-25,2022,4,Northwest Missouri State,Ellsworth (KS),73,193,,,sleeper-nfl
-8756,Brandon Johnson,WR,WR,PIT,89,Active,1998-07-26,2022,4,UCF,American Heritage (FL),74,208,,,sleeper-nfl
+8756,Brandon Johnson,WR,WR,,89,Active,1998-07-26,2022,4,UCF,American Heritage (FL),74,208,,,sleeper-nfl
 8757,Rodney Williams,TE,TE,,87,Active,1998-04-08,2022,2,Tennessee-Martin,Germantown (TN),76,235,,,sleeper-nfl
 8783,Kendric Pryor,WR,WR,,19,Active,1998-01-06,2022,4,Wisconsin,Homewood-Flossmoor (IL),71,189,,,sleeper-nfl
 8799,Zaire Mitchell-Paden,TE,TE,CLE,80,Active,1999-08-20,2022,4,Florida Atlantic,Richard Montgomery (MD),77,257,,,sleeper-nfl
