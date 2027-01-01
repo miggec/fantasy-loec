@@ -78,7 +78,7 @@ week,a,b,a_points,b_points,stage,status,src
 16,Fiely,Tommy,160.62,141.36,toilet,final,sleeper
 16,George,O'Keefe,73.62,132.68,toilet,final,sleeper
 16,Nelms,Phil,156.12,157.18,semi,final,sleeper
-17,Ben,Nelms,,,third,scheduled,sleeper
-17,Fiely,O'Keefe,,,toilet final,scheduled,sleeper
-17,George,Tommy,,,toilet third,scheduled,sleeper
-17,Miguel,Phil,,,final,scheduled,sleeper
+17,Ben,Nelms,0,0,third,provisional,sleeper
+17,Fiely,O'Keefe,7.36,12.8,toilet final,provisional,sleeper
+17,George,Tommy,0,4.4,toilet third,provisional,sleeper
+17,Miguel,Phil,2.3,7.8,final,provisional,sleeper

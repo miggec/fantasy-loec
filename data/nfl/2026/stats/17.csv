@@ -1,0 +1,33 @@
+player,stats,src
+10226,gms_active:1 gp:1,sleeper-nfl
+11570,gms_active:1 gp:1,sleeper-nfl
+12062,gms_active:1 gp:1,sleeper-nfl
+12543,gms_active:1 gp:1,sleeper-nfl
+12711,gms_active:1 gp:1 kick_pts:1 pts_half_ppr:1 pts_ppr:1 pts_std:1 xpa:1 xpm:1,sleeper-nfl
+13264,gms_active:1 gp:1 kr:1 kr_lng:37 kr_yd:37 kr_ypa:37,sleeper-nfl
+13268,gms_active:1 gp:1,sleeper-nfl
+13273,gms_active:1 gp:1,sleeper-nfl
+13282,gms_active:1 gp:1,sleeper-nfl
+13293,gms_active:1 gp:1 rec_tgt:1,sleeper-nfl
+13302,gms_active:1 gp:1,sleeper-nfl
+13324,bonus_fd_te:2 bonus_rec_te:2 gms_active:1 gp:1 h1_rec_yd:54 pts_half_ppr:6.4 pts_ppr:7.4 pts_std:5.4 q1_rec_yd:54 rec:2 rec_20_29:2 rec_air_yd:14 rec_fd:2 rec_lng:28 rec_tgt:2 rec_yar:40 rec_yd:54 rec_ypr:27 rec_ypt:27 rush_rec_yd:54,sleeper-nfl
+13350,gms_active:1 gp:1,sleeper-nfl
+13477,bonus_rec_wr:1 gms_active:1 gp:1 h1_rec_yd:8 pts_half_ppr:1.3 pts_ppr:1.8 pts_std:0.8 q1_rec_yd:8 rec:1 rec_5_9:1 rec_air_yd:3 rec_lng:8 rec_tgt:1 rec_yar:5 rec_yd:8 rec_ypr:8 rec_ypt:8 rush_rec_yd:8,sleeper-nfl
+19,gms_active:1 gp:1,sleeper-nfl
+3198,anytime_tds:1 bonus_fd_rb:1 gms_active:1 gp:1 h1_rush_yd:28 pass_rush_yd:28 pts_half_ppr:8.8 pts_ppr:8.8 pts_std:8.8 q1_rush_yd:19 rush_att:4 rush_fd:1 rush_lng:16 rush_rec_yd:28 rush_rz_att:1 rush_td:1 rush_td_lng:9 rush_tkl_loss:1 rush_tkl_loss_yd:-2 rush_yd:28 rush_ypa:7,sleeper-nfl
+3257,bonus_fd_qb:3 cmp_pct:62.5 gms_active:1 gp:1 gs:1 h1_pass_yd:92 pass_air_yd:44 pass_att:8 pass_cmp:5 pass_fd:3 pass_inc:3 pass_lng:28 pass_rtg:102.1 pass_rush_yd:92 pass_yd:92 pass_ypa:11.5 pass_ypc:18.4 pts_half_ppr:3.68 pts_ppr:3.68 pts_std:3.68 q1_pass_yd:92,sleeper-nfl
+3258,gms_active:1 gp:1,sleeper-nfl
+4147,bonus_fd_rb:1 gms_active:1 gp:1 h1_rush_yd:15 pass_rush_yd:15 pts_half_ppr:1.5 pts_ppr:1.5 pts_std:1.5 q1_rush_yd:8 rush_att:4 rush_fd:1 rush_lng:6 rush_rec_yd:15 rush_yd:15 rush_ypa:3.75,sleeper-nfl
+4993,bonus_fd_te:1 bonus_rec_te:1 gms_active:1 gp:1 h1_rec_yd:12 pts_half_ppr:1.7 pts_ppr:2.2 pts_std:1.2 q1_rec_yd:12 rec:1 rec_10_19:1 rec_air_yd:9 rec_fd:1 rec_lng:12 rec_tgt:1 rec_yar:3 rec_yd:12 rec_ypr:12 rec_ypt:12 rush_rec_yd:12,sleeper-nfl
+5012,bonus_rec_te:1 gms_active:1 gp:1 h1_rec_yd:8 pts_half_ppr:1.3 pts_ppr:1.8 pts_std:0.8 q1_rec_yd:8 rec:1 rec_5_9:1 rec_air_yd:6 rec_lng:8 rec_tgt:1 rec_yar:2 rec_yd:8 rec_ypr:8 rec_ypt:8 rush_rec_yd:8,sleeper-nfl
+5995,gms_active:1 gp:1 h1_rush_yd:6 pass_rush_yd:6 pts_half_ppr:0.6 pts_ppr:0.6 pts_std:0.6 q1_rush_yd:6 rush_att:3 rush_lng:5 rush_rec_yd:6 rush_yd:6 rush_ypa:2,sleeper-nfl
+6001,gms_active:1 gp:1,sleeper-nfl
+6770,bonus_fd_qb:3 cmp_pct:66.67 gms_active:1 gp:1 h1_pass_yd:69 pass_air_yd:34 pass_att:12 pass_cmp:8 pass_fd:3 pass_inc:4 pass_lng:17 pass_rtg:109.4 pass_rush_yd:69 pass_rz_att:2 pass_sack:1 pass_sack_yds:12 pass_td:1 pass_td_lng:13 pass_yd:69 pass_ypa:5.75 pass_ypc:8.63 pts_half_ppr:6.76 pts_ppr:6.76 pts_std:6.76 q1_pass_yd:69,sleeper-nfl
+6801,bonus_fd_wr:2 bonus_rec_wr:3 gms_active:1 gp:1 h1_rec_yd:29 pts_half_ppr:4.4 pts_ppr:5.9 pts_std:2.9 q1_rec_yd:29 rec:3 rec_0_4:1 rec_10_19:1 rec_5_9:1 rec_air_yd:21 rec_fd:2 rec_lng:17 rec_rz_tgt:1 rec_tgt:4 rec_yar:8 rec_yd:29 rec_ypr:9.67 rec_ypt:7.25 rush_rec_yd:29,sleeper-nfl
+6847,gms_active:1 gp:1 kr:2 kr_lng:22 kr_yd:42 kr_ypa:21,sleeper-nfl
+7564,anytime_tds:1 bonus_rec_wr:1 first_td:1 gms_active:1 gp:1 h1_rec_yd:13 pts_half_ppr:7.8 pts_ppr:8.3 pts_std:7.3 q1_rec_yd:13 rec:1 rec_10_19:1 rec_air_yd:13 rec_lng:13 rec_rz_tgt:1 rec_td:1 rec_td_lng:13 rec_tgt:3 rec_yd:13 rec_ypr:13 rec_ypt:4.33 rush_rec_yd:13,sleeper-nfl
+7839,gms_active:1 gp:1 kick_pts:1 pts_half_ppr:1 pts_ppr:1 pts_std:1 xpa:1 xpm:1,sleeper-nfl
+9224,bonus_rec_rb:2 gms_active:1 gp:1 h1_rec_yd:7 h1_rush_yd:6 pass_rush_yd:6 pts_half_ppr:2.3 pts_ppr:3.3 pts_std:1.3 q1_rec_yd:7 q1_rush_yd:6 rec:2 rec_0_4:2 rec_air_yd:-12 rec_lng:4 rec_tgt:3 rec_yar:19 rec_yd:7 rec_ypr:3.5 rec_ypt:2.33 rush_att:2 rush_lng:3 rush_rec_yd:13 rush_rz_att:1 rush_yd:6 rush_ypa:3,sleeper-nfl
+9997,bonus_fd_wr:1 bonus_rec_wr:2 gms_active:1 gp:1 h1_rec_yd:30 pts_half_ppr:4 pts_ppr:5 pts_std:3 q1_rec_yd:30 rec:2 rec_20_29:1 rec_5_9:1 rec_air_yd:24 rec_fd:1 rec_lng:21 rec_tgt:3 rec_yar:6 rec_yd:30 rec_ypr:15 rec_ypt:10 rush_rec_yd:30,sleeper-nfl
+BAL,def_3_and_out:1 def_forced_punts:2 def_kr:2 def_kr_lng:22 def_kr_yd:42 def_kr_ypa:21 def_pass_def:2 def_st_tkl_solo:1 fan_pts_allow:30.76 fan_pts_allow_def:4 fan_pts_allow_k:1 fan_pts_allow_qb:6.76 fan_pts_allow_rb:4.8 fan_pts_allow_te:2.2 fan_pts_allow_wr:16 gp:1 penalty:1 penalty_yd:5 pts_allow:7 pts_allow_7_13:1 pts_half_ppr:5 pts_ppr:5 pts_std:5 qb_hit:2 sack:1 sack_yd:12 td:1 tkl:19 tkl_ast:10 tkl_loss:1 tkl_solo:9 yds_allow:78 yds_allow_0_100:1,sleeper-nfl
+CIN,def_3_and_out:1 def_4_and_stop:1 def_forced_punts:1 def_kr:1 def_kr_lng:37 def_kr_yd:37 def_kr_ypa:37 def_pass_def:1 def_st_tkl_solo:1 fan_pts_allow:28.28 fan_pts_allow_def:5 fan_pts_allow_k:1 fan_pts_allow_qb:3.68 fan_pts_allow_rb:9.4 fan_pts_allow_te:9.2 fan_pts_allow_wr:5 gp:1 pts_allow:7 pts_allow_7_13:1 pts_half_ppr:4 pts_ppr:4 pts_std:4 qb_hit:1 td:1 tkl:14 tkl_ast:5 tkl_loss:1 tkl_solo:9 yds_allow:126 yds_allow_100_199:1,sleeper-nfl

@@ -156,6 +156,7 @@ tx,type,status,week,created,updated,started_by,bid,order,failure,src
 2026-66b2e574bc,waiver,complete,1,2026-09-15T22:23:53Z,2026-09-17T07:08:29Z,Phil,2,6,,sleeper
 2026-672d69e125,waiver,failed,1,2026-09-15T08:26:37Z,2026-09-17T07:08:29Z,Nelms,0,9,This player was claimed by another owner.,sleeper
 2026-67bab533a2,waiver,failed,3,2026-09-28T21:16:53Z,2026-10-01T07:08:40Z,Tommy,3,5,"Unfortunately, your roster will have too many players after this transaction.",sleeper
+2026-681066b42d,free agent,complete,17,2027-01-01T01:16:07Z,2027-01-01T01:16:07Z,Fiely,,,,sleeper
 2026-682c45a5e3,waiver,failed,7,2026-10-28T15:25:07Z,2026-10-29T07:08:43Z,O'Keefe,1,8,"Unfortunately, your roster will have too many players after this transaction.",sleeper
 2026-6840932d3c,commissioner,complete,6,2026-10-18T13:14:14Z,2026-10-18T13:14:14Z,Miguel,,,,sleeper
 2026-6881ec4f22,waiver,failed,16,2026-12-29T13:50:52Z,2026-12-31T08:08:18Z,Miguel,0,10,This player was claimed by another owner.,sleeper
