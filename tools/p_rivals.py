@@ -5,7 +5,7 @@ for y,w,a,s,b,t in G: M[a,b][s<t]+=1; M[b,a][s>t]+=1
 print({a:{b:tuple(M[a,b]) for b in CUR if b!=a} for a in CUR})
 def cell(a,b):
     if a==b: return '<td class="x"></td>'
-    w,l=M[a,b]; d=w-l; return f'<td class="{"u2" if d>=5 else "u" if d>0 else "d2" if d<=-5 else "d" if d<0 else ""}">{w}–{l}</td>'
+    w,l=M[a,b]; d=w-l; return f'<td id="{ID[a]}-v-{ID[b]}" class="{"u2" if d>=5 else "u" if d>0 else "d2" if d<=-5 else "d" if d<0 else ""}">{w}–{l}</td>'
 mx='<div class="scroll" tabindex="0" role="region" aria-label="Every head-to-head record"><table class="mx"><thead><tr><th></th>'+''.join(f'<th>{nm(b)}</th>' for b in CUR)+'</tr></thead><tbody>'+''.join(f'<tr><th>{nm(a)}</th>{"".join(cell(a,b) for b in CUR)}</tr>' for a in CUR)+'</tbody></table></div>'
 opt=lambda d:''.join(f'<option value="{i}"{" selected" if c==d else ""}>{nm(c)}</option>' for i,c in enumerate(CUR))
 def z(s): return '' if s else ''
@@ -27,5 +27,5 @@ function go(e){let a=+A.value,b=+B.value;if(a===b){b=(a+1)%10;if(e&&e.target===B
 const g=G.filter(x=>x[2]===a&&x[4]===b||x[2]===b&&x[4]===a).map(x=>x[2]===a?[x[0],x[1],x[3],x[5]]:[x[0],x[1],x[5],x[3]]),w=g.filter(x=>x[2]>x[3]).length,l=g.length-w,m=w>l?['_win','_sad']:l>w?['_sad','_win']:['',''];
 [['ia',a,m[0]],['ib',b,m[1]]].forEach(([i,k,s])=>{$(i).src=`img/${I[k]}${s}.webp`;$(i).parentNode.style.setProperty('--c',C[k])});$('sc').textContent=w+'–'+l;
 $('hist').innerHTML='<table><thead><tr><th>When</th><th class="n">'+N[a]+'</th><th class="n">'+N[b]+'</th><th>Won by</th></tr></thead><tbody>'+g.reverse().map(x=>`<tr><td><a href="history-seasons.html#/game/${x[0]}/${x[1]}/${K[a]}">Week ${x[1]}, ${x[0]}</a></td><td class="n">${x[2].toFixed(2)}</td><td class="n">${x[3].toFixed(2)}</td><td>${x[2]>x[3]?N[a]:N[b]}</td></tr>`).join('')+'</tbody></table>'}
-A.onchange=B.onchange=go;go()</script>'''
+const at=()=>{const p=location.hash.slice(1).split('-v-').map(x=>I.indexOf(x));if(p.length===2&&p[0]>=0&&p[1]>=0&&p[0]!==p[1]){A.value=p[0];B.value=p[1];go();const up=()=>setTimeout(()=>$('pick').scrollIntoView({behavior:'instant'}),60);document.readyState==='complete'?up():addEventListener('load',up)}};A.onchange=B.onchange=go;go();at();addEventListener('hashchange',at)</script>'''
 page('rivals.html','Rivals','Every head-to-head record in the redraft league, with a picker.',body,js)

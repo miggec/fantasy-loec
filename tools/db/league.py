@@ -99,6 +99,20 @@ def series(a,b): return [m for m in meetings(a,b) if whole(m[0])]   # only the s
 def beat_in(y,a,b): return next(w for w in regular_weeks(y) if any(g['week']==w and {g['a'],g['b']}=={a,b} for g in games(y)) and won(y,w,a))   # the week he beat him
 def h2h(a,b): M=meetings(a,b); return f'{sum(m[2]==a for m in M)}–{sum(m[2]==b for m in M)}'
 def run_over(a,b): W=[m[2] for m in meetings(a,b)][::-1]; return next((i for i,x in enumerate(W) if x!=a),len(W))   # how many of their games in a row a has won, up to the last one
+def favourite(m):
+    """The player he has had on his team for the most weeks since 2018, on the bench or not: ([player, more than one if level], weeks)."""
+    C=defaultdict(int)
+    for y in YEARS:
+        if y<2018: continue
+        for (w,o),v in _l(y).items():
+            if o==m:
+                for p in {r['player'] for r in v if r['player']}: C[p]+=1
+    n=max(C.values(),default=0); return sorted(name(p) for p in C if C[p]==n),n
+def nemesis(m,least=5):
+    """The current manager he has the lowest share of wins against, if it is under half: ([manager, more than one if level], won, lost). They must have met a few times."""
+    S={o:[x[2]==m for x in series(m,o)] for o in CURRENT if o!=m}; S={o:(sum(s),len(s)) for o,s in S.items() if len(s)>=least and sum(s)*2<len(s)}
+    if not S: return [],0,0
+    k=min(((w/n,-n) for w,n in S.values())); L=sorted(o for o,(w,n) in S.items() if (w/n,-n)==k); w,n=S[L[0]]; return L,w,n-w
 def average(y,m): L=[p for p,o,_ in season_scores(y,True) if o==m]; return round(sum(L)/len(L),2)   # points per game, regular season
 def rule(y,key,section='slots'): return next((float(r['value']) for r in R('settings',y) if r['section']==section and r['key']==key),0)   # a Sleeper setting, 0 if it was not there
 def keepers(y): return [r['player_name'] for r in R('draft_picks',y) if r['keeper']]

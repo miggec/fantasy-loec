@@ -69,6 +69,8 @@ The table at the top has a face for the champion only; everything else in it is 
 
 Every sentence is a `say()`, as on the Season summaries page. The page talks about the live season, so a fact whose test fails is left off the page, and the build prints `LEFT OUT, no longer true`. Rewrite that fact when you see it. A mistake in a test still stops the build. Team names cannot be tested, because the database leaves them out on purpose: never add a claim to them. Each profile ends with a link to that manager on the Data page. The copy icon beside each name is `link()` from `tools/base.py`, the same one as in the Cuntstitution.
 
+Under a current manager’s stars, `ties()` shows his favourite player (on his team for the most weeks since 2018, bench included) and his nemesis (the current manager he wins the smallest share of games against, since 2017). Both are worked out by `favourite()` and `nemesis()` in `tools/db/league.py`, so they need no upkeep. The nemesis opens Rivals with the two of them picked: `rivals.html#<manager>-v-<manager>`, in lower case. Keep that address working.
+
 ## The star ratings (`tools/ratings.py`)
 
 Under each current manager’s name are four ratings out of five: Preseason, Gameday, Waivers and Trading. Each opens `history-ratings.html#/rating/<which>/<manager>`, with everyone’s place and every figure it is based on (`rating()` in `explore.js`). The manager in the address only sets the Manager drop-down: the table under it always holds everyone, never a list cut down to him. The words on these pages say “the manager” and not “he” where that is natural. The user chose how each is worked out, so ask before changing one:
