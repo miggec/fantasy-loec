@@ -249,7 +249,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 1200,Austin Davis,QB,QB,,12,Inactive,1989-06-02,,10,Southern Mississippi,West Lauderdale (MS),74,221,00-0028957,15187,sleeper-nfl
 1201,Chris Givens,WR,WR,,19,Inactive,1989-12-06,,8,Wake Forest,Wylie (TX),"6'0""",203,,15078,sleeper-nfl
 12015,Harrison Mevis,K,K,,45,Active,2002-03-27,2024,2,Missouri,Warsaw (IN),71,243,,,sleeper-nfl
-12045,Jack Westover,TE,TE,NE,37,Active,1999-06-09,2024,2,Washington,Mount Si (WA),74,245,,,sleeper-nfl
+12045,Jack Westover,TE,TE,NE,37,Active,1999-06-09,2024,2,Washington,Mount Si (WA),75,252,,,sleeper-nfl
 12048,George Holani,RB,RB,SEA,36,Inactive,1999-12-16,2024,2,Boise State,St. John Bosco (CA),71,210,,,sleeper-nfl
 1206,Isaiah Pead,RB,RB,,22,Inactive,1989-12-14,,8,Cincinnati,Eastmoor Academy (OH),"5'10""",204,,14888,sleeper-nfl
 12062,Cam Grandy,TE,TE,CIN,85,Active,1999-11-19,2024,2,Illinois State,Fieldcrest (IL),77,253,,,sleeper-nfl
@@ -461,7 +461,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 13288,Nicholas Singleton,RB,RB,TEN,32,Active,2004-01-06,2026,,Penn State,Governor Mifflin (PA),72,219,,,sleeper-nfl
 13289,Drew Allar,QB,QB,PIT,16,Active,2004-03-08,2026,,Penn State,Medina (OH),77,228,,,sleeper-nfl
 1329,Chris Hogan,WR,WR,,,Injured Reserve,1987-10-24,,11,Monmouth,Ramapo (NJ),73,210,00-0028237,14402,sleeper-nfl
-13292,Lake McRee,TE,TE,ARI,45,Active,2002-09-04,2026,,USC,Lake Travis (TX),76,250,,,sleeper-nfl
+13292,Lake McRee,TE,TE,ARI,45,Active,2002-09-04,2026,,USC,Lake Travis (TX),76,243,,,sleeper-nfl
 13293,Ja'Kobi Lane,WR,WR,BAL,6,Active,2004-05-05,2026,,USC,Red Mountain (AZ),76,205,,,sleeper-nfl
 13294,Makai Lemon,WR,WR,PHI,9,Active,2004-06-02,2026,,USC,Los Alamitos (CA),71,192,,,sleeper-nfl
 13295,Behren Morton,QB,QB,NE,15,Active,2002-01-17,2026,,Texas Tech,Eastland (TX),74,218,,,sleeper-nfl
@@ -504,6 +504,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 13392,Jeff Caldwell,WR,WR,KC,8,Inactive,2003-03-02,2026,,Cincinnati,Butler Traditional (KY),77,215,,,sleeper-nfl
 13394,Josh Cameron,WR,WR,JAX,19,Active,2003-03-18,2026,,Baylor,Cedar Park (TX),73,224,,,sleeper-nfl
 13400,Justin Joly,TE,TE,TEN,44,Active,2004-07-09,2026,,NC State,Iona Prep (NY),75,241,,,sleeper-nfl
+13401,Michael Trigg,TE,TE,DAL,46,Active,2002-06-27,2026,,Baylor,Carrollwood Day (FL),76,240,,,sleeper-nfl
 13402,Skyler Bell,WR,WR,BUF,13,Active,2002-07-05,2026,,UConn,Taft (CT),71,192,,,sleeper-nfl
 13403,Jam Miller,RB,RB,ATL,38,Active,2004-04-29,2026,,Alabama,Tyler Legacy (TX),70,209,,,sleeper-nfl
 13405,Kaytron Allen,RB,RB,MIA,30,Active,2003-01-08,2026,,Penn State,IMG Academy (FL),71,217,,,sleeper-nfl
@@ -540,6 +541,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 13577,Dallen Bentley,TE,TE,DEN,89,Active,2000-12-31,2026,,Utah,Taylorsville (UT),76,253,,,sleeper-nfl
 1358,Caleb Sturgis,K,K,,6,Inactive,1989-08-09,,9,Florida,St. Augustine (FL),69,192,00-0030390,15918,sleeper-nfl
 13580,Carsen Ryan,TE,TE,CLE,48,Active,2003-08-21,2026,,BYU,American Fork (UT),75,255,,,sleeper-nfl
+13582,Anthony Smith,WR,WR,DAL,83,Active,2002-03-01,2026,,East Carolina,Huntingtown (MD),74,197,,,sleeper-nfl
 13597,Matthew Caldwell,QB,QB,LAR,2,Inactive,2003-05-23,2026,,Texas,Auburn (AL),76,209,,,sleeper-nfl
 13600,Tyren Montgomery,WR,WR,TEN,19,Active,2001-07-03,2026,,John Carroll,The Woodlands College Park (TX),71,204,,,sleeper-nfl
 13602,Jack Strand,QB,QB,ATL,18,Active,2004-06-23,2026,,Minnesota State Moorhead,Bloomer (WI),77,240,,,sleeper-nfl
@@ -990,7 +992,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 3155,Laquon Treadwell,WR,WR,IND,13,Active,1995-06-14,2016,10,Ole Miss,Crete-Monee (IL),74,215,00-0032951,3051889,sleeper-nfl
 3157,William Fuller,WR,WR,,3,Active,1994-04-16,,6,Notre Dame,Philadelphia Roman Catholic (PA),73,184,00-0033127,3052876,sleeper-nfl
 316,Malcom Floyd,WR,WR,,80,Inactive,1981-09-08,,16,Wyoming,River City (CA),"6'5""",225,,6016,sleeper-nfl
-3161,Carson Wentz,QB,QB,MIN,11,Active,1992-12-30,2016,10,North Dakota State,Century (ND),77,237,00-0032950,2573079,sleeper-nfl
+3161,Carson Wentz,QB,QB,,11,Active,1992-12-30,2016,10,North Dakota State,Century (ND),77,237,00-0032950,2573079,sleeper-nfl
 3163,Jared Goff,QB,QB,DET,16,Active,1994-10-14,2016,10,California,Marin Catholic (CA),76,217,00-0033106,3046779,sleeper-nfl
 3164,Ezekiel Elliott,RB,RB,,24,Active,1995-07-22,2016,9,Ohio State,John Burroughs (MO),72,225,00-0033045,3051392,sleeper-nfl
 3170,Paxton Lynch,QB,QB,,5,Inactive,1994-02-12,,6,Memphis,Trinity Christian Academy (FL),79,244,00-0033108,2977881,sleeper-nfl
@@ -1805,7 +1807,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 701,Ed Dickson,TE,TE,,84,Inactive,1987-07-25,,12,Oregon,Bellflower (CA),76,250,00-0027675,13272,sleeper-nfl
 7021,Rico Dowdle,RB,RB,PIT,13,Active,1998-06-14,2020,6,South Carolina,A.C. Reynolds (NC),71,218,,4038815,sleeper-nfl
 7032,Tyrie Cleveland,WR,WR,,12,Active,1997-09-20,2020,4,Florida,Westfield (TX),74,205,,4034964,sleeper-nfl
-7039,Cody White,WR,WR,MIN,14,Active,1998-11-28,2020,6,Michigan State,Walled Lake Western (MI),75,215,,4241983,sleeper-nfl
+7039,Cody White,WR,WR,MIN,14,Active,1998-11-28,2020,6,Michigan State,Walled Lake Western (MI),75,227,,4241983,sleeper-nfl
 7042,Tyler Bass,K,K,BUF,16,Active,1997-02-14,2020,6,Georgia Southern,Dutch Fork (SC),70,183,,3917232,sleeper-nfl
 7045,Joshua Kelley,RB,RB,,25,Active,1997-11-20,2020,5,UCLA,Eastside (CA),71,212,,3910544,sleeper-nfl
 7049,Jauan Jennings,WR,WR,WAS,89,Active,1997-07-10,2020,6,Tennessee,Blackman (TN),75,212,,3886598,sleeper-nfl
@@ -2001,7 +2003,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 7938,Hunter Kampmoyer,TE,TE,,84,Active,1998-02-06,2021,3,Oregon,Bishop Union (CA),76,243,,,sleeper-nfl
 794,Kamar Aiken,WR,WR,,81,Inactive,1989-05-30,,11,Central Florida,Chaminade-Madonna (FL),74,216,00-0028497,14583,sleeper-nfl
 7941,Nick Ralston,RB,RB,,46,Active,1996-11-10,,1,Louisiana,Argyle (TX),72,237,,,sleeper-nfl
-7943,Zach Davidson,TE,TE,BUF,48,Active,1998-07-15,2021,5,Central Missouri,Webb City (MO),79,245,,,sleeper-nfl
+7943,Zach Davidson,TE,TE,BUF,48,Active,1998-07-15,2021,5,Central Missouri,Webb City (MO),79,251,,,sleeper-nfl
 7944,Michael Strachan,WR,WR,,84,Active,1997-08-13,2021,4,Charleston,Liberty Christian (VA),77,225,,,sleeper-nfl
 7946,Jack Stoll,TE,TE,LAR,43,Active,1998-01-28,2021,5,Nebraska,Regis Jesuit (CO),76,245,,,sleeper-nfl
 7956,Cade Johnson,WR,WR,,88,Active,1998-04-10,2021,3,South Dakota State,Bellevue West (NE),70,184,,,sleeper-nfl
@@ -2108,7 +2110,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 8211,Tyrion Davis-Price,RB,RB,,44,Active,2000-10-23,2022,3,LSU,Southern University Laboratory School (LA),72,211,,,sleeper-nfl
 8214,Cole Turner,TE,TE,MIA,87,Inactive,2000-03-16,2022,4,Nevada,Clackamas (OR),78,261,,,sleeper-nfl
 8219,Jelani Woods,TE,TE,NYJ,86,Active,1998-10-09,2022,4,Virginia,Cedar Grove (GA),79,253,,,sleeper-nfl
-8220,Sincere McCormick,RB,RB,SEA,30,Active,2000-09-10,2022,4,UTSA,Judson (TX),68,204,,,sleeper-nfl
+8220,Sincere McCormick,RB,RB,SEA,30,Active,2000-09-10,2022,4,UTSA,Judson (TX),68,205,,,sleeper-nfl
 8221,Keaontay Ingram,RB,RB,,38,Active,1999-10-26,2022,4,USC,Carthage (TX),72,220,,,sleeper-nfl
 8223,Velus Jones Jr.,WR,RB,SEA,33,Active,1997-05-11,2022,4,Tennessee,Saraland (AL),72,204,,,sleeper-nfl
 8225,Daniel Bellinger,TE,TE,TEN,82,Active,2000-09-22,2022,4,San Diego State,Palo Verde (NV),78,255,,,sleeper-nfl
