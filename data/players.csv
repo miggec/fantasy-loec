@@ -109,7 +109,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 11304,E.J. Jenkins,TE,TE,ATL,84,Active,1998-11-03,2023,3,Georgia Tech,Chancellor (VA),79,243,,,sleeper-nfl
 11306,Xavier Gipson,WR,WR,NYG,80,Active,2001-03-08,2023,3,Stephen F. Austin,Woodrow Wilson (TX),69,189,,,sleeper-nfl
 11311,Jason Brownlee,WR,WR,LV,88,Active,1999-01-30,2023,3,Southern Miss,West Point (MS),74,198,,,sleeper-nfl
-11320,Nikko Remigio,WR,WR,HOU,88,Active,1999-11-04,2023,3,Fresno State,Mater Dei (CA),69,187,,,sleeper-nfl
+11320,Nikko Remigio,WR,WR,HOU,88,Inactive,1999-11-04,2023,3,Fresno State,Mater Dei (CA),69,187,,,sleeper-nfl
 11370,Chris Brooks,RB,RB,GB,30,Active,2000-01-11,2023,3,BYU,El Camino (CA),73,219,,,sleeper-nfl
 11371,Julian Hill,TE,TE,NE,80,Inactive,2000-07-09,2023,3,Campbell,Pine Forest (NC),76,251,,,sleeper-nfl
 11377,Tyrell Shavers,WR,WR,BUF,14,Active,1999-08-18,2023,3,San Diego State,Lewisville (TX),76,211,,,sleeper-nfl
@@ -139,7 +139,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 11562,Spencer Rattler,QB,QB,NO,2,Active,2000-09-28,2024,2,South Carolina,Pinnacle (AZ),72,211,,,sleeper-nfl
 11563,Bo Nix,QB,QB,DEN,10,Active,2000-02-25,2024,2,Oregon,Pinson Valley (AL),74,217,,,sleeper-nfl
 11564,Drake Maye,QB,QB,NE,10,Active,2002-08-30,2024,2,North Carolina,Myers Park (NC),76,225,,,sleeper-nfl
-11565,J.J. McCarthy,QB,QB,NYG,18,Active,2003-01-20,2024,2,Michigan,IMG Academy (FL),75,219,,,sleeper-nfl
+11565,J.J. McCarthy,QB,QB,NYG,18,Inactive,2003-01-20,2024,2,Michigan,IMG Academy (FL),75,219,,,sleeper-nfl
 11566,Jayden Daniels,QB,QB,WAS,5,Active,2000-12-18,2024,2,LSU,Cajon (CA),76,210,,,sleeper-nfl
 11568,Blake Watson,RB,RB,,32,Active,1999-10-14,2024,2,Memphis,Green Hope (NC),69,195,,,sleeper-nfl
 11569,Jarquez Hunter,RB,RB,,24,Active,2002-12-29,2025,1,Auburn,Neshoba Central (MS),71,211,,,sleeper-nfl
@@ -992,7 +992,7 @@ player,name,position,positions,nfl_team,number,status,birth_date,rookie_year,yea
 3155,Laquon Treadwell,WR,WR,IND,13,Active,1995-06-14,2016,10,Ole Miss,Crete-Monee (IL),74,215,00-0032951,3051889,sleeper-nfl
 3157,William Fuller,WR,WR,,3,Active,1994-04-16,,6,Notre Dame,Philadelphia Roman Catholic (PA),73,184,00-0033127,3052876,sleeper-nfl
 316,Malcom Floyd,WR,WR,,80,Inactive,1981-09-08,,16,Wyoming,River City (CA),"6'5""",225,,6016,sleeper-nfl
-3161,Carson Wentz,QB,QB,,11,Active,1992-12-30,2016,10,North Dakota State,Century (ND),77,237,00-0032950,2573079,sleeper-nfl
+3161,Carson Wentz,QB,QB,NYG,11,Active,1992-12-30,2016,10,North Dakota State,Century (ND),77,237,00-0032950,2573079,sleeper-nfl
 3163,Jared Goff,QB,QB,DET,16,Active,1994-10-14,2016,10,California,Marin Catholic (CA),76,217,00-0033106,3046779,sleeper-nfl
 3164,Ezekiel Elliott,RB,RB,,24,Active,1995-07-22,2016,9,Ohio State,John Burroughs (MO),72,225,00-0033045,3051392,sleeper-nfl
 3170,Paxton Lynch,QB,QB,,5,Inactive,1994-02-12,,6,Memphis,Trinity Christian Academy (FL),79,244,00-0033108,2977881,sleeper-nfl
